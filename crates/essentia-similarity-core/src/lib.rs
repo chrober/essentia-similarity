@@ -7,6 +7,7 @@
 //! hard repeat/genre constraints. This crate never modifies a playlist.
 
 pub mod research;
+pub mod retrieval;
 
 use std::collections::HashSet;
 
