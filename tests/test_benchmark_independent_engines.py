@@ -1,4 +1,5 @@
 import argparse
+from contextlib import closing
 import importlib.util
 import json
 import math
@@ -27,7 +28,7 @@ class BenchmarkTests(unittest.TestCase):
         self.keys = ["private/alpha.flac", "private/beta.flac",
                      "private/gamma.flac", "private/delta.flac",
                      "private/feature-only.flac"]
-        with sqlite3.connect(self.bliss) as con:
+        with closing(sqlite3.connect(self.bliss)) as con, con:
             columns = ", ".join(f'"{c}" REAL' for c in bm.BLISS_COLUMNS)
             con.execute(f"CREATE TABLE TracksV2(File TEXT, Ignore INTEGER, {columns})")
             placeholders = ",".join("?" for _ in range(25))
@@ -36,7 +37,7 @@ class BenchmarkTests(unittest.TestCase):
                             (key, 0, *([i / 10] * 23)))
             con.execute(f"INSERT INTO TracksV2 VALUES ({placeholders})",
                         ("private/ignored.flac", 1, *([0.0] * 23)))
-        with sqlite3.connect(self.features) as con:
+        with closing(sqlite3.connect(self.features)) as con, con:
             con.executescript("""
                 PRAGMA user_version=3;
                 CREATE TABLE feature_models (
@@ -110,13 +111,13 @@ class BenchmarkTests(unittest.TestCase):
             bm.frozen_path(self.bliss)
 
     def test_model_selection_must_be_unambiguous_and_opt_in(self):
-        with sqlite3.connect(self.features) as con:
+        with closing(sqlite3.connect(self.features)) as con, con:
             con.execute("UPDATE feature_models SET validated_against_essentia=0")
         with self.assertRaises(ValueError):
             bm.resolve_models(self.features, {}, False)
         result = bm.resolve_models(self.features, {}, True)
         self.assertFalse(result["genre"][1])
-        with sqlite3.connect(self.features) as con:
+        with closing(sqlite3.connect(self.features)) as con, con:
             con.execute("INSERT INTO feature_models VALUES ('another','prep','mean','[]',1)")
             con.execute("UPDATE feature_tracks SET model_key='another' WHERE track_file=? AND model_id='genre'",
                         (self.keys[0],))
@@ -126,7 +127,7 @@ class BenchmarkTests(unittest.TestCase):
                          ("another", True))
 
     def test_duplicate_bliss_exact_key_fails(self):
-        with sqlite3.connect(self.bliss) as con:
+        with closing(sqlite3.connect(self.bliss)) as con, con:
             con.execute("INSERT INTO TracksV2 SELECT * FROM TracksV2 WHERE File=?", (self.keys[0],))
         with self.assertRaises(ValueError):
             bm.load_bliss(self.bliss, (1.0,) * 23)
