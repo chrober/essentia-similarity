@@ -1,11 +1,12 @@
 //! Read-only local Essentia feature SQLite v3 shadow comparison.
 //! Opaque feature keys and admitted candidate ranks must come from the caller.
 //! NOT an SPI v2 provider, playlist writer or calibrated General Metric.
+mod private_compare;
+
 use essentia_feature_store as feature_lookup;
 
-use essentia_similarity_core::{
-    compare_full_candidate_pool, geometric_similarity, Metric, RankedCandidate, ShadowRankSummary,
-};
+use essentia_similarity_core::research::{profile_similarity, ProfileMetric};
+use essentia_similarity_core::{compare_full_candidate_pool, RankedCandidate, ShadowRankSummary};
 use serde::{Deserialize, Serialize};
 use std::collections::HashSet;
 use std::path::Path;
@@ -106,7 +107,7 @@ fn run(request: &Request) -> Result<Report, &'static str> {
     if request.schema != SCHEMA || request.mode != "shadow_only" {
         return Err("only_versioned_shadow_mode_is_supported");
     }
-    let metric = Metric::parse(&request.metric)?;
+    let metric = ProfileMetric::parse(&request.metric)?;
     if !matches!(request.model_id.as_str(), "genre" | "moodtheme") {
         return Err("unsupported_sidecar_head");
     }
@@ -214,7 +215,7 @@ fn run(request: &Request) -> Result<Report, &'static str> {
     let anchor = arrays[0];
     let mut ranked = Vec::with_capacity(n);
     for (c, vector) in request.candidates.iter().zip(arrays.iter().skip(1)) {
-        let score = match geometric_similarity(anchor, vector, metric) {
+        let score = match profile_similarity(anchor, vector, metric) {
             Ok(score) => score,
             Err(_) => {
                 return Ok(neutral(
@@ -241,8 +242,20 @@ fn run(request: &Request) -> Result<Report, &'static str> {
 
 fn main() -> ExitCode {
     let args = std::env::args().collect::<Vec<_>>();
+    if args.len() == 5 && args[1] == "--compare-request" && args[3] == "--private-report" {
+        return match private_compare::run_file(Path::new(&args[2]), Path::new(&args[4])) {
+            Ok(count) => {
+                println!("Private research report created for {count} candidates");
+                ExitCode::SUCCESS
+            }
+            Err(code) => {
+                eprintln!("Private comparison refused: {code}");
+                ExitCode::from(2)
+            }
+        };
+    }
     if args.len() != 3 || args[1] != "--request" {
-        eprintln!("Expected --request <trusted-local-json-file>");
+        eprintln!("Expected --request <trusted-local-json-file> or --compare-request <file> --private-report <new-file>");
         return ExitCode::from(2);
     }
     // Read trusted local file only. Never log paths, candidate IDs or scores.
@@ -434,6 +447,34 @@ mod tests {
             .neutral_reasons
             .contains(&"read_only_sidecar_unavailable_or_schema_mismatch"));
         assert_eq!(res.top5_overlap, None);
+    }
+
+    #[test]
+    fn all_profile_baselines_run_through_the_local_read_only_shadow_cli() {
+        let f = fixture(1);
+        let mut req = request(&f);
+        let before = std::fs::read(&f.0).unwrap();
+        for metric in [
+            "affine_cosine_v1",
+            "affine_centered_cosine_v1",
+            "affine_rms_v1",
+            "weighted_jaccard_v1",
+            "top_label_match_v1",
+            "top6_cutoff_jaccard_v1",
+            "top6_ranked_jaccard_v1",
+            "top12_ranked_jaccard_v1",
+        ] {
+            req.metric = metric.into();
+            let report = run(&req).unwrap();
+            assert!(report.shadow_reranking_eligible, "{metric}");
+            assert_eq!(report.candidate_count, 3);
+            assert!(!report.output_contains_track_identifiers_or_scores);
+            assert!(!report.playlist_or_queue_mutated);
+            assert!(!report.scored_with_historically_selected_or_production_general_metric);
+        }
+        assert_eq!(std::fs::read(&f.0).unwrap(), before);
+        req.metric = "not_a_versioned_metric".into();
+        assert!(run(&req).is_err());
     }
 
     #[test]

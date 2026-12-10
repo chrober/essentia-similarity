@@ -89,11 +89,15 @@ pub fn inspect(
                 database.display()
             )
         })?;
-    let version: i64 = conn.pragma_query_value(None, "user_version", |row| row.get(0))?;
+    // Pin one read snapshot across all requested rows and model heads.
+    let tx = conn.unchecked_transaction()?;
+    let version: i64 = tx.pragma_query_value(None, "user_version", |row| row.get(0))?;
     if version != 3 {
         bail!("Feature lookup requires schema v3; found v{version}");
     }
-    inspect_connection(&conn, track_files, &models, include_experimental)
+    let rows = inspect_connection(&tx, track_files, &models, include_experimental)?;
+    tx.commit()?;
+    Ok(rows)
 }
 
 struct StoredHeadRow {
