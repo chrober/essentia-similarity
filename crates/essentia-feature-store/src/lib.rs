@@ -100,6 +100,42 @@ pub fn inspect(
     Ok(rows)
 }
 
+/// Stream a caller-supplied exact-key universe through a single read snapshot.
+/// No library discovery or eligibility inference. Decoded vectors are retained
+/// for at most MAX_TRACKS keys per batch. Duplicate keys are the caller's
+/// responsibility. This is separate from the bounded guidance lookup API.
+pub fn visit_exact_features(
+    database: &Path,
+    track_files: &[String],
+    model_id: &str,
+    include_experimental: bool,
+    mut visit: impl FnMut(TrackFeatureLookup),
+) -> Result<()> {
+    if track_files.is_empty() || track_files.len() > 250_001 {
+        bail!("Invalid bounded retrieval universe");
+    }
+    if !matches!(model_id, "genre" | "moodtheme")
+        || track_files
+            .iter()
+            .any(|key| key.is_empty() || key.len() > 4096 || key.contains('\0'))
+    {
+        bail!("Invalid exact retrieval identity or model");
+    }
+    let conn = Connection::open_with_flags(database, OpenFlags::SQLITE_OPEN_READ_ONLY)?;
+    let tx = conn.unchecked_transaction()?;
+    let version: i64 = tx.pragma_query_value(None, "user_version", |row| row.get(0))?;
+    if version != 3 {
+        bail!("Feature lookup requires schema v3; found v{version}");
+    }
+    for batch in track_files.chunks(MAX_TRACKS) {
+        for row in inspect_connection(&tx, batch, &[model_id], include_experimental)? {
+            visit(row);
+        }
+    }
+    tx.commit()?;
+    Ok(())
+}
+
 struct StoredHeadRow {
     capability: String,
     model_key: String,
@@ -122,7 +158,7 @@ fn inspect_connection(
                 t.scores_f32_le
          FROM feature_tracks t
          JOIN feature_models m ON m.model_key = t.model_key
-         WHERE t.track_file=?1 AND t.model_id=?2",
+         WHERE t.track_file=?1 COLLATE BINARY AND t.model_id=?2 COLLATE BINARY",
     )?;
     let mut result = Vec::with_capacity(track_files.len());
     for key in track_files {
