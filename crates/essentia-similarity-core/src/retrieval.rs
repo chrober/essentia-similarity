@@ -87,11 +87,7 @@ mod tests {
             top.offer(ordinal, score).unwrap();
             full.push(Neighbor { ordinal, score });
         }
-        full.sort_by(|a, b| {
-            b.score
-                .total_cmp(&a.score)
-                .then(a.ordinal.cmp(&b.ordinal))
-        });
+        full.sort_by(|a, b| b.score.total_cmp(&a.score).then(a.ordinal.cmp(&b.ordinal)));
         full.truncate(50);
         assert_eq!(top.finish(), full);
     }

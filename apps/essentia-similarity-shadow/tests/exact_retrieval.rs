@@ -195,11 +195,8 @@ fn missing_anchor_and_unvalidated_head_are_explicit_and_never_substituted() {
     assert_eq!(report["unavailable_counts"]["anchor_unavailable"], 600);
     assert_eq!(report["results"], json!([]));
     let conn = Connection::open(f.0.join("features.sqlite")).unwrap();
-    conn.execute(
-        "UPDATE feature_models SET validated_against_essentia=0",
-        [],
-    )
-    .unwrap();
+    conn.execute("UPDATE feature_models SET validated_against_essentia=0", [])
+        .unwrap();
     drop(conn);
     req["anchor_track_file"] = json!("private-seed.flac");
     let dest = f.0.join("unvalidated.json");
