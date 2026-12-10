@@ -50,10 +50,7 @@ struct Report {
     playlist_or_queue_mutated: bool,
 }
 
-fn head<'a>(
-    h: Option<&'a ModelLookup>,
-    req: &Request,
-) -> Result<&'a ModelLookup, &'static str> {
+fn head<'a>(h: Option<&'a ModelLookup>, req: &Request) -> Result<&'a ModelLookup, &'static str> {
     let h = h.ok_or("requested_head_missing")?;
     match h.status {
         "validated" => {}
@@ -63,7 +60,7 @@ fn head<'a>(
         "unvalidated" | "experimental" => return Err("reference_validation_missing"),
         _ => return Err("unexpected_feature_status"),
     }
-    if h.model_key.as_deref() != Some(&req.expected_model_key) {
+    if h.model_key.as_deref() != Some(req.expected_model_key.as_str()) {
         return Err("feature_model_fingerprint_mismatch");
     }
     if h.labels.is_none() || h.scores_f32.is_none() {
@@ -127,7 +124,10 @@ fn retrieve(req: &Request) -> Result<Report, &'static str> {
             if index == 0 {
                 let found = row.models.remove(&req.model_id);
                 match head(found.as_ref(), req).and_then(|h| {
-                    let v = h.scores_f32.as_deref().ok_or("feature_vector_not_available")?;
+                    let v = h
+                        .scores_f32
+                        .as_deref()
+                        .ok_or("feature_vector_not_available")?;
                     profile_similarity(v, v, metric)?;
                     Ok(h.status)
                 }) {
@@ -146,8 +146,12 @@ fn retrieve(req: &Request) -> Result<Report, &'static str> {
                         return Err("class_label_order_mismatch");
                     }
                     profile_similarity(
-                        a.scores_f32.as_deref().ok_or("feature_vector_not_available")?,
-                        b.scores_f32.as_deref().ok_or("feature_vector_not_available")?,
+                        a.scores_f32
+                            .as_deref()
+                            .ok_or("feature_vector_not_available")?,
+                        b.scores_f32
+                            .as_deref()
+                            .ok_or("feature_vector_not_available")?,
                         metric,
                     )
                 }),
@@ -207,7 +211,9 @@ fn run(input: &Path, output: &Path) -> Result<usize, &'static str> {
         use std::os::unix::fs::OpenOptionsExt;
         options.mode(0o600);
     }
-    let mut file = options.open(output).map_err(|_| "private_report_create_failed")?;
+    let mut file = options
+        .open(output)
+        .map_err(|_| "private_report_create_failed")?;
     if file.write_all(&encoded).is_err() || file.sync_all().is_err() {
         drop(file);
         let _ = std::fs::remove_file(output);
