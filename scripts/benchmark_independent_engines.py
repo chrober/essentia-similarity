@@ -1,0 +1,461 @@
+#!/usr/bin/env python3
+"""Offline static Bliss geometry versus actual Rust Essentia exact retrieval.
+
+No network, audio decoding, new analysis, queue changes or private uploads.
+Inputs must be frozen local SQLite snapshots and a trusted private directory.
+"""
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+from contextlib import closing
+import hashlib
+import heapq
+import itertools
+import json
+import math
+from pathlib import Path
+import sqlite3
+import statistics
+import struct
+import subprocess
+import sys
+import tempfile
+import time
+
+BLISS_COLUMNS = (
+    "Tempo", "Zcr", "MeanSpectralCentroid", "StdDevSpectralCentroid",
+    "MeanSpectralRolloff", "StdDevSpectralRolloff",
+    "MeanSpectralFlatness", "StdDevSpectralFlatness",
+    "MeanLoudness", "StdDevLoudness",
+    *(f"Chroma{i}" for i in range(1, 14)),
+)
+HEADS = ("genre", "moodtheme")
+METRICS = ("affine_cosine_v1", "affine_centered_cosine_v1", "weighted_jaccard_v1")
+BLISS = "bliss_static_squared_euclidean"
+METHODS = (BLISS, *(f"{h}:{m}" for h in HEADS for m in METRICS))
+MAX_KEYS = 250_000
+MAX_INPUT = 64 * 1024 * 1024
+
+
+def require(condition):
+    if not condition:
+        raise ValueError("invalid or incompatible benchmark inputs")
+
+
+def exact_key(key):
+    return isinstance(key, str) and 0 < len(key.encode("utf-8")) <= 4096 and "\0" not in key
+
+
+def f32(value):
+    return struct.unpack("<f", struct.pack("<f", value))[0]
+
+
+def valid_number(x):
+    return type(x) in (float, int) and math.isfinite(x)
+
+
+def read_weights(path):
+    if path is None:
+        return (1.0,) * 23
+    data = read_json(path, 8192)
+    require(isinstance(data, list) and len(data) == 23 and
+            all(valid_number(x) and x >= 0 for x in data) and any(data))
+    weights = tuple(f32(x) for x in data)
+    require(all(math.isfinite(x) for x in weights) and any(weights))
+    return weights
+
+
+def read_json(path, bound):
+    with path.open("rb") as stream:
+        raw = stream.read(bound + 1)
+    require(len(raw) <= bound)
+    return json.loads(raw.decode("utf-8-sig"))
+
+
+def frozen_path(path):
+    path = path.resolve(strict=True)
+    require(path.is_file())
+    # Require a standalone, quiescent snapshot, not an active WAL database.
+    for suffix in ("-wal", "-shm", "-journal"):
+        require(not Path(str(path) + suffix).exists())
+    return path
+
+
+def file_digest(path):
+    digest = hashlib.sha256()
+    with path.open("rb") as source:
+        for chunk in iter(lambda: source.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.digest()
+
+
+def readonly(path):
+    conn = sqlite3.connect(path.as_uri() + "?mode=ro&immutable=1", uri=True)
+    conn.execute("PRAGMA query_only=ON")
+    return conn
+
+
+def load_bliss(path, weights):
+    """Snapshot exact keys, including unavailable rows; never fuzzy join.
+
+    Static weighting follows the pinned mixer: adjusted coordinates are f32.
+    Distance below accumulates in Python f64, not bit-identical KD-tree f32.
+    """
+    eligible = set()
+    seen = set()
+    ignored = set()
+    vectors = {}
+    counts = Counter()
+    with closing(readonly(path)) as conn:
+        columns = {row[1] for row in conn.execute("PRAGMA table_info(TracksV2)")}
+        require({"File", "Ignore", *BLISS_COLUMNS} <= columns)
+        names = ", ".join(f'"{c}"' for c in BLISS_COLUMNS)
+        for key, ignore, *raw in conn.execute(f'SELECT File, Ignore, {names} FROM TracksV2'):
+            require(exact_key(key) and key not in seen and len(seen) < MAX_KEYS)
+            seen.add(key)
+            if ignore == 1:
+                ignored.add(key)
+                counts["ignored"] += 1
+                continue
+            eligible.add(key)
+            if not all(valid_number(x) for x in raw):
+                counts["invalid_bliss_vector"] += 1
+                continue
+            try:
+                adjusted = tuple(f32(f32(x) * w) for x, w in zip(raw, weights))
+            except (OverflowError, struct.error):
+                counts["invalid_bliss_vector"] += 1
+                continue
+            if not all(math.isfinite(x) for x in adjusted):
+                counts["invalid_bliss_vector"] += 1
+                continue
+            vectors[key] = adjusted
+    return eligible, ignored, vectors, counts
+
+
+def eligible_keys(manifest, eligible, ignored):
+    if manifest is None:
+        keys = sorted(eligible)
+        mode = "all_nonignored_bliss_catalog_keys_proxy"
+    else:
+        keys = read_json(manifest, MAX_INPUT)
+        require(isinstance(keys, list) and 2 <= len(keys) <= MAX_KEYS and
+                all(exact_key(k) for k in keys) and len(set(keys)) == len(keys))
+        require(not (set(keys) & ignored))
+        keys = sorted(keys)
+        mode = "caller_supplied_independent_eligible_manifest"
+    require(2 <= len(keys) <= MAX_KEYS)
+    return keys, mode
+
+
+def resolve_models(path, explicit, experimental):
+    with closing(readonly(path)) as conn:
+        require(conn.execute("PRAGMA user_version").fetchone()[0] == 3)
+        result = {}
+        for head in HEADS:
+            rows = conn.execute(
+                """SELECT DISTINCT t.model_key, m.validated_against_essentia
+                   FROM feature_tracks t JOIN feature_models m ON m.model_key=t.model_key
+                   WHERE t.model_id=? COLLATE BINARY""", (head,)
+            ).fetchall()
+            if explicit.get(head) is not None:
+                rows = [r for r in rows if r[0] == explicit[head]]
+            require(len(rows) == 1 and exact_key(rows[0][0]) and
+                    rows[0][1] in (0, 1))
+            require(rows[0][1] == 1 or experimental)
+            result[head] = rows[0][0], bool(rows[0][1])
+        return result
+
+
+def choose_seeds(keys, count, seed):
+    require(1 <= count <= min(32, len(keys)))
+    # Hash ordering is independent of database order, feature values and
+    # coverage; unavailable seeds stay in the denominator.
+    return heapq.nsmallest(
+        count, keys,
+        key=lambda k: (hashlib.sha256(str(seed).encode("ascii") + b"\0" +
+                                       k.encode("utf-8")).digest(), k)
+    )
+
+
+def bliss_search(anchor, candidates, vectors, k):
+    start = time.perf_counter()
+    a = vectors.get(anchor)
+    if a is None:
+        return [], 0, "anchor_unavailable", (time.perf_counter() - start) * 1000
+    count = 0
+
+    def distances():
+        nonlocal count
+        for ordinal, key in enumerate(candidates):
+            b = vectors.get(key)
+            if b is None:
+                continue
+            distance = sum((x-y)**2 for x, y in zip(a, b))
+            count += 1
+            yield distance, ordinal
+
+    result = heapq.nsmallest(k, distances())
+    return [ordinal for _, ordinal in result], count, "available", (time.perf_counter() - start) * 1000
+
+
+def validate_retrieval(doc, n, k, head, model, metric):
+    require(isinstance(doc, dict) and
+            doc.get("schema") == "essentia-exact-eligible-retrieval-result-v1" and
+            doc.get("eligible_count") == n and doc.get("requested_top_k") == k and
+            doc.get("model_id") == head and doc.get("expected_model_key") == model and
+            doc.get("metric") == metric and doc.get("production_metric_selected") is False and
+            doc.get("playlist_or_queue_mutated") is False)
+    scored = doc.get("scored_count")
+    require(type(scored) is int and 0 <= scored <= n)
+    missing = doc.get("unavailable_counts")
+    require(isinstance(missing, dict) and all(type(v) is int and v >= 0 for v in missing.values())
+            and sum(missing.values()) + scored == n)
+    allowed_reasons = {
+        "anchor_unavailable", "requested_head_missing", "feature_row_missing",
+        "invalid_feature_row", "reference_validation_missing", "unexpected_feature_status",
+        "feature_model_fingerprint_mismatch", "feature_vector_not_available",
+        "class_label_order_mismatch", "invalid_feature_vector", "degenerate_vector",
+        "invalid_retrieval_score",
+    }
+    # Geometry error codes may evolve. Do not copy arbitrary child keys into
+    # aggregate output; report only reviewed reasons plus a generic remainder.
+    safe_missing = Counter()
+    for reason, value in missing.items():
+        safe_missing[reason if reason in allowed_reasons else "other_unavailable"] += value
+    items = doc.get("results")
+    require(isinstance(items, list) and len(items) == min(scored, k))
+    seen = set()
+    ordered = []
+    previous = None
+    for row in items:
+        require(isinstance(row, dict))
+        ordinal, score = row.get("eligible_ordinal"), row.get("score")
+        require(type(ordinal) is int and 0 <= ordinal < n and ordinal not in seen
+                and valid_number(score) and 0 <= score <= 1)
+        pair = (-score, ordinal)
+        require(previous is None or pair >= previous)
+        previous = pair
+        seen.add(ordinal)
+        ordered.append(ordinal)
+    status = doc.get("anchor_status")
+    require(isinstance(status, str) and (status in ("validated", "experimental") or scored == 0))
+    elapsed = doc.get("elapsed_millis")
+    require(valid_number(elapsed) and elapsed >= 0)
+    return ordered, scored, status if status in ("validated", "experimental") else "unavailable", elapsed, dict(safe_missing)
+
+
+def native_search(binary, feature_db, anchor, candidates, head, model, metric,
+                  k, experimental, scratch, timeout):
+    request = {
+        "schema": "essentia-exact-eligible-retrieval-v1", "mode": "offline_research",
+        "private_retrieval_opt_in": True, "experimental_preview_opt_in": experimental,
+        "feature_database": str(feature_db), "anchor_track_file": anchor,
+        "model_id": head, "expected_model_key": model, "metric": metric,
+        "top_k": k, "eligible_track_files": candidates,
+    }
+    payload = json.dumps(request, ensure_ascii=False).encode("utf-8")
+    require(len(payload) <= MAX_INPUT)
+    with tempfile.TemporaryDirectory(prefix="query-", dir=scratch) as temp:
+        req, out = Path(temp) / "request.json", Path(temp) / "result.json"
+        with req.open("xb") as stream:
+            stream.write(payload)
+        start = time.perf_counter()
+        proc = subprocess.run(
+            [str(binary), "--request", str(req), "--private-report", str(out)],
+            stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL, timeout=timeout, check=False,
+        )
+        wall = (time.perf_counter() - start) * 1000
+        require(proc.returncode == 0 and out.is_file())
+        parsed = validate_retrieval(read_json(out, 256 * 1024), len(candidates),
+                                    k, head, model, metric)
+        return (*parsed, wall)
+
+
+def overlap(a, b, k):
+    # Fixed K, no changing denominator for partially covered top lists.
+    if len(a) < k or len(b) < k:
+        return None
+    common = len(set(a[:k]) & set(b[:k]))
+    return {"overlap": common, "left_only": k-common, "right_only": k-common}
+
+
+def stats(values):
+    if not values:
+        return None
+    return {"count": len(values), "min": min(values),
+            "median": statistics.median(values), "max": max(values),
+            "mean": statistics.mean(values)}
+
+
+def summarize_queries(queries, pairs, k):
+    methods = {}
+    for method in METHODS:
+        rows = [q[method] for q in queries]
+        methods[method] = {
+            "seed_queries": len(rows),
+            "anchor_unavailable_queries": sum(r["anchor_status"] in
+                                                ("unavailable", "anchor_unavailable") for r in rows),
+            "full_k_queries": sum(r["returned"] == k for r in rows),
+            "scored_count": stats([r["scored"] for r in rows]),
+            "coverage": stats([r["coverage"] for r in rows]),
+            "geometry_or_retrieval_ms": stats([r["internal_ms"] for r in rows]),
+            "fresh_process_wall_ms": stats([r["wall_ms"] for r in rows if r["wall_ms"] is not None]),
+            "unavailable_counts_total": dict(sum((Counter(r["unavailable"]) for r in rows), Counter())),
+        }
+    comparisons = []
+    for left, right in itertools.combinations(METHODS, 2):
+        values = [p[(left, right)] for p in pairs if p[(left, right)] is not None]
+        comparisons.append({
+            "left": left, "right": right, "requested_k": k,
+            "comparable_queries": len(values), "unavailable_queries": len(queries)-len(values),
+            "overlap_count": stats([v["overlap"] for v in values]),
+            "left_only_count": stats([v["left_only"] for v in values]),
+            "right_only_count": stats([v["right_only"] for v in values]),
+        })
+    return methods, comparisons
+
+
+def peak_memory():
+    """Runner lifetime peak RSS only; never mislabel as engine peak memory."""
+    if sys.platform == "win32":
+        try:
+            import ctypes as c
+            from ctypes import wintypes as w
+
+            class Counters(c.Structure):
+                _fields_ = [("cb", w.DWORD), ("faults", w.DWORD)] + [
+                    (name, c.c_size_t) for name in (
+                        "peak_ws", "ws", "peak_paged", "paged",
+                        "peak_nonpaged", "nonpaged", "pagefile", "peak_pagefile")
+                ]
+
+            get_current = c.WinDLL("kernel32").GetCurrentProcess
+            get_current.restype = w.HANDLE
+            fn = c.WinDLL("psapi").GetProcessMemoryInfo
+            fn.argtypes = [w.HANDLE, c.POINTER(Counters), w.DWORD]
+            fn.restype = w.BOOL
+            counters = Counters()
+            counters.cb = c.sizeof(counters)
+            if fn(get_current(), c.byref(counters), counters.cb):
+                return int(counters.peak_ws)
+        except (OSError, AttributeError):
+            pass
+    elif sys.platform.startswith("linux") or sys.platform == "darwin":
+        import resource
+        value = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+        return int(value * (1024 if sys.platform.startswith("linux") else 1))
+    return None
+
+
+def benchmark(args):
+    require(1 <= args.top_k <= 1000 and 1 <= args.seeds <= 32 and 1 <= args.timeout <= 1800)
+    bliss, features = frozen_path(args.bliss_db), frozen_path(args.feature_db)
+    require(bliss != features)
+    binary = args.retrieval_binary.resolve(strict=True)
+    require(binary.is_file())
+    output = args.output.resolve()
+    require(output.parent.is_dir() and not output.exists())
+    require(output != bliss and output != features)
+    source_hashes = (file_digest(bliss), file_digest(features))
+    weights = read_weights(args.weights)
+    start = time.perf_counter()
+    available, ignored, vectors, bliss_counts = load_bliss(bliss, weights)
+    load_ms = (time.perf_counter() - start) * 1000
+    keys, universe_mode = eligible_keys(args.eligible_manifest, available, ignored)
+    require(args.top_k < len(keys))
+    models = resolve_models(features, {"genre": args.genre_model_key, "moodtheme": args.moodtheme_model_key},
+                            args.experimental_preview_opt_in)
+    seeds = choose_seeds(keys, args.seeds, args.seed)
+    queries, pairs = [], []
+    with tempfile.TemporaryDirectory(prefix="essentia-engine-benchmark-", dir=output.parent) as scratch:
+        for anchor in seeds:
+            candidates = [k for k in keys if k != anchor]
+            n = len(candidates)
+            ranks = {}
+            rows = {}
+            top, count, status, ms = bliss_search(anchor, candidates, vectors, args.top_k)
+            ranks[BLISS] = top
+            rows[BLISS] = {"returned": len(top), "scored": count, "coverage": count/n,
+                           "anchor_status": status, "internal_ms": ms, "wall_ms": None,
+                           "unavailable": {"bliss_unavailable": n-count}}
+            for head in HEADS:
+                for metric in METRICS:
+                    method = f"{head}:{metric}"
+                    top, count, status, ms, missing, wall = native_search(
+                        binary, features, anchor, candidates, head, models[head][0], metric,
+                        args.top_k, args.experimental_preview_opt_in, scratch, args.timeout)
+                    ranks[method] = top
+                    rows[method] = {"returned": len(top), "scored": count, "coverage": count/n,
+                                    "anchor_status": status, "internal_ms": ms, "wall_ms": wall,
+                                    "unavailable": missing}
+            queries.append(rows)
+            pairs.append({(a, b): overlap(ranks[a], ranks[b], args.top_k)
+                          for a, b in itertools.combinations(METHODS, 2)})
+    # End-of-run hash plus journal checks detect many accidental changes.
+    # This is not a concurrency lock or proof of cross-database audio identity.
+    frozen_path(bliss)
+    frozen_path(features)
+    require(source_hashes == (file_digest(bliss), file_digest(features)))
+    methods, comparisons = summarize_queries(queries, pairs, args.top_k)
+    return {
+        "schema": "essentia-bliss-independent-retrieval-benchmark-v1",
+        "status": "EXPLORATORY_RETRIEVAL_NOT_MUSICAL_QUALITY_OR_PRODUCTION_SPEED",
+        "universe": {"mode": universe_mode, "keys": len(keys),
+                     "bliss_catalog_nonignored": len(available),
+                     "bliss_catalog_ignored": bliss_counts["ignored"],
+                     "eligible_valid_bliss_vectors": sum(k in vectors for k in keys),
+                     "eligible_keys_absent_from_nonignored_bliss_catalog": sum(k not in available for k in keys),
+                     "live_host_eligibility_verified": False},
+        "seed_selection": {"method": "sha256_seed_and_exact_key_order_before_scoring",
+                           "seed": args.seed, "queries": len(seeds)},
+        "top_k": args.top_k, "static_weights": list(weights),
+        "model_reference_validated": {h: models[h][1] for h in HEADS},
+        "experimental_preview_opt_in": args.experimental_preview_opt_in,
+        "methods": methods, "comparisons": comparisons,
+        "timing": {"bliss_snapshot_load_ms": load_ms,
+                   "bliss_geometry": "python_float64_exhaustive_scan_preloaded_f32_weighted_coordinates",
+                   "essentia": "rust_fresh_process_read_only_lookup_decode_score_and_top_k",
+                   "os_cache_controlled": False, "production_speed_comparison_valid": False,
+                   "runner_peak_resident_bytes": peak_memory(), "per_engine_peak_memory_bytes": None},
+        "source_database_hashes_unchanged": True, "audio_byte_identity_verified": False,
+        "production_metric_selected": False, "playlist_or_queue_mutated": False,
+    }
+
+
+def parser():
+    p = argparse.ArgumentParser(description=__doc__)
+    for name in ("bliss-db", "feature-db", "retrieval-binary", "output"):
+        p.add_argument("--"+name, type=Path, required=True)
+    p.add_argument("--eligible-manifest", type=Path)
+    p.add_argument("--weights", type=Path)
+    p.add_argument("--genre-model-key")
+    p.add_argument("--moodtheme-model-key")
+    p.add_argument("--seeds", type=int, default=3)
+    p.add_argument("--seed", type=int, default=20261210)
+    p.add_argument("--top-k", type=int, default=50)
+    p.add_argument("--timeout", type=int, default=180)
+    p.add_argument("--experimental-preview-opt-in", action="store_true")
+    return p
+
+
+def main():
+    args = parser().parse_args()
+    try:
+        report = benchmark(args)
+        with args.output.open("x", encoding="utf-8") as out:
+            json.dump(report, out, indent=2, allow_nan=False)
+            out.write("\n")
+        print(json.dumps(report, indent=2, allow_nan=False))
+    except (OSError, ValueError, TypeError, sqlite3.Error, OverflowError,
+            struct.error, subprocess.SubprocessError):
+        print("Benchmark refused: check frozen snapshots, model keys, eligibility and native executable",
+              file=sys.stderr)
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
