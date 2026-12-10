@@ -167,8 +167,12 @@ fn compare(req: &Request) -> Result<Report, &'static str> {
                         return Err("class_label_order_mismatch");
                     }
                     profile_similarity(
-                        a.scores_f32.as_deref().ok_or("feature_vector_not_available")?,
-                        b.scores_f32.as_deref().ok_or("feature_vector_not_available")?,
+                        a.scores_f32
+                            .as_deref()
+                            .ok_or("feature_vector_not_available")?,
+                        b.scores_f32
+                            .as_deref()
+                            .ok_or("feature_vector_not_available")?,
                         metric,
                     )
                 });
@@ -233,8 +237,7 @@ pub(crate) fn run_file(input: &Path, output: &Path) -> Result<usize, &'static st
     if bytes.len() > 100_000 {
         return Err("comparison_request_exceeds_bound");
     }
-    let req: Request =
-        serde_json::from_slice(&bytes).map_err(|_| "invalid_comparison_request")?;
+    let req: Request = serde_json::from_slice(&bytes).map_err(|_| "invalid_comparison_request")?;
     let report = compare(&req)?;
     let encoded = serde_json::to_vec_pretty(&report).map_err(|_| "report_serialization_failed")?;
     if encoded.len() > 256 * 1024 {
