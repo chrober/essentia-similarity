@@ -51,9 +51,7 @@ impl Fixture {
                 ("private-c.flac", 0),
             ] {
                 let bytes: Vec<u8> = (0..dimensions)
-                    .flat_map(|i| {
-                        (0.05_f32 + ((i + shift) * 13 % 47) as f32 / 50.0).to_le_bytes()
-                    })
+                    .flat_map(|i| (0.05_f32 + ((i + shift) * 13 % 47) as f32 / 50.0).to_le_bytes())
                     .collect();
                 conn.execute(
                     "INSERT INTO feature_tracks VALUES (?1,?2,?3,?4,?5)",
@@ -142,18 +140,29 @@ fn paired_heads_all_metrics_and_deterministic_ranks_are_private() {
         }
     }
     let raw = fs::read_to_string(&dest).unwrap();
-    for secret in ["private-anchor.flac", "private-a.flac", "private-A", "features.sqlite"] {
+    for secret in [
+        "private-anchor.flac",
+        "private-a.flac",
+        "private-A",
+        "features.sqlite",
+    ] {
         assert!(!raw.contains(secret));
     }
     #[cfg(unix)]
     {
         use std::os::unix::fs::PermissionsExt;
-        assert_eq!(fs::metadata(&dest).unwrap().permissions().mode() & 0o777, 0o600);
+        assert_eq!(
+            fs::metadata(&dest).unwrap().permissions().mode() & 0o777,
+            0o600
+        );
     }
     assert_eq!(fs::read(f.0.join("features.sqlite")).unwrap(), before);
     assert!(!f.run(&f.request(), &dest).status.success());
     assert_eq!(fs::read_to_string(&dest).unwrap(), raw);
-    assert!(!f.run(&f.request(), &f.0.join("features.sqlite")).status.success());
+    assert!(!f
+        .run(&f.request(), &f.0.join("features.sqlite"))
+        .status
+        .success());
     assert_eq!(fs::read(f.0.join("features.sqlite")).unwrap(), before);
 }
 
@@ -176,7 +185,10 @@ fn missing_and_unvalidated_evidence_is_not_zero_or_a_partial_ranking() {
         assert_eq!(metric["scored_count"], 2);
         assert_eq!(metric["complete_pool"], false);
         assert!(metric["candidates"][1]["score"].is_null());
-        assert_eq!(metric["candidates"][1]["unavailable_reason"], "feature_row_missing");
+        assert_eq!(
+            metric["candidates"][1]["unavailable_reason"],
+            "feature_row_missing"
+        );
         assert!(metric["candidates"][0]["score"].is_number());
         for candidate in metric["candidates"].as_array().unwrap() {
             assert!(candidate["shadow_rank"].is_null());
@@ -184,7 +196,10 @@ fn missing_and_unvalidated_evidence_is_not_zero_or_a_partial_ranking() {
     }
     for metric in report["heads"][1]["metrics"].as_array().unwrap() {
         assert_eq!(metric["scored_count"], 0);
-        assert_eq!(metric["candidates"][0]["unavailable_reason"], "reference_validation_missing");
+        assert_eq!(
+            metric["candidates"][0]["unavailable_reason"],
+            "reference_validation_missing"
+        );
     }
     req["genre_model_key"] = json!("incorrect-model");
     let dest = f.0.join("wrong-model.json");
