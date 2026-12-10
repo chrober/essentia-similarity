@@ -164,6 +164,38 @@ does not measure human agreement without an independent reference, does not
 select a production metric, and does not change the native provider's
 `signals=[]` contract.
 
+### M3 preparation — aggregate comparison statistics
+
+The standard-library Python summarizer reads the existing private report without
+touching its source database. Run locally (example paths):
+
+```powershell
+python scripts/summarize_private_comparison.py --report 'D:\Private\comparison-result.json'
+```
+
+It validates the two heads, all eight metrics, common candidate ordinals,
+score ranges, coverage, complete-pool status and deterministic shadow ranks.
+It reports 16 metric summaries and all 120 unordered metric/head pairs:
+coverage, score distribution (linear-interpolated quartiles), distinct score
+counts, tie-aware Spearman correlation, and top-3/5/10 overlaps (clamped to
+pool size, deduplicated). Spearman uses average ranks for ties, not the
+Bliss-based tie breaker; constant vectors yield null. Positive correlation
+with Bliss means higher geometric scores correspond to earlier Bliss ranks.
+All rank/correlation comparisons require a complete common cohort; missing
+scores are not imputed. Top-K uses the deterministic Bliss tie breaker, and
+flags a score tie crossing the boundary. Complete-pool overlap at K=N is
+trivial, not evidence of agreement. A correlation of 1 does not establish
+musical utility. Distributions are not calibration. No ranking winner is
+selected, no scores are blended, and cross-head dependence is descriptive.
+
+The JSON output omits track IDs, paths, model fingerprints, individual
+score/rank rows and unavailable reason strings. Even aggregates can reveal
+extreme scores in a small pool; keep them local and review before sharing.
+The tool does not write files or upload data. CLI tests use synthetic inputs
+only. A later multi-seed/cohort analysis must preserve model provenance and
+separate artist/recording groups rather than treating candidates as
+independent listening judgments.
+
 ## M2 — Real Lyrion passive integration (prepared, not executed)
 
 Existing [Lyrion provider Draft PR #1](https://github.com/chrober/lms-guidance-essentia/pull/1)
