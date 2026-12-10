@@ -37,7 +37,10 @@ fn validate_profiles(a: &[f32], b: &[f32]) -> Result<(), &'static str> {
         return Err("dimension_mismatch");
     }
     for vector in [a, b] {
-        if !vector.iter().all(|x| x.is_finite() && (0.0..=1.0).contains(x)) {
+        if !vector
+            .iter()
+            .all(|x| x.is_finite() && (0.0..=1.0).contains(x))
+        {
             return Err("invalid_sigmoid_vector");
         }
         let n = vector.len() as f64;
@@ -102,9 +105,7 @@ pub fn profile_similarity(
 ) -> Result<f64, &'static str> {
     match metric {
         ProfileMetric::Cosine => return geometric_similarity(a, b, Metric::Cosine),
-        ProfileMetric::CenteredCosine => {
-            return geometric_similarity(a, b, Metric::CenteredCosine)
-        }
+        ProfileMetric::CenteredCosine => return geometric_similarity(a, b, Metric::CenteredCosine),
         _ => {}
     }
     validate_profiles(a, b)?;
@@ -119,13 +120,11 @@ pub fn profile_similarity(
             Ok((1.0 - mean_squared.sqrt()).clamp(0.0, 1.0))
         }
         ProfileMetric::WeightedJaccard => weighted_jaccard(a, b, 1e-12),
-        ProfileMetric::TopLabel => {
-            Ok(if ranked_indices(a)[0] == ranked_indices(b)[0] {
-                1.0
-            } else {
-                0.0
-            })
-        }
+        ProfileMetric::TopLabel => Ok(if ranked_indices(a)[0] == ranked_indices(b)[0] {
+            1.0
+        } else {
+            0.0
+        }),
         ProfileMetric::Top6CutoffJaccard => {
             weighted_jaccard(&top_k(a, 6, 0.10), &top_k(b, 6, 0.10), 0.0)
         }
@@ -207,7 +206,10 @@ mod tests {
             profile_similarity(&a, &b, ProfileMetric::Top12RankedJaccard).unwrap(),
             4.25 / 5.25,
         );
-        close(profile_similarity(&a, &b, ProfileMetric::TopLabel).unwrap(), 1.0);
+        close(
+            profile_similarity(&a, &b, ProfileMetric::TopLabel).unwrap(),
+            1.0,
+        );
     }
 
     #[test]
