@@ -97,8 +97,72 @@ seed plus 2–50 genuinely host-admitted candidates. For comparing metrics,
 reuse the same immutable SQLite snapshot, keys and baseline ranks; change
 only the versioned metric ID. Run independently for Genre and Mood.
 The output remains aggregate-only, so rank-summary comparisons alone cannot
-measure agreement with individual human judgments. This first increment does
-not add the private score export or a full-library retrieval engine.
+measure agreement with individual human judgments. The separate private comparison mode below now adds the candidate-level
+research export; no full-library retrieval engine is implemented.
+
+### M3 preparation — private paired comparison
+
+Use the separate local command to compare both heads and all eight frozen
+metrics on the same candidate pool, in one read-only SQLite transaction.
+The original `--request` command still produces only aggregate diagnostics.
+
+```powershell
+cargo run -p essentia-similarity-shadow -- --compare-request 'D:\Private\comparison-request.json' --private-report 'D:\Private\comparison-result.json'
+```
+
+The example paths are placeholders. Run from the repository root, using an
+already existing trusted, access-controlled local directory outside the
+repository, synchronization folders, and CI artifacts. The output must
+be an absolute path to a **new** file. On Unix it is created with mode
+0600 (subject to umask); on Windows access protection relies on the
+directory's inherited ACL. The process does not set Windows ACLs. This
+is a private local research tool, not a sandbox or server endpoint.
+
+Request example (fictional identifiers and model keys; replace with exact
+values from the already-admitted cohort and immutable snapshot):
+
+```json
+{
+  "schema": "essentia-private-profile-comparison-v1",
+  "mode": "shadow_only",
+  "private_scores_opt_in": true,
+  "experimental_preview_opt_in": false,
+  "feature_database": "D:/Private/features-v3.db",
+  "anchor_track_file": "music/seed.flac",
+  "genre_model_key": "exact-genre-model-fingerprint",
+  "moodtheme_model_key": "exact-mood-model-fingerprint",
+  "candidates": [
+    {"candidate_id":"c1","track_file":"music/a.flac","baseline_rank":0,"admitted_by_host":true},
+    {"candidate_id":"c2","track_file":"music/b.flac","baseline_rank":1,"admitted_by_host":true}
+  ]
+}
+```
+
+The caller is responsible for authentic host admissions, exact key mapping and
+a consistent source snapshot. The standalone tool checks envelope and feature
+compatibility; the admission boolean is not itself proof of LMS membership.
+Do not pass browser requests, arbitrary paths or live production state.
+The result contains 16 metric/head combinations, with each candidate's
+zero-based baseline rank, raw geometric score or null, zero-based shadow rank
+or null, and an unavailable reason where relevant. It deliberately omits
+track keys, candidate IDs, seed identity and source paths. Join with the
+private input using baseline rank. Equal scores retain baseline order.
+If one or more scores are unavailable, report the valid observations and
+coverage but set **all shadow ranks for that metric/head to null**; do not
+rank a reduced cohort. An absent value is never substituted with zero.
+Both head model keys and anchor availability/validation status are retained
+for reproducibility. The raw geometric values are not comparable across
+metrics or heads and are never active signals.
+
+The output is capped at 256 KiB; the request at 100,000 bytes and 50
+candidates. Existing files are never overwritten. Stdout reports only a
+candidate count on success, and stderr uses stable non-sensitive error
+codes. Do not upload the report or input, even though the report uses
+ordinals rather than song names: together they contain private research
+information. No audio inference or database writes take place. This mode
+does not measure human agreement without an independent reference, does not
+select a production metric, and does not change the native provider's
+`signals=[]` contract.
 
 ## M2 — Real Lyrion passive integration (prepared, not executed)
 
