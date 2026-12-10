@@ -29,11 +29,11 @@ $Bliss = (Resolve-Path -LiteralPath $BlissDb).ProviderPath
 $Features = (Resolve-Path -LiteralPath $FeatureDb).ProviderPath
 $Python = (Get-Command python -ErrorAction Stop).Source
 $Report = Join-Path $OutDir ('engine-benchmark-' + [guid]::NewGuid().ToString('N') + '.json')
-$BuildDir = Join-Path $OutDir ('engine-build-' + [guid]::NewGuid().ToString('N'))
+$BuildDir = Join-Path $Repo 'target'
 Write-Host '=== BUILD LOCAL RESEARCH RETRIEVAL BINARY (RELEASE) ==='
 Push-Location $Repo
 try {
-    & cargo build --locked --release -p essentia-similarity-shadow --bin essentia-exact-retrieval --target-dir $BuildDir
+    & cargo build --release -p essentia-similarity-shadow --bin essentia-exact-retrieval --target-dir $BuildDir
     if ($LASTEXITCODE -ne 0) { throw 'Build failed; no benchmark executed.' }
 } finally {
     Pop-Location

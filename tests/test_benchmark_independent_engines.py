@@ -1,0 +1,173 @@
+import argparse
+import importlib.util
+import json
+import math
+from pathlib import Path
+import sqlite3
+import struct
+import subprocess
+import sys
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPT = ROOT / "scripts" / "benchmark_independent_engines.py"
+spec = importlib.util.spec_from_file_location("benchmark_engines", SCRIPT)
+bm = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(bm)
+
+
+class BenchmarkTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.bliss = self.root / "private-bliss.sqlite"
+        self.features = self.root / "private-features.sqlite"
+        self.keys = ["private/alpha.flac", "private/beta.flac",
+                     "private/gamma.flac", "private/delta.flac",
+                     "private/feature-only.flac"]
+        with sqlite3.connect(self.bliss) as con:
+            columns = ", ".join(f'"{c}" REAL' for c in bm.BLISS_COLUMNS)
+            con.execute(f"CREATE TABLE TracksV2(File TEXT, Ignore INTEGER, {columns})")
+            placeholders = ",".join("?" for _ in range(25))
+            for i, key in enumerate(self.keys[:-1]):
+                con.execute(f"INSERT INTO TracksV2 VALUES ({placeholders})",
+                            (key, 0, *([i / 10] * 23)))
+            con.execute(f"INSERT INTO TracksV2 VALUES ({placeholders})",
+                        ("private/ignored.flac", 1, *([0.0] * 23)))
+        with sqlite3.connect(self.features) as con:
+            con.executescript("""
+                PRAGMA user_version=3;
+                CREATE TABLE feature_models (
+                    model_key TEXT PRIMARY KEY, preprocessing_version TEXT NOT NULL,
+                    aggregation TEXT NOT NULL, classes_json TEXT NOT NULL,
+                    validated_against_essentia INTEGER NOT NULL
+                );
+                CREATE TABLE feature_tracks (
+                    track_file TEXT NOT NULL, model_id TEXT NOT NULL,
+                    capability TEXT NOT NULL, model_key TEXT NOT NULL,
+                    scores_f32_le BLOB NOT NULL, PRIMARY KEY(track_file, model_id)
+                );
+            """)
+            for head, dim, capability in (("genre", 87, "genre"), ("moodtheme", 56, "mood_theme")):
+                model = "private-model-" + head
+                con.execute("INSERT INTO feature_models VALUES (?,?,?,?,?)",
+                            (model, "prep", "mean", json.dumps([str(i) for i in range(dim)]), 1))
+                for i, key in enumerate(self.keys):
+                    if head == "moodtheme" and i == 2:
+                        continue
+                    v = [0.2 + ((j + i) % 7) / 10 for j in range(dim)]
+                    con.execute("INSERT INTO feature_tracks VALUES (?,?,?,?,?)",
+                                (key, head, capability, model, struct.pack("<" + "f" * dim, *v)))
+        self.binary = ROOT / "target" / "debug" / (
+            "essentia-exact-retrieval.exe" if sys.platform == "win32" else "essentia-exact-retrieval"
+        )
+
+    def args(self, **kw):
+        base = dict(bliss_db=self.bliss, feature_db=self.features,
+                    retrieval_binary=self.binary, output=self.root / "aggregate.json",
+                    eligible_manifest=None, weights=None, genre_model_key=None,
+                    moodtheme_model_key=None, seeds=2, seed=20261210, top_k=2,
+                    timeout=30, experimental_preview_opt_in=False)
+        return argparse.Namespace(**(base | kw))
+
+    def test_static_geometry_and_catalog(self):
+        weights = (2.0,) + (1.0,) * 22
+        eligible, ignored, vectors, counts = bm.load_bliss(self.bliss, weights)
+        self.assertEqual(len(eligible), 4)
+        self.assertEqual(len(ignored), 1)
+        self.assertEqual(counts["ignored"], 1)
+        self.assertAlmostEqual(vectors[self.keys[1]][0], 0.2)
+        top, count, status, ms = bm.bliss_search(self.keys[1],
+                                                [self.keys[3], self.keys[0], self.keys[2]],
+                                                vectors, 2)
+        self.assertEqual(set(top), {1, 2})
+        self.assertEqual((count, status), (3, "available"))
+        self.assertGreaterEqual(ms, 0)
+
+    def test_seeds_are_independent_of_order_and_coverage(self):
+        self.assertEqual(bm.choose_seeds(self.keys, 3, 42),
+                         bm.choose_seeds(list(reversed(self.keys)), 3, 42))
+        self.assertEqual(len(set(bm.choose_seeds(self.keys, 5, 42))), 5)
+
+    def test_overlap_fixed_denominator(self):
+        self.assertIsNone(bm.overlap([0], [0, 1], 2))
+        self.assertEqual(bm.overlap([0, 1], [1, 2], 2),
+                         {"overlap": 1, "left_only": 1, "right_only": 1})
+        self.assertEqual(bm.overlap([0, 1], [2, 3], 2)["overlap"], 0)
+
+    def test_manifest_duplicates_ignored_and_snapshot_journal_refused(self):
+        eligible, ignored, _, _ = bm.load_bliss(self.bliss, (1.0,) * 23)
+        manifest = self.root / "eligible.json"
+        for keys in ([self.keys[0], self.keys[0]],
+                     [self.keys[0], "private/ignored.flac"]):
+            manifest.write_text(json.dumps(keys), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                bm.eligible_keys(manifest, eligible, ignored)
+        Path(str(self.bliss) + "-wal").touch()
+        with self.assertRaises(ValueError):
+            bm.frozen_path(self.bliss)
+
+    def test_model_selection_must_be_unambiguous_and_opt_in(self):
+        with sqlite3.connect(self.features) as con:
+            con.execute("UPDATE feature_models SET validated_against_essentia=0")
+        with self.assertRaises(ValueError):
+            bm.resolve_models(self.features, {}, False)
+        result = bm.resolve_models(self.features, {}, True)
+        self.assertFalse(result["genre"][1])
+        with sqlite3.connect(self.features) as con:
+            con.execute("INSERT INTO feature_models VALUES ('another','prep','mean','[]',1)")
+            con.execute("UPDATE feature_tracks SET model_key='another' WHERE track_file=? AND model_id='genre'",
+                        (self.keys[0],))
+        with self.assertRaises(ValueError):
+            bm.resolve_models(self.features, {}, True)
+        self.assertEqual(bm.resolve_models(self.features, {"genre": "another"}, True)["genre"],
+                         ("another", True))
+
+    def test_duplicate_bliss_exact_key_fails(self):
+        with sqlite3.connect(self.bliss) as con:
+            con.execute("INSERT INTO TracksV2 SELECT * FROM TracksV2 WHERE File=?", (self.keys[0],))
+        with self.assertRaises(ValueError):
+            bm.load_bliss(self.bliss, (1.0,) * 23)
+
+    def test_native_benchmark_independent_manifest(self):
+        self.assertTrue(self.binary.is_file(), "Build native retrieval binary before tests")
+        manifest = self.root / "eligible.json"
+        manifest.write_text(json.dumps(self.keys), encoding="utf-8")
+        before = (bm.file_digest(self.bliss), bm.file_digest(self.features))
+        report = bm.benchmark(self.args(eligible_manifest=manifest, seeds=5))
+        self.assertEqual(report["universe"]["keys"], 5)
+        self.assertEqual(report["universe"]["eligible_keys_absent_from_nonignored_bliss_catalog"], 1)
+        self.assertEqual(report["methods"][bm.BLISS]["anchor_unavailable_queries"], 1)
+        self.assertEqual(report["methods"]["genre:affine_cosine_v1"]["anchor_unavailable_queries"], 0)
+        self.assertEqual(report["methods"]["moodtheme:affine_cosine_v1"]["anchor_unavailable_queries"], 1)
+        self.assertEqual(len(report["methods"]), 7)
+        self.assertEqual(len(report["comparisons"]), 21)
+        self.assertTrue(report["source_database_hashes_unchanged"])
+        self.assertEqual(before, (bm.file_digest(self.bliss), bm.file_digest(self.features)))
+        self.assertNotIn("private/", json.dumps(report))
+        self.assertNotIn("private-model", json.dumps(report))
+        self.assertNotIn(str(self.root), json.dumps(report))
+        self.assertFalse(report["timing"]["production_speed_comparison_valid"])
+        self.assertIsNone(report["timing"]["per_engine_peak_memory_bytes"])
+        self.assertEqual(list(self.root.glob("essentia-engine-benchmark-*")), [])
+
+    def test_cli_default_proxy_and_existing_report(self):
+        cmd = [sys.executable, str(SCRIPT), "--bliss-db", str(self.bliss),
+               "--feature-db", str(self.features), "--retrieval-binary", str(self.binary),
+               "--output", str(self.root / "aggregate.json"), "--seeds", "1", "--top-k", "2"]
+        run = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        report = json.loads(run.stdout)
+        self.assertEqual(report["universe"]["mode"], "all_nonignored_bliss_catalog_keys_proxy")
+        self.assertEqual(report["universe"]["keys"], 4)
+        saved = (self.root / "aggregate.json").read_bytes()
+        again = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+        self.assertEqual(again.returncode, 2)
+        self.assertNotIn(str(self.root), again.stderr)
+        self.assertEqual(saved, (self.root / "aggregate.json").read_bytes())
+
+
+if __name__ == "__main__":
+    unittest.main()

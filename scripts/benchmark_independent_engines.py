@@ -14,6 +14,7 @@ import heapq
 import itertools
 import json
 import math
+import os
 from pathlib import Path
 import sqlite3
 import statistics
@@ -445,10 +446,11 @@ def main():
     args = parser().parse_args()
     try:
         report = benchmark(args)
-        with args.output.open("x", encoding="utf-8") as out:
-            json.dump(report, out, indent=2, allow_nan=False)
-            out.write("\n")
-        print(json.dumps(report, indent=2, allow_nan=False))
+        payload = json.dumps(report, indent=2, allow_nan=False) + "\n"
+        fd = os.open(args.output, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+        with os.fdopen(fd, "w", encoding="utf-8") as out:
+            out.write(payload)
+        print(payload, end="")
     except (OSError, ValueError, TypeError, sqlite3.Error, OverflowError,
             struct.error, subprocess.SubprocessError):
         print("Benchmark refused: check frozen snapshots, model keys, eligibility and native executable",
