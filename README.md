@@ -26,6 +26,21 @@ The host must supply canonical **exact sidecar keys**. The store does **not** in
 
 Current heads are generic SQLite v3 **Genre87 and Mood56**. The **Embedding1280** representation, a selected or calibrated General Metric, independent listening-quality uplift, actual sidecar quality and true per-user Personal Metric are outstanding. A fixed `(1+cosine)/2` geometric score is not evidence of cross-model calibration. No inference or source-audio reading at playlist runtime. Third-party Essentia, ONNX model and audio licensing/distribution remain separate gates; this repository does not bundle external weights or audio.
 
+## Private paired comparison (local research opt-in)
+
+The default shadow command remains aggregate-only. A separate local mode
+compares both Genre and Mood profiles against the same seed/candidate pool
+and writes candidate-level geometric scores and ranks to a new private file:
+
+```sh
+cargo run -p essentia-similarity-shadow -- --compare-request /trusted/local/request.json --private-report /trusted/local/new-result.json
+```
+
+The [request schema, safety requirements and interpretation rules](docs/profile-metric-baselines-and-passive-pilot.md#m3-preparation--private-paired-comparison)
+are distinct from the original single-head aggregate request. No track IDs or
+paths are written into the report; use baseline ranks to join the private input.
+This is never an SPI call, and no active Guidance output is generated.
+
 ## Research status and next passive integration
 
 The standalone CLI accepts eight versioned research profile baselines, including the two original cosine metrics. They compare compatible full Genre/Mood vectors; exact top-label matching is a deliberately lossy comparison control. The original SPI-facing `Metric` enum/parser has not changed. No active provider channel or production metric is selected. See the [baseline evidence, score semantics and next Lyrion pilot gates](docs/profile-metric-baselines-and-passive-pilot.md).
