@@ -1,6 +1,8 @@
 //! Read-only local Essentia feature SQLite v3 shadow comparison.
 //! Opaque feature keys and admitted candidate ranks must come from the caller.
 //! NOT an SPI v2 provider, playlist writer or calibrated General Metric.
+mod private_compare;
+
 use essentia_feature_store as feature_lookup;
 
 use essentia_similarity_core::research::{profile_similarity, ProfileMetric};
@@ -240,8 +242,20 @@ fn run(request: &Request) -> Result<Report, &'static str> {
 
 fn main() -> ExitCode {
     let args = std::env::args().collect::<Vec<_>>();
+    if args.len() == 5 && args[1] == "--compare-request" && args[3] == "--private-report" {
+        return match private_compare::run_file(Path::new(&args[2]), Path::new(&args[4])) {
+            Ok(count) => {
+                println!("Private research report created for {count} candidates");
+                ExitCode::SUCCESS
+            }
+            Err(code) => {
+                eprintln!("Private comparison refused: {code}");
+                ExitCode::from(2)
+            }
+        };
+    }
     if args.len() != 3 || args[1] != "--request" {
-        eprintln!("Expected --request <trusted-local-json-file>");
+        eprintln!("Expected --request <trusted-local-json-file> or --compare-request <file> --private-report <new-file>");
         return ExitCode::from(2);
     }
     // Read trusted local file only. Never log paths, candidate IDs or scores.
