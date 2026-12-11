@@ -135,3 +135,51 @@ Mean fusion-only count relative to any individual reference is 20 minus its inte
 - Cosine and centered cosine remain closely related alternative metrics. Genre Jaccard is also highly correlated across whole rankings; Mood Jaccard is a worthwhile challenger, particularly given seed variability and Top-K differences. Do not select based on agreement with Bliss alone.
 - Genre/Mood fusion overlaps each centered head on approximately 69–72% of Top-20, versus 47.5% between the two heads. Fusion is a changed compromise ranking, not a proven improvement. It still shares only about 26% with Bliss. Three-way rank fusion shares 56% with Bliss, minmax 45%, despite identical nominal weights. Normalization affects effective influence: same weights do not guarantee same ranking impact. Neither variant is a calibrated global General Metric, and no winning weights or production channels selected.
 - Next prioritize a matched candidate-budget experiment (Bliss-only prefix vs independent Essentia sources vs deduplicated hybrid union under identical total candidate budgets), using the frozen fusion rankings only as descriptive retrieval targets, not truth. Separate head-specific target recovery from fusion-target recovery; report budget, missing/duplicate counts, per-seed distribution. Consider existing independent/reference judgments for quality evaluation before asking for additional manual listening. Prior explored data remain exploratory, no new fitted metric on these ten queries. Larger-library coverage, cost and real host eligibility still unknown. No production deployment, active SPI signals or changes to main.
+
+## Follow-up: matched candidate budgets (same day)
+
+Successful operator run at bbfc207 using the existing release executable. Original 240-key manifest hash verified, 3 ignored, 237 admitted, 10 prospectively selected seeds (20261210), 236 eligible candidates per query, K=20. Complete source coverage and all 4 budgets x 5 strategies x 7 target comparisons have ten comparable queries. Previous overlap, recall and rank correlation summaries reproduced. Database hashes unchanged; no audio-byte identity verification, no queue mutation. CI at bbfc207 passed (run 48744540407). Source: operator-supplied aggregate hybrid-retrieval.json and matching console output; no private rows, paths or identities published.
+
+Five strategies: B=Bliss only, G=Genre CC only, M=Mood CC only, E=alternating Genre/Mood, H=repeating Bliss/Genre/Bliss/Mood. Every turn admits one distinct candidate, refilling duplicate draws from that same source. Fixed start order; at budget 50 hybrid admits 25 Bliss, 13 Genre and 12 Mood. Targets are full-universe Top-20 rankings computed with frozen metrics and query-local normalization, not reranked within pools. GM-R/S=Genre/Mood midrank/minmax fusion; BGM-R/S=three-way midrank/minmax fusion. Values below are mean recovery percentages, not human relevance.
+
+| Budget | Strategy | B | G | M | GM-R | GM-S | BGM-R | BGM-S |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| 20 | B | 100 | 22.5 | 22.5 | 26.5 | 26 | 56 | 45 |
+| 20 | G | 22.5 | 100 | 47.5 | 71 | 70 | 45 | 58 |
+| 20 | M | 22.5 | 47.5 | 100 | 69 | 72 | 49.5 | 62 |
+| 20 | E | 21.5 | 71.5 | 72 | 74.5 | 77.5 | 46.5 | 62 |
+| 20 | H | 59 | 48.5 | 47 | 51.5 | 54 | 51 | 56 |
+| 50 | B | 100 | 47.5 | 49.5 | 53 | 50.5 | 92.5 | 77 |
+| 50 | G | 52 | 100 | 82.5 | 100 | 98.5 | 87 | 96 |
+| 50 | M | 51.5 | 78.5 | 100 | 99.5 | 98 | 88.5 | 96.5 |
+| 50 | E | 51 | 100 | 100 | 99.5 | 100 | 88.5 | 97.5 |
+| 50 | H | 100 | 97 | 94.5 | 95.5 | 96.5 | 94 | 96 |
+| 100 | B | 100 | 72.5 | 69 | 75.5 | 74 | 100 | 94.5 |
+| 100 | G | 75 | 100 | 95.5 | 100 | 100 | 99.5 | 100 |
+| 100 | M | 75 | 96 | 100 | 100 | 100 | 99 | 99 |
+| 100 | E | 74 | 100 | 100 | 100 | 100 | 100 | 100 |
+| 100 | H | 100 | 100 | 100 | 100 | 100 | 100 | 100 |
+| 200 | B | 100 | 99 | 98 | 99 | 98.5 | 100 | 100 |
+| 200 | G | 97.5 | 100 | 99.5 | 100 | 100 | 100 | 100 |
+| 200 | M | 97.5 | 100 | 100 | 100 | 100 | 100 | 100 |
+| 200 | E | 97 | 100 | 100 | 100 | 100 | 100 | 100 |
+| 200 | H | 100 | 100 | 100 | 100 | 100 | 100 | 100 |
+
+### Lower tail and paired differences
+
+At budget 50 hybrid minimum per-seed recall across B/G/M/GM-R/GM-S/BGM-R/BGM-S respectively: 100/85/85/90/90/75/85%. Paired hybrid-minus-Bliss count differences (mean, min, max): B 0/0/0; G +9.9/+2/+14; M +9/+3/+13; GM-R +8.5/+2/+13; GM-S +9.2/+3/+13; BGM-R +.3/-3/+5; BGM-S +3.8/0/+7. Every seed improved for the two heads and both Essentia-only fusion targets; three-way rank target did not uniformly improve. At budget 100 hybrid recovered all targets on all seeds. At budget 20 it lost 8.2 Bliss targets on average (range -10 to -6), and lost one three-way midrank target on average; not a universal win. At 200 essentially saturated. No pooling of correlated targets as independent observations.
+
+### Source-read overhead (mean counts)
+
+| Budget | Essentia duplicate skips | Essentia total draws | Hybrid duplicate skips | Hybrid total draws | Hybrid B/G/M prefix depths |
+|---:|---:|---:|---:|---:|---|
+| 20 | 4.6 | 24.6 | 3.8 | 23.8 | 10.3/6.3/7.2 |
+| 50 | 22 | 72 | 18.2 | 68.2 | 29.4/20.1/18.7 |
+| 100 | 58.7 | 158.7 | 70.8 | 170.8 | 65.5/53.4/51.9 |
+| 200 | 164 | 364 | 274.9 | 474.9 | 169.1/155.8/150 |
+
+Each single-source strategy reads budget entries with no skips. Source draws count inspected ordered entries (including duplicates), not scored tracks or measured computational work; the simulation has already obtained complete rankings. No speed claim. D=50 is 21.2% and D=100 is 42.4% of 236; results must not be extrapolated to a 65,136-track catalog. Perfect Bliss recovery at D>=50 is structurally guaranteed here by allocating >=20 unique Bliss admissions and retaining skipped duplicates already in the pool. Likewise each head at D>=100 has >=20 unique admissions; perfect fused-target recovery is empirical, not guaranteed. Fixed source order, quotas and fusion weights are unoptimized research choices.
+
+### Research gate: close the descriptive cohort series
+
+Retain independent and hybrid candidate generation as credible architecture options alongside Bliss-only guidance. The 50-candidate hybrid pool gives strong simultaneous accessibility to different reference rankings under equal unique budgets, but gains depend on the target and budget. No inference of human preference, musical superiority, real-host performance or optimal source ratios. Retrieval quotas are distinct from score-fusion weights. Do not select a production metric or activate signals from these results. The cohort has now served its descriptive purpose (coverage, overlap, recall, rank correlation, fusion, matched-budget retrieval); further parameter sweeps on these ten queries are lower priority. Next audit existing human/reference data in bliss-mood-poc for reusable score-level artifacts, provenance, splits, rights and coverage. Evaluate fixed baselines/fusion on appropriate independent quality objectives before fitting a General Metric or personal adaptation. Keep Personal Metric separate and do not treat explored reference sets as fresh holdouts. No additional manual listening or whole-library audio scan requested by this milestone. Real-host lifecycle and large-library cost remain separate technical gates.
