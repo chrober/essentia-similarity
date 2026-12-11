@@ -45,6 +45,12 @@ jobs:
           python-version: '3.12'
       - name: Test aggregate-only research summarizer
         run: python -m unittest discover -s tests -p test_summarize_private_comparison.py
+      - name: Test real-library benchmark with synthetic snapshots and native executable
+        run: |
+          cargo build -p essentia-similarity-shadow --bin essentia-exact-retrieval
+          python -m unittest discover -s tests -p test_benchmark_independent_engines.py
+      - name: Test existing human-pilot replay with synthetic inputs
+        run: python -m unittest discover -s tests -p test_replay_local_human_pilot.py
       - name: Verify formatting
         shell: bash
         run: |

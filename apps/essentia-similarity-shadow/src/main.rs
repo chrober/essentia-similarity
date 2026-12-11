@@ -294,7 +294,10 @@ fn main() -> ExitCode {
 mod tests {
     use super::*;
     use rusqlite::{params, Connection};
+    use std::sync::atomic::{AtomicU64, Ordering};
     use std::time::{SystemTime, UNIX_EPOCH};
+
+    static NEXT_FIXTURE: AtomicU64 = AtomicU64::new(0);
 
     struct TempSidecar(std::path::PathBuf);
     impl Drop for TempSidecar {
@@ -307,8 +310,9 @@ mod tests {
             .duration_since(UNIX_EPOCH)
             .unwrap()
             .as_nanos();
+        let serial = NEXT_FIXTURE.fetch_add(1, Ordering::Relaxed);
         let file = std::env::temp_dir().join(format!(
-            "essentia-shadow-fictional-{}-{micros}.sqlite",
+            "essentia-shadow-fictional-{}-{micros}-{serial}.sqlite",
             std::process::id()
         ));
         let conn = Connection::open(&file).unwrap();
