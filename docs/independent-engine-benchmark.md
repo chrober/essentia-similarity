@@ -1,5 +1,9 @@
 # Independent Bliss / Essentia benchmark (local research)
 
+## Latest measured evidence
+
+[First real-library independent retrieval results — 11 December 2026](independent-engine-benchmark-results-2026-12-11.md): 237 eligible tracks, ten seeds, all seven methods with complete coverage. See the measured overlap matrix, timings, interpretation and next experiment gates. No production metric selected.
+
 ## Scope
 
 This benchmark builds on the exact-eligible-retrieval experiment. It does not install a plugin, run the analyser, connect to Lyrion, modify a queue, fit a metric, or upload any private data. The PowerShell launcher builds the local Rust research executable and invokes a standard-library Python orchestrator. Cargo may resolve/download build dependencies if not cached; no music database is passed to the build. The current workspace has no committed Cargo.lock, so record the actual local build and lockfile when reproducing timings; the branch does not claim hermetic reproducibility.
