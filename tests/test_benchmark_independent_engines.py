@@ -117,6 +117,39 @@ class BenchmarkTests(unittest.TestCase):
         self.assertIsNone(bm.fusion_scores(sources, 3, "midrank",
                                           ((bm.G_CC, .5), (bm.M_CC, .5))))
 
+    def test_interleave_fixed_unique_admissions_and_duplicates(self):
+        rankings = {bm.BLISS: [0, 1, 2, 3, 4, 5],
+                    bm.G_CC: [0, 2, 1, 3, 5, 4],
+                    bm.M_CC: [0, 1, 4, 2, 3, 5]}
+        schedule = bm.POOL_SCHEDULES["hybrid_interleave_v1"]
+        pool = bm.interleaved_pool(rankings, schedule, 4)
+        self.assertEqual(pool["pool"], [0, 2, 1, 4])
+        self.assertEqual(pool["duplicate_draws"], 3)
+        self.assertEqual(pool["source_admissions"], {bm.BLISS: 2, bm.G_CC: 1, bm.M_CC: 1})
+        self.assertEqual(sum(pool["source_draws"].values()), 7)
+        larger = bm.interleaved_pool(rankings, schedule, 6)
+        self.assertEqual(larger["pool"][:4], pool["pool"])
+        self.assertEqual(len(set(larger["pool"])), 6)
+        self.assertIsNone(bm.interleaved_pool(rankings, schedule, 7))
+
+    def test_candidate_budget_matched_targets_and_abstention(self):
+        sources = {bm.BLISS: {0: 6, 1: 5, 2: 4, 3: 3, 4: 2, 5: 1},
+                   bm.G_CC: {0: 6, 1: 4, 2: 5, 3: 3, 4: 1, 5: 2},
+                   bm.M_CC: {0: 6, 1: 5, 2: 3, 3: 2, 4: 4, 5: 1}}
+        row = bm.analyze_candidate_budgets(sources, 6, 2, [2, 4, 6, 7])
+        report = bm.summarize_candidate_budgets([row, None], [2, 4, 6, 7], 2, 6)
+        self.assertEqual(report["budgets"][0]["matched_queries"], 1)
+        self.assertEqual(report["budgets"][0]["unavailable_queries"], 1)
+        self.assertEqual(report["budgets"][-1]["matched_queries"], 0)
+        self.assertTrue(all(x["admitted_unique_count"] == 4 for x in report["budgets"][1]["strategies"]))
+        all_items = report["budgets"][2]["strategies"]
+        self.assertTrue(all(t["recall_fraction"]["mean"] == 1 for p in all_items for t in p["targets"]))
+        hybrid = report["budgets"][0]["strategies"][-1]
+        genre = next(t for t in hybrid["targets"] if t["target"] == bm.G_CC)
+        self.assertEqual(genre["paired_delta_vs_bliss_count"]["mean"], 1)
+        sources[bm.G_CC].pop(0)
+        self.assertIsNone(bm.analyze_candidate_budgets(sources, 6, 2, [2]))
+
     def test_native_full_ranking_fusion_preserves_topk(self):
         # Exclude the missing Mood row and feature-only track to obtain
         # complete, identical candidate sets across all seven methods.
@@ -126,12 +159,17 @@ class BenchmarkTests(unittest.TestCase):
         args = self.args(eligible_manifest=manifest, seeds=3, top_k=1)
         baseline = bm.benchmark(args)
         args.full_ranking_fusion = True
+        args.hybrid_budgets = [1, 2, 3]
         full = bm.benchmark(args)
         self.assertEqual(full["comparisons"], baseline["comparisons"])
         result = full["full_ranking_fusion"]
         self.assertEqual(result["candidate_count_per_seed"], 2)
         self.assertEqual(len(result["correlations"]), 21)
         self.assertEqual(len(result["fusions"]), 4)
+        hybrid = full["hybrid_candidate_budgets"]
+        self.assertEqual([x["matched_queries"] for x in hybrid["budgets"]], [3, 3, 0])
+        self.assertEqual(len(hybrid["budgets"][0]["strategies"]), 5)
+        self.assertNotIn("private/", json.dumps(hybrid))
         self.assertTrue(all(x["available_queries"] == 3 for x in result["fusions"]))
         self.assertNotIn("private/", json.dumps(result))
         self.assertNotIn("private-model", json.dumps(result))

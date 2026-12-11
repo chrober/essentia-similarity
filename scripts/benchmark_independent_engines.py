@@ -44,6 +44,15 @@ FUSIONS = {
     "bliss_genre_mood_midrank_mean_v1": ("midrank", ((BLISS, .5), (G_CC, .25), (M_CC, .25))),
     "bliss_genre_mood_minmax_mean_v1": ("minmax", ((BLISS, .5), (G_CC, .25), (M_CC, .25))),
 }
+# Each turn admits one new ordinal; duplicates consume source reads, not budget.
+POOL_SCHEDULES = {
+    "bliss_only_v1": (BLISS,),
+    "genre_only_v1": (G_CC,),
+    "mood_only_v1": (M_CC,),
+    "essentia_interleave_v1": (G_CC, M_CC),
+    "hybrid_interleave_v1": (BLISS, G_CC, BLISS, M_CC),
+}
+POOL_TARGETS = (BLISS, G_CC, M_CC, *FUSIONS)
 MAX_KEYS = 250_000
 MAX_INPUT = 64 * 1024 * 1024
 
@@ -501,6 +510,119 @@ def analyze_full_rankings(sources, n, k):
     return correlations, fused
 
 
+def score_order(scores):
+    return sorted(scores, key=lambda i: (-scores[i], i))
+
+
+def interleaved_pool(rankings, schedule, budget):
+    """Fixed successful-admission schedule, refill duplicate draws from same source."""
+    positions = dict.fromkeys(schedule, 0)
+    admissions = Counter()
+    seen = set()
+    pool = []
+    skipped = 0
+    while len(pool) < budget:
+        source = schedule[len(pool) % len(schedule)]
+        ranking = rankings[source]
+        while positions[source] < len(ranking):
+            item = ranking[positions[source]]
+            positions[source] += 1
+            if item in seen:
+                skipped += 1
+                continue
+            seen.add(item)
+            pool.append(item)
+            admissions[source] += 1
+            break
+        else:
+            # No silent change in source quotas or reduced candidate budget.
+            return None
+    return {"pool": pool, "duplicate_draws": skipped,
+            "source_admissions": dict(admissions), "source_draws": positions}
+
+
+def analyze_candidate_budgets(sources, n, k, budgets):
+    # Compare ALL strategies on the same matched query set. Incomplete or
+    # constant source scores invalidate the query rather than favoring a method.
+    if any(normalized_scores(sources[m], n, "midrank") is None
+           for m in (BLISS, G_CC, M_CC)):
+        return None
+    rankings = {m: score_order(sources[m]) for m in (BLISS, G_CC, M_CC)}
+    targets = {m: set(r[:k]) for m, r in rankings.items()}
+    for name, (kind, components) in FUSIONS.items():
+        scores = fusion_scores(sources, n, kind, components)
+        targets[name] = (set(score_order(scores)[:k])
+                         if scores is not None and len(set(scores.values())) > 1 else None)
+    result = {}
+    for budget in budgets:
+        if budget > n:
+            continue
+        pools = {name: interleaved_pool(rankings, schedule, budget)
+                 for name, schedule in POOL_SCHEDULES.items()}
+        if any(p is None for p in pools.values()):
+            continue
+        for name, pool in pools.items():
+            admitted = set(pool["pool"])
+            result[(budget, name)] = {
+                "duplicate_draws": pool["duplicate_draws"],
+                "source_admissions": pool["source_admissions"],
+                "source_draws": pool["source_draws"],
+                "recovery": {t: len(admitted & keys) if keys is not None else None
+                             for t, keys in targets.items()},
+            }
+    return result
+
+
+def summarize_candidate_budgets(rows, budgets, k, n):
+    """Only aggregate counts; preserve matched denominators and paired deltas."""
+    result = []
+    for budget in budgets:
+        matched = [r for r in rows if r is not None and
+                   all((budget, name) in r for name in POOL_SCHEDULES)]
+        strategies = []
+        for name, schedule in POOL_SCHEDULES.items():
+            values = [r[(budget, name)] for r in matched]
+            targets = []
+            for target in POOL_TARGETS:
+                paired = [(r[(budget, name)]["recovery"][target],
+                           r[(budget, "bliss_only_v1")]["recovery"][target])
+                          for r in matched
+                          if r[(budget, name)]["recovery"][target] is not None]
+                recovered = [a for a, _ in paired]
+                targets.append({
+                    "target": target, "comparable_queries": len(paired),
+                    "unavailable_queries": len(rows)-len(paired),
+                    "recovered_count": stats(recovered),
+                    "recall_fraction": stats([v/k for v in recovered]),
+                    "paired_delta_vs_bliss_count": stats([a-b for a, b in paired]),
+                })
+            strategies.append({
+                "strategy": name, "schedule": list(schedule),
+                "admitted_unique_count": budget if matched else None,
+                "duplicate_draws": stats([v["duplicate_draws"] for v in values]),
+                "source_admissions": {m: stats([v["source_admissions"].get(m, 0)
+                                                for v in values])
+                                      for m in dict.fromkeys(schedule)},
+                "source_draws": {m: stats([v["source_draws"][m] for v in values])
+                                 for m in dict.fromkeys(schedule)},
+                "targets": targets,
+            })
+        result.append({"candidate_budget": budget,
+                       "matched_queries": len(matched),
+                       "unavailable_queries": len(rows)-len(matched),
+                       "strategies": strategies})
+    return {
+        "candidate_count_per_seed": n, "target_top_k": k,
+        "query_count": len(rows),
+        "status": "DESCRIPTIVE_MATCHED_BUDGET_NOT_HUMAN_RELEVANCE_OR_SPEED",
+        "scope": "all_three_source_scores_complete_and_nonconstant",
+        "admission_policy": "fixed_schedule_unique_admissions_same_source_duplicate_refill",
+        "source_priority": "fixed_schedule_start_not_rotated",
+        "target_scope": "frozen_full_universe_rankings_not_recomputed_in_pool",
+        "budgets": result,
+    }
+
+
 def summarize_full_rankings(rows, k, n):
     correlations = []
     for a, b in itertools.combinations(METHODS, 2):
@@ -606,14 +728,18 @@ def benchmark(args):
     require(all(type(d) is int and args.top_k <= d <= 250000 for d in depths),
             "invalid_bliss_pool_sizes")
     require(args.top_k < len(keys), "top_k_exceeds_candidate_pool")
+    budgets = sorted(set(getattr(args, "hybrid_budgets", None) or []))
+    require(all(type(b) is int and args.top_k <= b <= 1000 for b in budgets),
+            "invalid_hybrid_budgets")
     full = getattr(args, "full_ranking_fusion", False)
+    require(not budgets or full, "hybrid_budgets_require_full_ranking_fusion")
     require(not full or 2 <= len(keys)-1 <= 1000,
             "full_ranking_fusion_requires_2_to_1000_candidates")
     models = checked("essentia_models", resolve_models, features,
                      {"genre": args.genre_model_key, "moodtheme": args.moodtheme_model_key},
                      args.experimental_preview_opt_in)
     seeds = choose_seeds(keys, args.seeds, args.seed)
-    queries, pairs, recall_rows, full_rows = [], [], [], []
+    queries, pairs, recall_rows, full_rows, budget_rows = [], [], [], [], []
     with tempfile.TemporaryDirectory(prefix="essentia-engine-benchmark-", dir=output.parent) as scratch:
         for seed_index, anchor in enumerate(seeds, 1):
             candidates = [k for k in keys if k != anchor]
@@ -644,6 +770,8 @@ def benchmark(args):
                                     "unavailable": missing}
             if full:
                 full_rows.append(analyze_full_rankings(scores, n, args.top_k))
+            if budgets:
+                budget_rows.append(analyze_candidate_budgets(scores, n, args.top_k, budgets))
             if depths:
                 recall_rows.append({
                     (method, depth): pool_recall(bliss_pool, ranks[method], args.top_k, depth, n)
@@ -678,6 +806,8 @@ def benchmark(args):
         "candidate_pool_recall": summarize_pool_recall(recall_rows, depths, args.top_k),
         "full_ranking_fusion": summarize_full_rankings(full_rows, args.top_k, len(keys)-1)
         if full else None,
+        "hybrid_candidate_budgets": summarize_candidate_budgets(
+            budget_rows, budgets, args.top_k, len(keys)-1) if budgets else None,
         "timing": {"bliss_snapshot_load_ms": load_ms,
                    "bliss_geometry": "python_float64_exhaustive_scan_preloaded_f32_weighted_coordinates",
                    "essentia": "rust_fresh_process_read_only_lookup_decode_score_and_top_k",
@@ -699,6 +829,8 @@ def parser():
                    help="Optional Bliss shortlist depths; no automatic clamping of results")
     p.add_argument("--full-ranking-fusion", action="store_true",
                    help="Opt-in complete score rankings and fixed fusion, at most 1000 candidates")
+    p.add_argument("--hybrid-budgets", nargs="+", type=int,
+                   help="Matched unique candidate budgets; requires --full-ranking-fusion")
     p.add_argument("--weights", type=Path)
     p.add_argument("--genre-model-key")
     p.add_argument("--moodtheme-model-key")
