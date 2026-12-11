@@ -172,6 +172,26 @@ def eligible_keys(manifest, eligible, ignored):
     return keys, mode
 
 
+def frozen_cohort(tracks, plan, ignored):
+    """Derive eligibility from the verified original R6 manifest, not from features."""
+    with tracks.open("rb") as stream:
+        raw = stream.read(MAX_INPUT + 1)
+    require(len(raw) <= MAX_INPUT, "original_manifest_exceeds_bound")
+    metadata = read_json(plan, MAX_INPUT)
+    require(isinstance(metadata, dict), "invalid_original_plan")
+    require(hashlib.sha256(raw).hexdigest() == metadata.get("manifest_sha256"),
+            "original_manifest_hash_mismatch")
+    keys = raw.decode("utf-8").split("\n")
+    if keys[-1] == "":
+        keys.pop()
+    require(len(keys) == 240 and all(exact_key(k) for k in keys) and
+            len(set(keys)) == 240, "invalid_original_240_track_cohort")
+    admitted = sorted(k for k in keys if k not in ignored)
+    require(len(admitted) >= 2, "insufficient_nonignored_cohort")
+    return admitted, {"original_count": len(keys), "excluded_bliss_ignore": len(keys)-len(admitted),
+                      "eligible_count": len(admitted), "original_sha256_verified": True}
+
+
 def resolve_models(path, explicit, experimental):
     with closing(readonly(path)) as conn:
         require(conn.execute("PRAGMA user_version").fetchone()[0] == 3,
@@ -327,6 +347,27 @@ def overlap(a, b, k):
     return {"overlap": common, "left_only": k-common, "right_only": k-common}
 
 
+def pool_recall(bliss, target, k, depth, universe_size):
+    # Depths beyond the eligible universe or insufficient scored Bliss
+    # candidates are explicitly unavailable; never silently clamp.
+    if depth > universe_size or len(bliss) < depth or len(target) < k:
+        return None
+    return len(set(bliss[:depth]) & set(target[:k]))
+
+
+def summarize_pool_recall(rows, depths, k):
+    return [
+        {"method": method, "bliss_pool_size": depth, "essentia_top_k": k,
+         "comparable_queries": len(values),
+         "unavailable_queries": len(rows)-len(values),
+         "recovered_count": stats(values),
+         "recall_fraction": stats([v/k for v in values]),
+         "outside_pool_count": stats([k-v for v in values])}
+        for method in METHODS[1:] for depth in depths
+        for values in [[r[(method, depth)] for r in rows if r[(method, depth)] is not None]]
+    ]
+
+
 def stats(values):
     if not values:
         return None
@@ -412,20 +453,34 @@ def benchmark(args):
     start = time.perf_counter()
     available, ignored, vectors, bliss_counts = checked("bliss_catalog", load_bliss, bliss, weights)
     load_ms = (time.perf_counter() - start) * 1000
-    keys, universe_mode = checked("eligibility", eligible_keys, args.eligible_manifest, available, ignored)
+    original_tracks = getattr(args, "original_tracks", None)
+    original_plan = getattr(args, "original_plan", None)
+    require(bool(original_tracks) == bool(original_plan), "original_tracks_and_plan_required_together")
+    require(not (original_tracks and args.eligible_manifest), "conflicting_eligibility_inputs")
+    cohort = None
+    if original_tracks:
+        keys, cohort = checked("original_cohort", frozen_cohort, original_tracks, original_plan, ignored)
+        universe_mode = "verified_original_240_track_cohort_minus_bliss_ignored"
+    else:
+        keys, universe_mode = checked("eligibility", eligible_keys, args.eligible_manifest, available, ignored)
+    depths = sorted(set(getattr(args, "bliss_pool_sizes", None) or []))
+    require(all(type(d) is int and args.top_k <= d <= 250000 for d in depths),
+            "invalid_bliss_pool_sizes")
     require(args.top_k < len(keys), "top_k_exceeds_candidate_pool")
     models = checked("essentia_models", resolve_models, features,
                      {"genre": args.genre_model_key, "moodtheme": args.moodtheme_model_key},
                      args.experimental_preview_opt_in)
     seeds = choose_seeds(keys, args.seeds, args.seed)
-    queries, pairs = [], []
+    queries, pairs, recall_rows = [], [], []
     with tempfile.TemporaryDirectory(prefix="essentia-engine-benchmark-", dir=output.parent) as scratch:
         for seed_index, anchor in enumerate(seeds, 1):
             candidates = [k for k in keys if k != anchor]
             n = len(candidates)
             ranks = {}
             rows = {}
-            top, count, status, ms = bliss_search(anchor, candidates, vectors, args.top_k)
+            bliss_depth = min(n, max([args.top_k] + depths))
+            bliss_pool, count, status, ms = bliss_search(anchor, candidates, vectors, bliss_depth)
+            top = bliss_pool[:args.top_k]
             ranks[BLISS] = top
             rows[BLISS] = {"returned": len(top), "scored": count, "coverage": count/n,
                            "anchor_status": status, "internal_ms": ms, "wall_ms": None,
@@ -441,6 +496,11 @@ def benchmark(args):
                     rows[method] = {"returned": len(top), "scored": count, "coverage": count/n,
                                     "anchor_status": status, "internal_ms": ms, "wall_ms": wall,
                                     "unavailable": missing}
+            if depths:
+                recall_rows.append({
+                    (method, depth): pool_recall(bliss_pool, ranks[method], args.top_k, depth, n)
+                    for method in METHODS[1:] for depth in depths
+                })
             queries.append(rows)
             pairs.append({(a, b): overlap(ranks[a], ranks[b], args.top_k)
                           for a, b in itertools.combinations(METHODS, 2)})
@@ -466,6 +526,8 @@ def benchmark(args):
         "model_reference_validated": {h: models[h][1] for h in HEADS},
         "experimental_preview_opt_in": args.experimental_preview_opt_in,
         "methods": methods, "comparisons": comparisons,
+        "original_cohort_preparation": cohort,
+        "candidate_pool_recall": summarize_pool_recall(recall_rows, depths, args.top_k),
         "timing": {"bliss_snapshot_load_ms": load_ms,
                    "bliss_geometry": "python_float64_exhaustive_scan_preloaded_f32_weighted_coordinates",
                    "essentia": "rust_fresh_process_read_only_lookup_decode_score_and_top_k",
@@ -481,6 +543,10 @@ def parser():
     for name in ("bliss-db", "feature-db", "retrieval-binary", "output"):
         p.add_argument("--"+name, type=Path, required=True)
     p.add_argument("--eligible-manifest", type=Path)
+    p.add_argument("--original-tracks", type=Path)
+    p.add_argument("--original-plan", type=Path)
+    p.add_argument("--bliss-pool-sizes", nargs="+", type=int,
+                   help="Optional Bliss shortlist depths; no automatic clamping of results")
     p.add_argument("--weights", type=Path)
     p.add_argument("--genre-model-key")
     p.add_argument("--moodtheme-model-key")

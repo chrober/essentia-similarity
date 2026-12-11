@@ -92,6 +92,32 @@ class BenchmarkTests(unittest.TestCase):
                          bm.choose_seeds(list(reversed(self.keys)), 3, 42))
         self.assertEqual(len(set(bm.choose_seeds(self.keys, 5, 42))), 5)
 
+    def test_pool_recall_direction_and_missing_depth(self):
+        self.assertEqual(bm.pool_recall([1, 2, 3, 4], [3, 4], 2, 2, 5), 0)
+        self.assertEqual(bm.pool_recall([1, 2, 3, 4], [3, 4], 2, 3, 5), 1)
+        self.assertEqual(bm.pool_recall([1, 2, 3, 4], [3, 4], 2, 4, 5), 2)
+        self.assertIsNone(bm.pool_recall([1, 2], [3, 4], 2, 3, 5))
+        self.assertIsNone(bm.pool_recall([1, 2, 3], [3], 2, 3, 5))
+        self.assertIsNone(bm.pool_recall([1, 2, 3], [3, 4], 2, 4, 3))
+
+    def test_original_cohort_hash_and_exact_ignore_filter(self):
+        import hashlib
+        tracks = self.root / "original.txt"
+        plan = self.root / "plan.json"
+        keys = ["private/ignored.flac"] + [f"private/track-{i}-ä.flac" for i in range(239)]
+        raw = ("\n".join(keys) + "\n").encode("utf-8")
+        tracks.write_bytes(raw)
+        plan.write_text(json.dumps({"manifest_sha256": hashlib.sha256(raw).hexdigest()}),
+                        encoding="utf-8")
+        admitted, counts = bm.frozen_cohort(tracks, plan, {"private/ignored.flac"})
+        self.assertEqual(admitted, sorted(keys[1:]))
+        self.assertEqual(counts["excluded_bliss_ignore"], 1)
+        self.assertTrue(counts["original_sha256_verified"])
+        self.assertEqual(tracks.read_bytes(), raw)
+        tracks.write_bytes(raw + b"x")
+        with self.assertRaisesRegex(ValueError, "original_manifest_hash_mismatch"):
+            bm.frozen_cohort(tracks, plan, set())
+
     def test_overlap_fixed_denominator(self):
         self.assertIsNone(bm.overlap([0], [0, 1], 2))
         self.assertEqual(bm.overlap([0, 1], [1, 2], 2),
@@ -137,7 +163,7 @@ class BenchmarkTests(unittest.TestCase):
         manifest = self.root / "eligible.json"
         manifest.write_text(json.dumps(self.keys), encoding="utf-8")
         before = (bm.file_digest(self.bliss), bm.file_digest(self.features))
-        report = bm.benchmark(self.args(eligible_manifest=manifest, seeds=5))
+        report = bm.benchmark(self.args(eligible_manifest=manifest, seeds=5, bliss_pool_sizes=[2, 3, 4, 5]))
         self.assertEqual(report["universe"]["keys"], 5)
         self.assertEqual(report["universe"]["eligible_keys_absent_from_nonignored_bliss_catalog"], 1)
         self.assertEqual(report["methods"][bm.BLISS]["anchor_unavailable_queries"], 1)
@@ -145,6 +171,12 @@ class BenchmarkTests(unittest.TestCase):
         self.assertEqual(report["methods"]["moodtheme:affine_cosine_v1"]["anchor_unavailable_queries"], 1)
         self.assertEqual(len(report["methods"]), 7)
         self.assertEqual(len(report["comparisons"]), 21)
+        recall = report["candidate_pool_recall"]
+        self.assertEqual(len(recall), 24)
+        self.assertTrue(all(r["comparable_queries"] == 0 for r in recall if r["bliss_pool_size"] == 5))
+        row = next(r for r in recall if r["method"] == "genre:affine_cosine_v1" and r["bliss_pool_size"] == 2)
+        overlap = next(r for r in report["comparisons"] if r["left"] == bm.BLISS and r["right"] == row["method"])
+        self.assertEqual(row["recovered_count"], overlap["overlap_count"])
         self.assertTrue(report["source_database_hashes_unchanged"])
         self.assertEqual(before, (bm.file_digest(self.bliss), bm.file_digest(self.features)))
         self.assertNotIn("private/", json.dumps(report))
