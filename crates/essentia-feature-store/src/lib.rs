@@ -56,6 +56,38 @@ pub fn inspect(
     requested_models: &str,
     include_experimental: bool,
 ) -> Result<Vec<TrackFeatureLookup>> {
+    let models = validate_lookup(track_files, requested_models)?;
+    let conn = open_read_only(database)?;
+    inspect_connection(&conn, track_files, &models, include_experimental)
+}
+
+/// Session-owned read transaction. No writes, catalog scan or identity inference.
+/// The resource owner must keep the database and its generation immutable.
+pub struct PinnedFeatureReader {
+    conn: Connection,
+}
+
+impl PinnedFeatureReader {
+    pub fn open(database: &Path) -> Result<Self> {
+        let conn = open_read_only(database)?;
+        conn.execute_batch("PRAGMA query_only=ON; BEGIN;")?;
+        // Establish the read snapshot now, not on the first score request.
+        conn.query_row("SELECT count(*) FROM sqlite_master", [], |row| row.get::<_, i64>(0))?;
+        Ok(Self { conn })
+    }
+
+    pub fn inspect(
+        &self,
+        track_files: &[String],
+        requested_models: &str,
+        include_experimental: bool,
+    ) -> Result<Vec<TrackFeatureLookup>> {
+        let models = validate_lookup(track_files, requested_models)?;
+        inspect_connection(&self.conn, track_files, &models, include_experimental)
+    }
+}
+
+fn validate_lookup<'a>(track_files: &[String], requested_models: &'a str) -> Result<Vec<&'a str>> {
     if track_files.is_empty() || track_files.len() > MAX_TRACKS {
         bail!("Inspect between 1 and {MAX_TRACKS} exact sidecar track keys per request");
     }
@@ -80,6 +112,10 @@ pub fn inspect(
         bail!("--models must specify unique moodtheme and/or genre");
     }
 
+    Ok(models)
+}
+
+fn open_read_only(database: &Path) -> Result<Connection> {
     // SQLite OPEN_READ_ONLY deliberately rejects a missing file rather than
     // accidentally creating an empty sidecar.
     let conn = Connection::open_with_flags(database, OpenFlags::SQLITE_OPEN_READ_ONLY)
@@ -93,7 +129,7 @@ pub fn inspect(
     if version != 3 {
         bail!("Feature lookup requires schema v3; found v{version}");
     }
-    inspect_connection(&conn, track_files, &models, include_experimental)
+    Ok(conn)
 }
 
 struct StoredHeadRow {
@@ -257,6 +293,29 @@ mod tests {
             .unwrap();
         }
         conn
+    }
+
+    #[test]
+    fn pinned_reader_reuses_snapshot_and_matches_normal_lookup() {
+        let dir = std::env::temp_dir().join(format!(
+            "essentia-reader-{}-{:?}.sqlite", std::process::id(), std::time::SystemTime::now()
+        ).replace(':', "-"));
+        let conn = Connection::open(&dir).unwrap();
+        conn.execute_batch("PRAGMA user_version=3;
+            CREATE TABLE feature_models(model_key TEXT PRIMARY KEY, preprocessing_version TEXT,
+                aggregation TEXT, classes_json TEXT, validated_against_essentia INTEGER);
+            CREATE TABLE feature_tracks(track_file TEXT, model_id TEXT, capability TEXT,
+                model_key TEXT, scores_f32_le BLOB, PRIMARY KEY(track_file,model_id));").unwrap();
+        drop(conn);
+        let reader = PinnedFeatureReader::open(&dir).unwrap();
+        let keys = vec!["missing".to_owned()];
+        for _ in 0..2 {
+            let got = reader.inspect(&keys, "genre", false).unwrap();
+            assert_eq!(got[0].models["genre"].status, "missing");
+        }
+        assert!(reader.inspect(&[], "genre", false).is_err());
+        drop(reader);
+        std::fs::remove_file(dir).unwrap();
     }
 
     #[test]
