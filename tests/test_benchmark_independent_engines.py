@@ -154,6 +154,25 @@ class BenchmarkTests(unittest.TestCase):
         self.assertIsNone(report["timing"]["per_engine_peak_memory_bytes"])
         self.assertEqual(list(self.root.glob("essentia-engine-benchmark-*")), [])
 
+    def test_cli_diagnostics_redact_paths_and_identify_failing_stage(self):
+        cmd = [sys.executable, str(SCRIPT), "--bliss-db", str(self.bliss),
+               "--feature-db", str(self.features), "--retrieval-binary", str(self.binary),
+               "--output", str(self.root / "aggregate.json"), "--seeds", "1", "--top-k", "2"]
+        journal = Path(str(self.bliss) + "-wal")
+        journal.touch()
+        run = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+        self.assertEqual(run.returncode, 2)
+        self.assertIn("bliss_snapshot: sqlite_companion_present_wal", run.stderr)
+        self.assertNotIn(str(self.root), run.stderr)
+        journal.unlink()
+        with closing(sqlite3.connect(self.bliss)) as con, con:
+            con.execute("INSERT INTO TracksV2 SELECT * FROM TracksV2 WHERE File=?", (self.keys[0],))
+        run = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+        self.assertEqual(run.returncode, 2)
+        self.assertIn("bliss_catalog: bliss_duplicate_exact_key", run.stderr)
+        self.assertNotIn("private/", run.stderr)
+        self.assertFalse((self.root / "aggregate.json").exists())
+
     def test_cli_default_proxy_and_existing_report(self):
         cmd = [sys.executable, str(SCRIPT), "--bliss-db", str(self.bliss),
                "--feature-db", str(self.features), "--retrieval-binary", str(self.binary),

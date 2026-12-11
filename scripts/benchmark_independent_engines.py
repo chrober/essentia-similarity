@@ -39,9 +39,23 @@ MAX_KEYS = 250_000
 MAX_INPUT = 64 * 1024 * 1024
 
 
-def require(condition):
+class BenchmarkRefusal(ValueError):
+    """Only trusted fixed diagnostic codes, never private input strings."""
+
+
+def require(condition, code):
     if not condition:
-        raise ValueError("invalid or incompatible benchmark inputs")
+        raise BenchmarkRefusal(code)
+
+
+def checked(stage, fn, *args):
+    try:
+        return fn(*args)
+    except BenchmarkRefusal as exc:
+        raise BenchmarkRefusal(f"{stage}: {exc}") from None
+    except (OSError, ValueError, TypeError, sqlite3.Error, OverflowError,
+            struct.error, subprocess.SubprocessError) as exc:
+        raise BenchmarkRefusal(f"{stage}: {type(exc).__name__}") from None
 
 
 def exact_key(key):
@@ -61,25 +75,28 @@ def read_weights(path):
         return (1.0,) * 23
     data = read_json(path, 8192)
     require(isinstance(data, list) and len(data) == 23 and
-            all(valid_number(x) and x >= 0 for x in data) and any(data))
+            all(valid_number(x) and x >= 0 for x in data) and any(data),
+            "invalid_static_weight_array")
     weights = tuple(f32(x) for x in data)
-    require(all(math.isfinite(x) for x in weights) and any(weights))
+    require(all(math.isfinite(x) for x in weights) and any(weights),
+            "invalid_float32_weights")
     return weights
 
 
 def read_json(path, bound):
     with path.open("rb") as stream:
         raw = stream.read(bound + 1)
-    require(len(raw) <= bound)
+    require(len(raw) <= bound, "json_input_exceeds_bound")
     return json.loads(raw.decode("utf-8-sig"))
 
 
 def frozen_path(path):
     path = path.resolve(strict=True)
-    require(path.is_file())
+    require(path.is_file(), "not_a_regular_file")
     # Require a standalone, quiescent snapshot, not an active WAL database.
     for suffix in ("-wal", "-shm", "-journal"):
-        require(not Path(str(path) + suffix).exists())
+        require(not Path(str(path) + suffix).exists(),
+                "sqlite_companion_present_" + suffix[1:])
     return path
 
 
@@ -110,10 +127,13 @@ def load_bliss(path, weights):
     counts = Counter()
     with closing(readonly(path)) as conn:
         columns = {row[1] for row in conn.execute("PRAGMA table_info(TracksV2)")}
-        require({"File", "Ignore", *BLISS_COLUMNS} <= columns)
+        require({"File", "Ignore", *BLISS_COLUMNS} <= columns,
+                "bliss_tracksv2_required_columns_missing")
         names = ", ".join(f'"{c}"' for c in BLISS_COLUMNS)
         for key, ignore, *raw in conn.execute(f'SELECT File, Ignore, {names} FROM TracksV2'):
-            require(exact_key(key) and key not in seen and len(seen) < MAX_KEYS)
+            require(exact_key(key), "bliss_invalid_exact_key")
+            require(key not in seen, "bliss_duplicate_exact_key")
+            require(len(seen) < MAX_KEYS, "bliss_catalog_exceeds_bound")
             seen.add(key)
             if ignore == 1:
                 ignored.add(key)
@@ -142,17 +162,20 @@ def eligible_keys(manifest, eligible, ignored):
     else:
         keys = read_json(manifest, MAX_INPUT)
         require(isinstance(keys, list) and 2 <= len(keys) <= MAX_KEYS and
-                all(exact_key(k) for k in keys) and len(set(keys)) == len(keys))
-        require(not (set(keys) & ignored))
+                all(exact_key(k) for k in keys) and len(set(keys)) == len(keys),
+                "invalid_or_duplicate_eligible_manifest_keys")
+        require(not (set(keys) & ignored),
+                "eligible_manifest_contains_ignored_bliss_keys")
         keys = sorted(keys)
         mode = "caller_supplied_independent_eligible_manifest"
-    require(2 <= len(keys) <= MAX_KEYS)
+    require(2 <= len(keys) <= MAX_KEYS, "eligible_universe_size_out_of_range")
     return keys, mode
 
 
 def resolve_models(path, explicit, experimental):
     with closing(readonly(path)) as conn:
-        require(conn.execute("PRAGMA user_version").fetchone()[0] == 3)
+        require(conn.execute("PRAGMA user_version").fetchone()[0] == 3,
+                "essentia_schema_not_v3")
         result = {}
         for head in HEADS:
             rows = conn.execute(
@@ -162,15 +185,18 @@ def resolve_models(path, explicit, experimental):
             ).fetchall()
             if explicit.get(head) is not None:
                 rows = [r for r in rows if r[0] == explicit[head]]
-            require(len(rows) == 1 and exact_key(rows[0][0]) and
-                    rows[0][1] in (0, 1))
-            require(rows[0][1] == 1 or experimental)
+            require(bool(rows), f"{head}_model_key_not_found")
+            require(len(rows) == 1, f"{head}_multiple_model_keys_select_explicitly")
+            require(exact_key(rows[0][0]) and rows[0][1] in (0, 1),
+                    f"{head}_invalid_model_metadata")
+            require(rows[0][1] == 1 or experimental,
+                    f"{head}_experimental_preview_opt_in_required")
             result[head] = rows[0][0], bool(rows[0][1])
         return result
 
 
 def choose_seeds(keys, count, seed):
-    require(1 <= count <= min(32, len(keys)))
+    require(1 <= count <= min(32, len(keys)), "seed_count_exceeds_universe")
     # Hash ordering is independent of database order, feature values and
     # coverage; unavailable seeds stay in the denominator.
     return heapq.nsmallest(
@@ -207,12 +233,12 @@ def validate_retrieval(doc, n, k, head, model, metric):
             doc.get("eligible_count") == n and doc.get("requested_top_k") == k and
             doc.get("model_id") == head and doc.get("expected_model_key") == model and
             doc.get("metric") == metric and doc.get("production_metric_selected") is False and
-            doc.get("playlist_or_queue_mutated") is False)
+            doc.get("playlist_or_queue_mutated") is False, "native_result_envelope_mismatch")
     scored = doc.get("scored_count")
-    require(type(scored) is int and 0 <= scored <= n)
+    require(type(scored) is int and 0 <= scored <= n, "native_invalid_scored_count")
     missing = doc.get("unavailable_counts")
     require(isinstance(missing, dict) and all(type(v) is int and v >= 0 for v in missing.values())
-            and sum(missing.values()) + scored == n)
+            and sum(missing.values()) + scored == n, "native_coverage_accounting_mismatch")
     allowed_reasons = {
         "anchor_unavailable", "requested_head_missing", "feature_row_missing",
         "invalid_feature_row", "reference_validation_missing", "unexpected_feature_status",
@@ -226,24 +252,27 @@ def validate_retrieval(doc, n, k, head, model, metric):
     for reason, value in missing.items():
         safe_missing[reason if reason in allowed_reasons else "other_unavailable"] += value
     items = doc.get("results")
-    require(isinstance(items, list) and len(items) == min(scored, k))
+    require(isinstance(items, list) and len(items) == min(scored, k),
+            "native_result_count_mismatch")
     seen = set()
     ordered = []
     previous = None
     for row in items:
-        require(isinstance(row, dict))
+        require(isinstance(row, dict), "native_invalid_result_row")
         ordinal, score = row.get("eligible_ordinal"), row.get("score")
         require(type(ordinal) is int and 0 <= ordinal < n and ordinal not in seen
-                and valid_number(score) and 0 <= score <= 1)
+                and valid_number(score) and 0 <= score <= 1,
+                "native_invalid_result_ordinal_or_score")
         pair = (-score, ordinal)
-        require(previous is None or pair >= previous)
+        require(previous is None or pair >= previous, "native_result_order_mismatch")
         previous = pair
         seen.add(ordinal)
         ordered.append(ordinal)
     status = doc.get("anchor_status")
-    require(isinstance(status, str) and (status in ("validated", "experimental") or scored == 0))
+    require(isinstance(status, str) and (status in ("validated", "experimental") or scored == 0),
+            "native_anchor_status_mismatch")
     elapsed = doc.get("elapsed_millis")
-    require(valid_number(elapsed) and elapsed >= 0)
+    require(valid_number(elapsed) and elapsed >= 0, "native_invalid_elapsed_time")
     return ordered, scored, status if status in ("validated", "experimental") else "unavailable", elapsed, dict(safe_missing)
 
 
@@ -257,7 +286,7 @@ def native_search(binary, feature_db, anchor, candidates, head, model, metric,
         "top_k": k, "eligible_track_files": candidates,
     }
     payload = json.dumps(request, ensure_ascii=False).encode("utf-8")
-    require(len(payload) <= MAX_INPUT)
+    require(len(payload) <= MAX_INPUT, "native_request_exceeds_bound")
     with tempfile.TemporaryDirectory(prefix="query-", dir=scratch) as temp:
         req, out = Path(temp) / "request.json", Path(temp) / "result.json"
         with req.open("xb") as stream:
@@ -266,10 +295,25 @@ def native_search(binary, feature_db, anchor, candidates, head, model, metric,
         proc = subprocess.run(
             [str(binary), "--request", str(req), "--private-report", str(out)],
             stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL, timeout=timeout, check=False,
+            stderr=subprocess.PIPE, timeout=timeout, check=False,
         )
         wall = (time.perf_counter() - start) * 1000
-        require(proc.returncode == 0 and out.is_file())
+        if proc.returncode != 0:
+            # Never forward arbitrary child stderr, even on failure.
+            safe_native_codes = {
+                "unsupported_retrieval_request", "invalid_retrieval_identity",
+                "duplicate_or_invalid_eligible_key", "unsupported_top_k",
+                "read_only_retrieval_snapshot_failed",
+                "incomplete_or_misaligned_retrieval_snapshot",
+                "retrieval_request_unreadable", "invalid_bounded_local_paths",
+                "invalid_retrieval_request", "report_serialization_failed",
+                "private_report_create_failed", "private_report_write_failed",
+            }
+            line = proc.stderr.decode("utf-8", errors="replace").strip()
+            code = line.removeprefix("Offline retrieval refused: ")
+            raise BenchmarkRefusal(code if code in safe_native_codes
+                                   else "native_process_failed")
+        require(out.is_file(), "native_report_missing")
         parsed = validate_retrieval(read_json(out, 256 * 1024), len(candidates),
                                     k, head, model, metric)
         return (*parsed, wall)
@@ -352,27 +396,31 @@ def peak_memory():
 
 
 def benchmark(args):
-    require(1 <= args.top_k <= 1000 and 1 <= args.seeds <= 32 and 1 <= args.timeout <= 1800)
-    bliss, features = frozen_path(args.bliss_db), frozen_path(args.feature_db)
-    require(bliss != features)
-    binary = args.retrieval_binary.resolve(strict=True)
-    require(binary.is_file())
+    require(1 <= args.top_k <= 1000 and 1 <= args.seeds <= 32 and 1 <= args.timeout <= 1800,
+            "benchmark_parameters_out_of_range")
+    bliss = checked("bliss_snapshot", frozen_path, args.bliss_db)
+    features = checked("essentia_snapshot", frozen_path, args.feature_db)
+    require(bliss != features, "same_source_database")
+    binary = checked("retrieval_binary", args.retrieval_binary.resolve, True)
+    require(binary.is_file(), "retrieval_binary_not_a_file")
     output = args.output.resolve()
-    require(output.parent.is_dir() and not output.exists())
-    require(output != bliss and output != features)
-    source_hashes = (file_digest(bliss), file_digest(features))
-    weights = read_weights(args.weights)
+    require(output.parent.is_dir() and not output.exists(), "output_path_unavailable_or_exists")
+    require(output != bliss and output != features, "output_matches_source")
+    source_hashes = (checked("bliss_digest", file_digest, bliss),
+                     checked("essentia_digest", file_digest, features))
+    weights = checked("weights", read_weights, args.weights)
     start = time.perf_counter()
-    available, ignored, vectors, bliss_counts = load_bliss(bliss, weights)
+    available, ignored, vectors, bliss_counts = checked("bliss_catalog", load_bliss, bliss, weights)
     load_ms = (time.perf_counter() - start) * 1000
-    keys, universe_mode = eligible_keys(args.eligible_manifest, available, ignored)
-    require(args.top_k < len(keys))
-    models = resolve_models(features, {"genre": args.genre_model_key, "moodtheme": args.moodtheme_model_key},
-                            args.experimental_preview_opt_in)
+    keys, universe_mode = checked("eligibility", eligible_keys, args.eligible_manifest, available, ignored)
+    require(args.top_k < len(keys), "top_k_exceeds_candidate_pool")
+    models = checked("essentia_models", resolve_models, features,
+                     {"genre": args.genre_model_key, "moodtheme": args.moodtheme_model_key},
+                     args.experimental_preview_opt_in)
     seeds = choose_seeds(keys, args.seeds, args.seed)
     queries, pairs = [], []
     with tempfile.TemporaryDirectory(prefix="essentia-engine-benchmark-", dir=output.parent) as scratch:
-        for anchor in seeds:
+        for seed_index, anchor in enumerate(seeds, 1):
             candidates = [k for k in keys if k != anchor]
             n = len(candidates)
             ranks = {}
@@ -385,7 +433,8 @@ def benchmark(args):
             for head in HEADS:
                 for metric in METRICS:
                     method = f"{head}:{metric}"
-                    top, count, status, ms, missing, wall = native_search(
+                    top, count, status, ms, missing, wall = checked(
+                        f"seed_{seed_index}:{method}", native_search,
                         binary, features, anchor, candidates, head, models[head][0], metric,
                         args.top_k, args.experimental_preview_opt_in, scratch, args.timeout)
                     ranks[method] = top
@@ -397,9 +446,10 @@ def benchmark(args):
                           for a, b in itertools.combinations(METHODS, 2)})
     # End-of-run hash plus journal checks detect many accidental changes.
     # This is not a concurrency lock or proof of cross-database audio identity.
-    frozen_path(bliss)
-    frozen_path(features)
-    require(source_hashes == (file_digest(bliss), file_digest(features)))
+    checked("bliss_snapshot_final", frozen_path, bliss)
+    checked("essentia_snapshot_final", frozen_path, features)
+    require(source_hashes == (file_digest(bliss), file_digest(features)),
+            "source_database_changed_during_run")
     methods, comparisons = summarize_queries(queries, pairs, args.top_k)
     return {
         "schema": "essentia-bliss-independent-retrieval-benchmark-v1",
@@ -451,10 +501,12 @@ def main():
         with os.fdopen(fd, "w", encoding="utf-8") as out:
             out.write(payload)
         print(payload, end="")
+    except BenchmarkRefusal as exc:
+        print(f"Benchmark refused: {exc}", file=sys.stderr)
+        return 2
     except (OSError, ValueError, TypeError, sqlite3.Error, OverflowError,
-            struct.error, subprocess.SubprocessError):
-        print("Benchmark refused: check frozen snapshots, model keys, eligibility and native executable",
-              file=sys.stderr)
+            struct.error, subprocess.SubprocessError) as exc:
+        print(f"Benchmark refused: unclassified_stage: {type(exc).__name__}", file=sys.stderr)
         return 2
     return 0
 
