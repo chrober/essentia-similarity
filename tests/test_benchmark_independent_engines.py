@@ -92,6 +92,60 @@ class BenchmarkTests(unittest.TestCase):
                          bm.choose_seeds(list(reversed(self.keys)), 3, 42))
         self.assertEqual(len(set(bm.choose_seeds(self.keys, 5, 42))), 5)
 
+    def test_tie_aware_spearman_and_unavailable(self):
+        a = {0: 1.0, 1: 1.0, 2: 3.0, 3: 4.0}
+        b = {0: 4.0, 1: 4.0, 2: 2.0, 3: 1.0}
+        self.assertEqual(bm.midranks(a), {0: 1.5, 1: 1.5, 2: 3, 3: 4})
+        self.assertAlmostEqual(bm.full_ranking_agreement(a, b, 4), -1)
+        self.assertAlmostEqual(bm.full_ranking_agreement(a, a, 4), 1)
+        self.assertIsNone(bm.full_ranking_agreement(a, {i: 1 for i in a}, 4))
+        self.assertIsNone(bm.full_ranking_agreement(a, {0: 1, 1: 2, 2: 3}, 4))
+
+    def test_fixed_fusion_orientation_ties_and_no_partial_inputs(self):
+        sources = {
+            bm.BLISS: {0: -9, 1: -4, 2: -1},
+            bm.G_CC: {0: .1, 1: .6, 2: .9},
+            bm.M_CC: {0: .8, 1: .5, 2: .2},
+        }
+        rank = bm.fusion_scores(sources, 3, "midrank",
+                               ((bm.G_CC, .5), (bm.M_CC, .5)))
+        self.assertEqual(rank, {0: .5, 1: .5, 2: .5})
+        combined = bm.fusion_scores(sources, 3, "minmax",
+                                    ((bm.BLISS, .5), (bm.G_CC, .25), (bm.M_CC, .25)))
+        self.assertGreater(combined[2], combined[0])
+        sources[bm.M_CC].pop(1)
+        self.assertIsNone(bm.fusion_scores(sources, 3, "midrank",
+                                          ((bm.G_CC, .5), (bm.M_CC, .5))))
+
+    def test_native_full_ranking_fusion_preserves_topk(self):
+        # Exclude the missing Mood row and feature-only track to obtain
+        # complete, identical candidate sets across all seven methods.
+        manifest = self.root / "complete.json"
+        manifest.write_text(json.dumps([self.keys[i] for i in (0, 1, 3)]),
+                            encoding="utf-8")
+        args = self.args(eligible_manifest=manifest, seeds=3, top_k=1)
+        baseline = bm.benchmark(args)
+        args.full_ranking_fusion = True
+        full = bm.benchmark(args)
+        self.assertEqual(full["comparisons"], baseline["comparisons"])
+        result = full["full_ranking_fusion"]
+        self.assertEqual(result["candidate_count_per_seed"], 2)
+        self.assertEqual(len(result["correlations"]), 21)
+        self.assertEqual(len(result["fusions"]), 4)
+        self.assertTrue(all(x["available_queries"] == 3 for x in result["fusions"]))
+        self.assertNotIn("private/", json.dumps(result))
+        self.assertNotIn("private-model", json.dumps(result))
+
+    def test_native_full_ranking_missing_inputs_not_imputed(self):
+        manifest = self.root / "incomplete.json"
+        manifest.write_text(json.dumps(self.keys), encoding="utf-8")
+        result = bm.benchmark(self.args(eligible_manifest=manifest, seeds=5,
+                                        full_ranking_fusion=True))["full_ranking_fusion"]
+        self.assertTrue(all(x["available_queries"] == 0 for x in result["fusions"]))
+        row = next(x for x in result["correlations"] if x["left"] == bm.G_CC and x["right"] == bm.M_CC)
+        self.assertEqual(row["comparable_queries"], 0)
+        self.assertIsNone(row["spearman"])
+
     def test_pool_recall_direction_and_missing_depth(self):
         self.assertEqual(bm.pool_recall([1, 2, 3, 4], [3, 4], 2, 2, 5), 0)
         self.assertEqual(bm.pool_recall([1, 2, 3, 4], [3, 4], 2, 3, 5), 1)

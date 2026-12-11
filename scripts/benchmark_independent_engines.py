@@ -35,6 +35,15 @@ HEADS = ("genre", "moodtheme")
 METRICS = ("affine_cosine_v1", "affine_centered_cosine_v1", "weighted_jaccard_v1")
 BLISS = "bliss_static_squared_euclidean"
 METHODS = (BLISS, *(f"{h}:{m}" for h in HEADS for m in METRICS))
+G_CC = "genre:affine_centered_cosine_v1"
+M_CC = "moodtheme:affine_centered_cosine_v1"
+# Fixed, unfitted weights; equal total weight per engine in the three-way arms.
+FUSIONS = {
+    "genre_mood_midrank_mean_v1": ("midrank", ((G_CC, .5), (M_CC, .5))),
+    "genre_mood_minmax_mean_v1": ("minmax", ((G_CC, .5), (M_CC, .5))),
+    "bliss_genre_mood_midrank_mean_v1": ("midrank", ((BLISS, .5), (G_CC, .25), (M_CC, .25))),
+    "bliss_genre_mood_minmax_mean_v1": ("minmax", ((BLISS, .5), (G_CC, .25), (M_CC, .25))),
+}
 MAX_KEYS = 250_000
 MAX_INPUT = 64 * 1024 * 1024
 
@@ -226,7 +235,7 @@ def choose_seeds(keys, count, seed):
     )
 
 
-def bliss_search(anchor, candidates, vectors, k):
+def bliss_search(anchor, candidates, vectors, k, private_scores=None):
     start = time.perf_counter()
     a = vectors.get(anchor)
     if a is None:
@@ -241,13 +250,15 @@ def bliss_search(anchor, candidates, vectors, k):
                 continue
             distance = sum((x-y)**2 for x, y in zip(a, b))
             count += 1
+            if private_scores is not None:
+                private_scores[ordinal] = -distance
             yield distance, ordinal
 
     result = heapq.nsmallest(k, distances())
     return [ordinal for _, ordinal in result], count, "available", (time.perf_counter() - start) * 1000
 
 
-def validate_retrieval(doc, n, k, head, model, metric):
+def validate_retrieval(doc, n, k, head, model, metric, private_scores=None):
     require(isinstance(doc, dict) and
             doc.get("schema") == "essentia-exact-eligible-retrieval-result-v1" and
             doc.get("eligible_count") == n and doc.get("requested_top_k") == k and
@@ -288,6 +299,8 @@ def validate_retrieval(doc, n, k, head, model, metric):
         previous = pair
         seen.add(ordinal)
         ordered.append(ordinal)
+        if private_scores is not None:
+            private_scores[ordinal] = score
     status = doc.get("anchor_status")
     require(isinstance(status, str) and (status in ("validated", "experimental") or scored == 0),
             "native_anchor_status_mismatch")
@@ -297,7 +310,7 @@ def validate_retrieval(doc, n, k, head, model, metric):
 
 
 def native_search(binary, feature_db, anchor, candidates, head, model, metric,
-                  k, experimental, scratch, timeout):
+                  k, experimental, scratch, timeout, private_scores=None):
     request = {
         "schema": "essentia-exact-eligible-retrieval-v1", "mode": "offline_research",
         "private_retrieval_opt_in": True, "experimental_preview_opt_in": experimental,
@@ -335,7 +348,7 @@ def native_search(binary, feature_db, anchor, candidates, head, model, metric,
                                    else "native_process_failed")
         require(out.is_file(), "native_report_missing")
         parsed = validate_retrieval(read_json(out, 256 * 1024), len(candidates),
-                                    k, head, model, metric)
+                                    k, head, model, metric, private_scores)
         return (*parsed, wall)
 
 
@@ -404,6 +417,132 @@ def summarize_queries(queries, pairs, k):
     return methods, comparisons
 
 
+def complete_scores(scores, n):
+    return len(scores) == n and set(scores) == set(range(n)) and all(
+        valid_number(v) for v in scores.values())
+
+
+def midranks(scores):
+    """Ascending, tie-averaged ranks; larger means more similar."""
+    order = sorted(scores, key=lambda i: (scores[i], i))
+    ranks = {}
+    start = 0
+    while start < len(order):
+        stop = start + 1
+        while stop < len(order) and scores[order[stop]] == scores[order[start]]:
+            stop += 1
+        rank = (start + 1 + stop) / 2
+        for i in order[start:stop]:
+            ranks[i] = rank
+        start = stop
+    return ranks
+
+
+def pearson(x, y):
+    if len(x) != len(y) or len(x) < 2:
+        return None
+    mx, my = statistics.mean(x), statistics.mean(y)
+    dx, dy = [v-mx for v in x], [v-my for v in y]
+    xx, yy = math.fsum(v*v for v in dx), math.fsum(v*v for v in dy)
+    if xx == 0 or yy == 0:
+        return None
+    r = math.fsum(a*b for a, b in zip(dx, dy)) / math.sqrt(xx*yy)
+    return max(-1.0, min(1.0, r))
+
+
+def full_ranking_agreement(left, right, n):
+    if not complete_scores(left, n) or not complete_scores(right, n):
+        return None
+    a, b = midranks(left), midranks(right)
+    return pearson([a[i] for i in range(n)], [b[i] for i in range(n)])
+
+
+def normalized_scores(scores, n, kind):
+    if n < 2 or not complete_scores(scores, n):
+        return None
+    lo, hi = min(scores.values()), max(scores.values())
+    if lo == hi:
+        return None
+    if kind == "midrank":
+        return {i: (v-1)/(n-1) for i, v in midranks(scores).items()}
+    if kind == "minmax":
+        return {i: (v-lo)/(hi-lo) for i, v in scores.items()}
+    raise BenchmarkRefusal("unknown_fusion_normalization")
+
+
+def fusion_scores(sources, n, kind, components):
+    normalized = [(normalized_scores(sources[method], n, kind), weight)
+                  for method, weight in components]
+    if any(v is None for v, _ in normalized):
+        return None
+    return {i: math.fsum(v[i]*w for v, w in normalized) for i in range(n)}
+
+
+def analyze_full_rankings(sources, n, k):
+    correlations = {(a, b): full_ranking_agreement(sources[a], sources[b], n)
+                    for a, b in itertools.combinations(METHODS, 2)}
+    fused = {}
+    for method, (kind, components) in FUSIONS.items():
+        scores = fusion_scores(sources, n, kind, components)
+        if scores is None:
+            fused[method] = None
+            continue
+        top = sorted(scores, key=lambda i: (-scores[i], i))[:k]
+        # Compare only when the reference scores cover the entire same pool.
+        fused[method] = {
+            "overlaps": {
+                ref: overlap(top, sorted(sources[ref],
+                                          key=lambda i: (-sources[ref][i], i)), k)["overlap"]
+                if complete_scores(sources[ref], n) else None
+                for ref in METHODS
+            },
+            "distinct_scores": len(set(scores.values())),
+        }
+    return correlations, fused
+
+
+def summarize_full_rankings(rows, k, n):
+    correlations = []
+    for a, b in itertools.combinations(METHODS, 2):
+        values = [r[0][(a, b)] for r in rows if r[0][(a, b)] is not None]
+        correlations.append({
+            "left": a, "right": b,
+            "comparable_queries": len(values),
+            "unavailable_queries": len(rows)-len(values),
+            "spearman": stats(values),
+        })
+    fusions = []
+    for method, (kind, components) in FUSIONS.items():
+        valid = [r[1][method] for r in rows if r[1][method] is not None]
+        comparisons = []
+        for ref in METHODS:
+            values = [r["overlaps"][ref] for r in valid if r["overlaps"][ref] is not None]
+            comparisons.append({
+                "reference": ref, "comparable_queries": len(values),
+                "unavailable_queries": len(rows)-len(values),
+                "overlap_count": stats(values),
+                "fusion_only_count": stats([k-v for v in values]),
+            })
+        fusions.append({
+            "method": method, "normalization": kind,
+            "weights": dict(components), "available_queries": len(valid),
+            "unavailable_queries": len(rows)-len(valid),
+            "distinct_fused_scores": stats([r["distinct_scores"] for r in valid]),
+            "comparisons": comparisons,
+        })
+    return {
+        "candidate_count_per_seed": n, "top_k": k,
+        "query_count": len(rows),
+        "scope": "complete_identical_candidate_sets_only",
+        "rank_ties": "average_ranks_exact_score_equality",
+        "constant_or_incomplete_correlation_inputs": "unavailable",
+        "fusion_input_policy": "complete_nonconstant_inputs_required_no_weight_redistribution",
+        "fusion_tie_break": "ascending_exact_key_ordinal",
+        "normalization_scope": "per_query_not_globally_calibrated_pair_scores",
+        "correlations": correlations, "fusions": fusions,
+    }
+
+
 def peak_memory():
     """Runner lifetime peak RSS only; never mislabel as engine peak memory."""
     if sys.platform == "win32":
@@ -467,19 +606,24 @@ def benchmark(args):
     require(all(type(d) is int and args.top_k <= d <= 250000 for d in depths),
             "invalid_bliss_pool_sizes")
     require(args.top_k < len(keys), "top_k_exceeds_candidate_pool")
+    full = getattr(args, "full_ranking_fusion", False)
+    require(not full or 2 <= len(keys)-1 <= 1000,
+            "full_ranking_fusion_requires_2_to_1000_candidates")
     models = checked("essentia_models", resolve_models, features,
                      {"genre": args.genre_model_key, "moodtheme": args.moodtheme_model_key},
                      args.experimental_preview_opt_in)
     seeds = choose_seeds(keys, args.seeds, args.seed)
-    queries, pairs, recall_rows = [], [], []
+    queries, pairs, recall_rows, full_rows = [], [], [], []
     with tempfile.TemporaryDirectory(prefix="essentia-engine-benchmark-", dir=output.parent) as scratch:
         for seed_index, anchor in enumerate(seeds, 1):
             candidates = [k for k in keys if k != anchor]
             n = len(candidates)
             ranks = {}
             rows = {}
-            bliss_depth = min(n, max([args.top_k] + depths))
-            bliss_pool, count, status, ms = bliss_search(anchor, candidates, vectors, bliss_depth)
+            scores = {m: {} for m in METHODS} if full else {}
+            bliss_depth = n if full else min(n, max([args.top_k] + depths))
+            bliss_pool, count, status, ms = bliss_search(
+                anchor, candidates, vectors, bliss_depth, scores.get(BLISS))
             top = bliss_pool[:args.top_k]
             ranks[BLISS] = top
             rows[BLISS] = {"returned": len(top), "scored": count, "coverage": count/n,
@@ -491,11 +635,15 @@ def benchmark(args):
                     top, count, status, ms, missing, wall = checked(
                         f"seed_{seed_index}:{method}", native_search,
                         binary, features, anchor, candidates, head, models[head][0], metric,
-                        args.top_k, args.experimental_preview_opt_in, scratch, args.timeout)
+                        n if full else args.top_k, args.experimental_preview_opt_in,
+                        scratch, args.timeout, scores.get(method))
+                    top = top[:args.top_k]
                     ranks[method] = top
                     rows[method] = {"returned": len(top), "scored": count, "coverage": count/n,
                                     "anchor_status": status, "internal_ms": ms, "wall_ms": wall,
                                     "unavailable": missing}
+            if full:
+                full_rows.append(analyze_full_rankings(scores, n, args.top_k))
             if depths:
                 recall_rows.append({
                     (method, depth): pool_recall(bliss_pool, ranks[method], args.top_k, depth, n)
@@ -528,6 +676,8 @@ def benchmark(args):
         "methods": methods, "comparisons": comparisons,
         "original_cohort_preparation": cohort,
         "candidate_pool_recall": summarize_pool_recall(recall_rows, depths, args.top_k),
+        "full_ranking_fusion": summarize_full_rankings(full_rows, args.top_k, len(keys)-1)
+        if full else None,
         "timing": {"bliss_snapshot_load_ms": load_ms,
                    "bliss_geometry": "python_float64_exhaustive_scan_preloaded_f32_weighted_coordinates",
                    "essentia": "rust_fresh_process_read_only_lookup_decode_score_and_top_k",
@@ -547,6 +697,8 @@ def parser():
     p.add_argument("--original-plan", type=Path)
     p.add_argument("--bliss-pool-sizes", nargs="+", type=int,
                    help="Optional Bliss shortlist depths; no automatic clamping of results")
+    p.add_argument("--full-ranking-fusion", action="store_true",
+                   help="Opt-in complete score rankings and fixed fusion, at most 1000 candidates")
     p.add_argument("--weights", type=Path)
     p.add_argument("--genre-model-key")
     p.add_argument("--moodtheme-model-key")
