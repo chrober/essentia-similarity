@@ -94,3 +94,44 @@ Across the six methods the mean numbers outside the Bliss pool are 15.4833, 10.2
 Bliss prefixes recover more Essentia targets than a uniformly random prefix at every tested depth, descriptively. At D=200 nearly all targets are reachable, but 200 is 84.75% of this tiny candidate universe; in the 65,136-track nonignored catalog, 200 is about 0.31%, and real full-library eligibility/coverage remain unmeasured. No extrapolation of recall or production speed. All earlier limitations remain, including experimental heads, no human relevance labels, no live host filters and static unlearned Bliss baseline.
 
 **Research direction:** keep guidance, independent retrieval and hybrid candidate union as distinct options. Candidate-pool recall evaluates accessibility; tie-aware Spearman on the identical complete candidate set evaluates relative ordering. Neither proves complementary musical value. Next compare full-ranking agreement and fixed rank/score fusion, with missing/constant inputs explicitly unavailable. Candidate-union budget comparisons and independent musical-quality evaluation remain separate future gates. CI at 7ce670f passed Linux and Windows (run 48741240654).
+
+## Follow-up: complete rank agreement and fixed representation fusion (same day)
+
+Operator-supplied successful Windows run of bb11c9a using the previous release executable and identical frozen cohort preparation, seed 20261210, ten anchors, 236 candidates per anchor, K=20. All seven baselines have complete coverage; 21 baseline rank correlations and four fusion variants (28 reference comparisons) each have ten comparable queries. Earlier 21 Top-20 overlap means and all 24 candidate-pool recall means reproduced exactly. Database hashes unchanged. CI at bb11c9a passed Linux and Windows (run 48743225762). No new audio analysis or musical-quality labels.
+
+### Mean Spearman rank correlation
+
+Scores oriented higher-is-more-similar (negative squared distance for Bliss). Correlation is computed per query on complete identical candidate sets using exact-score midranks, then summarized over ten dependent queries. Diagonal 1 by definition. Not a correlation of raw acoustic features, calibrated scores, or human judgments.
+
+| Method | Bliss | G-Cos | G-CC | G-Jac | M-Cos | M-CC | M-Jac |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Bliss | 1 | .5295 | .5268 | .5357 | .4722 | .4803 | .5160 |
+| G-Cos | .5295 | 1 | .9944 | .9700 | .8264 | .7847 | .8640 |
+| G-CC | .5268 | .9944 | 1 | .9650 | .8292 | .7965 | .8585 |
+| G-Jac | .5357 | .9700 | .9650 | 1 | .8235 | .7879 | .8655 |
+| M-Cos | .4722 | .8264 | .8292 | .8235 | 1 | .9718 | .9289 |
+| M-CC | .4803 | .7847 | .7965 | .7879 | .9718 | 1 | .8792 |
+| M-Jac | .5160 | .8640 | .8585 | .8655 | .9289 | .8792 | 1 |
+
+Selected per-query distributions (min / median / max): Bliss–G-CC .2970 / .4941 / .8195; Bliss–M-CC -.1786 / .4829 / .8060; G-CC–M-CC .2777 / .8443 / .9368; G-Cos–G-CC .9814 / .9976 / .9992; M-Cos–M-CC .8768 / .9833 / .9924; M-CC–M-Jac .4053 / .9195 / .9907. Thus even mean agreement conceals substantial query dependence, particularly Mood centered cosine. No causal inference or significance test.
+
+### Fusion Top-20 mean intersection (counts, not percentages)
+
+All variants use frozen centered cosine heads. Genre/Mood weights .5/.5; Bliss/Genre/Mood weights .5/.25/.25. Midrank percentile and min-max normalization operate within each query; no fit or calibration. All variants available for all ten seeds.
+
+| Fusion | Bliss | G-Cos | G-CC | G-Jac | M-Cos | M-CC | M-Jac |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| G+M midrank | 5.3 | 14.2 | 14.2 | 13.7 | 14.2 | 13.8 | 12.9 |
+| G+M minmax | 5.2 | 14.0 | 14.0 | 13.8 | 14.7 | 14.4 | 13.3 |
+| B+G+M midrank | 11.2 | 8.8 | 9.0 | 9.0 | 10.5 | 9.9 | 9.9 |
+| B+G+M minmax | 9.0 | 11.5 | 11.6 | 11.9 | 12.9 | 12.4 | 11.9 |
+
+Mean fusion-only count relative to any individual reference is 20 minus its intersection; not the number outside the union of all references. Mean distinct fused floating-point scores: 191.7 / 236 / 212.3 / 236 respectively (not evidence of meaningful precision or exact mathematical tie counts). Fusion-vs-fusion overlaps and human relevance not measured. Full-ranking mode changes retrieval output depth, so timing is not directly comparable to earlier Top-20 runs.
+
+### Refined interpretation and priorities
+
+- Bliss vs Essentia mean rho .4722–.5357 indicates moderate descriptive ordering agreement alongside 21–25% Top-20 overlap. This strengthens the hypothesis of different ranking signals, not proof of improved musical recommendations.
+- Genre vs Mood mean rho .7847–.8655 is strong across complete rankings despite only 47.5–53.5% Top-20 overlap. Revise earlier interpretation: related but nonredundant channels, not independent evidence. Avoid treating two heads as two independent votes or automatically increasing confidence when they agree.
+- Cosine and centered cosine remain closely related alternative metrics. Genre Jaccard is also highly correlated across whole rankings; Mood Jaccard is a worthwhile challenger, particularly given seed variability and Top-K differences. Do not select based on agreement with Bliss alone.
+- Genre/Mood fusion overlaps each centered head on approximately 69–72% of Top-20, versus 47.5% between the two heads. Fusion is a changed compromise ranking, not a proven improvement. It still shares only about 26% with Bliss. Three-way rank fusion shares 56% with Bliss, minmax 45%, despite identical nominal weights. Normalization affects effective influence: same weights do not guarantee same ranking impact. Neither variant is a calibrated global General Metric, and no winning weights or production channels selected.
+- Next prioritize a matched candidate-budget experiment (Bliss-only prefix vs independent Essentia sources vs deduplicated hybrid union under identical total candidate budgets), using the frozen fusion rankings only as descriptive retrieval targets, not truth. Separate head-specific target recovery from fusion-target recovery; report budget, missing/duplicate counts, per-seed distribution. Consider existing independent/reference judgments for quality evaluation before asking for additional manual listening. Prior explored data remain exploratory, no new fitted metric on these ten queries. Larger-library coverage, cost and real host eligibility still unknown. No production deployment, active SPI signals or changes to main.
