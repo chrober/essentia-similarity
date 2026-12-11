@@ -71,3 +71,26 @@ Bliss snapshot load 2453.632 ms; runner peak resident memory 170,782,720 bytes (
 - Test Genre/Mood rank fusion over full common candidate rankings as a scale-free local ranking baseline; separately test explicitly defined normalized score fusion with frozen parameters and no raw-score comparability assumption. Include single-head references and exploratory Bliss/Essentia fusion. Do not fit or deploy on these ten queries. Query-local ranks are not globally calibrated pair scores.
 - Independent human/reference quality evaluation, with artist/recording group separation and uncertainty, before selecting metrics or calibrating channels. Prior explored data remain exploratory. Personal Metric remains a distinct future learning objective.
 - Larger catalog benchmark only after verifying actual feature coverage and exact eligibility, including real performance and memory instrumentation. Generic SPI work and real Lyrion passive integration remain separate; no main merge or deployment implied.
+
+## Follow-up: candidate-pool recall (same day)
+
+Operator run of commit 7ce670f succeeded on the same frozen original manifest (240 keys, 3 ignored, 237 admitted), same seed 20261210, ten anchors, K=20. All seven methods scored all 236 candidates; all 21 overlap means reproduced exactly. All 24 method/depth pairs have ten comparable queries. Database hashes unchanged. The real run used the existing release executable. No individual identities or rankings are published.
+
+Recall(D,K) = |BlissTopD intersection EssentiaTopK| / K. This is directional candidate-set recovery, not rank or score correlation and not human relevance recall. A provider confined to that exact Bliss prefix cannot promote any Essentia targets outside it. A larger pool mechanically increases recall. No universal high/low acceptance threshold is established; any eventual target must be tied to the host pool budget, per-query lower tail and a human-quality objective.
+
+| Method | D=20 | D=50 | D=100 | D=200 |
+|---|---:|---:|---:|---:|
+| G-Cos | 21% | 46.5% | 71% | 99% |
+| G-CC | 22.5% | 47.5% | 72.5% | 99% |
+| G-Jac | 21.5% | 46% | 71.5% | 99% |
+| M-Cos | 23% | 51.5% | 72% | 98% |
+| M-CC | 22.5% | 49.5% | 69% | 98% |
+| M-Jac | 25% | 50.5% | 72% | 99% |
+| Six-method mean | 22.5833% | 48.5833% | 71.3333% | 98.6667% |
+| Uniform random prefix expectation D/236 | 8.4746% | 21.1864% | 42.3729% | 84.7458% |
+
+Across the six methods the mean numbers outside the Bliss pool are 15.4833, 10.2833, 5.7333, 0.2667 respectively. The per-method worst observed recalls at D=20/50/100/200 were G-Cos 0/15/45/90%, G-CC 0/15/45/90%, G-Jac 10/25/40/90%, M-Cos 5/25/45/90%, M-CC 5/20/40/90%, M-Jac 10/25/55/95%. Averages conceal meaningful seed variation. These are shared, dependent seeds, not 60 independent trials.
+
+Bliss prefixes recover more Essentia targets than a uniformly random prefix at every tested depth, descriptively. At D=200 nearly all targets are reachable, but 200 is 84.75% of this tiny candidate universe; in the 65,136-track nonignored catalog, 200 is about 0.31%, and real full-library eligibility/coverage remain unmeasured. No extrapolation of recall or production speed. All earlier limitations remain, including experimental heads, no human relevance labels, no live host filters and static unlearned Bliss baseline.
+
+**Research direction:** keep guidance, independent retrieval and hybrid candidate union as distinct options. Candidate-pool recall evaluates accessibility; tie-aware Spearman on the identical complete candidate set evaluates relative ordering. Neither proves complementary musical value. Next compare full-ranking agreement and fixed rank/score fusion, with missing/constant inputs explicitly unavailable. Candidate-union budget comparisons and independent musical-quality evaluation remain separate future gates. CI at 7ce670f passed Linux and Windows (run 48741240654).
