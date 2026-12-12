@@ -66,6 +66,7 @@ class ComponentEvaluationTest(unittest.TestCase):
                 "experimental_preview_opt_in": True,
                 "feature_database": str(dbpath), "generation_sha256": digest,
                 "source_provenance": "private-provenance-fixture",
+                "evaluation_manifest_sha256": "b"*64,
                 "heads": heads, "tracks": tracks,
                 "comparisons": [
                     {"kind": "pair", "a": 0, "b": 1},
@@ -94,7 +95,7 @@ class ComponentEvaluationTest(unittest.TestCase):
                 for key in tracks:
                     self.assertNotIn(key, summary_raw)
                     self.assertNotIn(key, private_raw)
-                for token in (digest, "private-provenance-fixture", "genre-pin", "L0",
+                for token in (digest, "b"*64, "private-provenance-fixture", "genre-pin", "L0",
                               "features.db"):
                     self.assertNotIn(token, summary_raw)
                 report = json.loads(private_raw)
@@ -103,6 +104,8 @@ class ComponentEvaluationTest(unittest.TestCase):
 
             report, summary = run("base")
             self.assertEqual(report["generation_sha256"], digest)
+            self.assertEqual(report["evaluation_manifest_sha256"], "b"*64)
+            self.assertFalse(report["evaluation_manifest_bytes_verified"])
             self.assertEqual(summary["comparison_count"], 3)
             self.assertEqual(summary["complete_comparisons_all_components"], 2)
             self.assertEqual([x["role"] for x in report["rows"][1]["edges"]],
@@ -134,6 +137,9 @@ class ComponentEvaluationTest(unittest.TestCase):
             _, mismatch = run("wrong-label-order")
             self.assertEqual(mismatch["components"]["genre:weighted_jaccard_v1"]
                              ["available_edges"], 0)
+            req["evaluation_manifest_sha256"] = "invalid"
+            run("invalid-manifest-digest", False)
+            req["evaluation_manifest_sha256"] = "b"*64
             req["generation_sha256"] = "0"*64
             run("wrong-digest", False)
             req["generation_sha256"] = digest

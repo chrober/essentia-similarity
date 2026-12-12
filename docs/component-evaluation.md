@@ -26,6 +26,11 @@ Request fields (unknown fields rejected):
   Hash checks are not a lease or proof of historical audio identity.
 - source_provenance: caller-supplied local provenance identifier.
   This is bound to the private request digest, not independently verified.
+- evaluation_manifest_sha256: lowercase SHA-256 of the separately governed
+  evaluation manifest (judgments, row mapping and split identifiers).
+  The caller supplies this digest; the extractor binds it without opening
+  the manifest. The downstream evaluator must verify actual manifest bytes
+  and ordinal correspondence before training or evaluation.
 - heads: map keyed by genre and/or moodtheme; each specifies model_key,
   exact ordered labels (87 or 56), preprocessing_version, aggregation
   and a nonempty list of distinct versioned metrics accepted by
@@ -40,7 +45,7 @@ Request fields (unknown fields rejected):
   separately governed evaluation manifest indexed by comparison ordinal.
 
 The private report binds exact request bytes, generation digest, source
-provenance and head configurations. Rows preserve ordinal and role
+provenance, evaluation manifest digest and head configurations. Rows preserve ordinal and role
 (AB, AC, BC for a triplet); every component is 1 minus existing
 profile_similarity. Null cost means unavailable, with separate left,
 right and metric reason codes. No imputation, renormalization, ranking

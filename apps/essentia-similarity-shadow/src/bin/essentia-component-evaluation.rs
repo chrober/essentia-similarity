@@ -56,6 +56,7 @@ struct Request {
     feature_database: String,
     generation_sha256: String,
     source_provenance: String,
+    evaluation_manifest_sha256: String,
     heads: BTreeMap<String, Head>,
     tracks: Vec<String>,
     comparisons: Vec<Comparison>,
@@ -109,6 +110,8 @@ struct PrivateReport<'a> {
     generation_sha256: &'a str,
     request_sha256: String,
     source_provenance: &'a str,
+    evaluation_manifest_sha256: &'a str,
+    evaluation_manifest_bytes_verified: bool,
     experimental_preview_opt_in: bool,
     heads: &'a BTreeMap<String, Head>,
     rows: Vec<Row>,
@@ -147,16 +150,17 @@ fn file_digest(path: &Path) -> Result<String, Failure> {
     Ok(format!("{:x}", hash.finalize()))
 }
 
+fn valid_digest(s: &str) -> bool {
+    s.len() == 64 && s.bytes().all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
+}
+
 fn validate(req: &Request) -> Result<(), Failure> {
     if req.schema != "essentia-component-evaluation-v1"
         || !req.private_evaluation_opt_in
         || !req.closed_snapshot_opt_in
         || !valid_key(&req.source_provenance)
-        || req.generation_sha256.len() != 64
-        || !req
-            .generation_sha256
-            .bytes()
-            .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
+        || !valid_digest(&req.generation_sha256)
+        || !valid_digest(&req.evaluation_manifest_sha256)
         || !(1..=MAX_ROWS).contains(&req.tracks.len())
         || !(1..=MAX_ROWS).contains(&req.comparisons.len())
         || req.heads.is_empty()
@@ -200,11 +204,7 @@ fn validate(req: &Request) -> Result<(), Failure> {
     Ok(())
 }
 
-fn admitted<'a>(
-    h: &'a ModelLookup,
-    pin: &Head,
-    preview: bool,
-) -> Result<&'a [f32], Failure> {
+fn admitted<'a>(h: &'a ModelLookup, pin: &Head, preview: bool) -> Result<&'a [f32], Failure> {
     match h.status {
         "validated" => {}
         "experimental" if preview => {}
@@ -244,9 +244,7 @@ fn evaluate(
         let found = reader
             .inspect(batch, &models, req.experimental_preview_opt_in)
             .map_err(|_| "feature_lookup_failed")?;
-        if found.len() != batch.len()
-            || found.iter().zip(batch).any(|(r, k)| &r.track_file != k)
-        {
+        if found.len() != batch.len() || found.iter().zip(batch).any(|(r, k)| &r.track_file != k) {
             return Err("feature_lookup_misaligned");
         }
         rows.extend(found);
@@ -327,6 +325,8 @@ fn evaluate(
             generation_sha256: &req.generation_sha256,
             request_sha256,
             source_provenance: &req.source_provenance,
+            evaluation_manifest_sha256: &req.evaluation_manifest_sha256,
+            evaluation_manifest_bytes_verified: false,
             experimental_preview_opt_in: req.experimental_preview_opt_in,
             heads: &req.heads,
             rows: output,
@@ -394,10 +394,16 @@ fn main() -> ExitCode {
         || args[3] != "--private-report"
         || args[5] != "--coverage-report"
     {
-        eprintln!("Expected --request <file> --private-report <new-file> --coverage-report <new-file>");
+        eprintln!(
+            "Expected --request <file> --private-report <new-file> --coverage-report <new-file>"
+        );
         return ExitCode::from(2);
     }
-    match run(Path::new(&args[2]), Path::new(&args[4]), Path::new(&args[6])) {
+    match run(
+        Path::new(&args[2]),
+        Path::new(&args[4]),
+        Path::new(&args[6]),
+    ) {
         Ok(()) => {
             println!("Offline component evaluation completed");
             ExitCode::SUCCESS
