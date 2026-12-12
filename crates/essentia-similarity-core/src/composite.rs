@@ -76,7 +76,10 @@ fn component_cost(
 }
 
 impl MetricPlan {
-    pub fn new(genre: Option<HeadMetric>, moodtheme: Option<HeadMetric>) -> Result<Self, &'static str> {
+    pub fn new(
+        genre: Option<HeadMetric>,
+        moodtheme: Option<HeadMetric>,
+    ) -> Result<Self, &'static str> {
         let mut total = 0.0;
         for (head, dim) in [(&genre, 87), (&moodtheme, 56)] {
             if let Some(head) = head {
@@ -176,7 +179,10 @@ mod tests {
         close(plan.pair_cost(b, a).unwrap(), expected);
         close(plan.pair_cost(a, a).unwrap(), 0.0);
         close(plan.mean_context_cost(&[a], b).unwrap(), expected);
-        close(plan.mean_context_cost(&[a, b, a], b).unwrap(), expected * 2.0 / 3.0);
+        close(
+            plan.mean_context_cost(&[a, b, a], b).unwrap(),
+            expected * 2.0 / 3.0,
+        );
         close(
             plan.mean_context_cost(&[a, b], b).unwrap(),
             plan.mean_context_cost(&[b, a], b).unwrap(),
@@ -204,7 +210,9 @@ mod tests {
             plan.pair_cost(complete, partial),
             Err("required_head_missing")
         );
-        assert!(plan.mean_context_cost(&[complete, partial], complete).is_err());
+        assert!(plan
+            .mean_context_cost(&[complete, partial], complete)
+            .is_err());
         let mut wrong = view(&g, &gv);
         wrong.model_key = "same-family-other-pin";
         let invalid = TrackProfiles {

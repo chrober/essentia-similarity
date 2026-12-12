@@ -56,7 +56,11 @@ pub fn inspect(
     requested_models: &str,
     include_experimental: bool,
 ) -> Result<Vec<TrackFeatureLookup>> {
-    PinnedFeatureReader::open(database)?.inspect(track_files, requested_models, include_experimental)
+    PinnedFeatureReader::open(database)?.inspect(
+        track_files,
+        requested_models,
+        include_experimental,
+    )
 }
 
 /// Session-owned read transaction. No writes, catalog scan or identity inference.
@@ -371,14 +375,20 @@ mod tests {
             .replace(':', "-"),
         );
         let writer = Connection::open(&path).unwrap();
-        writer.execute_batch("PRAGMA journal_mode=WAL; PRAGMA user_version=3;
+        writer
+            .execute_batch(
+                "PRAGMA journal_mode=WAL; PRAGMA user_version=3;
             CREATE TABLE feature_models(model_key TEXT PRIMARY KEY, preprocessing_version TEXT,
                 aggregation TEXT, classes_json TEXT, validated_against_essentia INTEGER);
             CREATE TABLE feature_tracks(track_file TEXT COLLATE NOCASE, model_id TEXT,
                 capability TEXT, model_key TEXT, scores_f32_le BLOB,
-                PRIMARY KEY(track_file,model_id));").unwrap();
+                PRIMARY KEY(track_file,model_id));",
+            )
+            .unwrap();
         let labels: Vec<_> = (0..87).map(|i| format!("label{i}")).collect();
-        let bytes: Vec<_> = (0..87).flat_map(|i| (i as f32 / 100.0).to_le_bytes()).collect();
+        let bytes: Vec<_> = (0..87)
+            .flat_map(|i| (i as f32 / 100.0).to_le_bytes())
+            .collect();
         writer
             .execute(
                 "INSERT INTO feature_models VALUES('pin','pre','mean',?1,1)",
