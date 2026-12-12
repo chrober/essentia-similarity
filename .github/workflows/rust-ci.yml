@@ -60,6 +60,13 @@ jobs:
           ESSENTIA_ANALYSER_SOURCE: pinned-analyser
           ESSENTIA_RETRIEVAL_BIN: target/debug/essentia-exact-retrieval${{ runner.os == 'Windows' && '.exe' || '' }}
         run: python -m unittest discover -s tests -p test_analyser_schema.py
+      - name: Test composite retrieval against independent reference
+        env:
+          ESSENTIA_ANALYSER_SOURCE: pinned-analyser
+          ESSENTIA_COMPOSITE_BIN: target/debug/essentia-composite-retrieval${{ runner.os == 'Windows' && '.exe' || '' }}
+        run: |
+          cargo build -p essentia-similarity-shadow --bin essentia-composite-retrieval
+          python -m unittest discover -s tests -p test_composite_retrieval.py
       - name: Test existing human-pilot replay with synthetic inputs
         run: python -m unittest discover -s tests -p test_replay_local_human_pilot.py
       - name: Verify formatting
