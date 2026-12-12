@@ -76,10 +76,7 @@ fn component_cost(
 }
 
 impl MetricPlan {
-    pub fn new(
-        genre: Option<HeadMetric>,
-        moodtheme: Option<HeadMetric>,
-    ) -> Result<Self, &'static str> {
+    pub fn new(genre: Option<HeadMetric>, moodtheme: Option<HeadMetric>) -> Result<Self, &'static str> {
         let mut total = 0.0;
         for (head, dim) in [(&genre, 87), (&moodtheme, 56)] {
             if let Some(head) = head {
@@ -203,7 +200,10 @@ mod tests {
             ..complete
         };
         let plan = MetricPlan::new(Some(g.clone()), Some(m.clone())).unwrap();
-        assert_eq!(plan.pair_cost(complete, partial), Err("required_head_missing"));
+        assert_eq!(
+            plan.pair_cost(complete, partial),
+            Err("required_head_missing")
+        );
         assert!(plan.mean_context_cost(&[complete, partial], complete).is_err());
         let mut wrong = view(&g, &gv);
         wrong.model_key = "same-family-other-pin";
@@ -211,7 +211,10 @@ mod tests {
             genre: Some(wrong),
             ..complete
         };
-        assert_eq!(plan.pair_cost(complete, invalid), Err("model_fingerprint_mismatch"));
+        assert_eq!(
+            plan.pair_cost(complete, invalid),
+            Err("model_fingerprint_mismatch")
+        );
         let mut labels = g.labels.clone();
         labels.swap(0, 1);
         wrong = view(&g, &gv);
@@ -220,14 +223,17 @@ mod tests {
             genre: Some(wrong),
             ..complete
         };
-        assert_eq!(plan.pair_cost(complete, invalid), Err("label_order_mismatch"));
+        assert_eq!(
+            plan.pair_cost(complete, invalid),
+            Err("label_order_mismatch")
+        );
         let flat = [0.5; 87];
         let invalid = TrackProfiles {
             genre: Some(view(&g, &flat)),
             ..complete
         };
         assert!(plan.pair_cost(complete, invalid).is_err());
-        let genre_only = MetricPlan::new(Some(g), None).unwrap();
+        let genre_only = MetricPlan::new(Some(g.clone()), None).unwrap();
         close(genre_only.pair_cost(complete, partial).unwrap(), 0.0);
     }
 
@@ -235,7 +241,9 @@ mod tests {
     fn invalid_configuration_is_rejected() {
         assert!(MetricPlan::new(None, None).is_err());
         for weight in [0.0, -0.5, 1.1, f64::NAN, f64::INFINITY] {
-            assert!(MetricPlan::new(Some(spec(87, "pin", weight, ProfileMetric::Rms)), None).is_err());
+            assert!(
+                MetricPlan::new(Some(spec(87, "pin", weight, ProfileMetric::Rms)), None).is_err()
+            );
         }
         assert!(MetricPlan::new(Some(spec(56, "pin", 1.0, ProfileMetric::Rms)), None).is_err());
         let mut duplicate = spec(87, "pin", 1.0, ProfileMetric::Rms);

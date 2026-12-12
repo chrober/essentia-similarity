@@ -49,6 +49,17 @@ jobs:
         run: |
           cargo build -p essentia-similarity-shadow --bin essentia-exact-retrieval
           python -m unittest discover -s tests -p test_benchmark_independent_engines.py
+      - uses: actions/checkout@v4
+        with:
+          repository: chrober/essentia-analyser
+          ref: e53a2f75cae158c6f7efe657a507381d5901e44f
+          path: pinned-analyser
+          persist-credentials: false
+      - name: Test current analyser DDL with actual retrieval executable
+        env:
+          ESSENTIA_ANALYSER_SOURCE: pinned-analyser
+          ESSENTIA_RETRIEVAL_BIN: target/debug/essentia-exact-retrieval${{ runner.os == 'Windows' && '.exe' || '' }}
+        run: python -m unittest discover -s tests -p test_analyser_schema.py
       - name: Test existing human-pilot replay with synthetic inputs
         run: python -m unittest discover -s tests -p test_replay_local_human_pilot.py
       - name: Verify formatting

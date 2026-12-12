@@ -379,17 +379,28 @@ mod tests {
                 PRIMARY KEY(track_file,model_id));").unwrap();
         let labels: Vec<_> = (0..87).map(|i| format!("label{i}")).collect();
         let bytes: Vec<_> = (0..87).flat_map(|i| (i as f32 / 100.0).to_le_bytes()).collect();
-        writer.execute("INSERT INTO feature_models VALUES('pin','pre','mean',?1,1)",
-            params![serde_json::to_string(&labels).unwrap()]).unwrap();
-        writer.execute("INSERT INTO feature_tracks VALUES('Exact.flac','genre','genre','pin',?1)",
-            params![bytes]).unwrap();
+        writer
+            .execute(
+                "INSERT INTO feature_models VALUES('pin','pre','mean',?1,1)",
+                params![serde_json::to_string(&labels).unwrap()],
+            )
+            .unwrap();
+        writer
+            .execute(
+                "INSERT INTO feature_tracks VALUES('Exact.flac','genre','genre','pin',?1)",
+                params![bytes],
+            )
+            .unwrap();
         let reader = PinnedFeatureReader::open(&path).unwrap();
         let keys = vec!["Exact.flac".to_owned(), "exact.flac".to_owned()];
         writer.execute("DELETE FROM feature_tracks", []).unwrap();
         let rows = reader.inspect(&keys, "genre", false).unwrap();
         assert_eq!(rows[0].models["genre"].status, "validated");
         assert_eq!(rows[1].models["genre"].status, "missing");
-        assert_eq!(inspect(&path, &keys, "genre", false).unwrap()[0].models["genre"].status, "missing");
+        assert_eq!(
+            inspect(&path, &keys, "genre", false).unwrap()[0].models["genre"].status,
+            "missing"
+        );
         drop(reader);
         drop(writer);
         std::fs::remove_file(path).unwrap();
