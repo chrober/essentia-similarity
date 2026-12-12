@@ -147,7 +147,10 @@ fn retrieve(req: &Request) -> Result<Report<'_>, &'static str> {
         || !(1..=32).contains(&req.anchor_track_files.len())
         || !(1..=250_000).contains(&req.eligible_track_files.len())
         || req.heads.is_empty()
-        || req.heads.keys().any(|m| !matches!(m.as_str(), "genre" | "moodtheme"))
+        || req
+            .heads
+            .keys()
+            .any(|m| !matches!(m.as_str(), "genre" | "moodtheme"))
     {
         return Err("unsupported_composite_request");
     }
@@ -182,10 +185,17 @@ fn retrieve(req: &Request) -> Result<Report<'_>, &'static str> {
     let reader = PinnedFeatureReader::open(path).map_err(|_| "snapshot_open_failed")?;
     let models = req.heads.keys().cloned().collect::<Vec<_>>().join(",");
     let rows = reader
-        .inspect(&req.anchor_track_files, &models, req.experimental_preview_opt_in)
+        .inspect(
+            &req.anchor_track_files,
+            &models,
+            req.experimental_preview_opt_in,
+        )
         .map_err(|_| "anchor_lookup_failed")?;
     if rows.len() != req.anchor_track_files.len()
-        || rows.iter().zip(&req.anchor_track_files).any(|(r, k)| r.track_file != *k)
+        || rows
+            .iter()
+            .zip(&req.anchor_track_files)
+            .any(|(r, k)| r.track_file != *k)
     {
         return Err("anchor_lookup_misaligned");
     }
