@@ -15,8 +15,8 @@ music evidence. No selected General Metric or certified personal model.
 MetricPlan now evaluates fixed exact Genre87/Mood56 geometry and weights.
 Composite retrieval tests its entire eligible universe and contextual
 mean. A training input should use **pair component costs**, not just
-top-K scores or within-query ranks. Next implement a local offline pair
-and triplet evaluator that accepts an explicitly supplied set of exact
+top-K scores or within-query ranks. The experimental [local offline pair
+and triplet evaluator](component-evaluation.md) is the extraction implementation; qualify it in CI. It accepts an explicitly supplied set of exact
 identities, fixed model pins and versioned metrics; preserves pair roles
 and all missingness; generates private component cost rows and a separate
 nonidentifying coverage report. Bind closed generation digest, exact

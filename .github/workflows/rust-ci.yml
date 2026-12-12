@@ -67,6 +67,13 @@ jobs:
         run: |
           cargo build -p essentia-similarity-shadow --bin essentia-composite-retrieval
           python -m unittest discover -s tests -p test_composite_retrieval.py
+      - name: Test pair and triplet component extraction
+        env:
+          ESSENTIA_ANALYSER_SOURCE: pinned-analyser
+          ESSENTIA_COMPONENT_BIN: target/debug/essentia-component-evaluation${{ runner.os == 'Windows' && '.exe' || '' }}
+        run: |
+          cargo build -p essentia-similarity-shadow --bin essentia-component-evaluation
+          python -m unittest discover -s tests -p test_component_evaluation.py
       - name: Test existing human-pilot replay with synthetic inputs
         run: python -m unittest discover -s tests -p test_replay_local_human_pilot.py
       - name: Verify formatting
