@@ -6,6 +6,7 @@
 //! The host owns candidate admission, exact file-key resolution, routing and
 //! hard repeat/genre constraints. This crate never modifies a playlist.
 
+pub mod composite;
 pub mod research;
 pub mod retrieval;
 

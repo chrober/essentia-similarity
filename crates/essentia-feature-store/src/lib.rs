@@ -74,7 +74,9 @@ impl PinnedFeatureReader {
         if version != 3 {
             bail!("Feature lookup requires schema v3; found v{version}");
         }
-        conn.query_row("SELECT count(*) FROM sqlite_master", [], |row| row.get::<_, i64>(0))?;
+        conn.query_row("SELECT count(*) FROM sqlite_master", [], |row| {
+            row.get::<_, i64>(0)
+        })?;
         Ok(Self { conn })
     }
 

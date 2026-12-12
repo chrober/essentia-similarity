@@ -2,6 +2,8 @@
 
 Host-independent Rust research engine for General song similarity from offline Essentia-derived audio features. **This code does not implement or validate a production General Metric, Personal Metric, Lyrion plugin or Guidance SPI v2 service.**
 
+See [consolidated baseline](docs/consolidated-similarity-baseline.md) and [internal experimental metric architecture](docs/internal-metric-architecture.md) for the review branch status.
+
 ## Independent Rust workspace
 
 | Crate | Responsibilities |
