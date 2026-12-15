@@ -6,11 +6,15 @@ on:
     branches: [main]
     paths-ignore:
       - 'docs/**'
+      - 'research/bliss-essentia-association/**'
+      - '.github/workflows/research-archive.yml'
       - '**/*.md'
       - '*.md'
   pull_request:
     paths-ignore:
       - 'docs/**'
+      - 'research/bliss-essentia-association/**'
+      - '.github/workflows/research-archive.yml'
       - '**/*.md'
       - '*.md'
   workflow_dispatch:

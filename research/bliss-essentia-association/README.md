@@ -11,9 +11,12 @@ Run from this directory with Node.js 22 or newer (no npm packages or Python envi
 ```sh
 node generate_figures.mjs
 node generate_figures.mjs --check
+python verify_archive.py  # optional independent verification
 ````
 
 The generator checks both original SHA-256 hashes and the CCA reference binding, reproduces all SVGs and the derived JSON summary, and checks for exact text drift. It does not open the library, run the analyser or fit a production metric. The source JSON is unchanged. Figure styling and ordering are deterministic; floating-point roundoff across JS engines can affect the last digits of derived calculations. The figures round display values; the original JSON retains full precision. Gray denotes undefined correlation. The SVGs use a white background, explicit axis labels and signed scales; open large matrices at native size for individual labels. The generator is JavaScript rather than the initially proposed Python/Matplotlib to avoid any third-party plotting dependency and allow immediate reproducible rendering from the same implementation.
+
+The dedicated [research archive CI](../../.github/workflows/research-archive.yml) checks exact regeneration, original report byte counts/hashes, all 38 SVG structures and gallery links, plus refusal of tampered source bytes and modified figures on Linux and Windows. No Rust build is necessary for archive-only changes.
 
 ## Scope and limits
 
