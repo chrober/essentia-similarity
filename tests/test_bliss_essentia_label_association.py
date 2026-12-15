@@ -71,6 +71,26 @@ class AssociationTest(unittest.TestCase):
             self.assertFalse(report["model_fitted"])
             self.assertFalse(report["audio_identity_verified"])
             self.assertFalse(report["statistical_inference_performed"])
+            # Exact same closed snapshot / prior report replay.
+            try:
+                import bliss_essentia_covariance_cca as cca
+            except ModuleNotFoundError as e:
+                if e.name!="numpy":
+                    raise
+            else:
+                prior=root/"prior.json"
+                prior.write_text(json.dumps(report),encoding="utf-8")
+                result=cca.run(bliss,feature,pins,True,prior)
+                self.assertEqual(result["matched_track_count"],3)
+                self.assertLessEqual(result["independent_matrix_max_abs_error"],1e-10)
+                self.assertFalse(result["cca_holdout_evaluated"])
+                self.assertTrue(result["source_bytes_unchanged"])
+                self.assertEqual(result["internal"]["bliss"]["constant_labels"],
+                                 list(study.BLISS_COLUMNS[2:]))
+                report["matched_track_count"]+=1
+                prior.write_text(json.dumps(report),encoding="utf-8")
+                with self.assertRaises(ValueError):
+                    cca.run(bliss,feature,pins,True,prior)
             # Strict companion guard, then incompatible source model pin.
             wal=Path(str(feature)+"-wal"); wal.touch()
             with self.assertRaises(ValueError):

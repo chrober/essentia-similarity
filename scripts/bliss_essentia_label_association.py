@@ -110,7 +110,7 @@ def standardize(values):
     return True
 
 
-def association(bliss_path,feature_path,pins,preview=False):
+def association(bliss_path,feature_path,pins,preview=False,diagnostics=None):
     started=time.perf_counter()
     bliss,feature=map(guarded_path,(bliss_path,feature_path))
     require(not bliss.samefile(feature),"distinct_databases_required")
@@ -146,6 +146,7 @@ def association(bliss_path,feature_path,pins,preview=False):
     n=coverage["matched_bliss_and_both_heads"]
     require(n>=2,"insufficient_matched_dual_head_rows")
     del vectors,eligible
+    extra = diagnostics(cols, models) if diagnostics is not None else None
     nonconstant=[standardize(c) for c in cols]
     offset=23
     matrices={}
@@ -161,7 +162,7 @@ def association(bliss_path,feature_path,pins,preview=False):
     for p in paths:
         require(stamp(p)==stamps[p] and file_digest(p)==hashes[p] and stamp(p)==stamps[p],
                 "source_database_changed")
-    return {"schema":"bliss-essentia-label-association-v1","status":"PASS",
+    result = {"schema":"bliss-essentia-label-association-v1","status":"PASS",
             "scope":"descriptive_exact_key_matched_library_not_independent_holdout",
             "bliss_catalog":{"nonignored":sum(coverage[k] for k in (
                 "dual_head_state_conflict","dual_head_available","one_head_available","no_head_available")),
@@ -178,6 +179,9 @@ def association(bliss_path,feature_path,pins,preview=False):
             "statistical_inference_performed":False,"model_fitted":False,
             "production_metric_selected":False,
             "elapsed_seconds":round(time.perf_counter()-started,3)}
+    if diagnostics is not None:
+        result["diagnostics"] = extra
+    return result
 
 
 def main():
