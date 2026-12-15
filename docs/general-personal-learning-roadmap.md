@@ -75,3 +75,36 @@ scoring policy for the whole query, not per-candidate partial mixing.
 No relation to existing Bliss learned_blend. Do not introduce a runtime
 personal slider, select a production metric or design Lyrion discovery
 here. Generic engine integration belongs to the separate agent.
+
+## First fixed scalar learner — fictional qualification only
+
+`scripts/learn_two_head_triplets.py` consumes the actual private native
+component report, original request bytes and a separately bound manifest.
+It is not a real-data fitting entrypoint. Manifest schema
+`essentia-fictional-triplet-manifest-v1`, scope fictional_only, protocol
+fixed-two-head-logistic-v1; explicit CLI --fictional-only-opt-in. Ordered
+track_groups map track_index to artist_group, album_group, recording_group;
+comparisons map ordinal/a/b/c exactly to the request with partition and
+preferred_edge (ab/ac/bc for train and validation, null for calibration
+and sealed_test). No pair judgments accepted. Enforce four nonempty
+group-disjoint partitions by track/group ownership (transitive leakage
+also refused); repeated votes within one partition preserved.
+
+Fixed affine_centered_cosine_v1 for both heads, costs in [0,1].
+D(w)=w*genre+(1-w)*mood, w in [0,1]. Each preferred edge constrains BOTH
+other edges; mean softplus((Dpreferred-Dother)/0.2) + 0.1*(w-0.5)^2.
+Fixed research constants, strictly convex bounded scalar fit via derivative
+bisection; no hyperparameter search. Train only on complete dual-head
+triplets; same matched subset for genre-only, mood-only, equal and fitted
+comparators; separately report individual and dual coverage on all
+requested train/validation rows, plus correct fraction all requested.
+Ties at preferred/min alternative within 1e-12 incorrect. No imputation,
+no tuning on validation, no calibration or sealed-test scoring; reserved
+labels must be null. Reserved costs may exist in the component report:
+this is programmatic isolation, not a cryptographically inaccessible test
+set. Exact file-hash bindings and ordinal/role validation do not prove
+trusted extractor origin or source/annotation provenance. No real data,
+quality, calibration, user preference, or production eligibility claim.
+CI uses invented costs and a native extraction path from synthetic data
+in actual pinned analyser DDL. Geometry and regularization are explicit
+experimental defaults, not a selected General or Personal metric.
