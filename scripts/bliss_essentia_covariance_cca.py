@@ -81,7 +81,7 @@ def cca(rxx, ryy, rxy, x_names, y_names, ridge):
 
 def diagnostics(cols, models):
     # Copy before association standardizes its own columns in place.
-    values=np.asarray(cols,dtype=np.float64)
+    values=np.array(cols,dtype=np.float64,copy=True)
     require(values.ndim==2 and values.shape[0]==166 and values.shape[1]>=2
             and np.isfinite(values).all(),"invalid_matched_matrix")
     n=values.shape[1]
@@ -116,8 +116,11 @@ def diagnostics(cols, models):
         sub=c[np.ix_(active,active)]
         eig=np.maximum(np.linalg.eigvalsh(sub),0)[::-1] if sub.size else np.array([])
         total=float(eig.sum())
-        internal[name]={"labels":names[lo:hi],"constant_labels":
-                        [label for label,ok in zip(names[lo:hi],active) if not ok],
+        block_names=names[lo:hi] if name!="essentia_combined" else [
+            "genre:"+x for x in models["genre"]["labels"]]+[
+            "moodtheme:"+x for x in models["moodtheme"]["labels"]]
+        internal[name]={"labels":block_names,"constant_labels":
+                        [label for label,ok in zip(block_names,active) if not ok],
                         "means":mean[lo:hi].tolist(),"sample_sd":sd[lo:hi].tolist(),
                         "sample_covariance":cov[lo:hi,lo:hi].tolist(),
                         "pearson":matrix_list(c,active),
@@ -130,7 +133,7 @@ def diagnostics(cols, models):
         y=np.flatnonzero(valid[lo:hi])+lo
         results[name]=[cca(corr[np.ix_(x,x)],corr[np.ix_(y,y)],
                            corr[np.ix_(x,y)],[names[i] for i in x],
-                           [names[i] for i in y],ridge)
+                           [internal[name]["labels"][i-lo] for i in y],ridge)
                        for ridge in RIDGES] if len(x) and len(y) else []
     # Marginal cross correlations from the independent vectorized covariance
     # calculation, used for numerical parity with the existing stdlib method.
