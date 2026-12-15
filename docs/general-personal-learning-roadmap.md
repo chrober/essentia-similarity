@@ -108,3 +108,10 @@ quality, calibration, user preference, or production eligibility claim.
 CI uses invented costs and a native extraction path from synthetic data
 in actual pinned analyser DDL. Geometry and regularization are explicit
 experimental defaults, not a selected General or Personal metric.
+
+## WP3 parallel next gate
+
+See [same-key Bliss/Essentia label association](bliss-essentia-label-association.md).
+Use already analysed closed local snapshots for descriptive 23 x 143
+feature correlations, not a General/Personal fit. No new audio inference.
+Independent grouped teacher retrieval and human evidence remain separate.

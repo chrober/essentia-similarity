@@ -75,6 +75,8 @@ jobs:
           cargo build -p essentia-similarity-shadow --bin essentia-component-evaluation
           python -m unittest discover -s tests -p test_component_evaluation.py
           python -m unittest discover -s tests -p test_learn_two_head_triplets.py
+      - name: Test descriptive Bliss and Essentia label association
+        run: python -m unittest discover -s tests -p test_bliss_essentia_label_association.py
       - name: Test existing human-pilot replay with synthetic inputs
         run: python -m unittest discover -s tests -p test_replay_local_human_pilot.py
       - name: Verify formatting
