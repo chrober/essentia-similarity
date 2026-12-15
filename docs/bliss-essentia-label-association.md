@@ -101,3 +101,102 @@ exploratory. No new quality or metric winner claim.
 Next after report: inspect actual Bliss covariance and CCA redundancy,
 then preflight identity grouping before comparing raw, standardized,
 diagonal and low-rank teacher metrics on held-out retrieval cohorts.
+
+
+## Actual covariance/CCA result (2026-12-15)
+
+Operator aggregate PASS, schema bliss-essentia-covariance-cca-v1,
+report SHA-256 086bfef3ed40b740f2e2f431f558a4b9a6e13afb1ac4ecd20ce95ab551b4857f.
+Same 65028 matched tracks / 65136 nonignored, 108 missing both heads,
+zero invalid Bliss vectors; exact replay of all 3289 cross-correlations
+(max difference 0), independent vectorized difference 1.33e-15.
+Source unchanged per report, 24.549 s, NumPy 2.5.4 (CI pins 2.3.5).
+CI 49629118852 Windows and Linux passed. No source bytes or per-track
+data committed. Both model heads remain experimental. No independent
+audio/catalog/attempt provenance or grouping verified.
+
+| Standardized correlation space | PC1 share | Participation ratio | PCs to >=90% |
+|---|---:|---:|---:|
+| Bliss23 | 41.31% | 4.611 | 8 |
+| Genre87 | 18.78% | 12.237 | 26 |
+| Mood56 | 33.75% | 5.842 | 12 |
+| Combined143 | 21.96% | 10.801 | 29 |
+
+Bliss raw covariance PC1 59.90%, participation ratio 2.599. For
+unweighted squared Euclidean distance across independent draws from
+the empirical cohort, expected coordinate shares are proportional to
+sample variances: Chroma11 19.47%, MeanSpectralFlatness 13.53%,
+Chroma12 10.40%, MeanSpectralRolloff 9.97%, Tempo 8.80%; sum 62.17%.
+This is not a measurement of actual configured Bliss weights or
+nearest-neighbor distances. Largest/smallest marginal variance ~70x.
+Seven of 253 actual within-Bliss pairs have |r| >= .9, 14 >= .8.
+Zcr/Rolloff .9714, Chroma11/12 .9661, Centroid/Flatness .9643,
+Loudness mean/std .9305. Correlation condition number ~1336; naïve
+full whitening risks amplifying low-variance directions.
+
+Tempo: 64351 distinct f32 coordinates, 4460 negative (6.86%), no zeros,
+15 exactly -1, min -1, median .239885, IQR .143804--.358046,
+1st/99th percentiles -.105619/.725638. Maximum |r| with any other
+Bliss coordinate .05311 (Chroma6). No evidence of constant/rounded
+tempo collapse. Normalization/possible sentinel semantics must be
+checked against actual analyser source before converting to BPM or
+interpreting negatives. Keep tempo as baseline feature; test ablation
+and teacher/residual blends rather than removing it based on weak
+teacher association.
+
+CCA in-sample canonical-variate Pearson, lambda .1:
+
+| Teacher | C1 | C2 | C3 | C4 | C5 |
+|---|---:|---:|---:|---:|---:|
+| Genre | .9297 | .7087 | .6741 | .6125 | .5070 |
+| Mood | .9128 | .6802 | .6012 | .6058 | .4557 |
+| Combined | .9376 | .7586 | .7086 | .6515 | .5311 |
+
+Combined regularized singular values first five .9184/.6991/.6521/
+.5972/.4244. First four canonical-variate Pearson values at ridge
+1.0 .9084/.6625/.6199/.6010; first seven at .01 exceed .5.
+The regularized singular values and unpenalized Pearson must not be
+conflated, nor are the latter monotonic in component index. At .1
+first component accounts for 27.88% of sum squared regularized
+singular values (not total variance explained). Descriptive CCA
+supports multiple shared linear directions, not an optimal rank.
+Combined structure loading interpretation at .1: C1 spectral/chroma
+intensity vs nature/romantic/relaxing; C2 loudness/chroma and
+motivational/postrock; C3 Chroma1/loudness/spectral variation and
+cool/sexy/groovy/rnb versus classical; C4 spectral variability and
+pop/love/classicrock vs experimental/darkambient. Axes can mix,
+rotate, and change sign; these are not independently validated
+musical latent factors. Raw marginal Mood correlations stronger than
+Genre does not imply better CCA or retrieval; Genre dimensions differ.
+
+## Next gate: teacher retrieval, not more full-library diagnostics
+
+First perform an offline metadata/group availability audit, without
+audio decoding or publishing identifiers. Reuse earlier grouping
+infrastructure where possible. Exact same-key provenance boundary;
+group by connected components of artist, album and recording identity,
+with explicit missing/ambiguous handling, no silent singleton fallback.
+Check feasible split, group-size concentration and eligible coverage.
+The entire present library was examined descriptively: any subsequent
+group-disjoint within-library evaluation is exploratory, NOT a pristine
+external test. Preserve independent human quality references and
+prospectively freeze all fit/validation/test choices.
+
+Compare actual static Bliss baseline (inspect its configured distance
+rather than assume weights), raw and standardized Euclidean controls,
+regularized diagonal teacher fit, shrinkage covariance/Mahalanobis
+control, low-rank learned teacher projection at predeclared ranks
+2/4/8 and a residual full-space blend preserving acoustic information
+not captured by teacher (including Tempo). Fit all scaling, covariance,
+projection and weighting ONLY on training groups. Specify teacher
+geometry explicitly (existing affine centered cosine per head is a
+candidate; CCA uses across-track standardization and does NOT directly
+optimize that teacher distance). No automatic choice of ridge or rank
+from in-sample CCA. Measure paired query-level teacher top-k overlap,
+rank fidelity and coverage under identical held-out candidates;
+retain baseline and check degradation for weakly captured genres.
+Calibration and human judgments are separate gates, no metric
+publication or production claim. General/Personal metric learning
+remains independent from Bliss teacher transfer. No Pi/analyser/host
+changes. This section is a research plan, not implemented fitting
+or validated retrieval.
