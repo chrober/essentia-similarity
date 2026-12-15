@@ -117,7 +117,10 @@ class LearningTest(unittest.TestCase):
                 elif kind=="invalid-cost":
                     r["rows"][0]["edges"][0]["components"][learner.COMPONENTS[0]]["cost"]=1.1
                 else:
-                    for row in r["rows"][:3]:
+                    missing_part = "train" if kind == "no-train" else "validation"
+                    for row, vote in zip(r["rows"], m["comparisons"]):
+                        if vote["partition"] != missing_part:
+                            continue
                         row["edges"][0]["components"][learner.COMPONENTS[0]].update(cost=None,left_issue="feature_row_missing")
                 with self.subTest(kind=kind), self.assertRaises(ValueError):
                     learner.run(*write(root,q,m,r))

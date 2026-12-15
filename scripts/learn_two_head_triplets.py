@@ -14,6 +14,7 @@ import re
 
 SCHEMA = "essentia-fictional-triplet-manifest-v1"
 PARTS = ("train", "calibration", "validation", "sealed_test")
+EVALUATED_PARTS = ("train", "validation")
 ROLES = ("ab", "ac", "bc")
 GROUPS = ("artist_group", "album_group", "recording_group")
 METRIC = "affine_centered_cosine_v1"
@@ -108,7 +109,7 @@ def validate(request, request_sha, manifest, manifest_sha, report):
     # artist, album, recording or triplet can touch different partitions.
     ownership={}
     counts={p:0 for p in PARTS}
-    data={p:[] for p in PARTS}
+    data={p:[] for p in EVALUATED_PARTS}
     for i,(cmp,vote,row) in enumerate(zip(comparisons,votes,rows)):
         require(fields(cmp,"kind a b c") and cmp["kind"]=="triplet", "triplets only")
         idx=[cmp[k] for k in ("a","b","c")]
@@ -120,7 +121,7 @@ def validate(request, request_sha, manifest, manifest_sha, report):
                 and vote["partition"] in PARTS, "manifest ordinal/role mismatch")
         part=vote["partition"]
         preferred=vote["preferred_edge"]
-        require(preferred in ROLES if part in ("train","validation") else preferred is None,
+        require(preferred in ROLES if part in EVALUATED_PARTS else preferred is None,
                 "calibration/test labels must be withheld")
         counts[part]+=1
         for j in idx:
@@ -141,7 +142,7 @@ def validate(request, request_sha, manifest, manifest_sha, report):
             for key in COMPONENTS:
                 c=edge["components"][key]
                 require(fields(c,"cost left_issue right_issue metric_issue"),"invalid component")
-                if part not in ("train","validation"):
+                if part not in EVALUATED_PARTS:
                     continue
                 x=c["cost"]
                 issues=[c[k] for k in ("left_issue","right_issue","metric_issue")]
@@ -150,9 +151,9 @@ def validate(request, request_sha, manifest, manifest_sha, report):
                         or (number(x) and 0<=x<=1 and all(issue is None for issue in issues)),
                         "invalid cost or missingness")
                 values.append(x)
-            if part in ("train","validation"):
+            if part in EVALUATED_PARTS:
                 costs[role]=tuple(values)
-        if part in ("train","validation"):
+        if part in EVALUATED_PARTS:
             data[part].append((preferred,costs))
     require(all(counts.values()),"four nonempty disjoint partitions required")
     require(all(("track",i) in ownership for i in range(len(tracks))),"unused track metadata")
@@ -225,10 +226,11 @@ def run(request_path,manifest_path,report_path):
     report,_=read_json(report_path,64*1024*1024)
     counts,data=validate(request,rsha,manifest,msha,report)
     matched={p:[r for r in data[p] if complete(r)] for p in data}
-    require(all(matched.values()),"train and validation need complete dual-head coverage")
+    require(all(matched[p] for p in EVALUATED_PARTS),
+            "train and validation need complete dual-head coverage")
     w,loss,prior_loss=fit(matched["train"])
     metrics={}
-    for part in ("train","validation"):
+    for part in EVALUATED_PARTS:
         metrics[part]={"requested":counts[part],"dual_head_complete":len(matched[part]),
                        "genre_complete":sum(complete(r,0) for r in data[part]),
                        "moodtheme_complete":sum(complete(r,1) for r in data[part]),
