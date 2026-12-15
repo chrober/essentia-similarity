@@ -36,3 +36,12 @@ SHA. Original copies keep their original relative links; navigate those
 links in the pinned source tree. Historical pending instructions are
 not current next steps. See GAPS.md before treating the archive as a
 complete reconstruction of primary data.
+
+## Offline integrity check
+
+`python research/history/verify_history.py` from repository root verifies
+all eight recovered original JSON hashes, cross-report bindings, 15
+mirrored original Git blob identities and the source inventory structure.
+It does not download historical artifacts, access private data or claim
+individual remote file existence. The dedicated research archive workflow
+also runs this on Linux and Windows; no extra scientific packages needed.

@@ -4,11 +4,13 @@ on:
   pull_request:
     paths:
       - 'research/bliss-essentia-association/**'
+      - 'research/history/**'
       - '.github/workflows/research-archive.yml'
   push:
     branches: [main]
     paths:
       - 'research/bliss-essentia-association/**'
+      - 'research/history/**'
       - '.github/workflows/research-archive.yml'
   workflow_dispatch:
 
@@ -43,3 +45,6 @@ jobs:
       - name: Independent archive and SVG structure checks
         working-directory: research/bliss-essentia-association
         run: python verify_archive.py
+
+      - name: Verify recovered historical evidence and original source blobs
+        run: python research/history/verify_history.py
