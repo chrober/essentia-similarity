@@ -1,0 +1,21 @@
+{
+  "schema": "essentia-guidance-projection-research-v1",
+  "status": "PASS",
+  "source_bytes": 301387776,
+  "projection_bytes": 95600640,
+  "source_sha256": "8ea929a2c243e8a2df2d720d73e2fa06aff9e68b24ee9348c6849a8652e877d2",
+  "projection_sha256": "f2a7a0c8c07149ae9e7a041a98ed672e508a90cdb12d95cd6a6ab926da02f98b",
+  "retained_fraction": 0.3172014514616545,
+  "rows_verified": {
+    "feature_models": 2,
+    "feature_tracks": 130056,
+    "feature_track_state": 130056
+  },
+  "all_consumer_rows_and_types_equal": true,
+  "source_unchanged": true,
+  "all_model_keys_retained": true,
+  "native_signal_parity_verified": false,
+  "actual_host_parity_verified": false,
+  "production_generation": false,
+  "elapsed_seconds": 3.404
+}

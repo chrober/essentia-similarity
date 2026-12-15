@@ -1,0 +1,62 @@
+{
+    "schema":  "essentia-pi-snapshot-io-profile-v1",
+    "status":  "PASS",
+    "generation_sha256":  "8ea929a2c243e8a2df2d720d73e2fa06aff9e68b24ee9348c6849a8652e877d2",
+    "generation_bytes":  301387776,
+    "cache_policy":  "warm_or_unspecified_no_eviction",
+    "remote_clock":  "/proc/uptime",
+    "remote_clock_resolution_ms":  10,
+    "hash_tool":  "sha256sum",
+    "hash_is_native_rust_backend":  false,
+    "remote_files_written":  false,
+    "snapshot_sha256_verified":  true,
+    "thermal_postflight_ok":  true,
+    "preflight":  [
+                      " 17:26:11 up 20 days, 21:07,  2 users,  load average: 0.19, 0.10, 0.03",
+                      "temp=61.8\u0027C",
+                      "throttled=0xe0000"
+                  ],
+    "postflight":  [
+                       " 17:26:40 up 20 days, 21:08,  2 users,  load average: 0.43, 0.17, 0.06",
+                       "temp=64.7\u0027C",
+                       "throttled=0xe0000"
+                   ],
+    "samples":  [
+                    {
+                        "repeat":  1,
+                        "operation":  "read",
+                        "pi_elapsed_ms":  130,
+                        "ssh_wall_ms":  608.1
+                    },
+                    {
+                        "repeat":  1,
+                        "operation":  "sha256",
+                        "pi_elapsed_ms":  4790,
+                        "ssh_wall_ms":  5360.8
+                    },
+                    {
+                        "repeat":  2,
+                        "operation":  "read",
+                        "pi_elapsed_ms":  130,
+                        "ssh_wall_ms":  624.5
+                    },
+                    {
+                        "repeat":  2,
+                        "operation":  "sha256",
+                        "pi_elapsed_ms":  4790,
+                        "ssh_wall_ms":  5389
+                    },
+                    {
+                        "repeat":  3,
+                        "operation":  "read",
+                        "pi_elapsed_ms":  140,
+                        "ssh_wall_ms":  739.5
+                    },
+                    {
+                        "repeat":  3,
+                        "operation":  "sha256",
+                        "pi_elapsed_ms":  4790,
+                        "ssh_wall_ms":  5343.3
+                    }
+                ]
+}
