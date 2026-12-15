@@ -1,0 +1,132 @@
+{
+  "schema": "historical-original-document-mirror-v1",
+  "sources": [
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/wp1-e1-verified-public-benchmark-evidence-20261030.md",
+      "git_blob_sha": "df2cd8cd6a1bb323df86011735abf7ae74084181",
+      "status": "mirrored",
+      "copy": "originals/bliss-mood-poc/docs/wp1-e1-verified-public-benchmark-evidence-20261030.md"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/wp1-e2-mtt-source-and-cache-diagnostics-20261030.md",
+      "git_blob_sha": "ffc4d5c197e05b230d714ff56b9414cfe5c3cb46",
+      "status": "mirrored",
+      "copy": "originals/bliss-mood-poc/docs/wp1-e2-mtt-source-and-cache-diagnostics-20261030.md"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/wp1-e3-local12-stability-real-results-20261030.md",
+      "git_blob_sha": "f42e8447a90bb629f29946454b6b37e834465b84",
+      "status": "mirrored",
+      "copy": "originals/bliss-mood-poc/docs/wp1-e3-local12-stability-real-results-20261030.md"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/wp1-e3-sharp-mtt-paired-bounds-and-existing-pilot-20261030.md",
+      "git_blob_sha": "0e355dec90da517df1b948df87f44b8cbe80b8c6",
+      "status": "pinned_reference_only_operational_paths"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/wp1-e4-ccmsim-human-reference-preflight-20261030.md",
+      "git_blob_sha": "121548835c23b9f71e43bf19ed1f1fc9bfa98579",
+      "status": "mirrored",
+      "copy": "originals/bliss-mood-poc/docs/wp1-e4-ccmsim-human-reference-preflight-20261030.md"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/wp1-e5-ccmsim-clip-disjoint-split-feasibility-20261030.md",
+      "git_blob_sha": "e9062042be8a5fa6aa14d93180f9c2d9f40f3da4",
+      "status": "mirrored",
+      "copy": "originals/bliss-mood-poc/docs/wp1-e5-ccmsim-clip-disjoint-split-feasibility-20261030.md"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/wp1-e6-ccmsim-source-coverage-and-audio-rights-gate-20261030.md",
+      "git_blob_sha": "297d9e6e4b4922800d594242810edb545f4f1634",
+      "status": "mirrored",
+      "copy": "originals/bliss-mood-poc/docs/wp1-e6-ccmsim-source-coverage-and-audio-rights-gate-20261030.md"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/wp1-e7-ccmsim-published-baselines-20261030.md",
+      "git_blob_sha": "2bfd00ea2dab2fd2eee689303a7a54acd7b9b3ac",
+      "status": "mirrored",
+      "copy": "originals/bliss-mood-poc/docs/wp1-e7-ccmsim-published-baselines-20261030.md"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/wp2-p3-fictional-grouped-metric-learning-20261030.md",
+      "git_blob_sha": "e71334cc893f206f475ab95691a33683cb6b0710",
+      "status": "mirrored",
+      "copy": "originals/bliss-mood-poc/docs/wp2-p3-fictional-grouped-metric-learning-20261030.md"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/wp2-p4-fictional-calibration-validation-20261030.md",
+      "git_blob_sha": "f4e4cfb3ca560d6556222527a18b601e8d4c4dff",
+      "status": "mirrored",
+      "copy": "originals/bliss-mood-poc/docs/wp2-p4-fictional-calibration-validation-20261030.md"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/wp3-r7-real-results-and-next-quality-gate-20261030.md",
+      "git_blob_sha": "48c9627940e7e64b9cd7ea808b91f76a535848f0",
+      "status": "mirrored",
+      "copy": "originals/bliss-mood-poc/docs/wp3-r7-real-results-and-next-quality-gate-20261030.md"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "research/wp1-e1-external-aggregate-lock-v1.json",
+      "git_blob_sha": "c1e9af714d1654f0a01c0f4ddbee6d9f6918cb9e",
+      "status": "mirrored",
+      "copy": "originals/bliss-mood-poc/research/wp1-e1-external-aggregate-lock-v1.json"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "research/wp3-moodtheme-student-candidate-v1.json",
+      "git_blob_sha": "2ce0fb787a7ce7b9ccf2122d72921b2b50098aa1",
+      "status": "mirrored",
+      "copy": "originals/bliss-mood-poc/research/wp3-moodtheme-student-candidate-v1.json"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "research/wp3-r6-full-teacher-evaluation-v1.json",
+      "git_blob_sha": "05c7b25ad282131413e3fec2f18ae334c8e68a9b",
+      "status": "mirrored",
+      "copy": "originals/bliss-mood-poc/research/wp3-r6-full-teacher-evaluation-v1.json"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "research/requirements-wp3-py315.txt",
+      "git_blob_sha": "412aeb04cbadfc2d94a15831ea08691441913dc6",
+      "status": "mirrored",
+      "copy": "originals/bliss-mood-poc/research/requirements-wp3-py315.txt"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "research/requirements-wp3-r2.txt",
+      "git_blob_sha": "54c00a0ee6c6da89e23937b03f05daecacffd897",
+      "status": "mirrored",
+      "copy": "originals/bliss-mood-poc/research/requirements-wp3-r2.txt"
+    }
+  ]
+}
