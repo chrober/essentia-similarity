@@ -1,0 +1,155 @@
+{
+  "matched_tracks": 65028,
+  "mean_absolute_pearson": {
+    "genre": 0.16126401119388442,
+    "moodtheme": 0.24214215429752753
+  },
+  "cross_svd_squared_share_percent": [
+    90.01905001,
+    5.41681347,
+    2.42212353,
+    1.21479021,
+    0.50905122,
+    0.15209843,
+    0.10630209,
+    0.06232132,
+    0.03265377,
+    0.02713649,
+    0.01702266,
+    0.0080083,
+    0.00534244,
+    0.00317586,
+    0.00119073,
+    0.00091859,
+    0.00085711,
+    0.00043257,
+    0.00023751,
+    0.00020158,
+    0.00016015,
+    0.0000789,
+    0.00003308
+  ],
+  "pca": {
+    "bliss": {
+      "first_pc_variance_fraction": 0.4131040622564283,
+      "participation_ratio": 4.611224897093382,
+      "components_for_90_percent": 8
+    },
+    "genre": {
+      "first_pc_variance_fraction": 0.18782091240986065,
+      "participation_ratio": 12.237170828299083,
+      "components_for_90_percent": 26
+    },
+    "moodtheme": {
+      "first_pc_variance_fraction": 0.3375375374325623,
+      "participation_ratio": 5.84212580332798,
+      "components_for_90_percent": 12
+    },
+    "essentia_combined": {
+      "first_pc_variance_fraction": 0.21956763462749432,
+      "participation_ratio": 10.800648134635022,
+      "components_for_90_percent": 29
+    }
+  },
+  "expected_distance_contributions": [
+    {
+      "label": "Tempo",
+      "percent": 8.7954852
+    },
+    {
+      "label": "Zcr",
+      "percent": 1.4075183
+    },
+    {
+      "label": "MeanSpectralCentroid",
+      "percent": 2.62694087
+    },
+    {
+      "label": "StdDevSpectralCentroid",
+      "percent": 0.27817973
+    },
+    {
+      "label": "MeanSpectralRolloff",
+      "percent": 9.96836551
+    },
+    {
+      "label": "StdDevSpectralRolloff",
+      "percent": 1.66693255
+    },
+    {
+      "label": "MeanSpectralFlatness",
+      "percent": 13.53420051
+    },
+    {
+      "label": "StdDevSpectralFlatness",
+      "percent": 0.82667913
+    },
+    {
+      "label": "MeanLoudness",
+      "percent": 2.59404242
+    },
+    {
+      "label": "StdDevLoudness",
+      "percent": 1.73045772
+    },
+    {
+      "label": "Chroma1",
+      "percent": 5.15510052
+    },
+    {
+      "label": "Chroma2",
+      "percent": 1.36269548
+    },
+    {
+      "label": "Chroma3",
+      "percent": 1.23604931
+    },
+    {
+      "label": "Chroma4",
+      "percent": 1.20082612
+    },
+    {
+      "label": "Chroma5",
+      "percent": 4.64503776
+    },
+    {
+      "label": "Chroma6",
+      "percent": 2.0408898
+    },
+    {
+      "label": "Chroma7",
+      "percent": 1.72946512
+    },
+    {
+      "label": "Chroma8",
+      "percent": 0.94680161
+    },
+    {
+      "label": "Chroma9",
+      "percent": 2.39554915
+    },
+    {
+      "label": "Chroma10",
+      "percent": 1.12802154
+    },
+    {
+      "label": "Chroma11",
+      "percent": 19.47310861
+    },
+    {
+      "label": "Chroma12",
+      "percent": 10.39954284
+    },
+    {
+      "label": "Chroma13",
+      "percent": 4.85811021
+    }
+  ],
+  "limitations": [
+    "descriptive same-library data, not independent holdout",
+    "no human relevance judgments",
+    "CCA in-sample, no exported weights or full loading arrays",
+    "tempo histogram unavailable",
+    "raw values and track identities not included"
+  ]
+}

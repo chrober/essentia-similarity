@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="348" viewBox="0 0 860 348" role="img" aria-labelledby="title description">
+<title id="title">Tempo — stored coordinate quantiles</title><desc id="description">Recorded f32 coordinate, not interpreted as BPM; not a histogram. Aggregate library evidence • 65,028 matched tracks • 2026-12-15</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#253247;font-size:12px}.title{font-size:23px;font-weight:700}.sub{fill:#526477;font-size:13px}.tick{font-size:10px}.value{font-size:11px;font-variant-numeric:tabular-nums}.section{font-size:15px;font-weight:700}</style>
+<rect x="0" y="0" width="860" height="348" fill="#ffffff" />
+<text x="24" y="33" class="title">Tempo — stored coordinate quantiles</text>
+<text x="24" y="54" class="sub">Recorded f32 coordinate, not interpreted as BPM; not a histogram</text>
+<rect x="190" y="68" width="11" height="11" fill="#38619c" />
+<text x="206" y="78" class="tick">Stored value</text>
+<line x1="190" y1="94" x2="190" y2="300" stroke="#e6eaf0" />
+<text x="190" y="315" text-anchor="middle" class="tick">-1</text>
+<line x1="341.25" y1="94" x2="341.25" y2="300" stroke="#e6eaf0" />
+<text x="341.25" y="315" text-anchor="middle" class="tick">-0.5</text>
+<line x1="492.5" y1="94" x2="492.5" y2="300" stroke="#8795a5" />
+<text x="492.5" y="315" text-anchor="middle" class="tick">0</text>
+<line x1="643.75" y1="94" x2="643.75" y2="300" stroke="#e6eaf0" />
+<text x="643.75" y="315" text-anchor="middle" class="tick">0.5</text>
+<line x1="795" y1="94" x2="795" y2="300" stroke="#e6eaf0" />
+<text x="795" y="315" text-anchor="middle" class="tick">1</text>
+<text x="182" y="107.02" text-anchor="end">P0</text>
+<rect x="190" y="98" width="302.5" height="10" fill="#38619c" />
+<text x="186" y="107" class="value" text-anchor="end">-1</text>
+<text x="182" y="128.02" text-anchor="end">P1</text>
+<rect x="460.5503" y="119" width="31.9497" height="10" fill="#38619c" />
+<text x="456.5503" y="128" class="value" text-anchor="end">-0.106</text>
+<text x="182" y="149.02" text-anchor="end">P5</text>
+<rect x="486.2778" y="140" width="6.2222" height="10" fill="#38619c" />
+<text x="482.2778" y="149" class="value" text-anchor="end">-0.021</text>
+<text x="182" y="170.02" text-anchor="end">P25</text>
+<rect x="492.5" y="161" width="43.5006" height="10" fill="#38619c" />
+<text x="540.0006" y="170" class="value" text-anchor="start">0.144</text>
+<text x="182" y="191.02" text-anchor="end">P50</text>
+<rect x="492.5" y="182" width="72.5651" height="10" fill="#38619c" />
+<text x="569.0651" y="191" class="value" text-anchor="start">0.24</text>
+<text x="182" y="212.02" text-anchor="end">P75</text>
+<rect x="492.5" y="203" width="108.3088" height="10" fill="#38619c" />
+<text x="604.8088" y="212" class="value" text-anchor="start">0.358</text>
+<text x="182" y="233.02" text-anchor="end">P95</text>
+<rect x="492.5" y="224" width="179.9688" height="10" fill="#38619c" />
+<text x="676.4688" y="233" class="value" text-anchor="start">0.595</text>
+<text x="182" y="254.02" text-anchor="end">P99</text>
+<rect x="492.5" y="245" width="219.5055" height="10" fill="#38619c" />
+<text x="716.0055" y="254" class="value" text-anchor="start">0.726</text>
+<text x="182" y="275.02" text-anchor="end">P100</text>
+<rect x="492.5" y="266" width="293.8866" height="10" fill="#38619c" />
+<text x="790.3866" y="275" class="value" text-anchor="start">0.972</text>
+<text x="24" y="333" class="sub">Aggregate library evidence • 65,028 matched tracks • 2026-12-15</text>
+</svg>

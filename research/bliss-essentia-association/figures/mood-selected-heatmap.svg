@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" height="528" viewBox="0 0 650 528" role="img" aria-labelledby="title description">
+<title id="title">Selected Moodtheme associations</title><desc id="description">11 × 6 • Pearson r • fixed symmetric scale; gray = undefined. Aggregate library evidence • 65,028 matched tracks • 2026-12-15</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#253247;font-size:12px}.title{font-size:23px;font-weight:700}.sub{fill:#526477;font-size:13px}.tick{font-size:10px}.value{font-size:11px;font-variant-numeric:tabular-nums}.section{font-size:15px;font-weight:700}</style>
+<rect x="0" y="0" width="650" height="528" fill="#ffffff" />
+<text x="24" y="33" class="title">Selected Moodtheme associations</text>
+<text x="24" y="54" class="sub">11 × 6 • Pearson r • fixed symmetric scale; gray = undefined</text>
+<text x="168" y="212.33" text-anchor="end" style="font-size:10px">romantic</text>
+<text x="168" y="233.33" text-anchor="end" style="font-size:10px">soft</text>
+<text x="168" y="254.33" text-anchor="end" style="font-size:10px">relaxing</text>
+<text x="168" y="275.33" text-anchor="end" style="font-size:10px">calm</text>
+<text x="168" y="296.33" text-anchor="end" style="font-size:10px">sad</text>
+<text x="168" y="317.33" text-anchor="end" style="font-size:10px">happy</text>
+<text x="168" y="338.33" text-anchor="end" style="font-size:10px">party</text>
+<text x="168" y="359.33" text-anchor="end" style="font-size:10px">heavy</text>
+<text x="168" y="380.33" text-anchor="end" style="font-size:10px">fast</text>
+<text x="168" y="401.33" text-anchor="end" style="font-size:10px">energetic</text>
+<text x="168" y="422.33" text-anchor="end" style="font-size:10px">powerful</text>
+<text x="188.65" y="190" transform="rotate(-90 188.65 190)" style="font-size:10px">Chroma11</text>
+<text x="209.65" y="190" transform="rotate(-90 209.65 190)" style="font-size:10px">Chroma6</text>
+<text x="230.65" y="190" transform="rotate(-90 230.65 190)" style="font-size:10px">Chroma12</text>
+<text x="251.65" y="190" transform="rotate(-90 251.65 190)" style="font-size:10px">MeanSpectralFlatness</text>
+<text x="272.65" y="190" transform="rotate(-90 272.65 190)" style="font-size:10px">MeanSpectralCentroid</text>
+<text x="293.65" y="190" transform="rotate(-90 293.65 190)" style="font-size:10px">Tempo</text>
+<path fill="#6084b4" d="M175 197h20.65v20.65h-20.65Z"/>
+<path fill="#6286b5" d="M196 197h20.65v20.65h-20.65ZM175 218h20.65v20.65h-20.65ZM175 239h20.65v20.65h-20.65Z"/>
+<path fill="#688ab8" d="M217 197h20.65v20.65h-20.65ZM217 218h20.65v20.65h-20.65Z"/>
+<path fill="#7091bc" d="M238 197h20.65v20.65h-20.65ZM238 218h20.65v20.65h-20.65ZM259 218h20.65v20.65h-20.65ZM175 260h20.65v20.65h-20.65Z"/>
+<path fill="#7292bd" d="M259 197h20.65v20.65h-20.65ZM238 260h20.65v20.65h-20.65ZM259 260h20.65v20.65h-20.65Z"/>
+<path fill="#f7f2ef" d="M280 197h20.65v20.65h-20.65Z"/>
+<path fill="#6487b6" d="M196 218h20.65v20.65h-20.65Z"/>
+<path fill="#f6f0ed" d="M280 218h20.65v20.65h-20.65Z"/>
+<path fill="#6689b7" d="M196 239h20.65v20.65h-20.65Z"/>
+<path fill="#6e8fbb" d="M217 239h20.65v20.65h-20.65Z"/>
+<path fill="#6a8cb9" d="M238 239h20.65v20.65h-20.65Z"/>
+<path fill="#6c8eba" d="M259 239h20.65v20.65h-20.65Z"/>
+<path fill="#f7f4f1" d="M280 239h20.65v20.65h-20.65ZM280 260h20.65v20.65h-20.65ZM280 281h20.65v20.65h-20.65ZM280 323h20.65v20.65h-20.65Z"/>
+<path fill="#7795be" d="M196 260h20.65v20.65h-20.65Z"/>
+<path fill="#7594bd" d="M217 260h20.65v20.65h-20.65Z"/>
+<path fill="#819dc3" d="M175 281h20.65v20.65h-20.65Z"/>
+<path fill="#85a1c5" d="M196 281h20.65v20.65h-20.65Z"/>
+<path fill="#87a2c6" d="M217 281h20.65v20.65h-20.65ZM238 281h20.65v20.65h-20.65ZM259 281h20.65v20.65h-20.65Z"/>
+<path fill="#c5d2e1" d="M175 302h20.65v20.65h-20.65Z"/>
+<path fill="#c3d0e0" d="M196 302h20.65v20.65h-20.65Z"/>
+<path fill="#bfcdde" d="M217 302h20.65v20.65h-20.65Z"/>
+<path fill="#d8e0e9" d="M238 302h20.65v20.65h-20.65Z"/>
+<path fill="#d6dee8" d="M259 302h20.65v20.65h-20.65Z"/>
+<path fill="#f8f7f5" d="M280 302h20.65v20.65h-20.65ZM280 365h20.65v20.65h-20.65Z"/>
+<path fill="#edd8d0" d="M175 323h20.65v20.65h-20.65ZM259 323h20.65v20.65h-20.65Z"/>
+<path fill="#eedcd4" d="M196 323h20.65v20.65h-20.65Z"/>
+<path fill="#f2e4df" d="M217 323h20.65v20.65h-20.65Z"/>
+<path fill="#eedad2" d="M238 323h20.65v20.65h-20.65Z"/>
+<path fill="#d59581" d="M175 344h20.65v20.65h-20.65Z"/>
+<path fill="#d79a87" d="M196 344h20.65v20.65h-20.65ZM196 365h20.65v20.65h-20.65ZM217 365h20.65v20.65h-20.65Z"/>
+<path fill="#d28d76" d="M217 344h20.65v20.65h-20.65Z"/>
+<path fill="#d89e8b" d="M238 344h20.65v20.65h-20.65ZM238 407h20.65v20.65h-20.65Z"/>
+<path fill="#d9a08d" d="M259 344h20.65v20.65h-20.65Z"/>
+<path fill="#f1f3f3" d="M280 344h20.65v20.65h-20.65Z"/>
+<path fill="#d69985" d="M175 365h20.65v20.65h-20.65ZM196 407h20.65v20.65h-20.65Z"/>
+<path fill="#d89c89" d="M238 365h20.65v20.65h-20.65Z"/>
+<path fill="#d9a18f" d="M259 365h20.65v20.65h-20.65ZM175 386h20.65v20.65h-20.65ZM259 407h20.65v20.65h-20.65Z"/>
+<path fill="#daa391" d="M196 386h20.65v20.65h-20.65Z"/>
+<path fill="#dcaa99" d="M217 386h20.65v20.65h-20.65Z"/>
+<path fill="#dca897" d="M238 386h20.65v20.65h-20.65Z"/>
+<path fill="#deaf9f" d="M259 386h20.65v20.65h-20.65Z"/>
+<path fill="#f8f6f3" d="M280 386h20.65v20.65h-20.65Z"/>
+<path fill="#d4947f" d="M175 407h20.65v20.65h-20.65Z"/>
+<path fill="#d3907b" d="M217 407h20.65v20.65h-20.65Z"/>
+<path fill="#f5f6f5" d="M280 407h20.65v20.65h-20.65Z"/>
+<rect x="175" y="450" width="3.2" height="12" fill="#2a5b9d" />
+<rect x="178" y="450" width="3.2" height="12" fill="#2e5e9f" />
+<rect x="181" y="450" width="3.2" height="12" fill="#3261a1" />
+<rect x="184" y="450" width="3.2" height="12" fill="#3664a2" />
+<rect x="187" y="450" width="3.2" height="12" fill="#3b68a4" />
+<rect x="190" y="450" width="3.2" height="12" fill="#3f6ba6" />
+<rect x="193" y="450" width="3.2" height="12" fill="#436ea8" />
+<rect x="196" y="450" width="3.2" height="12" fill="#4771aa" />
+<rect x="199" y="450" width="3.2" height="12" fill="#4b74ab" />
+<rect x="202" y="450" width="3.2" height="12" fill="#4f77ad" />
+<rect x="205" y="450" width="3.2" height="12" fill="#537baf" />
+<rect x="208" y="450" width="3.2" height="12" fill="#587eb1" />
+<rect x="211" y="450" width="3.2" height="12" fill="#5c81b3" />
+<rect x="214" y="450" width="3.2" height="12" fill="#6084b4" />
+<rect x="217" y="450" width="3.2" height="12" fill="#6487b6" />
+<rect x="220" y="450" width="3.2" height="12" fill="#688ab8" />
+<rect x="223" y="450" width="3.2" height="12" fill="#6c8eba" />
+<rect x="226" y="450" width="3.2" height="12" fill="#7091bc" />
+<rect x="229" y="450" width="3.2" height="12" fill="#7594bd" />
+<rect x="232" y="450" width="3.2" height="12" fill="#7997bf" />
+<rect x="235" y="450" width="3.2" height="12" fill="#7d9ac1" />
+<rect x="238" y="450" width="3.2" height="12" fill="#819dc3" />
+<rect x="241" y="450" width="3.2" height="12" fill="#85a1c5" />
+<rect x="244" y="450" width="3.2" height="12" fill="#89a4c6" />
+<rect x="247" y="450" width="3.2" height="12" fill="#8da7c8" />
+<rect x="250" y="450" width="3.2" height="12" fill="#94accb" />
+<rect x="253" y="450" width="3.2" height="12" fill="#98afcd" />
+<rect x="256" y="450" width="3.2" height="12" fill="#9cb2cf" />
+<rect x="259" y="450" width="3.2" height="12" fill="#a0b5d0" />
+<rect x="262" y="450" width="3.2" height="12" fill="#a4b8d2" />
+<rect x="265" y="450" width="3.2" height="12" fill="#a8bbd4" />
+<rect x="268" y="450" width="3.2" height="12" fill="#acbfd6" />
+<rect x="271" y="450" width="3.2" height="12" fill="#b1c2d8" />
+<rect x="274" y="450" width="3.2" height="12" fill="#b5c5d9" />
+<rect x="277" y="450" width="3.2" height="12" fill="#b9c8db" />
+<rect x="280" y="450" width="3.2" height="12" fill="#bdcbdd" />
+<rect x="283" y="450" width="3.2" height="12" fill="#c1cedf" />
+<rect x="286" y="450" width="3.2" height="12" fill="#c5d2e1" />
+<rect x="289" y="450" width="3.2" height="12" fill="#c9d5e2" />
+<rect x="292" y="450" width="3.2" height="12" fill="#ced8e4" />
+<rect x="295" y="450" width="3.2" height="12" fill="#d2dbe6" />
+<rect x="298" y="450" width="3.2" height="12" fill="#d6dee8" />
+<rect x="301" y="450" width="3.2" height="12" fill="#dae1ea" />
+<rect x="304" y="450" width="3.2" height="12" fill="#dee4eb" />
+<rect x="307" y="450" width="3.2" height="12" fill="#e2e8ed" />
+<rect x="310" y="450" width="3.2" height="12" fill="#e6ebef" />
+<rect x="313" y="450" width="3.2" height="12" fill="#ebeef1" />
+<rect x="316" y="450" width="3.2" height="12" fill="#eff1f3" />
+<rect x="319" y="450" width="3.2" height="12" fill="#f3f4f4" />
+<rect x="322" y="450" width="3.2" height="12" fill="#f7f7f6" />
+<rect x="325" y="450" width="3.2" height="12" fill="#f8f7f5" />
+<rect x="328" y="450" width="3.2" height="12" fill="#f7f4f1" />
+<rect x="331" y="450" width="3.2" height="12" fill="#f6f0ed" />
+<rect x="334" y="450" width="3.2" height="12" fill="#f5ede9" />
+<rect x="337" y="450" width="3.2" height="12" fill="#f3eae5" />
+<rect x="340" y="450" width="3.2" height="12" fill="#f2e6e1" />
+<rect x="343" y="450" width="3.2" height="12" fill="#f1e3dc" />
+<rect x="346" y="450" width="3.2" height="12" fill="#f0dfd8" />
+<rect x="349" y="450" width="3.2" height="12" fill="#eedcd4" />
+<rect x="352" y="450" width="3.2" height="12" fill="#edd8d0" />
+<rect x="355" y="450" width="3.2" height="12" fill="#ecd5cc" />
+<rect x="358" y="450" width="3.2" height="12" fill="#ebd1c8" />
+<rect x="361" y="450" width="3.2" height="12" fill="#eacec4" />
+<rect x="364" y="450" width="3.2" height="12" fill="#e8cbc0" />
+<rect x="367" y="450" width="3.2" height="12" fill="#e7c7bc" />
+<rect x="370" y="450" width="3.2" height="12" fill="#e6c4b8" />
+<rect x="373" y="450" width="3.2" height="12" fill="#e5c0b4" />
+<rect x="376" y="450" width="3.2" height="12" fill="#e3bdb0" />
+<rect x="379" y="450" width="3.2" height="12" fill="#e2b9ac" />
+<rect x="382" y="450" width="3.2" height="12" fill="#e1b6a7" />
+<rect x="385" y="450" width="3.2" height="12" fill="#e0b2a3" />
+<rect x="388" y="450" width="3.2" height="12" fill="#deaf9f" />
+<rect x="391" y="450" width="3.2" height="12" fill="#ddac9b" />
+<rect x="394" y="450" width="3.2" height="12" fill="#dca897" />
+<rect x="397" y="450" width="3.2" height="12" fill="#dba593" />
+<rect x="400" y="450" width="3.2" height="12" fill="#d9a08d" />
+<rect x="403" y="450" width="3.2" height="12" fill="#d89c89" />
+<rect x="406" y="450" width="3.2" height="12" fill="#d69985" />
+<rect x="409" y="450" width="3.2" height="12" fill="#d59581" />
+<rect x="412" y="450" width="3.2" height="12" fill="#d4927d" />
+<rect x="415" y="450" width="3.2" height="12" fill="#d38e79" />
+<rect x="418" y="450" width="3.2" height="12" fill="#d18b74" />
+<rect x="421" y="450" width="3.2" height="12" fill="#d08770" />
+<rect x="424" y="450" width="3.2" height="12" fill="#cf846c" />
+<rect x="427" y="450" width="3.2" height="12" fill="#ce8168" />
+<rect x="430" y="450" width="3.2" height="12" fill="#cc7d64" />
+<rect x="433" y="450" width="3.2" height="12" fill="#cb7a60" />
+<rect x="436" y="450" width="3.2" height="12" fill="#ca765c" />
+<rect x="439" y="450" width="3.2" height="12" fill="#c97358" />
+<rect x="442" y="450" width="3.2" height="12" fill="#c76f54" />
+<rect x="445" y="450" width="3.2" height="12" fill="#c66c50" />
+<rect x="448" y="450" width="3.2" height="12" fill="#c5694c" />
+<rect x="451" y="450" width="3.2" height="12" fill="#c46548" />
+<rect x="454" y="450" width="3.2" height="12" fill="#c26243" />
+<rect x="457" y="450" width="3.2" height="12" fill="#c15e3f" />
+<rect x="460" y="450" width="3.2" height="12" fill="#c05b3b" />
+<rect x="463" y="450" width="3.2" height="12" fill="#bf5737" />
+<rect x="466" y="450" width="3.2" height="12" fill="#bd5433" />
+<rect x="469" y="450" width="3.2" height="12" fill="#bc502f" />
+<rect x="472" y="450" width="3.2" height="12" fill="#bb4d2b" />
+<text x="175" y="478" class="tick">-1</text>
+<text x="325" y="478" class="tick" text-anchor="middle">0</text>
+<text x="475" y="478" class="tick" text-anchor="end">1</text>
+<text x="483" y="460" class="tick">Pearson r</text>
+<text x="24" y="513" class="sub">Aggregate library evidence • 65,028 matched tracks • 2026-12-15</text>
+</svg>

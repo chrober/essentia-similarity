@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="642" viewBox="0 0 860 642" role="img" aria-labelledby="title description">
+<title id="title">Unweighted squared Euclidean distance contributions</title><desc id="description">Expected shares for independent draws from the matched library; not actual configured mixer weights. Aggregate library evidence • 65,028 matched tracks • 2026-12-15</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#253247;font-size:12px}.title{font-size:23px;font-weight:700}.sub{fill:#526477;font-size:13px}.tick{font-size:10px}.value{font-size:11px;font-variant-numeric:tabular-nums}.section{font-size:15px;font-weight:700}</style>
+<rect x="0" y="0" width="860" height="642" fill="#ffffff" />
+<text x="24" y="33" class="title">Unweighted squared Euclidean distance contributions</text>
+<text x="24" y="54" class="sub">Expected shares for independent draws from the matched library; not actual configured mixer weights</text>
+<rect x="190" y="68" width="11" height="11" fill="#38619c" />
+<text x="206" y="78" class="tick">Expected share</text>
+<line x1="190" y1="94" x2="190" y2="594" stroke="#8795a5" />
+<text x="190" y="609" text-anchor="middle" class="tick">0%</text>
+<line x1="341.25" y1="94" x2="341.25" y2="594" stroke="#e6eaf0" />
+<text x="341.25" y="609" text-anchor="middle" class="tick">6.25%</text>
+<line x1="492.5" y1="94" x2="492.5" y2="594" stroke="#e6eaf0" />
+<text x="492.5" y="609" text-anchor="middle" class="tick">12.5%</text>
+<line x1="643.75" y1="94" x2="643.75" y2="594" stroke="#e6eaf0" />
+<text x="643.75" y="609" text-anchor="middle" class="tick">18.75%</text>
+<line x1="795" y1="94" x2="795" y2="594" stroke="#e6eaf0" />
+<text x="795" y="609" text-anchor="middle" class="tick">25%</text>
+<text x="182" y="107.02" text-anchor="end">Chroma11</text>
+<rect x="190" y="98" width="471.2492" height="10" fill="#38619c" />
+<text x="665.2492" y="107" class="value" text-anchor="start">19.473%</text>
+<text x="182" y="128.02" text-anchor="end">MeanSpectralFlatness</text>
+<rect x="190" y="119" width="327.5277" height="10" fill="#38619c" />
+<text x="521.5277" y="128" class="value" text-anchor="start">13.534%</text>
+<text x="182" y="149.02" text-anchor="end">Chroma12</text>
+<rect x="190" y="140" width="251.6689" height="10" fill="#38619c" />
+<text x="445.6689" y="149" class="value" text-anchor="start">10.4%</text>
+<text x="182" y="170.02" text-anchor="end">MeanSpectralRolloff</text>
+<rect x="190" y="161" width="241.2344" height="10" fill="#38619c" />
+<text x="435.2344" y="170" class="value" text-anchor="start">9.968%</text>
+<text x="182" y="191.02" text-anchor="end">Tempo</text>
+<rect x="190" y="182" width="212.8507" height="10" fill="#38619c" />
+<text x="406.8507" y="191" class="value" text-anchor="start">8.795%</text>
+<text x="182" y="212.02" text-anchor="end">Chroma1</text>
+<rect x="190" y="203" width="124.7534" height="10" fill="#38619c" />
+<text x="318.7534" y="212" class="value" text-anchor="start">5.155%</text>
+<text x="182" y="233.02" text-anchor="end">Chroma13</text>
+<rect x="190" y="224" width="117.5663" height="10" fill="#38619c" />
+<text x="311.5663" y="233" class="value" text-anchor="start">4.858%</text>
+<text x="182" y="254.02" text-anchor="end">Chroma5</text>
+<rect x="190" y="245" width="112.4099" height="10" fill="#38619c" />
+<text x="306.4099" y="254" class="value" text-anchor="start">4.645%</text>
+<text x="182" y="275.02" text-anchor="end">MeanSpectralCentroid</text>
+<rect x="190" y="266" width="63.572" height="10" fill="#38619c" />
+<text x="257.572" y="275" class="value" text-anchor="start">2.627%</text>
+<text x="182" y="296.02" text-anchor="end">MeanLoudness</text>
+<rect x="190" y="287" width="62.7758" height="10" fill="#38619c" />
+<text x="256.7758" y="296" class="value" text-anchor="start">2.594%</text>
+<text x="182" y="317.02" text-anchor="end">Chroma9</text>
+<rect x="190" y="308" width="57.9723" height="10" fill="#38619c" />
+<text x="251.9723" y="317" class="value" text-anchor="start">2.396%</text>
+<text x="182" y="338.02" text-anchor="end">Chroma6</text>
+<rect x="190" y="329" width="49.3895" height="10" fill="#38619c" />
+<text x="243.3895" y="338" class="value" text-anchor="start">2.041%</text>
+<text x="182" y="359.02" text-anchor="end">StdDevLoudness</text>
+<rect x="190" y="350" width="41.8771" height="10" fill="#38619c" />
+<text x="235.8771" y="359" class="value" text-anchor="start">1.73%</text>
+<text x="182" y="380.02" text-anchor="end">Chroma7</text>
+<rect x="190" y="371" width="41.8531" height="10" fill="#38619c" />
+<text x="235.8531" y="380" class="value" text-anchor="start">1.729%</text>
+<text x="182" y="401.02" text-anchor="end">StdDevSpectralRolloff</text>
+<rect x="190" y="392" width="40.3398" height="10" fill="#38619c" />
+<text x="234.3398" y="401" class="value" text-anchor="start">1.667%</text>
+<text x="182" y="422.02" text-anchor="end">Zcr</text>
+<rect x="190" y="413" width="34.0619" height="10" fill="#38619c" />
+<text x="228.0619" y="422" class="value" text-anchor="start">1.408%</text>
+<text x="182" y="443.02" text-anchor="end">Chroma2</text>
+<rect x="190" y="434" width="32.9772" height="10" fill="#38619c" />
+<text x="226.9772" y="443" class="value" text-anchor="start">1.363%</text>
+<text x="182" y="464.02" text-anchor="end">Chroma3</text>
+<rect x="190" y="455" width="29.9124" height="10" fill="#38619c" />
+<text x="223.9124" y="464" class="value" text-anchor="start">1.236%</text>
+<text x="182" y="485.02" text-anchor="end">Chroma4</text>
+<rect x="190" y="476" width="29.06" height="10" fill="#38619c" />
+<text x="223.06" y="485" class="value" text-anchor="start">1.201%</text>
+<text x="182" y="506.02" text-anchor="end">Chroma10</text>
+<rect x="190" y="497" width="27.2981" height="10" fill="#38619c" />
+<text x="221.2981" y="506" class="value" text-anchor="start">1.128%</text>
+<text x="182" y="527.02" text-anchor="end">Chroma8</text>
+<rect x="190" y="518" width="22.9126" height="10" fill="#38619c" />
+<text x="216.9126" y="527" class="value" text-anchor="start">0.947%</text>
+<text x="182" y="548.02" text-anchor="end">StdDevSpectralFlatness</text>
+<rect x="190" y="539" width="20.0056" height="10" fill="#38619c" />
+<text x="214.0056" y="548" class="value" text-anchor="start">0.827%</text>
+<text x="182" y="569.02" text-anchor="end">StdDevSpectralCentroid</text>
+<rect x="190" y="560" width="6.7319" height="10" fill="#38619c" />
+<text x="200.7319" y="569" class="value" text-anchor="start">0.278%</text>
+<text x="24" y="627" class="sub">Aggregate library evidence • 65,028 matched tracks • 2026-12-15</text>
+</svg>

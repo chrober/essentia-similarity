@@ -1,0 +1,281 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="1986" viewBox="0 0 860 1986" role="img" aria-labelledby="title description">
+<title id="title">Genre — strongest Bliss association per label</title><desc id="description">Signed marginal Pearson r; all labels, ranked by absolute magnitude. Aggregate library evidence • 65,028 matched tracks • 2026-12-15</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#253247;font-size:12px}.title{font-size:23px;font-weight:700}.sub{fill:#526477;font-size:13px}.tick{font-size:10px}.value{font-size:11px;font-variant-numeric:tabular-nums}.section{font-size:15px;font-weight:700}</style>
+<rect x="0" y="0" width="860" height="1986" fill="#ffffff" />
+<text x="24" y="33" class="title">Genre — strongest Bliss association per label</text>
+<text x="24" y="54" class="sub">Signed marginal Pearson r; all labels, ranked by absolute magnitude</text>
+<rect x="260" y="68" width="11" height="11" fill="#38619c" />
+<text x="276" y="78" class="tick">Pearson r</text>
+<line x1="260" y1="94" x2="260" y2="1938" stroke="#e6eaf0" />
+<text x="260" y="1953" text-anchor="middle" class="tick">-1</text>
+<line x1="393.75" y1="94" x2="393.75" y2="1938" stroke="#e6eaf0" />
+<text x="393.75" y="1953" text-anchor="middle" class="tick">-0.5</text>
+<line x1="527.5" y1="94" x2="527.5" y2="1938" stroke="#8795a5" />
+<text x="527.5" y="1953" text-anchor="middle" class="tick">0</text>
+<line x1="661.25" y1="94" x2="661.25" y2="1938" stroke="#e6eaf0" />
+<text x="661.25" y="1953" text-anchor="middle" class="tick">0.5</text>
+<line x1="795" y1="94" x2="795" y2="1938" stroke="#e6eaf0" />
+<text x="795" y="1953" text-anchor="middle" class="tick">1</text>
+<text x="252" y="107.02" text-anchor="end">metal / Chroma12</text>
+<rect x="527.5" y="98" width="176.93" height="10" fill="#38619c" />
+<text x="708.43" y="107" class="value" text-anchor="start">0.661</text>
+<text x="252" y="128.02" text-anchor="end">easylistening / Chroma11</text>
+<rect x="360.0918" y="119" width="167.4082" height="10" fill="#38619c" />
+<text x="356.0918" y="128" class="value" text-anchor="end">-0.626</text>
+<text x="252" y="149.02" text-anchor="end">hard / MeanSpectralFlatness</text>
+<rect x="527.5" y="140" width="162.903" height="10" fill="#38619c" />
+<text x="694.403" y="149" class="value" text-anchor="start">0.609</text>
+<text x="252" y="170.02" text-anchor="end">newage / Chroma6</text>
+<rect x="368.0128" y="161" width="159.4872" height="10" fill="#38619c" />
+<text x="364.0128" y="170" class="value" text-anchor="end">-0.596</text>
+<text x="252" y="191.02" text-anchor="end">contemporary / MeanSpectralFlatness</text>
+<rect x="374.0039" y="182" width="153.4961" height="10" fill="#38619c" />
+<text x="370.0039" y="191" class="value" text-anchor="end">-0.574</text>
+<text x="252" y="212.02" text-anchor="end">minimal / MeanSpectralFlatness</text>
+<rect x="378.5139" y="203" width="148.9861" height="10" fill="#38619c" />
+<text x="374.5139" y="212" class="value" text-anchor="end">-0.557</text>
+<text x="252" y="233.02" text-anchor="end">chillout / Chroma11</text>
+<rect x="383.8063" y="224" width="143.6937" height="10" fill="#38619c" />
+<text x="379.8063" y="233" class="value" text-anchor="end">-0.537</text>
+<text x="252" y="254.02" text-anchor="end">hardrock / MeanSpectralFlatness</text>
+<rect x="527.5" y="245" width="139.2746" height="10" fill="#38619c" />
+<text x="670.7746" y="254" class="value" text-anchor="start">0.521</text>
+<text x="252" y="275.02" text-anchor="end">ambient / MeanSpectralFlatness</text>
+<rect x="388.8691" y="266" width="138.6309" height="10" fill="#38619c" />
+<text x="384.8691" y="275" class="value" text-anchor="end">-0.518</text>
+<text x="252" y="296.02" text-anchor="end">rock / MeanSpectralFlatness</text>
+<rect x="527.5" y="287" width="135.1979" height="10" fill="#38619c" />
+<text x="666.6979" y="296" class="value" text-anchor="start">0.505</text>
+<text x="252" y="317.02" text-anchor="end">soundtrack / MeanSpectralCentroid</text>
+<rect x="394.5904" y="308" width="132.9096" height="10" fill="#38619c" />
+<text x="390.5904" y="317" class="value" text-anchor="end">-0.497</text>
+<text x="252" y="338.02" text-anchor="end">world / Chroma12</text>
+<rect x="397.1316" y="329" width="130.3684" height="10" fill="#38619c" />
+<text x="393.1316" y="338" class="value" text-anchor="end">-0.487</text>
+<text x="252" y="359.02" text-anchor="end">lounge / MeanSpectralRolloff</text>
+<rect x="397.4697" y="350" width="130.0303" height="10" fill="#38619c" />
+<text x="393.4697" y="359" class="value" text-anchor="end">-0.486</text>
+<text x="252" y="380.02" text-anchor="end">improvisation / Chroma12</text>
+<rect x="398.1067" y="371" width="129.3933" height="10" fill="#38619c" />
+<text x="394.1067" y="380" class="value" text-anchor="end">-0.484</text>
+<text x="252" y="401.02" text-anchor="end">industrial / Chroma12</text>
+<rect x="527.5" y="392" width="126.7847" height="10" fill="#38619c" />
+<text x="658.2847" y="401" class="value" text-anchor="start">0.474</text>
+<text x="252" y="422.02" text-anchor="end">classical / MeanSpectralFlatness</text>
+<rect x="402.4167" y="413" width="125.0833" height="10" fill="#38619c" />
+<text x="398.4167" y="422" class="value" text-anchor="end">-0.468</text>
+<text x="252" y="443.02" text-anchor="end">atmospheric / MeanSpectralCentroid</text>
+<rect x="405.5228" y="434" width="121.9772" height="10" fill="#38619c" />
+<text x="401.5228" y="443" class="value" text-anchor="end">-0.456</text>
+<text x="252" y="464.02" text-anchor="end">singersongwriter / Chroma6</text>
+<rect x="405.5615" y="455" width="121.9385" height="10" fill="#38619c" />
+<text x="401.5615" y="464" class="value" text-anchor="end">-0.456</text>
+<text x="252" y="485.02" text-anchor="end">progressive / Chroma6</text>
+<rect x="527.5" y="476" width="119.704" height="10" fill="#38619c" />
+<text x="651.204" y="485" class="value" text-anchor="start">0.447</text>
+<text x="252" y="506.02" text-anchor="end">popfolk / Chroma6</text>
+<rect x="411.9283" y="497" width="115.5717" height="10" fill="#38619c" />
+<text x="407.9283" y="506" class="value" text-anchor="end">-0.432</text>
+<text x="252" y="527.02" text-anchor="end">punkrock / Chroma11</text>
+<rect x="527.5" y="518" width="113.2276" height="10" fill="#38619c" />
+<text x="644.7276" y="527" class="value" text-anchor="start">0.423</text>
+<text x="252" y="548.02" text-anchor="end">80s / MeanSpectralFlatness</text>
+<rect x="527.5" y="539" width="112.4395" height="10" fill="#38619c" />
+<text x="643.9395" y="548" class="value" text-anchor="start">0.42</text>
+<text x="252" y="569.02" text-anchor="end">alternativerock / Chroma6</text>
+<rect x="527.5" y="560" width="109.7863" height="10" fill="#38619c" />
+<text x="641.2863" y="569" class="value" text-anchor="start">0.41</text>
+<text x="252" y="590.02" text-anchor="end">instrumentalpop / Chroma12</text>
+<rect x="417.9494" y="581" width="109.5506" height="10" fill="#38619c" />
+<text x="413.9494" y="590" class="value" text-anchor="end">-0.41</text>
+<text x="252" y="611.02" text-anchor="end">folk / Chroma6</text>
+<rect x="418.1188" y="602" width="109.3812" height="10" fill="#38619c" />
+<text x="414.1188" y="611" class="value" text-anchor="end">-0.409</text>
+<text x="252" y="632.02" text-anchor="end">chanson / Chroma13</text>
+<rect x="418.3554" y="623" width="109.1446" height="10" fill="#38619c" />
+<text x="414.3554" y="632" class="value" text-anchor="end">-0.408</text>
+<text x="252" y="653.02" text-anchor="end">instrumentalrock / Chroma6</text>
+<rect x="527.5" y="644" width="108.7676" height="10" fill="#38619c" />
+<text x="640.2676" y="653" class="value" text-anchor="start">0.407</text>
+<text x="252" y="674.02" text-anchor="end">pop / Chroma7</text>
+<rect x="527.5" y="665" width="108.2397" height="10" fill="#38619c" />
+<text x="639.7397" y="674" class="value" text-anchor="start">0.405</text>
+<text x="252" y="695.02" text-anchor="end">medieval / Chroma6</text>
+<rect x="420.89" y="686" width="106.61" height="10" fill="#38619c" />
+<text x="416.89" y="695" class="value" text-anchor="end">-0.399</text>
+<text x="252" y="716.02" text-anchor="end">newwave / MeanSpectralFlatness</text>
+<rect x="527.5" y="707" width="105.8062" height="10" fill="#38619c" />
+<text x="637.3062" y="716" class="value" text-anchor="start">0.396</text>
+<text x="252" y="737.02" text-anchor="end">classicrock / Chroma9</text>
+<rect x="429.0681" y="728" width="98.4319" height="10" fill="#38619c" />
+<text x="425.0681" y="737" class="value" text-anchor="end">-0.368</text>
+<text x="252" y="758.02" text-anchor="end">dubstep / Chroma12</text>
+<rect x="527.5" y="749" width="93.3229" height="10" fill="#38619c" />
+<text x="624.8229" y="758" class="value" text-anchor="start">0.349</text>
+<text x="252" y="779.02" text-anchor="end">swing / Chroma1</text>
+<rect x="527.5" y="770" width="92.6246" height="10" fill="#38619c" />
+<text x="624.1246" y="779" class="value" text-anchor="start">0.346</text>
+<text x="252" y="800.02" text-anchor="end">bossanova / Chroma13</text>
+<rect x="435.4027" y="791" width="92.0973" height="10" fill="#38619c" />
+<text x="431.4027" y="800" class="value" text-anchor="end">-0.344</text>
+<text x="252" y="821.02" text-anchor="end">grunge / MeanLoudness</text>
+<rect x="527.5" y="812" width="87.7089" height="10" fill="#38619c" />
+<text x="619.2089" y="821" class="value" text-anchor="start">0.328</text>
+<text x="252" y="842.02" text-anchor="end">darkambient / MeanSpectralFlatness</text>
+<rect x="440.0851" y="833" width="87.4149" height="10" fill="#38619c" />
+<text x="436.0851" y="842" class="value" text-anchor="end">-0.327</text>
+<text x="252" y="863.02" text-anchor="end">jazz / Chroma13</text>
+<rect x="440.3483" y="854" width="87.1517" height="10" fill="#38619c" />
+<text x="436.3483" y="863" class="value" text-anchor="end">-0.326</text>
+<text x="252" y="884.02" text-anchor="end">orchestral / MeanSpectralFlatness</text>
+<rect x="441.1595" y="875" width="86.3405" height="10" fill="#38619c" />
+<text x="437.1595" y="884" class="value" text-anchor="end">-0.323</text>
+<text x="252" y="905.02" text-anchor="end">downtempo / MeanSpectralRolloff</text>
+<rect x="441.1867" y="896" width="86.3133" height="10" fill="#38619c" />
+<text x="437.1867" y="905" class="value" text-anchor="end">-0.323</text>
+<text x="252" y="926.02" text-anchor="end">ethno / Chroma11</text>
+<rect x="442.908" y="917" width="84.592" height="10" fill="#38619c" />
+<text x="438.908" y="926" class="value" text-anchor="end">-0.316</text>
+<text x="252" y="947.02" text-anchor="end">alternative / Chroma6</text>
+<rect x="527.5" y="938" width="82.81" height="10" fill="#38619c" />
+<text x="614.31" y="947" class="value" text-anchor="start">0.31</text>
+<text x="252" y="968.02" text-anchor="end">90s / MeanSpectralFlatness</text>
+<rect x="527.5" y="959" width="81.938" height="10" fill="#38619c" />
+<text x="613.438" y="968" class="value" text-anchor="start">0.306</text>
+<text x="252" y="989.02" text-anchor="end">postrock / MeanLoudness</text>
+<rect x="527.5" y="980" width="81.4047" height="10" fill="#38619c" />
+<text x="612.9047" y="989" class="value" text-anchor="start">0.304</text>
+<text x="252" y="1010.02" text-anchor="end">triphop / MeanSpectralRolloff</text>
+<rect x="449.482" y="1001" width="78.018" height="10" fill="#38619c" />
+<text x="445.482" y="1010" class="value" text-anchor="end">-0.292</text>
+<text x="252" y="1031.02" text-anchor="end">soul / Chroma1</text>
+<rect x="527.5" y="1022" width="77.2439" height="10" fill="#38619c" />
+<text x="608.7439" y="1031" class="value" text-anchor="start">0.289</text>
+<text x="252" y="1052.02" text-anchor="end">psychedelic / MeanSpectralRolloff</text>
+<rect x="451.2985" y="1043" width="76.2015" height="10" fill="#38619c" />
+<text x="447.2985" y="1052" class="value" text-anchor="end">-0.285</text>
+<text x="252" y="1073.02" text-anchor="end">rocknroll / Chroma11</text>
+<rect x="527.5" y="1064" width="75.3938" height="10" fill="#38619c" />
+<text x="606.8938" y="1073" class="value" text-anchor="start">0.282</text>
+<text x="252" y="1094.02" text-anchor="end">rnb / StdDevSpectralCentroid</text>
+<rect x="527.5" y="1085" width="74.7886" height="10" fill="#38619c" />
+<text x="606.2886" y="1094" class="value" text-anchor="start">0.28</text>
+<text x="252" y="1115.02" text-anchor="end">groove / StdDevSpectralRolloff</text>
+<rect x="527.5" y="1106" width="74.6899" height="10" fill="#38619c" />
+<text x="606.1899" y="1115" class="value" text-anchor="start">0.279</text>
+<text x="252" y="1136.02" text-anchor="end">fusion / Chroma1</text>
+<rect x="527.5" y="1127" width="74.0904" height="10" fill="#38619c" />
+<text x="605.5904" y="1136" class="value" text-anchor="start">0.277</text>
+<text x="252" y="1157.02" text-anchor="end">electropop / StdDevSpectralRolloff</text>
+<rect x="527.5" y="1148" width="73.5923" height="10" fill="#38619c" />
+<text x="605.0923" y="1157" class="value" text-anchor="start">0.275</text>
+<text x="252" y="1178.02" text-anchor="end">experimental / MeanSpectralFlatness</text>
+<rect x="454.4509" y="1169" width="73.0491" height="10" fill="#38619c" />
+<text x="450.4509" y="1178" class="value" text-anchor="end">-0.273</text>
+<text x="252" y="1199.02" text-anchor="end">jazzfusion / Chroma13</text>
+<rect x="454.5198" y="1190" width="72.9802" height="10" fill="#38619c" />
+<text x="450.5198" y="1199" class="value" text-anchor="end">-0.273</text>
+<text x="252" y="1220.02" text-anchor="end">latin / Chroma1</text>
+<rect x="527.5" y="1211" width="72.5736" height="10" fill="#38619c" />
+<text x="604.0736" y="1220" class="value" text-anchor="start">0.271</text>
+<text x="252" y="1241.02" text-anchor="end">rap / StdDevSpectralCentroid</text>
+<rect x="527.5" y="1232" width="71.1731" height="10" fill="#38619c" />
+<text x="602.6731" y="1241" class="value" text-anchor="start">0.266</text>
+<text x="252" y="1262.02" text-anchor="end">darkwave / Chroma6</text>
+<rect x="527.5" y="1253" width="70.9781" height="10" fill="#38619c" />
+<text x="602.4781" y="1262" class="value" text-anchor="start">0.265</text>
+<text x="252" y="1283.02" text-anchor="end">acidjazz / MeanSpectralRolloff</text>
+<rect x="459.4279" y="1274" width="68.0721" height="10" fill="#38619c" />
+<text x="455.4279" y="1283" class="value" text-anchor="end">-0.254</text>
+<text x="252" y="1304.02" text-anchor="end">idm / MeanSpectralFlatness</text>
+<rect x="460.8343" y="1295" width="66.6657" height="10" fill="#38619c" />
+<text x="456.8343" y="1304" class="value" text-anchor="end">-0.249</text>
+<text x="252" y="1325.02" text-anchor="end">country / Chroma12</text>
+<rect x="462.114" y="1316" width="65.386" height="10" fill="#38619c" />
+<text x="458.114" y="1325" class="value" text-anchor="end">-0.244</text>
+<text x="252" y="1346.02" text-anchor="end">symphonic / Chroma1</text>
+<rect x="464.0373" y="1337" width="63.4627" height="10" fill="#38619c" />
+<text x="460.0373" y="1346" class="value" text-anchor="end">-0.237</text>
+<text x="252" y="1367.02" text-anchor="end">choir / Chroma8</text>
+<rect x="527.5" y="1358" width="62.8758" height="10" fill="#38619c" />
+<text x="594.3758" y="1367" class="value" text-anchor="start">0.235</text>
+<text x="252" y="1388.02" text-anchor="end">hiphop / StdDevSpectralCentroid</text>
+<rect x="527.5" y="1379" width="62.854" height="10" fill="#38619c" />
+<text x="594.354" y="1388" class="value" text-anchor="start">0.235</text>
+<text x="252" y="1409.02" text-anchor="end">worldfusion / Chroma13</text>
+<rect x="466.4381" y="1400" width="61.0619" height="10" fill="#38619c" />
+<text x="462.4381" y="1409" class="value" text-anchor="end">-0.228</text>
+<text x="252" y="1430.02" text-anchor="end">club / StdDevSpectralCentroid</text>
+<rect x="527.5" y="1421" width="60.9811" height="10" fill="#38619c" />
+<text x="592.4811" y="1430" class="value" text-anchor="start">0.228</text>
+<text x="252" y="1451.02" text-anchor="end">blues / Chroma1</text>
+<rect x="527.5" y="1442" width="60.0319" height="10" fill="#38619c" />
+<text x="591.5319" y="1451" class="value" text-anchor="start">0.224</text>
+<text x="252" y="1472.02" text-anchor="end">dance / StdDevSpectralRolloff</text>
+<rect x="527.5" y="1463" width="58.7347" height="10" fill="#38619c" />
+<text x="590.2347" y="1472" class="value" text-anchor="start">0.22</text>
+<text x="252" y="1493.02" text-anchor="end">60s / Chroma1</text>
+<rect x="527.5" y="1484" width="58.1895" height="10" fill="#38619c" />
+<text x="589.6895" y="1493" class="value" text-anchor="start">0.218</text>
+<text x="252" y="1514.02" text-anchor="end">poprock / StdDevSpectralFlatness</text>
+<rect x="527.5" y="1505" width="57.4714" height="10" fill="#38619c" />
+<text x="588.9714" y="1514" class="value" text-anchor="start">0.215</text>
+<text x="252" y="1535.02" text-anchor="end">indie / MeanLoudness</text>
+<rect x="527.5" y="1526" width="57.1692" height="10" fill="#38619c" />
+<text x="588.6692" y="1535" class="value" text-anchor="start">0.214</text>
+<text x="252" y="1556.02" text-anchor="end">disco / StdDevSpectralRolloff</text>
+<rect x="527.5" y="1547" width="57.1631" height="10" fill="#38619c" />
+<text x="588.6631" y="1556" class="value" text-anchor="start">0.214</text>
+<text x="252" y="1577.02" text-anchor="end">70s / Chroma1</text>
+<rect x="527.5" y="1568" width="53.7443" height="10" fill="#38619c" />
+<text x="585.2443" y="1577" class="value" text-anchor="start">0.201</text>
+<text x="252" y="1598.02" text-anchor="end">synthpop / StdDevSpectralRolloff</text>
+<rect x="527.5" y="1589" width="53.0096" height="10" fill="#38619c" />
+<text x="584.5096" y="1598" class="value" text-anchor="start">0.198</text>
+<text x="252" y="1619.02" text-anchor="end">deephouse / StdDevSpectralCentroid</text>
+<rect x="527.5" y="1610" width="52.9622" height="10" fill="#38619c" />
+<text x="584.4622" y="1619" class="value" text-anchor="start">0.198</text>
+<text x="252" y="1640.02" text-anchor="end">funk / StdDevSpectralRolloff</text>
+<rect x="527.5" y="1631" width="51.9178" height="10" fill="#38619c" />
+<text x="583.4178" y="1640" class="value" text-anchor="start">0.194</text>
+<text x="252" y="1661.02" text-anchor="end">electronica / MeanSpectralRolloff</text>
+<rect x="479.7351" y="1652" width="47.7649" height="10" fill="#38619c" />
+<text x="475.7351" y="1661" class="value" text-anchor="end">-0.179</text>
+<text x="252" y="1682.02" text-anchor="end">house / StdDevSpectralCentroid</text>
+<rect x="527.5" y="1673" width="46.5601" height="10" fill="#38619c" />
+<text x="578.0601" y="1682" class="value" text-anchor="start">0.174</text>
+<text x="252" y="1703.02" text-anchor="end">reggae / Chroma1</text>
+<rect x="527.5" y="1694" width="45.7634" height="10" fill="#38619c" />
+<text x="577.2634" y="1703" class="value" text-anchor="start">0.171</text>
+<text x="252" y="1724.02" text-anchor="end">dub / StdDevSpectralCentroid</text>
+<rect x="527.5" y="1715" width="42.2917" height="10" fill="#38619c" />
+<text x="573.7917" y="1724" class="value" text-anchor="start">0.158</text>
+<text x="252" y="1745.02" text-anchor="end">celtic / Chroma6</text>
+<rect x="487.1565" y="1736" width="40.3435" height="10" fill="#38619c" />
+<text x="483.1565" y="1745" class="value" text-anchor="end">-0.151</text>
+<text x="252" y="1766.02" text-anchor="end">eurodance / StdDevSpectralRolloff</text>
+<rect x="527.5" y="1757" width="39.8284" height="10" fill="#38619c" />
+<text x="571.3284" y="1766" class="value" text-anchor="start">0.149</text>
+<text x="252" y="1787.02" text-anchor="end">bluesrock / Chroma9</text>
+<rect x="527.5" y="1778" width="39.7423" height="10" fill="#38619c" />
+<text x="571.2423" y="1787" class="value" text-anchor="start">0.149</text>
+<text x="252" y="1808.02" text-anchor="end">breakbeat / Chroma9</text>
+<rect x="527.5" y="1799" width="39.3933" height="10" fill="#38619c" />
+<text x="570.8933" y="1808" class="value" text-anchor="start">0.147</text>
+<text x="252" y="1829.02" text-anchor="end">edm / StdDevSpectralCentroid</text>
+<rect x="527.5" y="1820" width="37.6072" height="10" fill="#38619c" />
+<text x="569.1072" y="1829" class="value" text-anchor="start">0.141</text>
+<text x="252" y="1850.02" text-anchor="end">electronic / MeanSpectralRolloff</text>
+<rect x="490.4584" y="1841" width="37.0416" height="10" fill="#38619c" />
+<text x="486.4584" y="1850" class="value" text-anchor="end">-0.138</text>
+<text x="252" y="1871.02" text-anchor="end">techno / StdDevSpectralCentroid</text>
+<rect x="527.5" y="1862" width="32.5147" height="10" fill="#38619c" />
+<text x="564.0147" y="1871" class="value" text-anchor="start">0.122</text>
+<text x="252" y="1892.02" text-anchor="end">drumnbass / Chroma5</text>
+<rect x="496.6049" y="1883" width="30.8951" height="10" fill="#38619c" />
+<text x="492.6049" y="1892" class="value" text-anchor="end">-0.115</text>
+<text x="252" y="1913.02" text-anchor="end">trance / StdDevSpectralCentroid</text>
+<rect x="527.5" y="1904" width="17.3649" height="10" fill="#38619c" />
+<text x="548.8649" y="1913" class="value" text-anchor="start">0.065</text>
+<text x="24" y="1971" class="sub">Aggregate library evidence • 65,028 matched tracks • 2026-12-15</text>
+</svg>

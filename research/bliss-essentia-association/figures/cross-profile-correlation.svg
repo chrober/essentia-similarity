@@ -1,0 +1,267 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="688" height="792" viewBox="0 0 688 792" role="img" aria-labelledby="title description">
+<title id="title">Bliss correlation-profile redundancy</title><desc id="description">23 × 23 • Pearson r • fixed symmetric scale; gray = undefined. Aggregate library evidence • 65,028 matched tracks • 2026-12-15</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#253247;font-size:12px}.title{font-size:23px;font-weight:700}.sub{fill:#526477;font-size:13px}.tick{font-size:10px}.value{font-size:11px;font-variant-numeric:tabular-nums}.section{font-size:15px;font-weight:700}</style>
+<rect x="0" y="0" width="688" height="792" fill="#ffffff" />
+<text x="24" y="33" class="title">Bliss correlation-profile redundancy</text>
+<text x="24" y="54" class="sub">23 × 23 • Pearson r • fixed symmetric scale; gray = undefined</text>
+<text x="168" y="224.33" text-anchor="end" style="font-size:10px">Tempo</text>
+<text x="168" y="245.33" text-anchor="end" style="font-size:10px">Zcr</text>
+<text x="168" y="266.33" text-anchor="end" style="font-size:10px">MeanSpectralCentroid</text>
+<text x="168" y="287.33" text-anchor="end" style="font-size:10px">StdDevSpectralCentroid</text>
+<text x="168" y="308.33" text-anchor="end" style="font-size:10px">MeanSpectralRolloff</text>
+<text x="168" y="329.33" text-anchor="end" style="font-size:10px">StdDevSpectralRolloff</text>
+<text x="168" y="350.33" text-anchor="end" style="font-size:10px">MeanSpectralFlatness</text>
+<text x="168" y="371.33" text-anchor="end" style="font-size:10px">StdDevSpectralFlatness</text>
+<text x="168" y="392.33" text-anchor="end" style="font-size:10px">MeanLoudness</text>
+<text x="168" y="413.33" text-anchor="end" style="font-size:10px">StdDevLoudness</text>
+<text x="168" y="434.33" text-anchor="end" style="font-size:10px">Chroma1</text>
+<text x="168" y="455.33" text-anchor="end" style="font-size:10px">Chroma2</text>
+<text x="168" y="476.33" text-anchor="end" style="font-size:10px">Chroma3</text>
+<text x="168" y="497.33" text-anchor="end" style="font-size:10px">Chroma4</text>
+<text x="168" y="518.33" text-anchor="end" style="font-size:10px">Chroma5</text>
+<text x="168" y="539.33" text-anchor="end" style="font-size:10px">Chroma6</text>
+<text x="168" y="560.33" text-anchor="end" style="font-size:10px">Chroma7</text>
+<text x="168" y="581.33" text-anchor="end" style="font-size:10px">Chroma8</text>
+<text x="168" y="602.33" text-anchor="end" style="font-size:10px">Chroma9</text>
+<text x="168" y="623.33" text-anchor="end" style="font-size:10px">Chroma10</text>
+<text x="168" y="644.33" text-anchor="end" style="font-size:10px">Chroma11</text>
+<text x="168" y="665.33" text-anchor="end" style="font-size:10px">Chroma12</text>
+<text x="168" y="686.33" text-anchor="end" style="font-size:10px">Chroma13</text>
+<text x="188.65" y="202" transform="rotate(-90 188.65 202)" style="font-size:10px">Tempo</text>
+<text x="209.65" y="202" transform="rotate(-90 209.65 202)" style="font-size:10px">Zcr</text>
+<text x="230.65" y="202" transform="rotate(-90 230.65 202)" style="font-size:10px">MeanSpectralCentroid</text>
+<text x="251.65" y="202" transform="rotate(-90 251.65 202)" style="font-size:10px">StdDevSpectralCentroid</text>
+<text x="272.65" y="202" transform="rotate(-90 272.65 202)" style="font-size:10px">MeanSpectralRolloff</text>
+<text x="293.65" y="202" transform="rotate(-90 293.65 202)" style="font-size:10px">StdDevSpectralRolloff</text>
+<text x="314.65" y="202" transform="rotate(-90 314.65 202)" style="font-size:10px">MeanSpectralFlatness</text>
+<text x="335.65" y="202" transform="rotate(-90 335.65 202)" style="font-size:10px">StdDevSpectralFlatness</text>
+<text x="356.65" y="202" transform="rotate(-90 356.65 202)" style="font-size:10px">MeanLoudness</text>
+<text x="377.65" y="202" transform="rotate(-90 377.65 202)" style="font-size:10px">StdDevLoudness</text>
+<text x="398.65" y="202" transform="rotate(-90 398.65 202)" style="font-size:10px">Chroma1</text>
+<text x="419.65" y="202" transform="rotate(-90 419.65 202)" style="font-size:10px">Chroma2</text>
+<text x="440.65" y="202" transform="rotate(-90 440.65 202)" style="font-size:10px">Chroma3</text>
+<text x="461.65" y="202" transform="rotate(-90 461.65 202)" style="font-size:10px">Chroma4</text>
+<text x="482.65" y="202" transform="rotate(-90 482.65 202)" style="font-size:10px">Chroma5</text>
+<text x="503.65" y="202" transform="rotate(-90 503.65 202)" style="font-size:10px">Chroma6</text>
+<text x="524.65" y="202" transform="rotate(-90 524.65 202)" style="font-size:10px">Chroma7</text>
+<text x="545.65" y="202" transform="rotate(-90 545.65 202)" style="font-size:10px">Chroma8</text>
+<text x="566.65" y="202" transform="rotate(-90 566.65 202)" style="font-size:10px">Chroma9</text>
+<text x="587.65" y="202" transform="rotate(-90 587.65 202)" style="font-size:10px">Chroma10</text>
+<text x="608.65" y="202" transform="rotate(-90 608.65 202)" style="font-size:10px">Chroma11</text>
+<text x="629.65" y="202" transform="rotate(-90 629.65 202)" style="font-size:10px">Chroma12</text>
+<text x="650.65" y="202" transform="rotate(-90 650.65 202)" style="font-size:10px">Chroma13</text>
+<path fill="#bb4d2b" d="M175 209h20.65v20.65h-20.65ZM196 230h20.65v20.65h-20.65ZM259 230h20.65v20.65h-20.65ZM217 251h20.65v20.65h-20.65ZM301 251h20.65v20.65h-20.65ZM238 272h20.65v20.65h-20.65ZM196 293h20.65v20.65h-20.65ZM259 293h20.65v20.65h-20.65ZM280 314h20.65v20.65h-20.65ZM217 335h20.65v20.65h-20.65ZM301 335h20.65v20.65h-20.65ZM322 356h20.65v20.65h-20.65ZM343 377h20.65v20.65h-20.65ZM364 398h20.65v20.65h-20.65ZM385 419h20.65v20.65h-20.65ZM406 440h20.65v20.65h-20.65ZM427 461h20.65v20.65h-20.65ZM448 482h20.65v20.65h-20.65ZM469 503h20.65v20.65h-20.65ZM490 524h20.65v20.65h-20.65ZM595 524h20.65v20.65h-20.65ZM511 545h20.65v20.65h-20.65ZM532 566h20.65v20.65h-20.65ZM553 587h20.65v20.65h-20.65ZM574 608h20.65v20.65h-20.65ZM490 629h20.65v20.65h-20.65ZM595 629h20.65v20.65h-20.65ZM616 650h20.65v20.65h-20.65ZM637 650h20.65v20.65h-20.65ZM616 671h20.65v20.65h-20.65ZM637 671h20.65v20.65h-20.65Z"/>
+<path fill="#a8bbd4" d="M196 209h20.65v20.65h-20.65ZM448 209h20.65v20.65h-20.65ZM175 230h20.65v20.65h-20.65ZM175 482h20.65v20.65h-20.65Z"/>
+<path fill="#acbfd6" d="M217 209h20.65v20.65h-20.65ZM301 209h20.65v20.65h-20.65ZM175 251h20.65v20.65h-20.65ZM343 272h20.65v20.65h-20.65ZM175 335h20.65v20.65h-20.65ZM238 377h20.65v20.65h-20.65ZM553 419h20.65v20.65h-20.65ZM385 587h20.65v20.65h-20.65Z"/>
+<path fill="#e8cbc0" d="M238 209h20.65v20.65h-20.65ZM532 209h20.65v20.65h-20.65ZM175 272h20.65v20.65h-20.65ZM175 566h20.65v20.65h-20.65Z"/>
+<path fill="#a6bad3" d="M259 209h20.65v20.65h-20.65ZM175 293h20.65v20.65h-20.65Z"/>
+<path fill="#e8ecf0" d="M280 209h20.65v20.65h-20.65ZM175 314h20.65v20.65h-20.65Z"/>
+<path fill="#dee4eb" d="M322 209h20.65v20.65h-20.65ZM175 356h20.65v20.65h-20.65Z"/>
+<path fill="#b1c2d8" d="M343 209h20.65v20.65h-20.65ZM301 272h20.65v20.65h-20.65ZM238 335h20.65v20.65h-20.65ZM175 377h20.65v20.65h-20.65Z"/>
+<path fill="#b5c5d9" d="M364 209h20.65v20.65h-20.65ZM175 398h20.65v20.65h-20.65Z"/>
+<path fill="#e1b8a9" d="M385 209h20.65v20.65h-20.65ZM469 209h20.65v20.65h-20.65ZM175 419h20.65v20.65h-20.65ZM175 503h20.65v20.65h-20.65Z"/>
+<path fill="#94accb" d="M406 209h20.65v20.65h-20.65ZM175 440h20.65v20.65h-20.65Z"/>
+<path fill="#8da7c8" d="M427 209h20.65v20.65h-20.65ZM175 461h20.65v20.65h-20.65Z"/>
+<path fill="#a0b5d0" d="M490 209h20.65v20.65h-20.65ZM595 209h20.65v20.65h-20.65ZM469 482h20.65v20.65h-20.65ZM448 503h20.65v20.65h-20.65ZM175 524h20.65v20.65h-20.65ZM175 629h20.65v20.65h-20.65Z"/>
+<path fill="#d9a18f" d="M511 209h20.65v20.65h-20.65ZM280 230h20.65v20.65h-20.65ZM196 314h20.65v20.65h-20.65ZM175 545h20.65v20.65h-20.65Z"/>
+<path fill="#9cb2cf" d="M553 209h20.65v20.65h-20.65ZM406 272h20.65v20.65h-20.65ZM238 440h20.65v20.65h-20.65ZM175 587h20.65v20.65h-20.65Z"/>
+<path fill="#aabdd5" d="M574 209h20.65v20.65h-20.65ZM574 419h20.65v20.65h-20.65ZM175 608h20.65v20.65h-20.65ZM385 608h20.65v20.65h-20.65Z"/>
+<path fill="#9ab0ce" d="M616 209h20.65v20.65h-20.65ZM490 272h20.65v20.65h-20.65ZM511 356h20.65v20.65h-20.65ZM238 524h20.65v20.65h-20.65ZM322 545h20.65v20.65h-20.65ZM175 650h20.65v20.65h-20.65Z"/>
+<path fill="#9eb3cf" d="M637 209h20.65v20.65h-20.65ZM259 272h20.65v20.65h-20.65ZM595 272h20.65v20.65h-20.65ZM238 293h20.65v20.65h-20.65ZM238 629h20.65v20.65h-20.65ZM175 671h20.65v20.65h-20.65Z"/>
+<path fill="#bc4f2d" d="M217 230h20.65v20.65h-20.65ZM301 230h20.65v20.65h-20.65ZM196 251h20.65v20.65h-20.65ZM259 251h20.65v20.65h-20.65ZM217 293h20.65v20.65h-20.65ZM301 293h20.65v20.65h-20.65ZM196 335h20.65v20.65h-20.65ZM259 335h20.65v20.65h-20.65ZM616 524h20.65v20.65h-20.65ZM637 524h20.65v20.65h-20.65ZM616 629h20.65v20.65h-20.65ZM637 629h20.65v20.65h-20.65ZM490 650h20.65v20.65h-20.65ZM595 650h20.65v20.65h-20.65ZM490 671h20.65v20.65h-20.65ZM595 671h20.65v20.65h-20.65Z"/>
+<path fill="#a4b8d2" d="M238 230h20.65v20.65h-20.65ZM196 272h20.65v20.65h-20.65ZM511 314h20.65v20.65h-20.65ZM280 545h20.65v20.65h-20.65Z"/>
+<path fill="#d89e8b" d="M322 230h20.65v20.65h-20.65ZM196 356h20.65v20.65h-20.65ZM490 356h20.65v20.65h-20.65ZM322 524h20.65v20.65h-20.65Z"/>
+<path fill="#c15e3f" d="M343 230h20.65v20.65h-20.65ZM553 230h20.65v20.65h-20.65ZM553 293h20.65v20.65h-20.65ZM322 314h20.65v20.65h-20.65ZM553 335h20.65v20.65h-20.65ZM280 356h20.65v20.65h-20.65ZM196 377h20.65v20.65h-20.65ZM406 377h20.65v20.65h-20.65ZM343 440h20.65v20.65h-20.65ZM637 482h20.65v20.65h-20.65ZM511 503h20.65v20.65h-20.65ZM469 545h20.65v20.65h-20.65ZM196 587h20.65v20.65h-20.65ZM259 587h20.65v20.65h-20.65ZM301 587h20.65v20.65h-20.65ZM637 587h20.65v20.65h-20.65ZM448 671h20.65v20.65h-20.65ZM553 671h20.65v20.65h-20.65Z"/>
+<path fill="#c66c50" d="M364 230h20.65v20.65h-20.65ZM427 251h20.65v20.65h-20.65ZM448 251h20.65v20.65h-20.65ZM427 335h20.65v20.65h-20.65ZM196 398h20.65v20.65h-20.65ZM574 398h20.65v20.65h-20.65ZM217 461h20.65v20.65h-20.65ZM301 461h20.65v20.65h-20.65ZM217 482h20.65v20.65h-20.65ZM364 608h20.65v20.65h-20.65Z"/>
+<path fill="#7f9cc2" d="M385 230h20.65v20.65h-20.65ZM196 419h20.65v20.65h-20.65ZM469 461h20.65v20.65h-20.65ZM427 503h20.65v20.65h-20.65Z"/>
+<path fill="#bf5737" d="M406 230h20.65v20.65h-20.65ZM574 230h20.65v20.65h-20.65ZM406 251h20.65v20.65h-20.65ZM574 293h20.65v20.65h-20.65ZM343 335h20.65v20.65h-20.65ZM406 335h20.65v20.65h-20.65ZM301 377h20.65v20.65h-20.65ZM196 440h20.65v20.65h-20.65ZM217 440h20.65v20.65h-20.65ZM301 440h20.65v20.65h-20.65ZM574 440h20.65v20.65h-20.65ZM448 461h20.65v20.65h-20.65ZM427 482h20.65v20.65h-20.65ZM196 608h20.65v20.65h-20.65ZM259 608h20.65v20.65h-20.65ZM406 608h20.65v20.65h-20.65ZM616 608h20.65v20.65h-20.65ZM574 650h20.65v20.65h-20.65Z"/>
+<path fill="#c46548" d="M427 230h20.65v20.65h-20.65ZM364 251h20.65v20.65h-20.65ZM217 398h20.65v20.65h-20.65ZM196 461h20.65v20.65h-20.65Z"/>
+<path fill="#c4674a" d="M448 230h20.65v20.65h-20.65ZM490 398h20.65v20.65h-20.65ZM595 398h20.65v20.65h-20.65ZM637 398h20.65v20.65h-20.65ZM196 482h20.65v20.65h-20.65ZM364 524h20.65v20.65h-20.65ZM364 629h20.65v20.65h-20.65ZM364 671h20.65v20.65h-20.65Z"/>
+<path fill="#587eb1" d="M469 230h20.65v20.65h-20.65ZM469 335h20.65v20.65h-20.65ZM196 503h20.65v20.65h-20.65ZM301 503h20.65v20.65h-20.65Z"/>
+<path fill="#bd5231" d="M490 230h20.65v20.65h-20.65ZM490 251h20.65v20.65h-20.65ZM616 251h20.65v20.65h-20.65ZM637 251h20.65v20.65h-20.65ZM490 293h20.65v20.65h-20.65ZM490 335h20.65v20.65h-20.65ZM616 335h20.65v20.65h-20.65ZM637 335h20.65v20.65h-20.65ZM616 440h20.65v20.65h-20.65ZM637 440h20.65v20.65h-20.65ZM196 524h20.65v20.65h-20.65ZM217 524h20.65v20.65h-20.65ZM259 524h20.65v20.65h-20.65ZM301 524h20.65v20.65h-20.65ZM574 524h20.65v20.65h-20.65ZM574 587h20.65v20.65h-20.65ZM490 608h20.65v20.65h-20.65ZM553 608h20.65v20.65h-20.65ZM595 608h20.65v20.65h-20.65ZM574 629h20.65v20.65h-20.65ZM217 650h20.65v20.65h-20.65ZM301 650h20.65v20.65h-20.65ZM406 650h20.65v20.65h-20.65ZM217 671h20.65v20.65h-20.65ZM301 671h20.65v20.65h-20.65ZM406 671h20.65v20.65h-20.65Z"/>
+<path fill="#416ca7" d="M511 230h20.65v20.65h-20.65ZM511 251h20.65v20.65h-20.65ZM511 293h20.65v20.65h-20.65ZM448 419h20.65v20.65h-20.65ZM385 482h20.65v20.65h-20.65ZM196 545h20.65v20.65h-20.65ZM217 545h20.65v20.65h-20.65ZM259 545h20.65v20.65h-20.65Z"/>
+<path fill="#3f6ba6" d="M532 230h20.65v20.65h-20.65ZM532 524h20.65v20.65h-20.65ZM196 566h20.65v20.65h-20.65ZM490 566h20.65v20.65h-20.65ZM595 566h20.65v20.65h-20.65ZM532 629h20.65v20.65h-20.65Z"/>
+<path fill="#bc502f" d="M595 230h20.65v20.65h-20.65ZM616 230h20.65v20.65h-20.65ZM637 230h20.65v20.65h-20.65ZM595 251h20.65v20.65h-20.65ZM595 293h20.65v20.65h-20.65ZM616 293h20.65v20.65h-20.65ZM637 293h20.65v20.65h-20.65ZM595 335h20.65v20.65h-20.65ZM364 377h20.65v20.65h-20.65ZM343 398h20.65v20.65h-20.65ZM490 440h20.65v20.65h-20.65ZM595 440h20.65v20.65h-20.65ZM406 524h20.65v20.65h-20.65ZM196 629h20.65v20.65h-20.65ZM217 629h20.65v20.65h-20.65ZM259 629h20.65v20.65h-20.65ZM301 629h20.65v20.65h-20.65ZM406 629h20.65v20.65h-20.65ZM196 650h20.65v20.65h-20.65ZM259 650h20.65v20.65h-20.65ZM196 671h20.65v20.65h-20.65ZM259 671h20.65v20.65h-20.65Z"/>
+<path fill="#b3c3d8" d="M238 251h20.65v20.65h-20.65ZM217 272h20.65v20.65h-20.65Z"/>
+<path fill="#d59581" d="M280 251h20.65v20.65h-20.65ZM217 314h20.65v20.65h-20.65Z"/>
+<path fill="#d3907b" d="M322 251h20.65v20.65h-20.65ZM574 314h20.65v20.65h-20.65ZM217 356h20.65v20.65h-20.65ZM280 608h20.65v20.65h-20.65Z"/>
+<path fill="#c05b3b" d="M343 251h20.65v20.65h-20.65ZM217 377h20.65v20.65h-20.65ZM490 377h20.65v20.65h-20.65ZM595 377h20.65v20.65h-20.65ZM637 377h20.65v20.65h-20.65ZM532 503h20.65v20.65h-20.65ZM343 524h20.65v20.65h-20.65ZM469 566h20.65v20.65h-20.65ZM616 587h20.65v20.65h-20.65ZM343 629h20.65v20.65h-20.65ZM553 650h20.65v20.65h-20.65ZM343 671h20.65v20.65h-20.65Z"/>
+<path fill="#89a4c6" d="M385 251h20.65v20.65h-20.65ZM217 419h20.65v20.65h-20.65Z"/>
+<path fill="#557cb0" d="M469 251h20.65v20.65h-20.65ZM217 503h20.65v20.65h-20.65Z"/>
+<path fill="#3b68a4" d="M532 251h20.65v20.65h-20.65ZM217 566h20.65v20.65h-20.65Z"/>
+<path fill="#c15c3d" d="M553 251h20.65v20.65h-20.65ZM343 293h20.65v20.65h-20.65ZM259 377h20.65v20.65h-20.65ZM616 377h20.65v20.65h-20.65ZM616 461h20.65v20.65h-20.65ZM637 461h20.65v20.65h-20.65ZM217 587h20.65v20.65h-20.65ZM343 650h20.65v20.65h-20.65ZM427 650h20.65v20.65h-20.65ZM427 671h20.65v20.65h-20.65Z"/>
+<path fill="#bd5433" d="M574 251h20.65v20.65h-20.65ZM217 608h20.65v20.65h-20.65Z"/>
+<path fill="#d69783" d="M280 272h20.65v20.65h-20.65ZM238 314h20.65v20.65h-20.65ZM301 314h20.65v20.65h-20.65ZM280 335h20.65v20.65h-20.65Z"/>
+<path fill="#ddac9b" d="M322 272h20.65v20.65h-20.65ZM490 314h20.65v20.65h-20.65ZM238 356h20.65v20.65h-20.65ZM280 524h20.65v20.65h-20.65Z"/>
+<path fill="#c9d5e2" d="M364 272h20.65v20.65h-20.65ZM238 398h20.65v20.65h-20.65Z"/>
+<path fill="#c76f54" d="M385 272h20.65v20.65h-20.65ZM448 377h20.65v20.65h-20.65ZM238 419h20.65v20.65h-20.65ZM343 482h20.65v20.65h-20.65Z"/>
+<path fill="#6a8cb9" d="M427 272h20.65v20.65h-20.65ZM532 314h20.65v20.65h-20.65ZM637 419h20.65v20.65h-20.65ZM238 461h20.65v20.65h-20.65ZM280 566h20.65v20.65h-20.65ZM385 671h20.65v20.65h-20.65Z"/>
+<path fill="#6c8eba" d="M448 272h20.65v20.65h-20.65ZM238 482h20.65v20.65h-20.65Z"/>
+<path fill="#f4ebe7" d="M469 272h20.65v20.65h-20.65ZM469 419h20.65v20.65h-20.65ZM238 503h20.65v20.65h-20.65ZM385 503h20.65v20.65h-20.65Z"/>
+<path fill="#e0b2a3" d="M511 272h20.65v20.65h-20.65ZM238 545h20.65v20.65h-20.65Z"/>
+<path fill="#f1e3dc" d="M532 272h20.65v20.65h-20.65ZM238 566h20.65v20.65h-20.65Z"/>
+<path fill="#b9c8db" d="M553 272h20.65v20.65h-20.65ZM238 587h20.65v20.65h-20.65Z"/>
+<path fill="#c3d0e0" d="M574 272h20.65v20.65h-20.65ZM238 608h20.65v20.65h-20.65Z"/>
+<path fill="#8fa8c9" d="M616 272h20.65v20.65h-20.65ZM637 272h20.65v20.65h-20.65ZM238 650h20.65v20.65h-20.65ZM238 671h20.65v20.65h-20.65Z"/>
+<path fill="#dba593" d="M280 293h20.65v20.65h-20.65ZM259 314h20.65v20.65h-20.65ZM637 356h20.65v20.65h-20.65ZM322 671h20.65v20.65h-20.65Z"/>
+<path fill="#d9a08d" d="M322 293h20.65v20.65h-20.65ZM553 314h20.65v20.65h-20.65ZM259 356h20.65v20.65h-20.65ZM406 356h20.65v20.65h-20.65ZM322 440h20.65v20.65h-20.65ZM280 587h20.65v20.65h-20.65Z"/>
+<path fill="#c66a4e" d="M364 293h20.65v20.65h-20.65ZM448 335h20.65v20.65h-20.65ZM259 398h20.65v20.65h-20.65ZM301 482h20.65v20.65h-20.65ZM490 482h20.65v20.65h-20.65ZM448 524h20.65v20.65h-20.65Z"/>
+<path fill="#7997bf" d="M385 293h20.65v20.65h-20.65ZM469 314h20.65v20.65h-20.65ZM259 419h20.65v20.65h-20.65ZM280 503h20.65v20.65h-20.65Z"/>
+<path fill="#be5635" d="M406 293h20.65v20.65h-20.65ZM574 335h20.65v20.65h-20.65ZM259 440h20.65v20.65h-20.65ZM553 440h20.65v20.65h-20.65ZM553 524h20.65v20.65h-20.65ZM406 587h20.65v20.65h-20.65ZM490 587h20.65v20.65h-20.65ZM595 587h20.65v20.65h-20.65ZM301 608h20.65v20.65h-20.65ZM553 629h20.65v20.65h-20.65Z"/>
+<path fill="#c36346" d="M427 293h20.65v20.65h-20.65ZM448 293h20.65v20.65h-20.65ZM574 377h20.65v20.65h-20.65ZM259 461h20.65v20.65h-20.65ZM490 461h20.65v20.65h-20.65ZM595 461h20.65v20.65h-20.65ZM259 482h20.65v20.65h-20.65ZM427 524h20.65v20.65h-20.65ZM532 545h20.65v20.65h-20.65ZM511 566h20.65v20.65h-20.65ZM343 608h20.65v20.65h-20.65ZM427 629h20.65v20.65h-20.65Z"/>
+<path fill="#5a7fb2" d="M469 293h20.65v20.65h-20.65ZM532 398h20.65v20.65h-20.65ZM259 503h20.65v20.65h-20.65ZM616 503h20.65v20.65h-20.65ZM364 566h20.65v20.65h-20.65ZM469 650h20.65v20.65h-20.65Z"/>
+<path fill="#436ea8" d="M532 293h20.65v20.65h-20.65ZM511 335h20.65v20.65h-20.65ZM301 545h20.65v20.65h-20.65ZM259 566h20.65v20.65h-20.65Z"/>
+<path fill="#dca897" d="M343 314h20.65v20.65h-20.65ZM595 314h20.65v20.65h-20.65ZM616 356h20.65v20.65h-20.65ZM280 377h20.65v20.65h-20.65ZM511 419h20.65v20.65h-20.65ZM385 545h20.65v20.65h-20.65ZM280 629h20.65v20.65h-20.65ZM322 650h20.65v20.65h-20.65Z"/>
+<path fill="#d89c89" d="M364 314h20.65v20.65h-20.65ZM595 356h20.65v20.65h-20.65ZM280 398h20.65v20.65h-20.65ZM322 629h20.65v20.65h-20.65Z"/>
+<path fill="#ebd3ca" d="M385 314h20.65v20.65h-20.65ZM280 419h20.65v20.65h-20.65ZM532 419h20.65v20.65h-20.65ZM385 566h20.65v20.65h-20.65Z"/>
+<path fill="#deaf9f" d="M406 314h20.65v20.65h-20.65ZM280 440h20.65v20.65h-20.65Z"/>
+<path fill="#f2e4df" d="M427 314h20.65v20.65h-20.65ZM280 461h20.65v20.65h-20.65Z"/>
+<path fill="#f0e1da" d="M448 314h20.65v20.65h-20.65ZM280 482h20.65v20.65h-20.65Z"/>
+<path fill="#e0b4a5" d="M616 314h20.65v20.65h-20.65ZM637 314h20.65v20.65h-20.65ZM280 650h20.65v20.65h-20.65ZM280 671h20.65v20.65h-20.65Z"/>
+<path fill="#d38e79" d="M322 335h20.65v20.65h-20.65ZM301 356h20.65v20.65h-20.65Z"/>
+<path fill="#c26243" d="M364 335h20.65v20.65h-20.65ZM301 398h20.65v20.65h-20.65ZM616 482h20.65v20.65h-20.65ZM448 650h20.65v20.65h-20.65Z"/>
+<path fill="#85a1c5" d="M385 335h20.65v20.65h-20.65ZM301 419h20.65v20.65h-20.65Z"/>
+<path fill="#3d69a5" d="M532 335h20.65v20.65h-20.65ZM574 503h20.65v20.65h-20.65ZM637 545h20.65v20.65h-20.65ZM301 566h20.65v20.65h-20.65ZM469 608h20.65v20.65h-20.65ZM511 671h20.65v20.65h-20.65Z"/>
+<path fill="#d28d76" d="M343 356h20.65v20.65h-20.65ZM574 356h20.65v20.65h-20.65ZM322 377h20.65v20.65h-20.65ZM322 608h20.65v20.65h-20.65Z"/>
+<path fill="#cd7f66" d="M364 356h20.65v20.65h-20.65ZM322 398h20.65v20.65h-20.65Z"/>
+<path fill="#f7f4f1" d="M385 356h20.65v20.65h-20.65ZM322 419h20.65v20.65h-20.65Z"/>
+<path fill="#edd8d0" d="M427 356h20.65v20.65h-20.65ZM322 461h20.65v20.65h-20.65Z"/>
+<path fill="#ebd1c8" d="M448 356h20.65v20.65h-20.65ZM322 482h20.65v20.65h-20.65Z"/>
+<path fill="#87a2c6" d="M469 356h20.65v20.65h-20.65ZM322 503h20.65v20.65h-20.65Z"/>
+<path fill="#6e8fbb" d="M532 356h20.65v20.65h-20.65ZM616 419h20.65v20.65h-20.65ZM322 566h20.65v20.65h-20.65ZM385 650h20.65v20.65h-20.65Z"/>
+<path fill="#d79a87" d="M553 356h20.65v20.65h-20.65ZM322 587h20.65v20.65h-20.65Z"/>
+<path fill="#7b99c0" d="M385 377h20.65v20.65h-20.65ZM343 419h20.65v20.65h-20.65ZM406 419h20.65v20.65h-20.65ZM385 440h20.65v20.65h-20.65ZM532 461h20.65v20.65h-20.65ZM427 566h20.65v20.65h-20.65Z"/>
+<path fill="#cb785e" d="M427 377h20.65v20.65h-20.65ZM553 398h20.65v20.65h-20.65ZM343 461h20.65v20.65h-20.65ZM574 461h20.65v20.65h-20.65ZM364 587h20.65v20.65h-20.65ZM427 608h20.65v20.65h-20.65Z"/>
+<path fill="#7594bd" d="M469 377h20.65v20.65h-20.65ZM343 503h20.65v20.65h-20.65Z"/>
+<path fill="#537baf" d="M511 377h20.65v20.65h-20.65ZM343 545h20.65v20.65h-20.65Z"/>
+<path fill="#4f77ad" d="M532 377h20.65v20.65h-20.65ZM469 440h20.65v20.65h-20.65ZM406 503h20.65v20.65h-20.65ZM490 503h20.65v20.65h-20.65ZM469 524h20.65v20.65h-20.65ZM343 566h20.65v20.65h-20.65Z"/>
+<path fill="#c76e52" d="M553 377h20.65v20.65h-20.65ZM448 440h20.65v20.65h-20.65ZM406 482h20.65v20.65h-20.65ZM343 587h20.65v20.65h-20.65Z"/>
+<path fill="#8ba5c7" d="M385 398h20.65v20.65h-20.65ZM364 419h20.65v20.65h-20.65Z"/>
+<path fill="#c5694c" d="M406 398h20.65v20.65h-20.65ZM616 398h20.65v20.65h-20.65ZM364 440h20.65v20.65h-20.65ZM595 482h20.65v20.65h-20.65ZM448 629h20.65v20.65h-20.65ZM364 650h20.65v20.65h-20.65Z"/>
+<path fill="#d08770" d="M427 398h20.65v20.65h-20.65ZM364 461h20.65v20.65h-20.65Z"/>
+<path fill="#cc7d64" d="M448 398h20.65v20.65h-20.65ZM364 482h20.65v20.65h-20.65Z"/>
+<path fill="#7d9ac1" d="M469 398h20.65v20.65h-20.65ZM490 419h20.65v20.65h-20.65ZM595 419h20.65v20.65h-20.65ZM364 503h20.65v20.65h-20.65ZM385 524h20.65v20.65h-20.65ZM385 629h20.65v20.65h-20.65Z"/>
+<path fill="#6286b5" d="M511 398h20.65v20.65h-20.65ZM364 545h20.65v20.65h-20.65Z"/>
+<path fill="#4d76ac" d="M427 419h20.65v20.65h-20.65ZM385 461h20.65v20.65h-20.65Z"/>
+<path fill="#c26041" d="M427 440h20.65v20.65h-20.65ZM406 461h20.65v20.65h-20.65Z"/>
+<path fill="#3060a0" d="M511 440h20.65v20.65h-20.65ZM406 545h20.65v20.65h-20.65ZM574 566h20.65v20.65h-20.65ZM532 608h20.65v20.65h-20.65Z"/>
+<path fill="#4771aa" d="M532 440h20.65v20.65h-20.65ZM406 566h20.65v20.65h-20.65ZM616 566h20.65v20.65h-20.65ZM532 650h20.65v20.65h-20.65Z"/>
+<path fill="#4b74ab" d="M511 461h20.65v20.65h-20.65ZM427 545h20.65v20.65h-20.65ZM637 566h20.65v20.65h-20.65ZM532 671h20.65v20.65h-20.65Z"/>
+<path fill="#c9755a" d="M553 461h20.65v20.65h-20.65ZM427 587h20.65v20.65h-20.65Z"/>
+<path fill="#6689b7" d="M511 482h20.65v20.65h-20.65ZM448 545h20.65v20.65h-20.65Z"/>
+<path fill="#819dc3" d="M532 482h20.65v20.65h-20.65ZM448 566h20.65v20.65h-20.65Z"/>
+<path fill="#d18972" d="M553 482h20.65v20.65h-20.65ZM448 587h20.65v20.65h-20.65Z"/>
+<path fill="#ce8168" d="M574 482h20.65v20.65h-20.65ZM448 608h20.65v20.65h-20.65Z"/>
+<path fill="#3463a2" d="M553 503h20.65v20.65h-20.65ZM511 524h20.65v20.65h-20.65ZM490 545h20.65v20.65h-20.65ZM469 587h20.65v20.65h-20.65Z"/>
+<path fill="#5179ae" d="M595 503h20.65v20.65h-20.65ZM469 629h20.65v20.65h-20.65Z"/>
+<path fill="#6084b4" d="M637 503h20.65v20.65h-20.65ZM469 671h20.65v20.65h-20.65Z"/>
+<path fill="#2c5d9e" d="M553 545h20.65v20.65h-20.65ZM511 587h20.65v20.65h-20.65Z"/>
+<path fill="#3664a2" d="M574 545h20.65v20.65h-20.65ZM595 545h20.65v20.65h-20.65ZM553 566h20.65v20.65h-20.65ZM532 587h20.65v20.65h-20.65ZM511 608h20.65v20.65h-20.65ZM511 629h20.65v20.65h-20.65Z"/>
+<path fill="#3866a3" d="M616 545h20.65v20.65h-20.65ZM511 650h20.65v20.65h-20.65Z"/>
+<path fill="#bf5939" d="M637 608h20.65v20.65h-20.65ZM574 671h20.65v20.65h-20.65Z"/>
+<rect x="175" y="714" width="3.2" height="12" fill="#2a5b9d" />
+<rect x="178" y="714" width="3.2" height="12" fill="#2e5e9f" />
+<rect x="181" y="714" width="3.2" height="12" fill="#3261a1" />
+<rect x="184" y="714" width="3.2" height="12" fill="#3664a2" />
+<rect x="187" y="714" width="3.2" height="12" fill="#3b68a4" />
+<rect x="190" y="714" width="3.2" height="12" fill="#3f6ba6" />
+<rect x="193" y="714" width="3.2" height="12" fill="#436ea8" />
+<rect x="196" y="714" width="3.2" height="12" fill="#4771aa" />
+<rect x="199" y="714" width="3.2" height="12" fill="#4b74ab" />
+<rect x="202" y="714" width="3.2" height="12" fill="#4f77ad" />
+<rect x="205" y="714" width="3.2" height="12" fill="#537baf" />
+<rect x="208" y="714" width="3.2" height="12" fill="#587eb1" />
+<rect x="211" y="714" width="3.2" height="12" fill="#5c81b3" />
+<rect x="214" y="714" width="3.2" height="12" fill="#6084b4" />
+<rect x="217" y="714" width="3.2" height="12" fill="#6487b6" />
+<rect x="220" y="714" width="3.2" height="12" fill="#688ab8" />
+<rect x="223" y="714" width="3.2" height="12" fill="#6c8eba" />
+<rect x="226" y="714" width="3.2" height="12" fill="#7091bc" />
+<rect x="229" y="714" width="3.2" height="12" fill="#7594bd" />
+<rect x="232" y="714" width="3.2" height="12" fill="#7997bf" />
+<rect x="235" y="714" width="3.2" height="12" fill="#7d9ac1" />
+<rect x="238" y="714" width="3.2" height="12" fill="#819dc3" />
+<rect x="241" y="714" width="3.2" height="12" fill="#85a1c5" />
+<rect x="244" y="714" width="3.2" height="12" fill="#89a4c6" />
+<rect x="247" y="714" width="3.2" height="12" fill="#8da7c8" />
+<rect x="250" y="714" width="3.2" height="12" fill="#94accb" />
+<rect x="253" y="714" width="3.2" height="12" fill="#98afcd" />
+<rect x="256" y="714" width="3.2" height="12" fill="#9cb2cf" />
+<rect x="259" y="714" width="3.2" height="12" fill="#a0b5d0" />
+<rect x="262" y="714" width="3.2" height="12" fill="#a4b8d2" />
+<rect x="265" y="714" width="3.2" height="12" fill="#a8bbd4" />
+<rect x="268" y="714" width="3.2" height="12" fill="#acbfd6" />
+<rect x="271" y="714" width="3.2" height="12" fill="#b1c2d8" />
+<rect x="274" y="714" width="3.2" height="12" fill="#b5c5d9" />
+<rect x="277" y="714" width="3.2" height="12" fill="#b9c8db" />
+<rect x="280" y="714" width="3.2" height="12" fill="#bdcbdd" />
+<rect x="283" y="714" width="3.2" height="12" fill="#c1cedf" />
+<rect x="286" y="714" width="3.2" height="12" fill="#c5d2e1" />
+<rect x="289" y="714" width="3.2" height="12" fill="#c9d5e2" />
+<rect x="292" y="714" width="3.2" height="12" fill="#ced8e4" />
+<rect x="295" y="714" width="3.2" height="12" fill="#d2dbe6" />
+<rect x="298" y="714" width="3.2" height="12" fill="#d6dee8" />
+<rect x="301" y="714" width="3.2" height="12" fill="#dae1ea" />
+<rect x="304" y="714" width="3.2" height="12" fill="#dee4eb" />
+<rect x="307" y="714" width="3.2" height="12" fill="#e2e8ed" />
+<rect x="310" y="714" width="3.2" height="12" fill="#e6ebef" />
+<rect x="313" y="714" width="3.2" height="12" fill="#ebeef1" />
+<rect x="316" y="714" width="3.2" height="12" fill="#eff1f3" />
+<rect x="319" y="714" width="3.2" height="12" fill="#f3f4f4" />
+<rect x="322" y="714" width="3.2" height="12" fill="#f7f7f6" />
+<rect x="325" y="714" width="3.2" height="12" fill="#f8f7f5" />
+<rect x="328" y="714" width="3.2" height="12" fill="#f7f4f1" />
+<rect x="331" y="714" width="3.2" height="12" fill="#f6f0ed" />
+<rect x="334" y="714" width="3.2" height="12" fill="#f5ede9" />
+<rect x="337" y="714" width="3.2" height="12" fill="#f3eae5" />
+<rect x="340" y="714" width="3.2" height="12" fill="#f2e6e1" />
+<rect x="343" y="714" width="3.2" height="12" fill="#f1e3dc" />
+<rect x="346" y="714" width="3.2" height="12" fill="#f0dfd8" />
+<rect x="349" y="714" width="3.2" height="12" fill="#eedcd4" />
+<rect x="352" y="714" width="3.2" height="12" fill="#edd8d0" />
+<rect x="355" y="714" width="3.2" height="12" fill="#ecd5cc" />
+<rect x="358" y="714" width="3.2" height="12" fill="#ebd1c8" />
+<rect x="361" y="714" width="3.2" height="12" fill="#eacec4" />
+<rect x="364" y="714" width="3.2" height="12" fill="#e8cbc0" />
+<rect x="367" y="714" width="3.2" height="12" fill="#e7c7bc" />
+<rect x="370" y="714" width="3.2" height="12" fill="#e6c4b8" />
+<rect x="373" y="714" width="3.2" height="12" fill="#e5c0b4" />
+<rect x="376" y="714" width="3.2" height="12" fill="#e3bdb0" />
+<rect x="379" y="714" width="3.2" height="12" fill="#e2b9ac" />
+<rect x="382" y="714" width="3.2" height="12" fill="#e1b6a7" />
+<rect x="385" y="714" width="3.2" height="12" fill="#e0b2a3" />
+<rect x="388" y="714" width="3.2" height="12" fill="#deaf9f" />
+<rect x="391" y="714" width="3.2" height="12" fill="#ddac9b" />
+<rect x="394" y="714" width="3.2" height="12" fill="#dca897" />
+<rect x="397" y="714" width="3.2" height="12" fill="#dba593" />
+<rect x="400" y="714" width="3.2" height="12" fill="#d9a08d" />
+<rect x="403" y="714" width="3.2" height="12" fill="#d89c89" />
+<rect x="406" y="714" width="3.2" height="12" fill="#d69985" />
+<rect x="409" y="714" width="3.2" height="12" fill="#d59581" />
+<rect x="412" y="714" width="3.2" height="12" fill="#d4927d" />
+<rect x="415" y="714" width="3.2" height="12" fill="#d38e79" />
+<rect x="418" y="714" width="3.2" height="12" fill="#d18b74" />
+<rect x="421" y="714" width="3.2" height="12" fill="#d08770" />
+<rect x="424" y="714" width="3.2" height="12" fill="#cf846c" />
+<rect x="427" y="714" width="3.2" height="12" fill="#ce8168" />
+<rect x="430" y="714" width="3.2" height="12" fill="#cc7d64" />
+<rect x="433" y="714" width="3.2" height="12" fill="#cb7a60" />
+<rect x="436" y="714" width="3.2" height="12" fill="#ca765c" />
+<rect x="439" y="714" width="3.2" height="12" fill="#c97358" />
+<rect x="442" y="714" width="3.2" height="12" fill="#c76f54" />
+<rect x="445" y="714" width="3.2" height="12" fill="#c66c50" />
+<rect x="448" y="714" width="3.2" height="12" fill="#c5694c" />
+<rect x="451" y="714" width="3.2" height="12" fill="#c46548" />
+<rect x="454" y="714" width="3.2" height="12" fill="#c26243" />
+<rect x="457" y="714" width="3.2" height="12" fill="#c15e3f" />
+<rect x="460" y="714" width="3.2" height="12" fill="#c05b3b" />
+<rect x="463" y="714" width="3.2" height="12" fill="#bf5737" />
+<rect x="466" y="714" width="3.2" height="12" fill="#bd5433" />
+<rect x="469" y="714" width="3.2" height="12" fill="#bc502f" />
+<rect x="472" y="714" width="3.2" height="12" fill="#bb4d2b" />
+<text x="175" y="742" class="tick">-1</text>
+<text x="325" y="742" class="tick" text-anchor="middle">0</text>
+<text x="475" y="742" class="tick" text-anchor="end">1</text>
+<text x="483" y="724" class="tick">Pearson r</text>
+<text x="24" y="777" class="sub">Aggregate library evidence • 65,028 matched tracks • 2026-12-15</text>
+</svg>

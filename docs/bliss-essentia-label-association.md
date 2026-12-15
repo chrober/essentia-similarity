@@ -200,3 +200,14 @@ publication or production claim. General/Personal metric learning
 remains independent from Bliss teacher transfer. No Pi/analyser/host
 changes. This section is a research plan, not implemented fitting
 or validated retrieval.
+
+## Reproducible research archive
+
+The exact operator-approved original aggregate reports, SHA-256 checksums,
+fully generated SVG gallery and dependency-free renderer are archived in
+[research/bliss-essentia-association](../research/bliss-essentia-association/README.md).
+See its scope and limits before interpreting the figures. Future studies
+should retain original approved aggregate reports, immutable input hashes,
+producing revisions, the rendering implementation, generated figures,
+and explicit missing data/holdout limitations; never archive private
+track-level inputs without separate operator authorization.
