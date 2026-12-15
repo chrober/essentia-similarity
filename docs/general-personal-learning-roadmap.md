@@ -115,3 +115,11 @@ See [same-key Bliss/Essentia label association](bliss-essentia-label-association
 Use already analysed closed local snapshots for descriptive 23 x 143
 feature correlations, not a General/Personal fit. No new audio inference.
 Independent grouped teacher retrieval and human evidence remain separate.
+
+## Historical evidence chain
+
+The [historical research archive](../research/history/README.md) is the central
+index of October–December experiments, original source revisions, recovered
+aggregates, negative outcomes and explicit missing evidence. Read its evidence
+chain before selecting a new research gate. Do not reclassify exploratory or
+synthetic historical results as independent musical-quality evidence.
