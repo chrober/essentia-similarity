@@ -1,0 +1,2372 @@
+{
+  "schema": "existing_local_human_pilot_global_fusion_replay_v1",
+  "status": "EXPLORATORY_SINGLE_LISTENER_MODEL_SELECTED_NO_INDEPENDENT_VALIDATION",
+  "original_rated_pairs": 12,
+  "original_distinct_tracks": 24,
+  "music_only_pairs": 11,
+  "bliss_unavailable_pair_reasons": {},
+  "fusion_contract": "global_pairwise_equal_weight_affine_cosine_v1",
+  "fusion_components": {
+    "global_genre_mood_equal": [
+      "genre_centered_cosine",
+      "mood_centered_cosine"
+    ],
+    "global_genre_audio_equal": [
+      "genre_centered_cosine",
+      "embedding_cosine"
+    ],
+    "global_mood_audio_equal": [
+      "mood_centered_cosine",
+      "embedding_cosine"
+    ],
+    "global_genre_mood_audio_equal": [
+      "genre_centered_cosine",
+      "mood_centered_cosine",
+      "embedding_cosine"
+    ]
+  },
+  "normalization": "fixed_affine_no_query_scaling",
+  "bliss_geometry": "negative_static_squared_euclidean_all_23_weights_one",
+  "bliss_audio_identity_or_historical_snapshot_verified": false,
+  "source_scores": "original_sealed_pilot_not_new_model_inference",
+  "full_12": {
+    "rated_pairs": 12,
+    "matched_all_methods_pairs": 12,
+    "available_by_method": {
+      "genre_cosine": {
+        "genre_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.45998148059683164,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.31171221048348774,
+            "median": 0.4584119429442936,
+            "max": 0.6141195788629907,
+            "mean": 0.4564468605138649
+          },
+          "loo_unavailable": 0
+        },
+        "mood_energy_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.007391404949863532,
+          "loo_spearman": {
+            "count": 12,
+            "min": -0.09057894597833127,
+            "median": -0.033564792051919375,
+            "max": 0.17119059581558146,
+            "mean": 0.007175169597882398
+          },
+          "loo_unavailable": 0
+        },
+        "timbre_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.4923452897360568,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.359090379605249,
+            "median": 0.4870861981486208,
+            "max": 0.5964320793656581,
+            "mean": 0.4888887245843024
+          },
+          "loo_unavailable": 0
+        },
+        "next_track_suitability_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.4731059089695756,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.3249907754251902,
+            "median": 0.45356262234707934,
+            "max": 0.6466870184422654,
+            "mean": 0.4698048439791983
+          },
+          "loo_unavailable": 0
+        }
+      },
+      "genre_centered_cosine": {
+        "genre_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.5491251783869152,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.42337031573130424,
+            "median": 0.5430134199298027,
+            "max": 0.7164728420068226,
+            "mean": 0.5449977565887337
+          },
+          "loo_unavailable": 0
+        },
+        "mood_energy_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.0,
+          "loo_spearman": {
+            "count": 12,
+            "min": -0.13206131677202,
+            "median": -0.02622022120425379,
+            "max": 0.1516259562938007,
+            "mean": -0.0001548086677715304
+          },
+          "loo_unavailable": 0
+        },
+        "timbre_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.4767152805380867,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.3274059343459623,
+            "median": 0.47217539616447934,
+            "max": 0.5815212773815167,
+            "mean": 0.4733882231112896
+          },
+          "loo_unavailable": 0
+        },
+        "next_track_suitability_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.524055776089376,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.3871213648447119,
+            "median": 0.5082590995128254,
+            "max": 0.7033311368459675,
+            "mean": 0.5211825380271561
+          },
+          "loo_unavailable": 0
+        }
+      },
+      "mood_cosine": {
+        "genre_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.6204401366189822,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.5164187367711514,
+            "median": 0.6242878053313945,
+            "max": 0.7397349472667843,
+            "mean": 0.6169159726526011
+          },
+          "loo_unavailable": 0
+        },
+        "mood_energy_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.22174214849590598,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.12871744954815495,
+            "median": 0.19744424543566375,
+            "max": 0.39091966159069286,
+            "mean": 0.2195447164430693
+          },
+          "loo_unavailable": 0
+        },
+        "timbre_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.3360451977563562,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.13729926279024227,
+            "median": 0.3201111512322161,
+            "max": 0.5159324110497601,
+            "mean": 0.3335557665923905
+          },
+          "loo_unavailable": 0
+        },
+        "next_track_suitability_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.6769053774487774,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.5878509614308588,
+            "median": 0.6655683912434994,
+            "max": 0.7977380008521375,
+            "mean": 0.6744896076983878
+          },
+          "loo_unavailable": 0
+        }
+      },
+      "mood_centered_cosine": {
+        "genre_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.6953208427626525,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.6141195788629907,
+            "median": 0.6961913564713365,
+            "max": 0.7629970525267461,
+            "mean": 0.6915462678813068
+          },
+          "loo_unavailable": 0
+        },
+        "mood_energy_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.2660905781950872,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.13206131677202,
+            "median": 0.2552328050753702,
+            "max": 0.43859279105297244,
+            "mean": 0.26448093257128835
+          },
+          "loo_unavailable": 0
+        },
+        "timbre_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.39856523454823645,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.2217911168150067,
+            "median": 0.3876808515876778,
+            "max": 0.6001662740782924,
+            "mean": 0.3964685907309367
+          },
+          "loo_unavailable": 0
+        },
+        "next_track_suitability_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.7496909019056351,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.6786572075055443,
+            "median": 0.7481743972488982,
+            "max": 0.8779838352573822,
+            "mean": 0.747153045829398
+          },
+          "loo_unavailable": 0
+        }
+      },
+      "embedding_cosine": {
+        "genre_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.588348405414552,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.4652421051992354,
+            "median": 0.583433381929101,
+            "max": 0.7816067367347156,
+            "mean": 0.5855946207487343
+          },
+          "loo_unavailable": 0
+        },
+        "mood_energy_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.4952241316408567,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.33259887187027254,
+            "median": 0.4912027569375049,
+            "max": 0.7055623160417382,
+            "mean": 0.49311080952154884
+          },
+          "loo_unavailable": 0
+        },
+        "timbre_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.8166679805939354,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.7551459453463324,
+            "median": 0.8250643764558271,
+            "max": 0.8648265150802044,
+            "mean": 0.8135864646069982
+          },
+          "loo_unavailable": 0
+        },
+        "next_track_suitability_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.6332340627746628,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.5209410959021431,
+            "median": 0.6561277048428824,
+            "max": 0.774136284850595,
+            "mean": 0.6309153083329849
+          },
+          "loo_unavailable": 0
+        }
+      },
+      "global_genre_mood_equal": {
+        "genre_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.6632291115582223,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.5722477893950596,
+            "median": 0.6497881315737989,
+            "max": 0.7397349472667843,
+            "mean": 0.6586997725769789
+          },
+          "loo_unavailable": 0
+        },
+        "mood_energy_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.24761206582042836,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.0635850784457874,
+            "median": 0.25041709177206134,
+            "max": 0.4147562263218326,
+            "mean": 0.2455847501940122
+          },
+          "loo_unavailable": 0
+        },
+        "timbre_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.539235317329967,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.41189778837072677,
+            "median": 0.5401973540825065,
+            "max": 0.6511050199741768,
+            "mean": 0.5363010472498357
+          },
+          "loo_unavailable": 0
+        },
+        "next_track_suitability_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.7205766921228921,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.6404229986319925,
+            "median": 0.717492166446893,
+            "max": 0.8449414328552226,
+            "mean": 0.7178871083371343
+          },
+          "loo_unavailable": 0
+        }
+      },
+      "global_genre_audio_equal": {
+        "genre_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.6418346240886023,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.5443332630831055,
+            "median": 0.6265700210856139,
+            "max": 0.7536922104227615,
+            "mean": 0.6386089397403252
+          },
+          "loo_unavailable": 0
+        },
+        "mood_energy_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.34370033016865426,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.13206131677202,
+            "median": 0.35154707114154765,
+            "max": 0.5244044240850757,
+            "mean": 0.34185488202349334
+          },
+          "loo_unavailable": 0
+        },
+        "timbre_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.6369228748172798,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.5122318650251346,
+            "median": 0.6163131486778467,
+            "max": 0.7604509011912142,
+            "mean": 0.6344863519656585
+          },
+          "loo_unavailable": 0
+        },
+        "next_track_suitability_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.6113984054376054,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.5018239914653673,
+            "median": 0.5913071023348653,
+            "max": 0.7222125096472014,
+            "mean": 0.6088035517772908
+          },
+          "loo_unavailable": 0
+        }
+      },
+      "global_mood_audio_equal": {
+        "genre_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.5562566742101219,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.4280227367832966,
+            "median": 0.5440747807672172,
+            "max": 0.7490397893707691,
+            "mean": 0.5534941991052205
+          },
+          "loo_unavailable": 0
+        },
+        "mood_energy_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.5026155365907202,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.34238119163116293,
+            "median": 0.5104656101507404,
+            "max": 0.7103296289879663,
+            "mean": 0.5004407877872028
+          },
+          "loo_unavailable": 0
+        },
+        "timbre_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.7267954277056076,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.6336889051857335,
+            "median": 0.7206887625668369,
+            "max": 0.8648265150802044,
+            "mean": 0.7240364082863284
+          },
+          "loo_unavailable": 0
+        },
+        "next_track_suitability_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.6623482725574058,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.5639545808848889,
+            "median": 0.6672451239019996,
+            "max": 0.8118990304530631,
+            "mean": 0.6593552333526069
+          },
+          "loo_unavailable": 0
+        }
+      },
+      "global_genre_mood_audio_equal": {
+        "genre_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.6418346240886023,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.5443332630831055,
+            "median": 0.6265700210856139,
+            "max": 0.7536922104227615,
+            "mean": 0.6386089397403252
+          },
+          "loo_unavailable": 0
+        },
+        "mood_energy_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.37696165244304014,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.17608175569602666,
+            "median": 0.3900727775680186,
+            "max": 0.5625429276548994,
+            "mean": 0.37520425288438736
+          },
+          "loo_unavailable": 0
+        },
+        "timbre_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.6369228748172798,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.5122318650251346,
+            "median": 0.6163131486778467,
+            "max": 0.7604509011912142,
+            "mean": 0.6344863519656585
+          },
+          "loo_unavailable": 0
+        },
+        "next_track_suitability_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.6623482725574058,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.5639545808848889,
+            "median": 0.6554442659012284,
+            "max": 0.7788566280509035,
+            "mean": 0.6593552333526069
+          },
+          "loo_unavailable": 0
+        }
+      },
+      "bliss_static_squared_euclidean": {
+        "genre_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.5063362034476752,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.37219368415938836,
+            "median": 0.4896535608401651,
+            "max": 0.7769543156827232,
+            "mean": 0.5047610974507054
+          },
+          "loo_unavailable": 0
+        },
+        "mood_energy_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.43239718956701667,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.24944915390270442,
+            "median": 0.46004569931099826,
+            "max": 0.5291717370313037,
+            "mean": 0.4299714190570716
+          },
+          "loo_unavailable": 0
+        },
+        "timbre_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.4767152805380867,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.2957214890866756,
+            "median": 0.4771456634925265,
+            "max": 0.6212247398354254,
+            "mean": 0.47336841000141516
+          },
+          "loo_unavailable": 0
+        },
+        "next_track_suitability_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.45854880407820403,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.30587367098841434,
+            "median": 0.44843260402930807,
+            "max": 0.6372463320416484,
+            "mean": 0.45632249457870083
+          },
+          "loo_unavailable": 0
+        }
+      }
+    },
+    "matched_all_methods": {
+      "genre_cosine": {
+        "genre_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.45998148059683164,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.31171221048348774,
+            "median": 0.4584119429442936,
+            "max": 0.6141195788629907,
+            "mean": 0.4564468605138649
+          },
+          "loo_unavailable": 0
+        },
+        "mood_energy_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.007391404949863532,
+          "loo_spearman": {
+            "count": 12,
+            "min": -0.09057894597833127,
+            "median": -0.033564792051919375,
+            "max": 0.17119059581558146,
+            "mean": 0.007175169597882398
+          },
+          "loo_unavailable": 0
+        },
+        "timbre_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.4923452897360568,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.359090379605249,
+            "median": 0.4870861981486208,
+            "max": 0.5964320793656581,
+            "mean": 0.4888887245843024
+          },
+          "loo_unavailable": 0
+        },
+        "next_track_suitability_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.4731059089695756,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.3249907754251902,
+            "median": 0.45356262234707934,
+            "max": 0.6466870184422654,
+            "mean": 0.4698048439791983
+          },
+          "loo_unavailable": 0
+        }
+      },
+      "genre_centered_cosine": {
+        "genre_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.5491251783869152,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.42337031573130424,
+            "median": 0.5430134199298027,
+            "max": 0.7164728420068226,
+            "mean": 0.5449977565887337
+          },
+          "loo_unavailable": 0
+        },
+        "mood_energy_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.0,
+          "loo_spearman": {
+            "count": 12,
+            "min": -0.13206131677202,
+            "median": -0.02622022120425379,
+            "max": 0.1516259562938007,
+            "mean": -0.0001548086677715304
+          },
+          "loo_unavailable": 0
+        },
+        "timbre_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.4767152805380867,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.3274059343459623,
+            "median": 0.47217539616447934,
+            "max": 0.5815212773815167,
+            "mean": 0.4733882231112896
+          },
+          "loo_unavailable": 0
+        },
+        "next_track_suitability_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.524055776089376,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.3871213648447119,
+            "median": 0.5082590995128254,
+            "max": 0.7033311368459675,
+            "mean": 0.5211825380271561
+          },
+          "loo_unavailable": 0
+        }
+      },
+      "mood_cosine": {
+        "genre_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.6204401366189822,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.5164187367711514,
+            "median": 0.6242878053313945,
+            "max": 0.7397349472667843,
+            "mean": 0.6169159726526011
+          },
+          "loo_unavailable": 0
+        },
+        "mood_energy_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.22174214849590598,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.12871744954815495,
+            "median": 0.19744424543566375,
+            "max": 0.39091966159069286,
+            "mean": 0.2195447164430693
+          },
+          "loo_unavailable": 0
+        },
+        "timbre_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.3360451977563562,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.13729926279024227,
+            "median": 0.3201111512322161,
+            "max": 0.5159324110497601,
+            "mean": 0.3335557665923905
+          },
+          "loo_unavailable": 0
+        },
+        "next_track_suitability_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.6769053774487774,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.5878509614308588,
+            "median": 0.6655683912434994,
+            "max": 0.7977380008521375,
+            "mean": 0.6744896076983878
+          },
+          "loo_unavailable": 0
+        }
+      },
+      "mood_centered_cosine": {
+        "genre_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.6953208427626525,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.6141195788629907,
+            "median": 0.6961913564713365,
+            "max": 0.7629970525267461,
+            "mean": 0.6915462678813068
+          },
+          "loo_unavailable": 0
+        },
+        "mood_energy_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.2660905781950872,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.13206131677202,
+            "median": 0.2552328050753702,
+            "max": 0.43859279105297244,
+            "mean": 0.26448093257128835
+          },
+          "loo_unavailable": 0
+        },
+        "timbre_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.39856523454823645,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.2217911168150067,
+            "median": 0.3876808515876778,
+            "max": 0.6001662740782924,
+            "mean": 0.3964685907309367
+          },
+          "loo_unavailable": 0
+        },
+        "next_track_suitability_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.7496909019056351,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.6786572075055443,
+            "median": 0.7481743972488982,
+            "max": 0.8779838352573822,
+            "mean": 0.747153045829398
+          },
+          "loo_unavailable": 0
+        }
+      },
+      "embedding_cosine": {
+        "genre_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.588348405414552,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.4652421051992354,
+            "median": 0.583433381929101,
+            "max": 0.7816067367347156,
+            "mean": 0.5855946207487343
+          },
+          "loo_unavailable": 0
+        },
+        "mood_energy_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.4952241316408567,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.33259887187027254,
+            "median": 0.4912027569375049,
+            "max": 0.7055623160417382,
+            "mean": 0.49311080952154884
+          },
+          "loo_unavailable": 0
+        },
+        "timbre_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.8166679805939354,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.7551459453463324,
+            "median": 0.8250643764558271,
+            "max": 0.8648265150802044,
+            "mean": 0.8135864646069982
+          },
+          "loo_unavailable": 0
+        },
+        "next_track_suitability_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.6332340627746628,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.5209410959021431,
+            "median": 0.6561277048428824,
+            "max": 0.774136284850595,
+            "mean": 0.6309153083329849
+          },
+          "loo_unavailable": 0
+        }
+      },
+      "global_genre_mood_equal": {
+        "genre_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.6632291115582223,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.5722477893950596,
+            "median": 0.6497881315737989,
+            "max": 0.7397349472667843,
+            "mean": 0.6586997725769789
+          },
+          "loo_unavailable": 0
+        },
+        "mood_energy_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.24761206582042836,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.0635850784457874,
+            "median": 0.25041709177206134,
+            "max": 0.4147562263218326,
+            "mean": 0.2455847501940122
+          },
+          "loo_unavailable": 0
+        },
+        "timbre_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.539235317329967,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.41189778837072677,
+            "median": 0.5401973540825065,
+            "max": 0.6511050199741768,
+            "mean": 0.5363010472498357
+          },
+          "loo_unavailable": 0
+        },
+        "next_track_suitability_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.7205766921228921,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.6404229986319925,
+            "median": 0.717492166446893,
+            "max": 0.8449414328552226,
+            "mean": 0.7178871083371343
+          },
+          "loo_unavailable": 0
+        }
+      },
+      "global_genre_audio_equal": {
+        "genre_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.6418346240886023,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.5443332630831055,
+            "median": 0.6265700210856139,
+            "max": 0.7536922104227615,
+            "mean": 0.6386089397403252
+          },
+          "loo_unavailable": 0
+        },
+        "mood_energy_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.34370033016865426,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.13206131677202,
+            "median": 0.35154707114154765,
+            "max": 0.5244044240850757,
+            "mean": 0.34185488202349334
+          },
+          "loo_unavailable": 0
+        },
+        "timbre_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.6369228748172798,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.5122318650251346,
+            "median": 0.6163131486778467,
+            "max": 0.7604509011912142,
+            "mean": 0.6344863519656585
+          },
+          "loo_unavailable": 0
+        },
+        "next_track_suitability_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.6113984054376054,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.5018239914653673,
+            "median": 0.5913071023348653,
+            "max": 0.7222125096472014,
+            "mean": 0.6088035517772908
+          },
+          "loo_unavailable": 0
+        }
+      },
+      "global_mood_audio_equal": {
+        "genre_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.5562566742101219,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.4280227367832966,
+            "median": 0.5440747807672172,
+            "max": 0.7490397893707691,
+            "mean": 0.5534941991052205
+          },
+          "loo_unavailable": 0
+        },
+        "mood_energy_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.5026155365907202,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.34238119163116293,
+            "median": 0.5104656101507404,
+            "max": 0.7103296289879663,
+            "mean": 0.5004407877872028
+          },
+          "loo_unavailable": 0
+        },
+        "timbre_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.7267954277056076,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.6336889051857335,
+            "median": 0.7206887625668369,
+            "max": 0.8648265150802044,
+            "mean": 0.7240364082863284
+          },
+          "loo_unavailable": 0
+        },
+        "next_track_suitability_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.6623482725574058,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.5639545808848889,
+            "median": 0.6672451239019996,
+            "max": 0.8118990304530631,
+            "mean": 0.6593552333526069
+          },
+          "loo_unavailable": 0
+        }
+      },
+      "global_genre_mood_audio_equal": {
+        "genre_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.6418346240886023,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.5443332630831055,
+            "median": 0.6265700210856139,
+            "max": 0.7536922104227615,
+            "mean": 0.6386089397403252
+          },
+          "loo_unavailable": 0
+        },
+        "mood_energy_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.37696165244304014,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.17608175569602666,
+            "median": 0.3900727775680186,
+            "max": 0.5625429276548994,
+            "mean": 0.37520425288438736
+          },
+          "loo_unavailable": 0
+        },
+        "timbre_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.6369228748172798,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.5122318650251346,
+            "median": 0.6163131486778467,
+            "max": 0.7604509011912142,
+            "mean": 0.6344863519656585
+          },
+          "loo_unavailable": 0
+        },
+        "next_track_suitability_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.6623482725574058,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.5639545808848889,
+            "median": 0.6554442659012284,
+            "max": 0.7788566280509035,
+            "mean": 0.6593552333526069
+          },
+          "loo_unavailable": 0
+        }
+      },
+      "bliss_static_squared_euclidean": {
+        "genre_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.5063362034476752,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.37219368415938836,
+            "median": 0.4896535608401651,
+            "max": 0.7769543156827232,
+            "mean": 0.5047610974507054
+          },
+          "loo_unavailable": 0
+        },
+        "mood_energy_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.43239718956701667,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.24944915390270442,
+            "median": 0.46004569931099826,
+            "max": 0.5291717370313037,
+            "mean": 0.4299714190570716
+          },
+          "loo_unavailable": 0
+        },
+        "timbre_similarity_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.4767152805380867,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.2957214890866756,
+            "median": 0.4771456634925265,
+            "max": 0.6212247398354254,
+            "mean": 0.47336841000141516
+          },
+          "loo_unavailable": 0
+        },
+        "next_track_suitability_1to5": {
+          "rated_pairs": 12,
+          "scored_pairs": 12,
+          "missing_pairs": 0,
+          "spearman": 0.45854880407820403,
+          "loo_spearman": {
+            "count": 12,
+            "min": 0.30587367098841434,
+            "median": 0.44843260402930807,
+            "max": 0.6372463320416484,
+            "mean": 0.45632249457870083
+          },
+          "loo_unavailable": 0
+        }
+      }
+    }
+  },
+  "music_11": {
+    "rated_pairs": 11,
+    "matched_all_methods_pairs": 11,
+    "available_by_method": {
+      "genre_cosine": {
+        "genre_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.42337031573130424,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.22510994381306007,
+            "median": 0.3777977085079969,
+            "max": 0.6170650134055817,
+            "mean": 0.41973321163779664
+          },
+          "loo_unavailable": 0
+        },
+        "mood_energy_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": -0.08804087784801333,
+          "loo_spearman": {
+            "count": 11,
+            "min": -0.2032404582259038,
+            "median": -0.1422318004437519,
+            "max": 0.12060453783110545,
+            "mean": -0.08711440752002816
+          },
+          "loo_unavailable": 0
+        },
+        "timbre_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.501670383272039,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.2996443833169965,
+            "median": 0.5209268767300211,
+            "max": 0.582615585816471,
+            "mean": 0.49732755987453453
+          },
+          "loo_unavailable": 0
+        },
+        "next_track_suitability_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.43491412593665163,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.2335496832484569,
+            "median": 0.4266954013312557,
+            "max": 0.6674238124719146,
+            "mean": 0.43165789351036754
+          },
+          "loo_unavailable": 0
+        }
+      },
+      "genre_centered_cosine": {
+        "genre_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.4978090525631819,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.32515880772997563,
+            "median": 0.4645053793131109,
+            "max": 0.7105597124064275,
+            "mean": 0.49312269225136857
+          },
+          "loo_unavailable": 0
+        },
+        "mood_energy_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": -0.13206131677202,
+          "loo_spearman": {
+            "count": 11,
+            "min": -0.2556896087358145,
+            "median": -0.15079130771599314,
+            "max": 0.06030226891555272,
+            "mean": -0.1311902809916748
+          },
+          "loo_unavailable": 0
+        },
+        "timbre_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.454143715383109,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.2322243970706723,
+            "median": 0.46609246865317683,
+            "max": 0.5277811777396267,
+            "mean": 0.4497366725024891
+          },
+          "loo_unavailable": 0
+        },
+        "next_track_suitability_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.4731483348102034,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.2854496128592251,
+            "median": 0.4784160560380746,
+            "max": 0.7119187333033756,
+            "mean": 0.4700497811479286
+          },
+          "loo_unavailable": 0
+        }
+      },
+      "mood_cosine": {
+        "genre_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.590857473603029,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.45021988762612014,
+            "median": 0.5883734804632739,
+            "max": 0.741724612073376,
+            "mean": 0.586839166190241
+          },
+          "loo_unavailable": 0
+        },
+        "mood_energy_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.1614082760546911,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.05818573654517123,
+            "median": 0.13767902008851549,
+            "max": 0.3167890100792656,
+            "mean": 0.15845369279613847
+          },
+          "loo_unavailable": 0
+        },
+        "timbre_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.26403704382738896,
+          "loo_spearman": {
+            "count": 11,
+            "min": -0.03745554791462456,
+            "median": 0.26967994498529685,
+            "max": 0.5145100586970259,
+            "mean": 0.26157846949076424
+          },
+          "loo_unavailable": 0
+        },
+        "next_track_suitability_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.6738779313963503,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.5579242433157582,
+            "median": 0.6674238124719146,
+            "max": 0.788195740443023,
+            "mean": 0.6710317838491646
+          },
+          "loo_unavailable": 0
+        }
+      },
+      "mood_centered_cosine": {
+        "genre_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.6885583156948685,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.5815340215170718,
+            "median": 0.7060481765559286,
+            "max": 0.7728895117403246,
+            "mean": 0.6839536745641929
+          },
+          "loo_unavailable": 0
+        },
+        "mood_energy_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.2201021946200333,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.07370277311900889,
+            "median": 0.21635274585338146,
+            "max": 0.3868124850105911,
+            "mean": 0.21788107477925622
+          },
+          "loo_unavailable": 0
+        },
+        "timbre_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.3485288978521534,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.08240220541217404,
+            "median": 0.3495693514898826,
+            "max": 0.6338167389745971,
+            "mean": 0.346508687553383
+          },
+          "loo_unavailable": 0
+        },
+        "next_track_suitability_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.7694634535802298,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.6876740673426787,
+            "median": 0.7754829059197484,
+            "max": 0.8771855821059449,
+            "mean": 0.7662163176749428
+          },
+          "loo_unavailable": 0
+        }
+      },
+      "embedding_cosine": {
+        "genre_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.4652421051992354,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.2813874297663251,
+            "median": 0.44592516414058647,
+            "max": 0.7105597124064275,
+            "mean": 0.4626015956208297
+          },
+          "loo_unavailable": 0
+        },
+        "mood_energy_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.4108574299573955,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.19430731095011433,
+            "median": 0.3999247726380688,
+            "max": 0.6012526109667694,
+            "mean": 0.4081185255500952
+          },
+          "loo_unavailable": 0
+        },
+        "timbre_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.765707427099428,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.6741998624632421,
+            "median": 0.7745360140854262,
+            "max": 0.8293704221622705,
+            "mean": 0.762369770743863
+          },
+          "loo_unavailable": 0
+        },
+        "next_track_suitability_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.5209410959021431,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.35032452487268534,
+            "median": 0.5466518845008063,
+            "max": 0.699205898780101,
+            "mean": 0.5186989743113745
+          },
+          "loo_unavailable": 0
+        }
+      },
+      "global_genre_mood_equal": {
+        "genre_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.6466865262269372,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.5252565355638068,
+            "median": 0.637920720923339,
+            "max": 0.741724612073376,
+            "mean": 0.6410852905811598
+          },
+          "loo_unavailable": 0
+        },
+        "mood_energy_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.19564639521780738,
+          "loo_spearman": {
+            "count": 11,
+            "min": -0.02010075630518424,
+            "median": 0.21635274585338146,
+            "max": 0.3491144192710274,
+            "mean": 0.19284097043477696
+          },
+          "loo_unavailable": 0
+        },
+        "timbre_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.5386355694078735,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.3520821503974709,
+            "median": 0.5620526827876544,
+            "max": 0.6237413918741043,
+            "mean": 0.5346668905651079
+          },
+          "loo_unavailable": 0
+        },
+        "next_track_suitability_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.731229244706678,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.6357741377319105,
+            "median": 0.7373444023499247,
+            "max": 0.8326906612744839,
+            "mean": 0.7278244300373817
+          },
+          "loo_unavailable": 0
+        }
+      },
+      "global_genre_audio_equal": {
+        "genre_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.6187719999149831,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.4877382115949635,
+            "median": 0.6131471006933065,
+            "max": 0.7853554716071041,
+            "mean": 0.6151458654883478
+          },
+          "loo_unavailable": 0
+        },
+        "mood_energy_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.3228165521093822,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.07370277311900889,
+            "median": 0.34747562212815813,
+            "max": 0.49781130155313164,
+            "mean": 0.31996677860680195
+          },
+          "loo_unavailable": 0
+        },
+        "timbre_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.670654091321568,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.5393598899705937,
+            "median": 0.6648671979317375,
+            "max": 0.7745360140854262,
+            "mean": 0.6671879959997721
+          },
+          "loo_unavailable": 0
+        },
+        "next_track_suitability_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.5878509614308588,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.4411494016915297,
+            "median": 0.5753922836133599,
+            "max": 0.7373444023499247,
+            "mean": 0.584869814536817
+          },
+          "loo_unavailable": 0
+        }
+      },
+      "global_mood_audio_equal": {
+        "genre_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.4652421051992354,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.2813874297663251,
+            "median": 0.44592516414058647,
+            "max": 0.7105597124064275,
+            "mean": 0.4626015956208297
+          },
+          "loo_unavailable": 0
+        },
+        "mood_energy_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.4548778688814022,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.25460957986566707,
+            "median": 0.4523739231479794,
+            "max": 0.6529732656735883,
+            "mean": 0.45219439902174186
+          },
+          "loo_unavailable": 0
+        },
+        "timbre_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.718180759210498,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.606779876216918,
+            "median": 0.7197016060085819,
+            "max": 0.8293704221622705,
+            "mean": 0.7147788833718176
+          },
+          "loo_unavailable": 0
+        },
+        "next_track_suitability_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.5878509614308588,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.4411494016915297,
+            "median": 0.6102160571171791,
+            "max": 0.7818393231813857,
+            "mean": 0.584869814536817
+          },
+          "loo_unavailable": 0
+        }
+      },
+      "global_genre_mood_audio_equal": {
+        "genre_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.6187719999149831,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.4877382115949635,
+            "median": 0.6131471006933065,
+            "max": 0.7853554716071041,
+            "mean": 0.6151458654883478
+          },
+          "loo_unavailable": 0
+        },
+        "mood_energy_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.36683699103338885,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.1340050420345616,
+            "median": 0.3999247726380688,
+            "max": 0.5495319562599505,
+            "mean": 0.3640426520784486
+          },
+          "loo_unavailable": 0
+        },
+        "timbre_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.670654091321568,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.5393598899705937,
+            "median": 0.6648671979317375,
+            "max": 0.7745360140854262,
+            "mean": 0.6671879959997721
+          },
+          "loo_unavailable": 0
+        },
+        "next_track_suitability_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.6547608269595744,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.531974278510374,
+            "median": 0.6483545606870027,
+            "max": 0.743700819611562,
+            "mean": 0.6510406547622596
+          },
+          "loo_unavailable": 0
+        }
+      },
+      "bliss_static_squared_euclidean": {
+        "genre_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.37219368415938836,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.26801813713575773,
+            "median": 0.3468306832204562,
+            "max": 0.7230256722732069,
+            "mean": 0.3711450897678879
+          },
+          "loo_unavailable": 0
+        },
+        "mood_energy_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.24944915390270442,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.01340050420345616,
+            "median": 0.3103239282409132,
+            "max": 0.3620445829477321,
+            "mean": 0.24744575526563722
+          },
+          "loo_unavailable": 0
+        },
+        "timbre_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.2957214890866756,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.06741998624632421,
+            "median": 0.2810263413938272,
+            "max": 0.4697700535929367,
+            "mean": 0.2921640603041677
+          },
+          "loo_unavailable": 0
+        },
+        "next_track_suitability_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.30587367098841434,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.1745572096355137,
+            "median": 0.28603877677367767,
+            "max": 0.5339390499775317,
+            "mean": 0.30388916915382735
+          },
+          "loo_unavailable": 0
+        }
+      }
+    },
+    "matched_all_methods": {
+      "genre_cosine": {
+        "genre_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.42337031573130424,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.22510994381306007,
+            "median": 0.3777977085079969,
+            "max": 0.6170650134055817,
+            "mean": 0.41973321163779664
+          },
+          "loo_unavailable": 0
+        },
+        "mood_energy_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": -0.08804087784801333,
+          "loo_spearman": {
+            "count": 11,
+            "min": -0.2032404582259038,
+            "median": -0.1422318004437519,
+            "max": 0.12060453783110545,
+            "mean": -0.08711440752002816
+          },
+          "loo_unavailable": 0
+        },
+        "timbre_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.501670383272039,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.2996443833169965,
+            "median": 0.5209268767300211,
+            "max": 0.582615585816471,
+            "mean": 0.49732755987453453
+          },
+          "loo_unavailable": 0
+        },
+        "next_track_suitability_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.43491412593665163,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.2335496832484569,
+            "median": 0.4266954013312557,
+            "max": 0.6674238124719146,
+            "mean": 0.43165789351036754
+          },
+          "loo_unavailable": 0
+        }
+      },
+      "genre_centered_cosine": {
+        "genre_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.4978090525631819,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.32515880772997563,
+            "median": 0.4645053793131109,
+            "max": 0.7105597124064275,
+            "mean": 0.49312269225136857
+          },
+          "loo_unavailable": 0
+        },
+        "mood_energy_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": -0.13206131677202,
+          "loo_spearman": {
+            "count": 11,
+            "min": -0.2556896087358145,
+            "median": -0.15079130771599314,
+            "max": 0.06030226891555272,
+            "mean": -0.1311902809916748
+          },
+          "loo_unavailable": 0
+        },
+        "timbre_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.454143715383109,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.2322243970706723,
+            "median": 0.46609246865317683,
+            "max": 0.5277811777396267,
+            "mean": 0.4497366725024891
+          },
+          "loo_unavailable": 0
+        },
+        "next_track_suitability_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.4731483348102034,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.2854496128592251,
+            "median": 0.4784160560380746,
+            "max": 0.7119187333033756,
+            "mean": 0.4700497811479286
+          },
+          "loo_unavailable": 0
+        }
+      },
+      "mood_cosine": {
+        "genre_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.590857473603029,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.45021988762612014,
+            "median": 0.5883734804632739,
+            "max": 0.741724612073376,
+            "mean": 0.586839166190241
+          },
+          "loo_unavailable": 0
+        },
+        "mood_energy_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.1614082760546911,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.05818573654517123,
+            "median": 0.13767902008851549,
+            "max": 0.3167890100792656,
+            "mean": 0.15845369279613847
+          },
+          "loo_unavailable": 0
+        },
+        "timbre_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.26403704382738896,
+          "loo_spearman": {
+            "count": 11,
+            "min": -0.03745554791462456,
+            "median": 0.26967994498529685,
+            "max": 0.5145100586970259,
+            "mean": 0.26157846949076424
+          },
+          "loo_unavailable": 0
+        },
+        "next_track_suitability_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.6738779313963503,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.5579242433157582,
+            "median": 0.6674238124719146,
+            "max": 0.788195740443023,
+            "mean": 0.6710317838491646
+          },
+          "loo_unavailable": 0
+        }
+      },
+      "mood_centered_cosine": {
+        "genre_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.6885583156948685,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.5815340215170718,
+            "median": 0.7060481765559286,
+            "max": 0.7728895117403246,
+            "mean": 0.6839536745641929
+          },
+          "loo_unavailable": 0
+        },
+        "mood_energy_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.2201021946200333,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.07370277311900889,
+            "median": 0.21635274585338146,
+            "max": 0.3868124850105911,
+            "mean": 0.21788107477925622
+          },
+          "loo_unavailable": 0
+        },
+        "timbre_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.3485288978521534,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.08240220541217404,
+            "median": 0.3495693514898826,
+            "max": 0.6338167389745971,
+            "mean": 0.346508687553383
+          },
+          "loo_unavailable": 0
+        },
+        "next_track_suitability_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.7694634535802298,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.6876740673426787,
+            "median": 0.7754829059197484,
+            "max": 0.8771855821059449,
+            "mean": 0.7662163176749428
+          },
+          "loo_unavailable": 0
+        }
+      },
+      "embedding_cosine": {
+        "genre_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.4652421051992354,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.2813874297663251,
+            "median": 0.44592516414058647,
+            "max": 0.7105597124064275,
+            "mean": 0.4626015956208297
+          },
+          "loo_unavailable": 0
+        },
+        "mood_energy_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.4108574299573955,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.19430731095011433,
+            "median": 0.3999247726380688,
+            "max": 0.6012526109667694,
+            "mean": 0.4081185255500952
+          },
+          "loo_unavailable": 0
+        },
+        "timbre_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.765707427099428,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.6741998624632421,
+            "median": 0.7745360140854262,
+            "max": 0.8293704221622705,
+            "mean": 0.762369770743863
+          },
+          "loo_unavailable": 0
+        },
+        "next_track_suitability_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.5209410959021431,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.35032452487268534,
+            "median": 0.5466518845008063,
+            "max": 0.699205898780101,
+            "mean": 0.5186989743113745
+          },
+          "loo_unavailable": 0
+        }
+      },
+      "global_genre_mood_equal": {
+        "genre_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.6466865262269372,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.5252565355638068,
+            "median": 0.637920720923339,
+            "max": 0.741724612073376,
+            "mean": 0.6410852905811598
+          },
+          "loo_unavailable": 0
+        },
+        "mood_energy_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.19564639521780738,
+          "loo_spearman": {
+            "count": 11,
+            "min": -0.02010075630518424,
+            "median": 0.21635274585338146,
+            "max": 0.3491144192710274,
+            "mean": 0.19284097043477696
+          },
+          "loo_unavailable": 0
+        },
+        "timbre_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.5386355694078735,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.3520821503974709,
+            "median": 0.5620526827876544,
+            "max": 0.6237413918741043,
+            "mean": 0.5346668905651079
+          },
+          "loo_unavailable": 0
+        },
+        "next_track_suitability_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.731229244706678,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.6357741377319105,
+            "median": 0.7373444023499247,
+            "max": 0.8326906612744839,
+            "mean": 0.7278244300373817
+          },
+          "loo_unavailable": 0
+        }
+      },
+      "global_genre_audio_equal": {
+        "genre_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.6187719999149831,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.4877382115949635,
+            "median": 0.6131471006933065,
+            "max": 0.7853554716071041,
+            "mean": 0.6151458654883478
+          },
+          "loo_unavailable": 0
+        },
+        "mood_energy_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.3228165521093822,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.07370277311900889,
+            "median": 0.34747562212815813,
+            "max": 0.49781130155313164,
+            "mean": 0.31996677860680195
+          },
+          "loo_unavailable": 0
+        },
+        "timbre_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.670654091321568,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.5393598899705937,
+            "median": 0.6648671979317375,
+            "max": 0.7745360140854262,
+            "mean": 0.6671879959997721
+          },
+          "loo_unavailable": 0
+        },
+        "next_track_suitability_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.5878509614308588,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.4411494016915297,
+            "median": 0.5753922836133599,
+            "max": 0.7373444023499247,
+            "mean": 0.584869814536817
+          },
+          "loo_unavailable": 0
+        }
+      },
+      "global_mood_audio_equal": {
+        "genre_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.4652421051992354,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.2813874297663251,
+            "median": 0.44592516414058647,
+            "max": 0.7105597124064275,
+            "mean": 0.4626015956208297
+          },
+          "loo_unavailable": 0
+        },
+        "mood_energy_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.4548778688814022,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.25460957986566707,
+            "median": 0.4523739231479794,
+            "max": 0.6529732656735883,
+            "mean": 0.45219439902174186
+          },
+          "loo_unavailable": 0
+        },
+        "timbre_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.718180759210498,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.606779876216918,
+            "median": 0.7197016060085819,
+            "max": 0.8293704221622705,
+            "mean": 0.7147788833718176
+          },
+          "loo_unavailable": 0
+        },
+        "next_track_suitability_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.5878509614308588,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.4411494016915297,
+            "median": 0.6102160571171791,
+            "max": 0.7818393231813857,
+            "mean": 0.584869814536817
+          },
+          "loo_unavailable": 0
+        }
+      },
+      "global_genre_mood_audio_equal": {
+        "genre_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.6187719999149831,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.4877382115949635,
+            "median": 0.6131471006933065,
+            "max": 0.7853554716071041,
+            "mean": 0.6151458654883478
+          },
+          "loo_unavailable": 0
+        },
+        "mood_energy_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.36683699103338885,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.1340050420345616,
+            "median": 0.3999247726380688,
+            "max": 0.5495319562599505,
+            "mean": 0.3640426520784486
+          },
+          "loo_unavailable": 0
+        },
+        "timbre_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.670654091321568,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.5393598899705937,
+            "median": 0.6648671979317375,
+            "max": 0.7745360140854262,
+            "mean": 0.6671879959997721
+          },
+          "loo_unavailable": 0
+        },
+        "next_track_suitability_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.6547608269595744,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.531974278510374,
+            "median": 0.6483545606870027,
+            "max": 0.743700819611562,
+            "mean": 0.6510406547622596
+          },
+          "loo_unavailable": 0
+        }
+      },
+      "bliss_static_squared_euclidean": {
+        "genre_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.37219368415938836,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.26801813713575773,
+            "median": 0.3468306832204562,
+            "max": 0.7230256722732069,
+            "mean": 0.3711450897678879
+          },
+          "loo_unavailable": 0
+        },
+        "mood_energy_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.24944915390270442,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.01340050420345616,
+            "median": 0.3103239282409132,
+            "max": 0.3620445829477321,
+            "mean": 0.24744575526563722
+          },
+          "loo_unavailable": 0
+        },
+        "timbre_similarity_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.2957214890866756,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.06741998624632421,
+            "median": 0.2810263413938272,
+            "max": 0.4697700535929367,
+            "mean": 0.2921640603041677
+          },
+          "loo_unavailable": 0
+        },
+        "next_track_suitability_1to5": {
+          "rated_pairs": 11,
+          "scored_pairs": 11,
+          "missing_pairs": 0,
+          "spearman": 0.30587367098841434,
+          "loo_spearman": {
+            "count": 11,
+            "min": 0.1745572096355137,
+            "median": 0.28603877677367767,
+            "max": 0.5339390499775317,
+            "mean": 0.30388916915382735
+          },
+          "loo_unavailable": 0
+        }
+      }
+    }
+  },
+  "source_inputs_unchanged": true,
+  "fit_performed": false,
+  "production_metric_selected": false,
+  "playlist_or_queue_mutated": false
+}
