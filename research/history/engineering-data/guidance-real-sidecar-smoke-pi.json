@@ -1,0 +1,26 @@
+﻿{
+  "schema": "essentia-native-real-sidecar-smoke-v1",
+  "status": "PASS",
+  "anchors": 2,
+  "candidates": 200,
+  "score_requests": 203,
+  "emitted_signals": {
+    "essentia_genre": 199,
+    "essentia_mood": 199
+  },
+  "complete_candidate_heads": 199,
+  "partial_candidate_heads": 0,
+  "unavailable_candidate_heads": 1,
+  "independent_geometry_and_confidence_match": true,
+  "batch_order_singleton_invariance": true,
+  "source_databases_unchanged": true,
+  "native_session_seconds": null,
+  "execution_transport": "ssh",
+  "ssh_session_seconds": 0.542,
+  "remote_snapshot_and_executable_unchanged": true,
+  "remote_bliss_database_transferred": false,
+  "audio_bytes_verified": false,
+  "actual_lms_track_objects": false,
+  "catalog_generation_verified": false,
+  "quality_validation": false
+}
