@@ -103,8 +103,17 @@ def evaluate(train, bliss, genre, mood, group_ids, ks=KS, extra_weights=None, ex
         requested = set(reference_pairs)
         require(requested.issubset(pairs) and bool(requested),"invalid_reference_pairs")
         pairs = tuple(pair for pair in pairs if pair in requested)
-    for a,s0,s1 in direct_blends.values():
-        require(np.isfinite([a,s0,s1]).all() and 0<=a<=1 and s0>0 and s1>0,"invalid_direct_blend")
+    # Backward-compatible three-field spec uses original unit Bliss.
+    # Four-field spec names an existing Bliss-only cost matrix.
+    # A direct hybrid cannot be the base of another direct hybrid.
+    bliss_bases=(METHODS[0],METHODS[1],*extra_weights,*extra_transforms)
+    direct_specs=[]
+    for spec in direct_blends.values():
+        require(isinstance(spec,(tuple,list)) and len(spec) in (3,4),"invalid_direct_blend_spec")
+        base,a,s0,s1=(METHODS[0],*spec) if len(spec)==3 else spec
+        require(base in bliss_bases and np.isfinite([a,s0,s1]).all()
+                and 0<=a<=1 and s0>0 and s1>0,"invalid_direct_blend")
+        direct_specs.append((methods.index(base),a,s0,s1))
     scopes = ("all_other_tracks","other_identity_groups")
     acc = {s:{"queries":0,"groups":{},"sum":np.zeros((len(pairs),len(ks))),
               "same_group":np.zeros((len(methods),len(ks)))} for s in scopes}
@@ -131,7 +140,7 @@ def evaluate(train, bliss, genre, mood, group_ids, ks=KS, extra_weights=None, ex
                      for j,a in enumerate(coordinates)]
         tc=(gc+mc)/2
         mats = distances[:2]+[gc,mc,tc]+distances[2:]
-        mats += [(1-a)*distances[0]/s0+a*tc/s1 for a,s0,s1 in direct_blends.values()]
+        mats += [(1-a)*mats[j]/s0+a*tc/s1 for j,a,s0,s1 in direct_specs]
         for offset,i in enumerate(range(start,stop)):
             if not common[i]:
                 continue

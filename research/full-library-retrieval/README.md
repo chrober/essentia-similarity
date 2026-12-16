@@ -814,3 +814,38 @@ or live server. NQ-03A is complete; NQ-03B remains open. Next
 research can proceed independently on General + Personal Metric
 with a new blinded human evaluation, without blocking on deployed
 runtime inventory or reusing FLR-07 for model selection.
+
+## DH-01 — small-alpha direct hybrid (prospective exploratory protocol)
+
+The NQ-03A archive CI 49905520212 and native CI 49905520315
+passed; Rust CI 49905520270 was still running when inspected.
+DH-01 is separate from teacher transfer, adaptive weighting and
+runtime integration. Evaluate the 12 archived NQ-03A static
+methods, eight new direct hybrids (unit and configured static
+bases, each alpha .01/.025/.05/.10) and the original three FLR-06
+unit direct hybrids (.25/.50/.75) as replay controls.
+23 methods, 253 pairs, both scopes, K10/20/50 and both macros.
+The named direct base generalization preserves the original
+three-field tuple and its arithmetic. Each cost is
+(1-alpha)*base_squared_cost/s_base + alpha*equal_head_cost/s_teacher.
+Verify original calibration means on the 6503 calibration rows;
+use exact archived scales after 1e-12 absolute replay. The
+teacher uses both pinned centered unit heads; its equal-head
+cost equals squared Euclidean distance in the concatenated
+143D coordinates divided by sqrt(8). Direct hybrid therefore
+requires both Bliss and Essentia at retrieval; no missing-head
+fallback, no model fit. Keep common-coverage query filters.
+Replay all 66 NQ-03A pairs and all shared FLR-06 pairs within
+1e-10, including original direct hybrid controls; fail closed
+on snapshot or report mismatch. Report teacher overlap, retention
+against the corresponding base, both unit/configured retention
+and separate genre/mood overlap. The teacher and heads are
+part of the scoring function: these overlaps are descriptive,
+not independent quality endpoints. Compare with the frozen
+transferred metric and NQ-03A static blends via all pair results.
+No candidate selection or new preservation threshold; examine
+tradeoffs including the old 70% reference only descriptively.
+Grid is exploratory, chosen after FLR-07. No test feature reads,
+no independent validation, no human-quality claim, no deployment
+or native/ adaptive simulation. Any future human-quality candidate
+must be evaluated on new independent judgments with frozen design.
