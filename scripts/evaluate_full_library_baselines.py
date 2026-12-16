@@ -83,7 +83,7 @@ def fit_scaling(train):
     require(np.isfinite(mu).all() and np.isfinite(sd).all() and (sd>1e-12).all(),"constant_training_coordinate")
     return mu,sd
 
-def evaluate(train, bliss, genre, mood, group_ids, ks=KS, extra_weights=None):
+def evaluate(train, bliss, genre, mood, group_ids, ks=KS, extra_weights=None, extra_transforms=None):
     mu,sd = fit_scaling(train)
     g,vg = center_unit(genre)
     m,vm = center_unit(mood)
@@ -94,8 +94,9 @@ def evaluate(train, bliss, genre, mood, group_ids, ks=KS, extra_weights=None):
     group_ids = np.asarray(group_ids)
     unique_groups = np.unique(group_ids)
     extra_weights = extra_weights or {}
-    require(not set(extra_weights).intersection(METHODS), "duplicate_method")
-    methods = METHODS + tuple(extra_weights)
+    extra_transforms = extra_transforms or {}
+    methods = METHODS + tuple(extra_weights) + tuple(extra_transforms)
+    require(len(set(methods))==len(methods), "duplicate_method")
     pairs = tuple(itertools.combinations(methods, 2))
     scopes = ("all_other_tracks","other_identity_groups")
     acc = {s:{"queries":0,"groups":{},"sum":np.zeros((len(pairs),len(ks))),
@@ -108,6 +109,11 @@ def evaluate(train, bliss, genre, mood, group_ids, ks=KS, extra_weights=None):
         w = np.asarray(w,dtype=np.float64)
         require(w.shape==(23,) and np.isfinite(w).all() and (w>0).all(),"invalid_diagonal")
         extra.append(std*np.sqrt(w))
+    for transform in extra_transforms.values():
+        transform = np.asarray(transform,dtype=np.float64)
+        require(transform.ndim==2 and transform.shape[0]==23 and 1<=transform.shape[1]<=23
+                and np.isfinite(transform).all() and np.linalg.norm(transform)>0,"invalid_transform")
+        extra.append(std@transform)
     coordinates = [raw,std,*extra]
     sq = [(a*a).sum(axis=1) for a in coordinates]
     for start in range(0,n,128):

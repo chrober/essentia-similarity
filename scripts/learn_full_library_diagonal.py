@@ -36,7 +36,7 @@ def sample_anchors(groups, valid):
         ids.extend(rng.choice(pool,size=count,replace=False).tolist())
     return np.asarray(sorted(ids),dtype=np.int64)
 
-def build_triplets(z, genre, mood, groups, progress=False):
+def build_triplets(z, genre, mood, groups, progress=False, pair_blocks=None):
     g,vg=center_unit(genre)
     m,vm=center_unit(mood)
     common=vg&vm
@@ -65,6 +65,10 @@ def build_triplets(z, genre, mood, groups, progress=False):
             pool=np.flatnonzero(negmask)
             require(len(pool)>=POS,"insufficient_random_negatives")
             random=rng.choice(pool,size=POS,replace=False)
+            if pair_blocks is not None:
+                delta=z[positives]-z[i]
+                pair_blocks.append((np.concatenate((delta,delta),axis=0),
+                                    np.concatenate((z[hard]-z[i],z[random]-z[i]),axis=0)))
             dp=(z[positives]-z[i])**2
             blocks.append(np.concatenate(((z[hard]-z[i])**2-dp,
                                           (z[random]-z[i])**2-dp),axis=0))

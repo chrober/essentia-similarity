@@ -241,3 +241,40 @@ D1/D2 mutual overlap 81.24%. No statistical inference or proof of
 human-quality gain. The small teacher gain and altered geometry
 argue against replacing the original Bliss metric outright.
 Actual configured mixer baseline and tempo semantics still open.
+
+## FLR-05 — prospective local scatter metric protocol v1
+
+The diagonal improvement is small, so compare a different, analytically
+solvable local metric family including off-diagonal terms. Keep FLR-04
+as a control; same frozen partition and mining algorithm, same training
+standardization, samples and positive/negative deltas. Replay mining
+summary and both old fitted objectives and order accuracies; historical
+FLR-04 has no private pair digest, so this is not proof of byte-identical
+triplets. Record a digest of current pair deltas, no individual data.
+No reranking with teacher scores at inference.
+
+For each FLR-04 weighting, compute weighted second moments P and N of
+positive/negative standardized pair differences. Shrink each toward
+its trace/d times identity by fixed 0.1. Solve min trace(L^T P L)
+subject to L^T N L = I using whitening and a symmetric eigendecomposition;
+choose the lowest generalized eigenvalue directions at fixed ranks
+2, 4 and 8. Also include an axis-only rank-4 control (lowest P_ii/N_ii,
+N-normalized axes) to isolate the value of rotations at that rank
+within this objective. Normalize transforms to Frobenius norm 1,
+which changes scale not rankings. Distances are ||(x-y)L||² on
+standardized Bliss. Low rank is a pseudometric, not a strictly
+positive-definite metric. Record full aggregate scatter matrices,
+eigenvalues, rank-boundary gaps, transforms and PSD matrices.
+Include unsupervised full-rank Mahalanobis control using inverse of
+0.1-shrunk training covariance. No new dependency. Not the FLR-04
+logistic loss; a different local scatter surrogate, so comparing
+against FLR-04 does not isolate only off-diagonal terms. No iteration
+or convergence tuning. Eigenbasis at exact degeneracies may vary
+across numerical backends; do not claim bitwise cross-platform replay.
+
+Same primary endpoint, all FLR-03/04 endpoints and all method pairs
+on validation only. Refuse on FLR-04 baseline/diagonal score replay
+error >1e-10. No calibration or test feature rows read. No final
+selection or human quality claim. Subsequent blend must preserve
+original Bliss information, especially tempo; do not adopt any
+low-rank arm as production default based on proxy alone.

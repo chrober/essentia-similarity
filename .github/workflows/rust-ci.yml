@@ -91,6 +91,8 @@ jobs:
         run: python -m unittest discover -s tests -p test_evaluate_full_library_baselines.py
       - name: Test full-library diagonal metric learning
         run: python -m unittest discover -s tests -p test_learn_full_library_diagonal.py
+      - name: Test full-library local scatter metric learning
+        run: python -m unittest discover -s tests -p test_learn_full_library_scatter.py
       - name: Test descriptive Bliss and Essentia label association and CCA
         run: |
           python -m unittest discover -s tests -p test_bliss_essentia_label_association.py
