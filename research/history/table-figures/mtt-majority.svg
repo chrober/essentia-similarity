@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="448" viewBox="0 0 920 448" role="img" aria-labelledby="title description">
+<title id="title">MTT — majority agreement and coverage</title><desc id="description">293 decisive human triplets; triplet-local fusion is not global fusion — October documented benchmark results; original workflow JSON unavailable; distinct tasks</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-size:12px;fill:#253247;font-variant-numeric:tabular-nums}.title{font-size:23px;font-weight:700}.sub{fill:#526477;font-size:13px}.tick{font-size:11px}</style>
+<rect x="0" y="0" width="920" height="448" fill="#fff"/>
+<text x="24" y="33" class="title">MTT — majority agreement and coverage</text>
+<text x="24" y="54" class="sub">293 decisive human triplets; triplet-local fusion is not global fusion</text>
+<text x="421" y="86" text-anchor="middle" class="tick">Correct / 293</text>
+<text x="541" y="86" text-anchor="middle" class="tick">Method coverage</text>
+<text x="353" y="118" text-anchor="end">Mood centered cosine</text>
+<rect x="361" y="98" width="119" height="31" fill="#d08871"/>
+<text x="421" y="118" text-anchor="middle" style="fill:#253247">65.87%</text>
+<rect x="481" y="98" width="119" height="31" fill="#bb4d2b"/>
+<text x="541" y="118" text-anchor="middle" style="fill:#fff">100.00%</text>
+<text x="353" y="150" text-anchor="end">Mood cosine</text>
+<rect x="361" y="130" width="119" height="31" fill="#d08971"/>
+<text x="421" y="150" text-anchor="middle" style="fill:#253247">65.53%</text>
+<rect x="481" y="130" width="119" height="31" fill="#bb4d2b"/>
+<text x="541" y="150" text-anchor="middle" style="fill:#fff">100.00%</text>
+<text x="353" y="182" text-anchor="end">Genre cosine or centered cosine</text>
+<rect x="361" y="162" width="119" height="31" fill="#d18972"/>
+<text x="421" y="182" text-anchor="middle" style="fill:#253247">65.19%</text>
+<rect x="481" y="162" width="119" height="31" fill="#bb4d2b"/>
+<text x="541" y="182" text-anchor="middle" style="fill:#fff">100.00%</text>
+<text x="353" y="214" text-anchor="end">1280D embedding cosine</text>
+<rect x="361" y="194" width="119" height="31" fill="#d28f78"/>
+<text x="421" y="214" text-anchor="middle" style="fill:#253247">62.12%</text>
+<rect x="481" y="194" width="119" height="31" fill="#bb4d2b"/>
+<text x="541" y="214" text-anchor="middle" style="fill:#fff">100.00%</text>
+<text x="353" y="246" text-anchor="end">Triplet-local rank fusion (embedding+genre+mood)</text>
+<rect x="361" y="226" width="119" height="31" fill="#d08971"/>
+<text x="421" y="246" text-anchor="middle" style="fill:#253247">65.53%</text>
+<rect x="481" y="226" width="119" height="31" fill="#bd5332"/>
+<text x="541" y="246" text-anchor="middle" style="fill:#fff">96.59%</text>
+<text x="353" y="278" text-anchor="end">Triplet-local rank fusion (embedding+mood)</text>
+<rect x="361" y="258" width="119" height="31" fill="#d59681"/>
+<text x="421" y="278" text-anchor="middle" style="fill:#253247">58.02%</text>
+<rect x="481" y="258" width="119" height="31" fill="#c66c4f"/>
+<text x="541" y="278" text-anchor="middle" style="fill:#fff">82.25%</text>
+<text x="353" y="310" text-anchor="end">Triplet-local rank fusion (genre+mood)</text>
+<rect x="361" y="290" width="119" height="31" fill="#d69783"/>
+<text x="421" y="310" text-anchor="middle" style="fill:#253247">57.00%</text>
+<rect x="481" y="290" width="119" height="31" fill="#c87257"/>
+<text x="541" y="310" text-anchor="middle" style="fill:#fff">78.50%</text>
+<text x="353" y="342" text-anchor="end">Triplet-local rank fusion (embedding+genre)</text>
+<rect x="361" y="322" width="119" height="31" fill="#d79a86"/>
+<text x="421" y="342" text-anchor="middle" style="fill:#253247">55.63%</text>
+<rect x="481" y="322" width="119" height="31" fill="#c77054"/>
+<text x="541" y="342" text-anchor="middle" style="fill:#fff">79.86%</text>
+<rect x="361" y="367" width="4" height="10" fill="#f9faf7"/>
+<rect x="365" y="367" width="4" height="10" fill="#f8f7f4"/>
+<rect x="369" y="367" width="4" height="10" fill="#f7f4f0"/>
+<rect x="373" y="367" width="4" height="10" fill="#f6f1ed"/>
+<rect x="377" y="367" width="4" height="10" fill="#f5eee9"/>
+<rect x="381" y="367" width="4" height="10" fill="#f4ebe6"/>
+<rect x="385" y="367" width="4" height="10" fill="#f3e8e2"/>
+<rect x="389" y="367" width="4" height="10" fill="#f2e5df"/>
+<rect x="393" y="367" width="4" height="10" fill="#f1e3db"/>
+<rect x="397" y="367" width="4" height="10" fill="#f0e0d8"/>
+<rect x="401" y="367" width="4" height="10" fill="#eeddd4"/>
+<rect x="405" y="367" width="4" height="10" fill="#eddad1"/>
+<rect x="409" y="367" width="4" height="10" fill="#ecd7ce"/>
+<rect x="413" y="367" width="4" height="10" fill="#ebd4ca"/>
+<rect x="417" y="367" width="4" height="10" fill="#ead1c7"/>
+<rect x="421" y="367" width="4" height="10" fill="#e9cec3"/>
+<rect x="425" y="367" width="4" height="10" fill="#e8cbc0"/>
+<rect x="429" y="367" width="4" height="10" fill="#e7c8bc"/>
+<rect x="433" y="367" width="4" height="10" fill="#e6c5b9"/>
+<rect x="437" y="367" width="4" height="10" fill="#e5c2b5"/>
+<rect x="441" y="367" width="4" height="10" fill="#e4bfb2"/>
+<rect x="445" y="367" width="4" height="10" fill="#e3bcae"/>
+<rect x="449" y="367" width="4" height="10" fill="#e2b9ab"/>
+<rect x="453" y="367" width="4" height="10" fill="#e1b7a7"/>
+<rect x="457" y="367" width="4" height="10" fill="#e0b4a4"/>
+<rect x="461" y="367" width="4" height="10" fill="#dfb1a1"/>
+<rect x="465" y="367" width="4" height="10" fill="#deae9d"/>
+<rect x="469" y="367" width="4" height="10" fill="#ddab9a"/>
+<rect x="473" y="367" width="4" height="10" fill="#dca896"/>
+<rect x="477" y="367" width="4" height="10" fill="#dba593"/>
+<rect x="481" y="367" width="4" height="10" fill="#d9a28f"/>
+<rect x="485" y="367" width="4" height="10" fill="#d89f8c"/>
+<rect x="489" y="367" width="4" height="10" fill="#d79c88"/>
+<rect x="493" y="367" width="4" height="10" fill="#d69985"/>
+<rect x="497" y="367" width="4" height="10" fill="#d59681"/>
+<rect x="501" y="367" width="4" height="10" fill="#d4937e"/>
+<rect x="505" y="367" width="4" height="10" fill="#d3907b"/>
+<rect x="509" y="367" width="4" height="10" fill="#d28e77"/>
+<rect x="513" y="367" width="4" height="10" fill="#d18b74"/>
+<rect x="517" y="367" width="4" height="10" fill="#d08870"/>
+<rect x="521" y="367" width="4" height="10" fill="#cf856d"/>
+<rect x="525" y="367" width="4" height="10" fill="#ce8269"/>
+<rect x="529" y="367" width="4" height="10" fill="#cd7f66"/>
+<rect x="533" y="367" width="4" height="10" fill="#cc7c62"/>
+<rect x="537" y="367" width="4" height="10" fill="#cb795f"/>
+<rect x="541" y="367" width="4" height="10" fill="#ca765b"/>
+<rect x="545" y="367" width="4" height="10" fill="#c97358"/>
+<rect x="549" y="367" width="4" height="10" fill="#c87054"/>
+<rect x="553" y="367" width="4" height="10" fill="#c76d51"/>
+<rect x="557" y="367" width="4" height="10" fill="#c66a4e"/>
+<rect x="561" y="367" width="4" height="10" fill="#c4674a"/>
+<rect x="565" y="367" width="4" height="10" fill="#c36447"/>
+<rect x="569" y="367" width="4" height="10" fill="#c26243"/>
+<rect x="573" y="367" width="4" height="10" fill="#c15f40"/>
+<rect x="577" y="367" width="4" height="10" fill="#c05c3c"/>
+<rect x="581" y="367" width="4" height="10" fill="#bf5939"/>
+<rect x="585" y="367" width="4" height="10" fill="#be5635"/>
+<rect x="589" y="367" width="4" height="10" fill="#bd5332"/>
+<rect x="593" y="367" width="4" height="10" fill="#bc502e"/>
+<rect x="597" y="367" width="4" height="10" fill="#bb4d2b"/>
+<text x="361" y="391" class="tick">0%</text>
+<text x="601" y="391" text-anchor="end" class="tick">100%</text>
+<text x="24" y="433" class="sub">October documented benchmark results; original workflow JSON unavailable; distinct tasks</text>
+</svg>

@@ -1,3 +1,6 @@
 *.mjs text eol=lf
 figures/*.svg text eol=lf
 figures/*.json text eol=lf
+table-figures/*.svg text eol=lf
+table-figures/*.json text eol=lf
+wp3-100-table-excerpt.md -text

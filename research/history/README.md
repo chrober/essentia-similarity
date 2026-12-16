@@ -19,6 +19,7 @@ human quality.
 | [Separate engineering evidence](engineering-data/README.md) | Six exact physical/native Guidance reports |
 | [December reproducible gallery](../bliss-essentia-association/README.md) | Both original full-library aggregates, 38 SVGs, generator and verifier |
 | [Historical figure gallery](FIGURES.md) | 34 generated SVGs, including unfavorable R7 results and separate engineering evidence |
+| [Earlier documented-table gallery](TABLE-FIGURES.md) | 11 SVGs of October external, grouped teacher and fictional Personal experiments; not original JSON reports |
 | [Missing evidence and nonclaims](GAPS.md) | Unavailable primary reports, artifact availability, private exclusions and scientific gaps |
 
 Preserve original aggregate bytes, digests and generating revisions

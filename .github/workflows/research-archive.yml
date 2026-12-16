@@ -51,3 +51,6 @@ jobs:
 
       - name: Check exact historical figure regeneration
         run: node research/history/generate_history_figures.mjs --check
+
+      - name: Check exact documented-table figure regeneration
+        run: node research/history/generate_table_figures.mjs --check
