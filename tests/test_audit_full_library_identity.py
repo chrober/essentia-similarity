@@ -33,7 +33,9 @@ class AuditTests(unittest.TestCase):
             INSERT INTO albums VALUES (10);
             INSERT INTO tracks VALUES (1,'hash',NULL,10,0,1),(2,'current',NULL,10,0,1);
             """)
-            rows, counts = identity_rows(["a","b","A"],s,l)
+            verified = []
+            rows, counts = identity_rows(["a","b","A"],s,l,verified)
+            self.assertEqual(verified,[("a",1,rows[0])])
             self.assertEqual(len(rows),1)
             self.assertIn(("artist","two"),rows[0])
             self.assertEqual(counts["lms_identity_mismatch"],1)

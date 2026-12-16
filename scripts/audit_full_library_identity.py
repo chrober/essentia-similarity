@@ -51,7 +51,7 @@ def describe(sizes):
             "components_at_least_50_tracks": sum(s >= 50 for s in sizes),
             "components_at_least_1000_tracks": sum(s >= 1000 for s in sizes)}
 
-def identity_rows(keys, snapshot, library):
+def identity_rows(keys, snapshot, library, verified=None):
     for db, table, needed in (
         (snapshot,"metadata",{"key","value"}),
         (snapshot,"track_identity",{"database_file","lms_track_id","lms_urlmd5","recording_mbid"}),
@@ -99,9 +99,11 @@ def identity_rows(keys, snapshot, library):
         counts["verified_artist_album"] += 1
         rows.append([*(("artist", c) for c in sorted(set(credits))), ("album", album),
                      ("recording", mbid) if known else UNKNOWN])
+        if verified is not None:
+            verified.append((key, tid, rows[-1]))
     return rows, dict(counts)
 
-def audit(bliss, feature, snapshot, library, association):
+def audit(bliss, feature, snapshot, library, association, private_rows=None):
     paths = [guarded_path(p) for p in (bliss, feature, snapshot, library)]
     require(not any(a.samefile(b) for i,a in enumerate(paths) for b in paths[i+1:]),"distinct_sources")
     before = [stamp(p) for p in paths]
@@ -112,6 +114,8 @@ def audit(bliss, feature, snapshot, library, association):
     pins = {name:report["models"][name]["model_key"] for name,_,_ in HEADS}
     eligible, ignored, vectors, counts = load_bliss(paths[0],(1.,)*23)
     keys = []
+    stored_audio = {} if private_rows is not None else None
+    verified = [] if private_rows is not None else None
     with ExitStack() as stack:
         f,s,l = [stack.enter_context(closing(readonly(p))) for p in paths[1:]]
         require(pinned_models(f,pins,True)==report["models"],"association_models_mismatch")
@@ -119,10 +123,15 @@ def audit(bliss, feature, snapshot, library, association):
             heads = [head_row(f,key,name,cap,dim,pins[name])[0] for name,cap,dim in HEADS]
             if key in vectors and all(v is not None for v in heads) and heads[0][1:]==heads[1][1:]:
                 keys.append(key)
+                if stored_audio is not None:
+                    stored_audio[key] = heads[0][1]
         require(len(keys)==report["matched_track_count"] and len(eligible)==report["bliss_catalog"]["nonignored"],"association_cohort_mismatch")
-        rows, identity = identity_rows(keys,s,l)
+        rows, identity = identity_rows(keys,s,l,verified)
     for p, st, digest in zip(paths,before,digests):
         require(stamp(p)==st and file_digest(p).hex()==digest and stamp(p)==st,"source_changed")
+    if private_rows is not None:
+        private_rows.extend((key, [*edges, ('lms_track',tid), ('stored_audio_sha256',stored_audio[key])])
+                            for key,tid,edges in verified)
     strict = describe(component_sizes(rows,True))
     observed = describe(component_sizes(rows,False))
     return {"schema":"wp3-full-library-identity-audit-v1","status":"AUDIT_COMPLETE",
