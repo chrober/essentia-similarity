@@ -402,3 +402,56 @@ shortlist uses the documented threshold and tie rule; unsupervised
 Mahalanobis is eligible in the Bliss-only family but explicitly
 marked as not teacher-transferred. Direct hybrid is not evidence
 of teacher transfer. No human-quality or production selection.
+
+## FLR-06 — measured results (2026-12-16)
+
+[Original aggregate](data/flr-06.json), 397567 bytes, SHA-256
+8732cb510447f88c54ba14c59913f03f683bcdf430f746915a947ddf067f55a5; Git blob ffde1d327d9c3ae9fd3520785eb5d8f2832d649d. Producer f8bae1a2028b697d6895c8dc4afee35de7c85d07,
+CI 49846361324 and 49846361146 passed. Runtime 123.882 s.
+FLR-05 replay error zero; 6503 calibration tracks (264 components,
+21141253 unordered pairs); 9754 validation queries (280 components),
+34 methods and 225 pairs, full common coverage. All 15 Bliss-only
+blend factors independently checked for rank 23. Test unscored.
+
+![FLR-06 blend tradeoff](figures/flr-06-blend-tradeoff.svg)
+
+Primary endpoint (cross-group group-macro Top20): static Bliss
+1.934885% teacher agreement. Four of 18 blends qualify:
+diagonal track a25 (2.029753%, retention 85.251813%),
+track a50 (2.096600%, 71.687488%),
+group a25 (2.010888%, 86.912846%),
+group a50 (2.094040%, 74.317709%).
+The rule selects track a50, +0.161714 percentage points (+8.36%
+relative). The strongest Bliss-only unconstrained arm, scatter group
+r8 a75 (2.429637%, 22.491937% retention), is ineligible.
+All direct hybrids fail preservation: a25/a50/a75 teacher overlaps
+10.889006/22.295663/40.592652%, retention 35.869157/19.709782/
+10.001716%. Direct teacher inclusion is not transfer. No inference
+of human-quality improvement; 70% is an engineering constraint,
+not a perceptual threshold. Direct hybrids below a25 were not tested.
+
+## FLR-07 — frozen test protocol (before test access)
+
+Freeze the original FLR-06 report by SHA-256, its selected winner
+blend_diagonal_track_weighted_a50 and all 16 pure controls from
+FLR-05 (17 methods total). No direct hybrid qualifies; no additional
+alpha tuning or replacement candidate. All pair overlaps (136),
+K=10/20/50, both scopes, query and group macro, same-group fractions.
+Use the same candidate universe semantics within the frozen test
+partition only (9754 tracks), exact-key ordinal ties and exclusion
+rules as validation. First replay FLR-06 entirely on its original
+train/calibration/validation partition data; verify prior scores
+within 1e-10, scales and factors within 1e-12, exact shortlist.
+Do not mine or train again. Check the original winner factor against
+the diagonal blend formula. Use the archived factors for test.
+Recheck all four source snapshot digests before/after test.
+Primary endpoint is whether the fixed winner retains >=70% static
+Bliss cross-group group-macro Top20 and improves combined teacher
+over static Bliss. A negative outcome is a valid result, not a
+reason to modify the winner. PASS means completed evaluation,
+not a positive scientific or production result. No test tuning,
+no test-based selection, no human-quality claim, no external
+independent test claim. All-library descriptive analysis preceded
+this split, so this is internal group-separated holdout, not pristine
+external validation. Exact configured deployed Bliss weights not
+verified. Explicit frozen-test opt-in required; export aggregate only.

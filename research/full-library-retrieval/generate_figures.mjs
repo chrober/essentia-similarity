@@ -123,3 +123,23 @@ if (process.argv.includes('--check')) {
   if (!fs.readFileSync(scatterTarget).equals(Buffer.from(scatterSvg,'utf8'))) throw Error('FLR-05 figure differs');
   console.log('FLR-05 checksum and exact figure regeneration: PASS');
 } else fs.writeFileSync(scatterTarget,scatterSvg,'utf8');
+
+function renderBlends(d){
+ const rows=Object.entries(d.primary_endpoints);
+ const h=190+rows.length*32;
+ let s=`<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="${h}" viewBox="0 0 1160 ${h}" role="img" aria-labelledby="title">\n<title id="title">FLR-06 calibrated blends: teacher agreement and Bliss retention</title>\n<rect width="1160" height="${h}" fill="white"/>\n<g font-family="Arial, sans-serif" fill="#17283c">\n<text x="30" y="36" font-size="24" font-weight="bold">FLR-06 calibrated blends: teacher agreement and Bliss retention</text>\n<text x="30" y="63" font-size="14">Cross-group group-macro Top20; static teacher overlap 1.935%; threshold 70%; test unscored.</text>\n<text x="30" y="103" font-size="14" font-weight="bold">Method</text><text x="445" y="103" font-size="14" font-weight="bold">Teacher %</text><text x="560" y="103" font-size="14" font-weight="bold">Gain (pp)</text><text x="665" y="103" font-size="14" font-weight="bold">Bliss retention (0-100%)</text>\n`;
+ rows.forEach(([n,v],i)=>{
+ const y=120+i*32,c=v.eligible?"#188e83":"#829ab6";
+ if(n===d.flr07_provisional_shortlist.bliss_only)s+=`<rect x="20" y="${y-3}" width="1120" height="28" fill="#e1f3ee"/>\n`;
+ s+=`<text x="30" y="${y+15}" font-size="13">${n}</text><text x="445" y="${y+15}" font-size="13">${(100*v.teacher_overlap).toFixed(3)}</text><text x="560" y="${y+15}" font-size="13">${(100*v.teacher_gain).toFixed(3)}</text><rect x="665" y="${y}" width="${(320*v.bliss_retention).toFixed(3)}" height="20" fill="${c}"/><text x="995" y="${y+15}" font-size="13">${(100*v.bliss_retention).toFixed(2)}%</text>${v.eligible?`<text x="1065" y="${y+15}" font-size="12" fill="#18756c">eligible</text>`:""}\n`;
+ });
+ s+=`<line x1="889" x2="889" y1="116" y2="${120+rows.length*32}" stroke="#516477" stroke-dasharray="5 4"/>\n<text x="30" y="${h-24}" font-size="13">Teal = eligible; shaded row = frozen winner. Direct hybrid includes the reference teacher itself.</text>\n</g>\n</svg>\n`;return s;
+}
+const blendRaw=fs.readFileSync(path.join(root,'data/flr-06.json'));
+if (crypto.createHash('sha256').update(blendRaw).digest('hex') !== '8732cb510447f88c54ba14c59913f03f683bcdf430f746915a947ddf067f55a5') throw Error('FLR-06 original checksum mismatch');
+const blendTarget=path.join(root,'figures/flr-06-blend-tradeoff.svg');
+const blendSvg=renderBlends(JSON.parse(blendRaw.toString('utf8')));
+if (process.argv.includes('--check')) {
+ if (!fs.readFileSync(blendTarget).equals(Buffer.from(blendSvg,'utf8'))) throw Error('FLR-06 figure differs');
+ console.log('FLR-06 checksum and exact figure regeneration: PASS');
+} else fs.writeFileSync(blendTarget,blendSvg,'utf8');
