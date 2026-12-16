@@ -664,3 +664,24 @@ generation. Retry the observation once. If no useful preferences or
 processes are discovered, use verified Lyrion Information-page paths
 or observe during a normal user-initiated run, rather than fabricate
 a configuration. No FLR-07 access or selection changes.
+
+### NQ-02B second physical observation — incomplete, stop guessing paths
+
+[Original aggregate](data/nq-02b-observation.json), 542 bytes,
+SHA-256 ab4adfe85c9860801d1e7c75106b90727c06437ca7bab8af08fd388faf4ba69b,
+Git blob ae5c309de14ddde1c81a413a1ed87682a8d31023.
+Producer 2e512498f56eda8a98efbebd6c85c4467ad02142, CI archive 49902374065, Rust 49902374126,
+native 49902374102 all passed. OBSERVED, zero matching server/mixer
+processes, one unreadable/changed process, unresolved preference
+directory. False matrix-file flags and server_prefs_present=false
+are not evidence of absence when directory discovery is unresolved.
+No remote mutation or audio/library DB opening reported.
+The reduction from one matched Lyrion process to zero may be due to
+the narrower unique script-argument check or process state; no raw
+argv was collected, so exact cause is unknown. Do not retry with
+broader scans or assume a service outage. Request the actual
+preferences and cache paths from the running Lyrion Information
+page, then inspect only named preference and plugin files. Observe
+a live mixer only during normal user-initiated activity if needed.
+NQ-02 remains incomplete; NQ-01 synthetic qualification and FLR-07
+holdout are unchanged. No deployment, restart, or test data access.
