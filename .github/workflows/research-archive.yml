@@ -5,12 +5,14 @@ on:
     paths:
       - 'research/bliss-essentia-association/**'
       - 'research/history/**'
+      - 'research/full-library-retrieval/**'
       - '.github/workflows/research-archive.yml'
   push:
     branches: [main]
     paths:
       - 'research/bliss-essentia-association/**'
       - 'research/history/**'
+      - 'research/full-library-retrieval/**'
       - '.github/workflows/research-archive.yml'
   workflow_dispatch:
 
@@ -54,3 +56,6 @@ jobs:
 
       - name: Check exact documented-table figure regeneration
         run: node research/history/generate_table_figures.mjs --check
+
+      - name: Verify FLR-01 original and regenerate figure exactly
+        run: node research/full-library-retrieval/generate_figures.mjs --check

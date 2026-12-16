@@ -18,6 +18,12 @@ policy increases largest component by 1636; even optimistic graph has
 a giant component. No evidence yet about which artists/albums cause it.
 No audio or live freshness certification, no qualified split.
 
+![FLR-01 component concentration](figures/flr-01-components.svg)
+
+Regenerate with `node research/full-library-retrieval/generate_figures.mjs`;
+`--check` verifies the original bytes and exact SVG regeneration in archive CI.
+The original CRLF bytes are deliberately retained (`-text` Git attribute).
+
 ## FLR-02 — prospective split protocol v1
 
 Use exact four frozen snapshots and replay all FLR-01 aggregate fields.
