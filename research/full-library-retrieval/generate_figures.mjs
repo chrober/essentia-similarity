@@ -204,3 +204,26 @@ for(const [target,content] of [['figures/flr-07-holdout.svg',renderFinal(finalRe
  if(process.argv.includes('--check')){if(!fs.readFileSync(dest).equals(Buffer.from(content,'utf8')))throw Error(target+' differs');}else fs.writeFileSync(dest,content,'utf8');
 }
 console.log('FLR-07 original checksum, endpoint and frozen profile regeneration: PASS');
+
+function renderConfigured(d){
+ const names=["configured_static_projection","configured_plus_frozen_a10","configured_plus_frozen_a25","configured_plus_frozen_a50","bliss_static_unit","blend_diagonal_track_weighted_a50"];
+ const labels=["Configured static","10% frozen","25% frozen","50% frozen","Unit Bliss","Frozen FLR-06"];
+ const groups=["tempo","timbre","loudness","chroma"],colors=["#4176a9","#188e83","#b58b50","#8065b0"];
+ let s='<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="590" viewBox="0 0 1040 590" role="img" aria-labelledby="title">\n<title id="title">NQ-03A configured static sensitivity</title>\n<rect width="1040" height="590" fill="white"/>\n<g font-family="Arial, sans-serif" fill="#17283c">\n<text x="30" y="37" font-size="24" font-weight="bold">NQ-03A: configured static metric sensitivity</text>\n<text x="30" y="64" font-size="14">Exploratory validation; no adaptive simulation, native execution or test access.</text>\n<text x="30" y="103" font-size="15" font-weight="bold">Method</text><text x="230" y="103" font-size="15" font-weight="bold">Teacher %</text><text x="345" y="103" font-size="15" font-weight="bold">Configured retention</text><text x="550" y="103" font-size="15" font-weight="bold">Calibration mean squared distance share</text>\n';
+ names.forEach((n,i)=>{
+ const y=125+i*60,p=d.primary_endpoints[n],v=d.group_contributions[n].calibration_mean_squared_distance_share;
+ s+=`<text x="30" y="${y+21}" font-size="15">${labels[i]}</text><text x="230" y="${y+21}" font-size="15">${(100*p.teacher_overlap).toFixed(3)}</text><text x="345" y="${y+21}" font-size="15">${(100*p.configured_static_retention).toFixed(2)}%</text>\n`;
+ let x=550;
+ groups.forEach((k,j)=>{let w=450*v[k];s+=`<rect x="${x.toFixed(5)}" y="${y}" width="${w.toFixed(5)}" height="32" fill="${colors[j]}"/>\n`;if(v[k]>.12)s+=`<text x="${(x+w/2).toFixed(3)}" y="${y+21}" font-size="12" fill="white" text-anchor="middle">${(100*v[k]).toFixed(1)}%</text>\n`;x+=w;});
+ });
+ groups.forEach((k,j)=>{let x=550+112*j;s+=`<rect x="${x}" y="497" width="12" height="12" fill="${colors[j]}"/><text x="${x+17}" y="508" font-size="13">${k}</text>\n`;});
+ return s+'<text x="30" y="544" font-size="13">Top20 cross-group group macro; 9,754 validation queries; 6,503 calibration tracks.</text>\n<text x="30" y="565" font-size="13">Distance shares are global pair averages, not local or adaptive behavior. Teacher overlap is a proxy.</text>\n</g>\n</svg>\n';
+}
+const configuredRaw=fs.readFileSync(path.join(root,'data/nq-03a-static.json'));
+if (crypto.createHash('sha256').update(configuredRaw).digest('hex') !== 'b855c832e4e587bfb4c4630481473468cb390a744341311f59f1453fa63b1586') throw Error('NQ-03A original checksum mismatch');
+const configuredReport=JSON.parse(configuredRaw.toString('utf8'));
+if(configuredReport.status!=='PASS'||configuredReport.test_feature_rows_read!==0||configuredReport.flr06_shared_replay_max_abs_error!==0) throw Error('NQ-03A report contract');
+const configuredTarget=path.join(root,'figures/nq-03a-static.svg');
+const configuredSvg=renderConfigured(configuredReport);
+if(process.argv.includes('--check')){if(!fs.readFileSync(configuredTarget).equals(Buffer.from(configuredSvg,'utf8'))) throw Error('NQ-03A figure differs');}else fs.writeFileSync(configuredTarget,configuredSvg,'utf8');
+console.log('NQ-03A original checksum and figure regeneration: PASS');

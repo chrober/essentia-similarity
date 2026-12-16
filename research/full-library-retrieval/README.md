@@ -759,3 +759,58 @@ future candidate needs new independent evaluation. Keep adaptive
 weighting and true native runtime shadow work separate. No changes
 to Bliss plugin or live settings; no further Pi inventory required
 for this static study.
+
+### NQ-03A measured results (2026-12-16)
+
+[Original aggregate](data/nq-03a-static.json), 73813 bytes,
+SHA-256 b855c832e4e587bfb4c4630481473468cb390a744341311f59f1453fa63b1586, Git blob 8c0566374db29f45ffbfe25151f13e96d99298b2.
+Producer 1796f873c962f55a73b7161048b89c47c04c4803; archive 49904472894, Rust 49904472916 and
+native 49904472773 all passed. Runtime 52.27 s. Full 9754 validation
+queries/280 groups in both scopes, 66 pairs each, 27 archived
+FLR-06 shared pairs replayed exactly per scope. Calibration 6503
+tracks. Scale configured 2.214624751653935, frozen 0.9999999999999997.
+No test feature reads, no model refit, source snapshots unchanged.
+Independent arithmetic checks of all three blend multipliers and
+linear calibration contribution mixtures passed.
+
+![Configured static comparison](figures/nq-03a-static.svg)
+
+| Method | Teacher Top20 (%) | Configured retention (%) | Tempo distance share (%) |
+|---|---:|---:|---:|
+| Configured static | 1.368896 | 100 | 77.934745 |
+| 10% frozen | 1.503810 | 83.745765 | 70.604290 |
+| 25% frozen | 1.637596 | 70.807917 | 59.608607 |
+| 50% frozen | 1.788590 | 56.395647 | 41.282468 |
+| Unit static | 1.934885 | 33.273644 | 8.786318 |
+| Frozen FLR-06 | 2.096600 | 24.592108 | 4.630191 |
+
+Relative gains vs configured: 9.86/19.63/30.66% for 10/25/50%.
+25% adds 0.268700 percentage points, descriptively meets the old
+K20 70% retention floor, but K10 retention is 67.571595%.
+No new selection or holdout claim; 10% and 25% are useful contrasting
+listening-pilot candidates only. Teacher overlap remains small.
+Configured calibration distance shares tempo/timbre/loudness/chroma
+77.9347/6.5354/0.1486/15.3813%; at 25% frozen 59.6086/13.0009/
+1.9808/25.4097%. The 25% refers to the already blended FLR-06
+component, not 25% direct Essentia or 25% pure learned diagonal.
+No human-quality or effective adaptive-metric claim.
+
+### NQ-03B boundary: adaptive and learned matrix semantics
+
+Source inspection of lms-blissmixer-lab
+fa650bd30fd53ab88913e8915ae9bed9136c3e0e, Plugin.pm
+730-755, 945-974, 1644-1690, 3090-3135: static weights are passed
+at process start, matrix auto-detected if present. Requests carry
+adaptiveweights and learnedblend. Multiple-seed variance weighting
+may mix with a learned matrix; single-seed adaptive mode uses the
+learned matrix if present, else static. This is source behavior,
+not evidence of installed version or active matrix. Strict seed
+order and filters affect the actual request. Do not equate
+learnedblend with the NQ-03A calibrated blend or replace an existing
+personal matrix. Before any native shadow comparison, identify the
+actual Lab/native revision and inspect variance, normalization,
+matrix and fallback semantics. No changes to the integration repos
+or live server. NQ-03A is complete; NQ-03B remains open. Next
+research can proceed independently on General + Personal Metric
+with a new blinded human evaluation, without blocking on deployed
+runtime inventory or reusing FLR-07 for model selection.
