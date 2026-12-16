@@ -181,3 +181,31 @@ audio, no third-party dependency beyond NumPy. Later low-rank and
 blend experiments use separate frozen protocols. Preserve tempo;
 positive floor is only relative to standardized space, not a guarantee
 of perceptual tempo preservation.
+
+### FLR-04 numerical solver correction (2026-12-16)
+
+First operator attempt at 2a5c58eab062e8c6e8ebc887a3144305ecb9b9ce:
+both CI workflows passed; exact manifest and Python/NumPy verified.
+Mining completed (3702 anchors, 148080 triplets), then track-weighted
+fit refused with optimizer_not_converged. No FLR-04 result or
+validation evaluation was produced. Final residual was not logged,
+so its size and precise cause on the physical library are unknown.
+
+Replace first-order projected gradient descent with damped active-set
+Newton on the identical lower-bounded simplex. Exact Hessian of
+the same logistic objective plus regularizer; solve the strictly
+convex quadratic model on feasible faces, release active constraints
+with violated KKT multipliers; projected-gradient fallback if the
+subproblem fails or direction is not descent. Armijo backtracking
+with a roundoff guard requiring stationarity improvement when the
+objective cannot resolve a decrease. Max 100 Newton iterations,
+original projected-gradient tolerance 1e-8 unchanged. Refuse rather
+than export a nonconverged model. Add aggregate failure diagnostics,
+iteration count, solver identifier, fallback count and convex
+first-order objective-gap upper bound on the same simplex. No change
+to sampling, seed, triplets, weighting, floor, regularization,
+objective, frozen split or validation endpoints. No new dependency.
+New regression covers ill-conditioned data, active lower bounds,
+independent simplex-vertex gap and finite-difference Hessian.
+This is a numerical correction before validation results, not
+selection of a different model after seeing validation metrics.

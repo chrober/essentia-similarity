@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 import numpy as np
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
-from learn_full_library_diagonal import project,fit,build_triplets,compare_prior,FLOOR
+from learn_full_library_diagonal import project,fit,build_triplets,compare_prior,FLOOR,objective,hessian,REG
 from evaluate_full_library_baselines import evaluate
 
 class DiagonalTests(unittest.TestCase):
@@ -47,3 +47,43 @@ class DiagonalTests(unittest.TestCase):
         self.assertLessEqual(compare_prior(extended,base),1e-10)
         for s in extended["scopes"].values():
             self.assertEqual(s["overlap"]["bliss_train_standardized__unit_copy"]["4"]["query_macro"],1.)
+
+    def test_ill_conditioned_active_constraints(self):
+        # Synthetic stress, not private library data. Large scale variation and
+        # unequal sample weights exercise the failure mode of the first solver.
+        rng=np.random.default_rng(20261216)
+        x=rng.normal(size=(5000,23))*np.geomspace(1,1000,23)
+        x[:,0]+=2
+        weights=np.ones(len(x))
+        weights[:100]*=100
+        weights/=weights.sum()
+        w,info=fit(x,weights)
+        self.assertEqual(info["solver"],"active_set_damped_newton_v1")
+        self.assertTrue(info["converged"])
+        self.assertLessEqual(info["projected_gradient_inf_norm"],1e-8)
+        self.assertLess(info["convex_objective_gap_upper_bound"],1e-7)
+        self.assertLess(info["iterations"],100)
+        self.assertAlmostEqual(w.sum(),1.)
+        self.assertTrue((w>=FLOOR-1e-12).all())
+        self.assertGreater(np.count_nonzero(w<=FLOOR+1e-10),0)
+        val,grad=objective(x,weights,w)
+        self.assertAlmostEqual(info["final_objective"],val)
+        # Independent first-order certificate using explicit simplex vertices.
+        vertices=np.full((23,23),FLOOR)+np.eye(23)*(1-23*FLOOR)
+        gap=float(np.max((w-vertices)@grad))
+        self.assertLessEqual(gap,1e-7)
+        self.assertAlmostEqual(info["convex_objective_gap_upper_bound"],max(0,gap),places=10)
+
+    def test_hessian_matches_finite_differences(self):
+        rng=np.random.default_rng(11)
+        x=rng.normal(size=(300,23))
+        weights=np.full(300,1/300)
+        w=np.full(23,1/23)
+        direction=rng.normal(size=23)
+        direction-=direction.mean()
+        eps=1e-5
+        _,gp=objective(x,weights,w+eps*direction)
+        _,gm=objective(x,weights,w-eps*direction)
+        h=hessian(x,weights,w)
+        np.testing.assert_allclose(h@direction,(gp-gm)/(2*eps),rtol=1e-7,atol=1e-7)
+        self.assertGreaterEqual(np.linalg.eigvalsh(h).min(),REG*23-1e-10)

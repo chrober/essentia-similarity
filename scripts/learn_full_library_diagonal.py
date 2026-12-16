@@ -114,42 +114,113 @@ def objective(x,weights,w):
     grad=-(x.T@(weights*np.exp(-np.logaddexp(0,margin))))+REG*n*regularizer
     return loss,grad
 
+def hessian(x,weights,w):
+    margin=x@w
+    curvature=weights*np.exp(-np.logaddexp(0,margin)-np.logaddexp(0,-margin))
+    h=x.T@(x*curvature[:,None])
+    return (h+h.T)*.5+REG*len(w)*np.eye(len(w))
+
+def feasible(y):
+    y=np.maximum(y,FLOOR)
+    y[np.argmax(y)]+=1.-y.sum()
+    require((y>=FLOOR-1e-13).all() and abs(y.sum()-1)<1e-12,"qp_feasibility")
+    return y
+
+def quadratic_step(w,grad,h):
+    """Solve the strictly convex Newton model on the lower-bounded simplex."""
+    y=w.copy()
+    active=y<=FLOOR+1e-14
+    y[active]=FLOOR
+    y=feasible(y)
+    n=len(w)
+    for _ in range(8*n*n):
+        free=np.flatnonzero(~active)
+        qgrad=grad+h@(y-w)
+        hf=h[np.ix_(free,free)]
+        uv=np.linalg.solve(hf,np.column_stack((-qgrad[free],np.ones(len(free)))))
+        direction=uv[:,0]-uv[:,1]*(uv[:,0].sum()/uv[:,1].sum())
+        direction[np.argmax(y[free])]-=direction.sum()
+        p=np.zeros(n)
+        p[free]=direction
+        crossing=free[y[free]+direction<FLOOR-1e-13]
+        if len(crossing):
+            ratios=(y[crossing]-FLOOR)/(-p[crossing])
+            k=int(np.argmin(ratios))
+            block=crossing[k]
+            y+=max(0.,min(1.,float(ratios[k])))*p
+            y[block]=FLOOR
+            active[block]=True
+            y=feasible(y)
+            continue
+        y=feasible(y+p)
+        qgrad=grad+h@(y-w)
+        level=float(qgrad[free].mean())
+        locked=np.flatnonzero(active)
+        if not len(locked):
+            return y-w
+        worst=locked[np.argmin(qgrad[locked])]
+        if qgrad[worst]>=level-1e-10:
+            return y-w
+        active[worst]=False
+    raise ValueError("newton_qp_not_converged")
+
 def fit(x,weights):
     require(x.ndim==2 and len(x)==len(weights) and len(x)>0 and np.isfinite(x).all()
             and np.isfinite(weights).all() and (weights>0).all()
             and abs(weights.sum()-1)<1e-10,"invalid_training")
     w=np.full(x.shape[1],1/x.shape[1])
     initial,_=objective(x,weights,w)
-    value=initial
-    step=1.
-    converged=False
-    for it in range(1,501):
+    fallback=0
+    it=0
+    while True:
         value,grad=objective(x,weights,w)
+        residual=float(np.max(np.abs(project(w-grad)-w)))
+        if residual<=1e-8:
+            break
+        if it>=100:
+            print("Convergence failure: iterations=",it,"objective=",value,
+                  "residual=",residual,flush=True)
+            raise ValueError("optimizer_not_converged")
+        h=hessian(x,weights,w)
+        try:
+            direction=quadratic_step(w,grad,h)
+        except (ValueError,np.linalg.LinAlgError):
+            direction=project(w-grad)-w
+            fallback+=1
+        if grad@direction>=0:
+            direction=project(w-grad)-w
+            fallback+=1
+        step=1.
         accepted=False
-        for _ in range(50):
-            candidate=project(w-step*grad)
+        allowance=16*np.finfo(float).eps*max(1.,abs(value))
+        for _ in range(60):
+            candidate=feasible(w+step*direction)
             delta=candidate-w
-            loss,_=objective(x,weights,candidate)
-            if loss<=value+1e-4*(grad@delta)+1e-14:
+            loss,cgrad=objective(x,weights,candidate)
+            cres=float(np.max(np.abs(project(candidate-cgrad)-candidate)))
+            # Near the optimum, objective improvement can be below one ulp.
+            # Do not accept unchanged loss without a reduced stationarity residual.
+            if ((grad@delta<0 and loss<value and loss<=value+1e-4*(grad@delta)) or
+                (loss<=value+allowance and cres<.5*residual)):
+                w=candidate
                 accepted=True
                 break
             step*=.5
-        require(accepted,"optimizer_line_search")
-        # Stationarity via unit-step projected gradient, not small line-search step.
-        w=candidate
-        value=loss
-        _,grad=objective(x,weights,w)
-        residual=float(np.max(np.abs(project(w-grad)-w)))
-        if residual<=1e-8:
-            converged=True
-            break
-        step=min(1.,step*1.5)
+        if not accepted:
+            print("Line search failure: iterations=",it,"objective=",value,
+                  "residual=",residual,flush=True)
+            raise ValueError("optimizer_line_search")
+        it+=1
     require(np.isfinite(w).all() and (w>=FLOOR-1e-12).all() and abs(w.sum()-1)<1e-10
             and value<=initial+1e-12,"optimizer_result")
-    require(converged,"optimizer_not_converged")
     margins=x@w
-    return w,{"initial_objective":initial,"final_objective":value,"iterations":it,
-              "converged":converged,"projected_gradient_inf_norm":residual,
+    # Convexity: f(w)-f* <= max_s grad·(w-s) on the feasible simplex.
+    gap=max(0.,float(grad@(w-FLOOR)-(1-len(w)*FLOOR)*grad.min()))
+    return w,{"solver":"active_set_damped_newton_v1",
+              "initial_objective":initial,"final_objective":value,"iterations":it,
+              "converged":True,"projected_gradient_inf_norm":residual,
+              "convex_objective_gap_upper_bound":gap,
+              "projected_gradient_fallback_steps":fallback,
               "training_pair_order_accuracy":float(weights@(margins>0)),
               "unit_standardized_order_accuracy":float(weights@((x.mean(axis=1))>0))}
 
@@ -215,6 +286,9 @@ def run(bliss,feature,identity,library,association,split,manifest,baseline):
     for name,weight in zip(ARMS,weights):
         print("Fit:",name,flush=True)
         w,fitinfo=fit(x,weight)
+        print("Converged:",name,"iterations:",fitinfo["iterations"],
+              "residual:",fitinfo["projected_gradient_inf_norm"],
+              "gap bound:",fitinfo["convex_objective_gap_upper_bound"],flush=True)
         diagonals[name]=w
         models[name]={**fitinfo,"standardized_squared_coordinate_weights":w.tolist(),
                       "raw_coordinate_multipliers":(np.sqrt(w)/sd).tolist()}
