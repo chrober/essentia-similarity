@@ -85,3 +85,24 @@ if (process.argv.includes('--check')) {
   if (!fs.readFileSync(baselineTarget).equals(Buffer.from(baselineSvg,'utf8'))) throw Error('FLR-03 figure differs');
   console.log('FLR-03 checksum and exact figure regeneration: PASS');
 } else fs.writeFileSync(baselineTarget,baselineSvg,'utf8');
+
+function renderDiagonal(d) {
+ const methods=["diagonal_track_weighted","diagonal_group_weighted"], colors=["#188e83","#8065b0"];
+ const scope=d.scopes.other_identity_groups.overlap;
+ const values=["bliss_static_unit__equal_head_cost","bliss_train_standardized__equal_head_cost","equal_head_cost__diagonal_track_weighted","equal_head_cost__diagonal_group_weighted"];
+ let s='<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000" role="img" aria-labelledby="title">\n<title id="title">FLR-04: learned diagonal weights and cross-group retrieval</title>\n<rect width="1000" height="1000" fill="#ffffff"/>\n<g font-family="Arial, sans-serif" fill="#17283c">\n<text x="40" y="46" font-size="26" font-weight="bold">FLR-04: learned diagonal weights and cross-group retrieval</text>\n<text x="40" y="76" font-size="15">148,080 training triplets; 9,754 validation queries; 280 validation components; test unscored.</text>\n<text x="40" y="112" font-size="18" font-weight="bold">Primary endpoint: group-macro Top20 overlap (%) with combined teacher</text>\n';
+ values.forEach((v,i)=>{const a=scope[v]["20"].group_macro*100,y=132+i*35; s+='<text x="40" y="'+(y+18)+'" font-size="14">'+["Static Bliss","Standardized Bliss","Track-weighted","Group-weighted"][i]+'</text><rect x="235" y="'+y+'" width="'+(a*200).toFixed(3)+'" height="24" fill="'+["#9ca8b6","#6583a6",...colors][i]+'"/><text x="'+(245+a*200).toFixed(3)+'" y="'+(y+18)+'" font-size="14">'+a.toFixed(3)+'%</text>\n';});
+ s+='<text x="40" y="304" font-size="18" font-weight="bold">Standardized squared coordinate weights (%)</text>\n';
+ const w=methods.map(n=>d.models[n].standardized_squared_coordinate_weights);
+ const order=d.feature_columns.map((_,i)=>i).sort((a,b)=>w[0][b]-w[0][a]||a-b);
+ order.forEach((i,j)=>{const y=328+j*25;s+='<text x="40" y="'+(y+14)+'" font-size="13">'+d.feature_columns[i]+'</text>\n';w.forEach((a,m)=>{const v=100*a[i],h=y+m*10;s+='<rect x="235" y="'+h+'" width="'+(v*45).toFixed(3)+'" height="9" fill="'+colors[m]+'"/><text x="'+(241+v*45).toFixed(3)+'" y="'+(h+8)+'" font-size="10">'+v.toFixed(2)+'</text>\n';});});
+ s+='<line x1="'+(235+100/23*45).toFixed(3)+'" x2="'+(235+100/23*45).toFixed(3)+'" y1="322" y2="902" stroke="#667788" stroke-dasharray="4 3"/>\n<text x="40" y="935" font-size="13">Dashed line: uniform reference (4.348%); lower bound 0.5%. Teal: track; purple: group.</text>\n<text x="40" y="963" font-size="13">Teacher agreement is a proxy, not human musical quality. No deployed mixer configuration evaluated.</text>\n</g>\n</svg>\n';return s;
+}
+const diagRaw=fs.readFileSync(path.join(root,'data/flr-04.json'));
+if (crypto.createHash('sha256').update(diagRaw).digest('hex') !== '184ad29513f8cbd9deeb88ed26294f280a0fd3b9456ac3c5307326f7cc58a268') throw Error('FLR-04 original checksum mismatch');
+const diagTarget=path.join(root,'figures/flr-04-diagonal.svg');
+const diagSvg=renderDiagonal(JSON.parse(diagRaw.toString('utf8')));
+if (process.argv.includes('--check')) {
+  if (!fs.readFileSync(diagTarget).equals(Buffer.from(diagSvg,'utf8'))) throw Error('FLR-04 figure differs');
+  console.log('FLR-04 checksum and exact figure regeneration: PASS');
+} else fs.writeFileSync(diagTarget,diagSvg,'utf8');

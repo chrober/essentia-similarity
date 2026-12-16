@@ -209,3 +209,35 @@ New regression covers ill-conditioned data, active lower bounds,
 independent simplex-vertex gap and finite-difference Hessian.
 This is a numerical correction before validation results, not
 selection of a different model after seeing validation metrics.
+
+## FLR-04 — measured diagonal ranking results (2026-12-16)
+
+[Original aggregate](data/flr-04.json), 28536 bytes, SHA-256
+184ad29513f8cbd9deeb88ed26294f280a0fd3b9456ac3c5307326f7cc58a268,
+Git blob 2dfea270a02dd3da52a7c604ed28549fd10bd21e.
+Producer de32061129f7d0c3b230af0f98dfa26c71dcae25;
+CI 49841023636 and 49841023438 passed. Runtime 52.286 s.
+All 39016 training and 9754 validation tracks valid; 3702 anchors,
+148080 triplets. Exact FLR-03 replay (zero error), all source
+digests unchanged, no calibration/test feature rows read.
+Track/group Newton iterations 3/4; residual 7.49e-10 / 6.94e-16,
+objective gap bound 7.33e-10 / 6.38e-16, no fallback.
+
+![FLR-04 learned weights and primary endpoint](figures/flr-04-diagonal.svg)
+
+Primary cross-component group-macro Top20 overlap (%) with combined
+teacher: static 1.934885, standardized 2.027631, D1 2.169406,
+D2 2.121330. D1 +0.234521 percentage points (+12.12% relative)
+vs static and +0.141775 pp vs standardized. Query-macro D1 2.448226%
+(0.490 shared tracks per query out of 20). Both arms modestly improve
+all K in both scopes. D1/D2 weight correlation 0.970924; both
+give tempo the floor 0.005 (8 / 6 coordinates at floor).
+Highest weights on Chroma11/12/6, spectral flatness, loudness and
+centroid/rolloff. Training pair ordering accuracy remains below 0.5
+(D1 .42145, D2 .41651), reflecting difficult sampled triplets;
+not a random-retrieval baseline. D1 retains only 38.51% of static
+cross-group top20 neighborhoods group-macro; D2 41.28%.
+D1/D2 mutual overlap 81.24%. No statistical inference or proof of
+human-quality gain. The small teacher gain and altered geometry
+argue against replacing the original Bliss metric outright.
+Actual configured mixer baseline and tempo semantics still open.

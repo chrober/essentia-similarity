@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000" role="img" aria-labelledby="title">
+<title id="title">FLR-04: learned diagonal weights and cross-group retrieval</title>
+<rect width="1000" height="1000" fill="#ffffff"/>
+<g font-family="Arial, sans-serif" fill="#17283c">
+<text x="40" y="46" font-size="26" font-weight="bold">FLR-04: learned diagonal weights and cross-group retrieval</text>
+<text x="40" y="76" font-size="15">148,080 training triplets; 9,754 validation queries; 280 validation components; test unscored.</text>
+<text x="40" y="112" font-size="18" font-weight="bold">Primary endpoint: group-macro Top20 overlap (%) with combined teacher</text>
+<text x="40" y="150" font-size="14">Static Bliss</text><rect x="235" y="132" width="386.977" height="24" fill="#9ca8b6"/><text x="631.977" y="150" font-size="14">1.935%</text>
+<text x="40" y="185" font-size="14">Standardized Bliss</text><rect x="235" y="167" width="405.526" height="24" fill="#6583a6"/><text x="650.526" y="185" font-size="14">2.028%</text>
+<text x="40" y="220" font-size="14">Track-weighted</text><rect x="235" y="202" width="433.881" height="24" fill="#188e83"/><text x="678.881" y="220" font-size="14">2.169%</text>
+<text x="40" y="255" font-size="14">Group-weighted</text><rect x="235" y="237" width="424.266" height="24" fill="#8065b0"/><text x="669.266" y="255" font-size="14">2.121%</text>
+<text x="40" y="304" font-size="18" font-weight="bold">Standardized squared coordinate weights (%)</text>
+<text x="40" y="342" font-size="13">Chroma11</text>
+<rect x="235" y="328" width="491.309" height="9" fill="#188e83"/><text x="732.309" y="336" font-size="10">10.92</text>
+<rect x="235" y="338" width="525.730" height="9" fill="#8065b0"/><text x="766.730" y="346" font-size="10">11.68</text>
+<text x="40" y="367" font-size="13">MeanSpectralFlatness</text>
+<rect x="235" y="353" width="461.289" height="9" fill="#188e83"/><text x="702.289" y="361" font-size="10">10.25</text>
+<rect x="235" y="363" width="546.553" height="9" fill="#8065b0"/><text x="787.553" y="371" font-size="10">12.15</text>
+<text x="40" y="392" font-size="13">Chroma12</text>
+<rect x="235" y="378" width="456.471" height="9" fill="#188e83"/><text x="697.471" y="386" font-size="10">10.14</text>
+<rect x="235" y="388" width="440.240" height="9" fill="#8065b0"/><text x="681.240" y="396" font-size="10">9.78</text>
+<text x="40" y="417" font-size="13">Chroma6</text>
+<rect x="235" y="403" width="434.669" height="9" fill="#188e83"/><text x="675.669" y="411" font-size="10">9.66</text>
+<rect x="235" y="413" width="407.541" height="9" fill="#8065b0"/><text x="648.541" y="421" font-size="10">9.06</text>
+<text x="40" y="442" font-size="13">MeanLoudness</text>
+<rect x="235" y="428" width="420.767" height="9" fill="#188e83"/><text x="661.767" y="436" font-size="10">9.35</text>
+<rect x="235" y="438" width="405.962" height="9" fill="#8065b0"/><text x="646.962" y="446" font-size="10">9.02</text>
+<text x="40" y="467" font-size="13">MeanSpectralCentroid</text>
+<rect x="235" y="453" width="381.426" height="9" fill="#188e83"/><text x="622.426" y="461" font-size="10">8.48</text>
+<rect x="235" y="463" width="446.751" height="9" fill="#8065b0"/><text x="687.751" y="471" font-size="10">9.93</text>
+<text x="40" y="492" font-size="13">MeanSpectralRolloff</text>
+<rect x="235" y="478" width="377.421" height="9" fill="#188e83"/><text x="618.421" y="486" font-size="10">8.39</text>
+<rect x="235" y="488" width="400.572" height="9" fill="#8065b0"/><text x="641.572" y="496" font-size="10">8.90</text>
+<text x="40" y="517" font-size="13">Zcr</text>
+<rect x="235" y="503" width="278.569" height="9" fill="#188e83"/><text x="519.569" y="511" font-size="10">6.19</text>
+<rect x="235" y="513" width="277.206" height="9" fill="#8065b0"/><text x="518.206" y="521" font-size="10">6.16</text>
+<text x="40" y="542" font-size="13">Chroma13</text>
+<rect x="235" y="528" width="259.105" height="9" fill="#188e83"/><text x="500.105" y="536" font-size="10">5.76</text>
+<rect x="235" y="538" width="237.734" height="9" fill="#8065b0"/><text x="478.734" y="546" font-size="10">5.28</text>
+<text x="40" y="567" font-size="13">Chroma9</text>
+<rect x="235" y="553" width="221.438" height="9" fill="#188e83"/><text x="462.438" y="561" font-size="10">4.92</text>
+<rect x="235" y="563" width="216.567" height="9" fill="#8065b0"/><text x="457.567" y="571" font-size="10">4.81</text>
+<text x="40" y="592" font-size="13">StdDevLoudness</text>
+<rect x="235" y="578" width="193.535" height="9" fill="#188e83"/><text x="434.535" y="586" font-size="10">4.30</text>
+<rect x="235" y="588" width="82.040" height="9" fill="#8065b0"/><text x="323.040" y="596" font-size="10">1.82</text>
+<text x="40" y="617" font-size="13">Chroma2</text>
+<rect x="235" y="603" width="152.911" height="9" fill="#188e83"/><text x="393.911" y="611" font-size="10">3.40</text>
+<rect x="235" y="613" width="55.595" height="9" fill="#8065b0"/><text x="296.595" y="621" font-size="10">1.24</text>
+<text x="40" y="642" font-size="13">StdDevSpectralFlatness</text>
+<rect x="235" y="628" width="67.263" height="9" fill="#188e83"/><text x="308.263" y="636" font-size="10">1.49</text>
+<rect x="235" y="638" width="40.895" height="9" fill="#8065b0"/><text x="281.895" y="646" font-size="10">0.91</text>
+<text x="40" y="667" font-size="13">StdDevSpectralCentroid</text>
+<rect x="235" y="653" width="63.805" height="9" fill="#188e83"/><text x="304.805" y="661" font-size="10">1.42</text>
+<rect x="235" y="663" width="38.201" height="9" fill="#8065b0"/><text x="279.201" y="671" font-size="10">0.85</text>
+<text x="40" y="692" font-size="13">StdDevSpectralRolloff</text>
+<rect x="235" y="678" width="60.022" height="9" fill="#188e83"/><text x="301.022" y="686" font-size="10">1.33</text>
+<rect x="235" y="688" width="101.481" height="9" fill="#8065b0"/><text x="342.481" y="696" font-size="10">2.26</text>
+<text x="40" y="717" font-size="13">Tempo</text>
+<rect x="235" y="703" width="22.500" height="9" fill="#188e83"/><text x="263.500" y="711" font-size="10">0.50</text>
+<rect x="235" y="713" width="22.500" height="9" fill="#8065b0"/><text x="263.500" y="721" font-size="10">0.50</text>
+<text x="40" y="742" font-size="13">Chroma1</text>
+<rect x="235" y="728" width="22.500" height="9" fill="#188e83"/><text x="263.500" y="736" font-size="10">0.50</text>
+<rect x="235" y="738" width="22.500" height="9" fill="#8065b0"/><text x="263.500" y="746" font-size="10">0.50</text>
+<text x="40" y="767" font-size="13">Chroma3</text>
+<rect x="235" y="753" width="22.500" height="9" fill="#188e83"/><text x="263.500" y="761" font-size="10">0.50</text>
+<rect x="235" y="763" width="22.500" height="9" fill="#8065b0"/><text x="263.500" y="771" font-size="10">0.50</text>
+<text x="40" y="792" font-size="13">Chroma4</text>
+<rect x="235" y="778" width="22.500" height="9" fill="#188e83"/><text x="263.500" y="786" font-size="10">0.50</text>
+<rect x="235" y="788" width="22.500" height="9" fill="#8065b0"/><text x="263.500" y="796" font-size="10">0.50</text>
+<text x="40" y="817" font-size="13">Chroma5</text>
+<rect x="235" y="803" width="22.500" height="9" fill="#188e83"/><text x="263.500" y="811" font-size="10">0.50</text>
+<rect x="235" y="813" width="22.500" height="9" fill="#8065b0"/><text x="263.500" y="821" font-size="10">0.50</text>
+<text x="40" y="842" font-size="13">Chroma7</text>
+<rect x="235" y="828" width="22.500" height="9" fill="#188e83"/><text x="263.500" y="836" font-size="10">0.50</text>
+<rect x="235" y="838" width="100.934" height="9" fill="#8065b0"/><text x="341.934" y="846" font-size="10">2.24</text>
+<text x="40" y="867" font-size="13">Chroma8</text>
+<rect x="235" y="853" width="22.500" height="9" fill="#188e83"/><text x="263.500" y="861" font-size="10">0.50</text>
+<rect x="235" y="863" width="22.500" height="9" fill="#8065b0"/><text x="263.500" y="871" font-size="10">0.50</text>
+<text x="40" y="892" font-size="13">Chroma10</text>
+<rect x="235" y="878" width="22.500" height="9" fill="#188e83"/><text x="263.500" y="886" font-size="10">0.50</text>
+<rect x="235" y="888" width="40.995" height="9" fill="#8065b0"/><text x="281.995" y="896" font-size="10">0.91</text>
+<line x1="430.652" x2="430.652" y1="322" y2="902" stroke="#667788" stroke-dasharray="4 3"/>
+<text x="40" y="935" font-size="13">Dashed line: uniform reference (4.348%); lower bound 0.5%. Teal: track; purple: group.</text>
+<text x="40" y="963" font-size="13">Teacher agreement is a proxy, not human musical quality. No deployed mixer configuration evaluated.</text>
+</g>
+</svg>
