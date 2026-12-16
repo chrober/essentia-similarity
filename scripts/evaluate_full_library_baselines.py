@@ -83,7 +83,7 @@ def fit_scaling(train):
     require(np.isfinite(mu).all() and np.isfinite(sd).all() and (sd>1e-12).all(),"constant_training_coordinate")
     return mu,sd
 
-def evaluate(train, bliss, genre, mood, group_ids, ks=KS, extra_weights=None, extra_transforms=None):
+def evaluate(train, bliss, genre, mood, group_ids, ks=KS, extra_weights=None, extra_transforms=None, direct_blends=None, reference_pairs=None):
     mu,sd = fit_scaling(train)
     g,vg = center_unit(genre)
     m,vm = center_unit(mood)
@@ -95,9 +95,16 @@ def evaluate(train, bliss, genre, mood, group_ids, ks=KS, extra_weights=None, ex
     unique_groups = np.unique(group_ids)
     extra_weights = extra_weights or {}
     extra_transforms = extra_transforms or {}
-    methods = METHODS + tuple(extra_weights) + tuple(extra_transforms)
+    direct_blends = direct_blends or {}
+    methods = METHODS + tuple(extra_weights) + tuple(extra_transforms) + tuple(direct_blends)
     require(len(set(methods))==len(methods), "duplicate_method")
     pairs = tuple(itertools.combinations(methods, 2))
+    if reference_pairs is not None:
+        requested = set(reference_pairs)
+        require(requested.issubset(pairs) and bool(requested),"invalid_reference_pairs")
+        pairs = tuple(pair for pair in pairs if pair in requested)
+    for a,s0,s1 in direct_blends.values():
+        require(np.isfinite([a,s0,s1]).all() and 0<=a<=1 and s0>0 and s1>0,"invalid_direct_blend")
     scopes = ("all_other_tracks","other_identity_groups")
     acc = {s:{"queries":0,"groups":{},"sum":np.zeros((len(pairs),len(ks))),
               "same_group":np.zeros((len(methods),len(ks)))} for s in scopes}
@@ -122,7 +129,9 @@ def evaluate(train, bliss, genre, mood, group_ids, ks=KS, extra_weights=None, ex
         mc = (1-np.clip(m[start:stop]@m.T,-1,1))/2
         distances = [np.maximum(0,sq[j][start:stop,None]+sq[j][None,:]-2*a[start:stop]@a.T)
                      for j,a in enumerate(coordinates)]
-        mats = distances[:2]+[gc,mc,(gc+mc)/2]+distances[2:]
+        tc=(gc+mc)/2
+        mats = distances[:2]+[gc,mc,tc]+distances[2:]
+        mats += [(1-a)*distances[0]/s0+a*tc/s1 for a,s0,s1 in direct_blends.values()]
         for offset,i in enumerate(range(start,stop)):
             if not common[i]:
                 continue
@@ -134,7 +143,8 @@ def evaluate(train, bliss, genre, mood, group_ids, ks=KS, extra_weights=None, ex
                 if allowed.sum()<depth:
                     continue
                 orders = {name:top_order(mat[offset],allowed,depth) for name,mat in zip(methods,mats)}
-                scores = np.asarray([[len(set(orders[a][:k]) & set(orders[b][:k]))/k
+                sets = {name:{k:set(order[:k]) for k in ks} for name,order in orders.items()}
+                scores = np.asarray([[len(sets[a][k] & sets[b][k])/k
                                       for k in ks] for a,b in pairs])
                 state=acc[scope]
                 state["queries"]+=1

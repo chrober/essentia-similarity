@@ -380,3 +380,25 @@ No change to the original report or retrospective reranking.
 FLR-06 uses the predeclared selection rule: scatter_group_r8,
 scatter_group_axis_r4. Retain the axis heuristic as explicitly
 labeled comparison. No statistical inference or human quality claim.
+
+### FLR-06 executable protocol
+
+The pre-result calibration protocol above is now implemented. All
+16 old methods and all 120 old pairs replay from the original FLR-05
+report within 1e-10. The five Bliss-only components produce 15 blends;
+direct hybrid produces three. All 34 methods are evaluated on the
+same validation queries and candidate filters. For each new arm,
+report overlaps with all five original FLR-03 references plus its
+own pure component (if not already included); new-new pair overlaps
+are not required. Same-group fractions for every method, both scopes
+and both macro overlaps at all K. Use exact archived transforms,
+without mining or fitting again. Read Bliss train only to verify
+scaling; calibration/validation Bliss and teacher heads for scale
+and retrieval. No training teacher or test feature reads. Direct
+hybrid computed as calibrated cost sum using original teacher
+matrices, equivalent to the embedding formula up to roundoff.
+Bliss-only blends use 23D Cholesky factors. Provisional FLR-07
+shortlist uses the documented threshold and tie rule; unsupervised
+Mahalanobis is eligible in the Bliss-only family but explicitly
+marked as not teacher-transferred. Direct hybrid is not evidence
+of teacher transfer. No human-quality or production selection.
