@@ -1,0 +1,59 @@
+{
+  "schema": "hq01c-local-pilot-feasibility-v1",
+  "status": "OBSERVED",
+  "scope": "known_validation_new_label_pilot_feasibility_only",
+  "dh01_sha256": "176408cb5b3642e96ca39c6cee5840745163fd88d3a4af28e0564989437048f9",
+  "nq03a_sha256": "b855c832e4e587bfb4c4630481473468cb390a744341311f59f1453fa63b1586",
+  "seed": 20261216,
+  "top_k": 20,
+  "validation_tracks": 9754,
+  "requested_unique_trials": 64,
+  "proposed_repeats_not_generated": 8,
+  "all_requested_trials_feasible": false,
+  "contrast_counts": [
+    {
+      "contrast": "U/H25",
+      "requested": 16,
+      "feasible": 10,
+      "identical_top_k": 1,
+      "no_group_disjoint_pair": 5,
+      "mean_shared_top_k_fraction": 0.8375
+    },
+    {
+      "contrast": "T/H50",
+      "requested": 16,
+      "feasible": 13,
+      "identical_top_k": 0,
+      "no_group_disjoint_pair": 3,
+      "mean_shared_top_k_fraction": 0.61875
+    },
+    {
+      "contrast": "C/CH",
+      "requested": 16,
+      "feasible": 10,
+      "identical_top_k": 0,
+      "no_group_disjoint_pair": 6,
+      "mean_shared_top_k_fraction": 0.83125
+    },
+    {
+      "contrast": "CT/CH",
+      "requested": 16,
+      "feasible": 11,
+      "identical_top_k": 0,
+      "no_group_disjoint_pair": 5,
+      "mean_shared_top_k_fraction": 0.8125
+    }
+  ],
+  "unique_groups": 280,
+  "reserved_anchor_groups": 64,
+  "selected_trials": 44,
+  "selected_groups": 132,
+  "strict_group_disjoint": true,
+  "greedy_assignment_not_maximal": true,
+  "test_feature_rows_read": 0,
+  "audio_opened": false,
+  "private_trial_manifest_written": false,
+  "human_judgments_collected": false,
+  "model_fitted": false,
+  "source_bytes_unchanged": true
+}

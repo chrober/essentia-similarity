@@ -899,3 +899,14 @@ at 1%; pure teacher 28.7139%. Cross-group gains remain, but
 same-group effects and local distances deserve separate reporting.
 No further alpha optimization using FLR-07. Independent human
 judgments are the next quality gate; no production defaults chosen.
+
+### HQ-01C: local quality-pilot feasibility
+
+[Original report](data/hq-01c-feasibility.json) and
+[reproducible figure](figures/hq-01c-feasibility.svg).
+44 of 64 unique proposed comparisons are feasible with strict group
+disjointness (132 distinct groups); 19 no feasible disjoint pair
+found by the fixed greedy procedure, one identical list. No audio
+or human judgments. See [HQ-01 protocol](../../docs/hq-01-quality-gate.md)
+for full accounting, prospective balanced 40-trial proposal, and
+explicit agreement requirement. Not a quality result.

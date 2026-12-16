@@ -267,3 +267,41 @@ const dhTarget=path.join(root,'figures/dh-01-small-alpha.svg');
 const dhSvg=renderDH(dhReport);
 if(process.argv.includes('--check')){if(!fs.readFileSync(dhTarget).equals(Buffer.from(dhSvg,'utf8'))) throw Error('DH-01 figure differs');}else fs.writeFileSync(dhTarget,dhSvg,'utf8');
 console.log('DH-01 original checksum and figure regeneration: PASS');
+
+function verifyHQFeasibility(d){
+ const check=(v)=>{if(!v)throw Error("HQ-01C report contract");};
+ check(d.schema==="hq01c-local-pilot-feasibility-v1"&&d.status==="OBSERVED"&&d.scope==="known_validation_new_label_pilot_feasibility_only");
+ check(d.dh01_sha256==="176408cb5b3642e96ca39c6cee5840745163fd88d3a4af28e0564989437048f9"&&d.nq03a_sha256==="b855c832e4e587bfb4c4630481473468cb390a744341311f59f1453fa63b1586");
+ check(d.seed===20261216&&d.top_k===20&&d.validation_tracks===9754&&d.unique_groups===280&&d.reserved_anchor_groups===64&&d.requested_unique_trials===64);
+ check(d.proposed_repeats_not_generated===8&&d.all_requested_trials_feasible===false&&d.test_feature_rows_read===0&&d.source_bytes_unchanged===true&&d.strict_group_disjoint===true&&d.greedy_assignment_not_maximal===true);
+ for(const k of ["audio_opened","private_trial_manifest_written","human_judgments_collected","model_fitted"])check(d[k]===false);
+ check(d.contrast_counts.map(r=>r.contrast).join(",")==="U/H25,T/H50,C/CH,CT/CH");
+ for(const r of d.contrast_counts){
+  check(r.requested===16&&[r.feasible,r.identical_top_k,r.no_group_disjoint_pair].every(x=>Number.isInteger(x)&&x>=0)&&r.feasible+r.identical_top_k+r.no_group_disjoint_pair===r.requested);
+  check(r.mean_shared_top_k_fraction>=0&&r.mean_shared_top_k_fraction<=1&&Math.abs(r.mean_shared_top_k_fraction*r.requested*d.top_k-Math.round(r.mean_shared_top_k_fraction*r.requested*d.top_k))<1e-10);
+ }
+ check(d.selected_trials===d.contrast_counts.reduce((s,r)=>s+r.feasible,0)&&d.selected_groups===3*d.selected_trials&&d.selected_groups<=d.unique_groups);
+}
+function renderHQFeasibility(d){
+ const colors=["#16877c","#b07940","#9ca8b6"];
+ let s='<svg xmlns="http://www.w3.org/2000/svg" width="960" height="400" viewBox="0 0 960 400" role="img" aria-labelledby="title">\n<title id="title">HQ-01C local pilot feasibility</title>\n<rect width="960" height="400" fill="white"/>\n<g font-family="Arial, sans-serif" fill="#17283c">\n<text x="30" y="35" font-size="24" font-weight="bold">HQ-01C: local blinded pilot feasibility</text>\n';
+ s+=`<text x="30" y="62" font-size="14">${d.selected_trials} of ${d.requested_unique_trials} feasible trials; ${d.selected_groups} distinct identity groups; no judgments.</text>\n`;
+ s+='<text x="30" y="106" font-size="14" font-weight="bold">Contrast</text><text x="190" y="106" font-size="14" font-weight="bold">Trial accounting</text><text x="720" y="106" font-size="14" font-weight="bold">Shared top-20</text>\n';
+ for(const [i,r] of d.contrast_counts.entries()){
+  const y=122+i*45;
+  s+=`<text x="30" y="${y+21}" font-size="15">${r.contrast}</text>\n`;
+  let x=190;
+  [r.feasible,r.no_group_disjoint_pair,r.identical_top_k].forEach((v,j)=>{if(v===0)return;const w=v/r.requested*480;s+=`<rect x="${x}" y="${y}" width="${w}" height="30" fill="${colors[j]}"/><text x="${x+w/2}" y="${y+20}" text-anchor="middle" fill="${j===2?"#17283c":"white"}" font-size="13">${v}</text>\n`;x+=w;});
+  s+=`<text x="720" y="${y+21}" font-size="15">${(100*r.mean_shared_top_k_fraction).toFixed(2)}%</text>\n`;
+ }
+ ["Feasible","No disjoint pair found","Identical top-K"].forEach((v,i)=>{const x=[30,225,510][i];s+=`<rect x="${x}" y="320" width="13" height="13" fill="${colors[i]}"/><text x="${x+19}" y="331" font-size="13">${v}</text>\n`;});
+ return s+'<text x="30" y="367" font-size="13">Fixed seed and greedy assignment; not a maximum matching or a musical-quality result.</text>\n</g>\n</svg>\n';
+}
+const hqRaw=fs.readFileSync(path.join(root,'data/hq-01c-feasibility.json'));
+if(crypto.createHash('sha256').update(hqRaw).digest('hex')!=='995f52c0f3377c0cec34d0011d2ca9e9a1c9e86d0c5fc56ecee60749f8ad7dc3')throw Error('HQ-01C original checksum mismatch');
+const hqReport=JSON.parse(hqRaw.toString('utf8'));
+verifyHQFeasibility(hqReport);
+const hqTarget=path.join(root,'figures/hq-01c-feasibility.svg');
+const hqSvg=renderHQFeasibility(hqReport);
+if(process.argv.includes('--check')){if(!fs.readFileSync(hqTarget).equals(Buffer.from(hqSvg,'utf8')))throw Error('HQ-01C figure differs');}else fs.writeFileSync(hqTarget,hqSvg,'utf8');
+console.log('HQ-01C original checksum, accounting and figure regeneration: PASS');

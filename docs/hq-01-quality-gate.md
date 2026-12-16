@@ -230,3 +230,53 @@ disjointness only. No private trial list or judgments generated,
 audio access, playlist, native adaptive behavior, model fit or new
 quality claim. A real listening pilot still requires explicit agreement
 and separate frozen private manifest, blinding and repeat randomization.
+
+## HQ-01C measured feasibility (2026-12-16)
+
+[Original aggregate](../research/full-library-retrieval/data/hq-01c-feasibility.json),
+1657 bytes, SHA-256 995f52c0f3377c0cec34d0011d2ca9e9a1c9e86d0c5fc56ecee60749f8ad7dc3,
+Git blob 59b81e21559e964848b2c32065eb4d3356029c61.
+Producer d673078d2b961a55b37b878ee92c80250a4c273c; archive 49909761803, Rust 49909761338,
+native 49909761216 all passed.
+
+| Contrast | Requested | Feasible | Identical top20 | No disjoint pair | Shared top20 (%) |
+|---|---:|---:|---:|---:|---:|
+| U/H25 | 16 | 10 | 1 | 5 | 83.75 |
+| T/H50 | 16 | 13 | 0 | 3 | 61.875 |
+| C/CH | 16 | 10 | 0 | 6 | 83.125 |
+| CT/CH | 16 | 11 | 0 | 5 | 81.25 |
+
+44/64 feasible (68.75%), 132 distinct groups; 19 failed group
+constraints and 1 identical list. No test feature rows, audio,
+private trial manifest or human judgments; source bytes unchanged.
+Counts and frozen report digests verified; not a real quality outcome.
+The fixed greedy procedure is not a maximal matching; no retry with
+alternative seeds and no relaxation of the group constraint.
+
+### Optional reduced balanced listening pilot — proposal only
+
+If the operator explicitly agrees to listen, use the existing fixed
+seed and assignment algorithm; require exact replay of all HQ-01C
+aggregate endpoints before any local manifest is written. Keep the
+first ten feasible trials per contrast in the original seeded
+processing order (no selection by labels, similarity gaps or identities).
+This gives 40 unique trials / 120 distinct groups. Optionally select
+two repeats per contrast independently before judgments, with newly
+randomized order and A/B orientation; repeats intentionally reuse
+those tracks and must be excluded from primary win counts. Thus 40
+unique or 48 including repeats; not a statistical power calculation.
+No optimization of candidate alphas or additional anchor sampling.
+Separate blinded presentation from method map, private local-only
+trial identities and judgments; lock the responses before unblinding.
+Report contrast-level descriptive win/loss/tie/unsure/skip counts,
+response coverage and repeat consistency. Feasible cases only;
+no inference about all query tracks or independent listeners.
+All decisions and exact seed for repeat/side/order randomization
+must be frozen before listening. Real preparation/export and listening
+require separate operator agreement; none performed here. Group
+disjointness is not statistical independence of a single listener.
+If declined, defer human-quality claims and continue engineering
+with fixed metrics (e.g. direct-hybrid retrieval cost and candidate
+recall on known validation only); do not substitute proxy scores
+for human labels or reuse FLR-07 to optimize.
+
