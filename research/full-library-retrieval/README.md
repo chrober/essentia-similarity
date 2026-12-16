@@ -849,3 +849,53 @@ Grid is exploratory, chosen after FLR-07. No test feature reads,
 no independent validation, no human-quality claim, no deployment
 or native/ adaptive simulation. Any future human-quality candidate
 must be evaluated on new independent judgments with frozen design.
+
+### DH-01 measured results (2026-12-16)
+
+[Original aggregate](data/dh-01.json), 241425 bytes, SHA-256
+176408cb5b3642e96ca39c6cee5840745163fd88d3a4af28e0564989437048f9, Git blob 92456a0fda4234f23b041d2983b64cbfed4d0697.
+Producer 010be6398e7ee49729074f678e98ab0caaa9e9e7; archive 49906124053, Rust 49906124104,
+native 49906124138 all passed. Runtime 88.06 s, NumPy 2.5.4.
+Both scopes 9754 valid queries / 280 groups, 23 methods and 253
+unique pairs. 66 NQ-03A and 42 shared FLR-06 pairs per scope
+replayed with zero maximum error reported. Source unchanged,
+no test feature reads, no refit or adaptive/native execution.
+Calibration scales unit 0.7241471027173058, configured
+2.214624751653935, teacher 0.2784679053459163.
+
+![Small-alpha sensitivity](figures/dh-01-small-alpha.svg)
+
+Cross-group group macro percentages:
+
+| Method | Teacher K20 | Base retention K10 | K20 | K50 |
+|---|---:|---:|---:|---:|
+| direct_unit_bp100 | 2.275020 | 89.805507 | 91.800063 | 93.842538 |
+| direct_unit_bp250 | 2.820891 | 79.087067 | 82.298206 | 86.188463 |
+| direct_unit_bp500 | 3.695724 | 67.120901 | 71.117742 | 76.161165 |
+| direct_unit_bp1000 | 5.495494 | 52.687167 | 56.948644 | 62.796660 |
+| direct_configured_bp100 | 2.016845 | 78.875628 | 82.682046 | 87.716527 |
+| direct_configured_bp250 | 2.925627 | 62.541342 | 67.751871 | 74.796213 |
+| direct_configured_bp500 | 4.232664 | 48.615247 | 53.994271 | 61.922996 |
+| direct_configured_bp1000 | 6.518582 | 35.225859 | 40.136437 | 47.871137 |
+| direct_hybrid_a25 | 10.889006 | 31.984179 | 35.869157 | 41.662452 |
+| direct_hybrid_a50 | 22.295663 | 16.768160 | 19.709782 | 24.303026 |
+| direct_hybrid_a75 | 40.592652 | 8.008196 | 10.001716 | 13.252337 |
+
+Unit 5% direct vs frozen FLR-06: 3.695724% vs 2.096600%
+teacher overlap (+76.27% relative), retention 71.117742% vs
+71.687488%. Unit 5% misses historical 70% retention at K10.
+Configured 1% direct vs NQ-03A 10% frozen: 2.016845% vs
+1.503810% teacher (+34.11% relative), retention 82.682046%
+vs 83.745765%. Configured 2.5% misses 70% at K10 and K20.
+Among measured new arms, unit 2.5% and configured 1% have
+retention above 70% at all three K. This is a retrospective
+descriptive criterion, not new independent selection.
+Teacher is embedded in the scoring function, so gains are not
+independent evidence of musical quality or superior learning.
+Even 1% global calibrated cost may substantially reorder local
+neighbors. Same-group query-macro K20 fraction (all-other scope)
+unit 12.5015% -> 17.0679% at 5%; configured 7.9711% -> 9.6842%
+at 1%; pure teacher 28.7139%. Cross-group gains remain, but
+same-group effects and local distances deserve separate reporting.
+No further alpha optimization using FLR-07. Independent human
+judgments are the next quality gate; no production defaults chosen.

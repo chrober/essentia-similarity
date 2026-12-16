@@ -227,3 +227,43 @@ const configuredTarget=path.join(root,'figures/nq-03a-static.svg');
 const configuredSvg=renderConfigured(configuredReport);
 if(process.argv.includes('--check')){if(!fs.readFileSync(configuredTarget).equals(Buffer.from(configuredSvg,'utf8'))) throw Error('NQ-03A figure differs');}else fs.writeFileSync(configuredTarget,configuredSvg,'utf8');
 console.log('NQ-03A original checksum and figure regeneration: PASS');
+
+function renderDH(d){
+ const raw="bliss_static_unit",cfg="configured_static_projection",teacher="equal_head_cost";
+ const scope=d.scopes.other_identity_groups.overlap;
+ const overlap=(a,b,k)=>a===b?1:(scope[a+"__"+b]||scope[b+"__"+a])[String(k)].group_macro;
+ const colors=["#315f96","#16877c"], bases=[raw,cfg];
+ let s='<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="680" viewBox="0 0 1060 680" role="img" aria-labelledby="title">\n<title id="title">DH-01 direct hybrid sensitivity</title>\n<rect width="1060" height="680" fill="white"/>\n<g font-family="Arial,sans-serif" fill="#17283c">\n<text x="30" y="34" font-size="24" font-weight="bold">DH-01: small-alpha direct hybrid sensitivity</text>\n<text x="30" y="57" font-size="14">Validation: 9,754 queries / 280 identity groups. Cross-group group macro.</text>\n';
+ const rows=bases.map(base=>[{alpha:0,base_retention:1,teacher_overlap:overlap(base,teacher,20)},...Object.values(d.primary_endpoints).filter(v=>v.base===base&&!v.replay_control).sort((a,b)=>a.alpha-b.alpha)]);
+ for(let panel=0;panel<2;panel++){
+  const x=75+panel*520,y=105,w=425,h=245,max=panel===0?100:7;
+  const px=a=>x+w*a/.1,py=v=>y+h*(1-v/max);
+  const title=panel===0?"Base retention (%)":"Combined teacher overlap (%)";
+  s+=`<text x="${x}" y="${y-15}" font-size="16" font-weight="bold">${title}</text>\n`;
+  for(const v of panel===0?[0,20,40,60,80,100]:[0,1,2,3,4,5,6,7])s+=`<path d="M${x} ${py(v)}h${w}" stroke="#dbe2e9"/><text x="${x-9}" y="${py(v)+4}" font-size="12" text-anchor="end">${v}</text>\n`;
+  if(panel===0)s+=`<path d="M${x} ${py(70)}h${w}" stroke="#b07940" stroke-dasharray="5 4"/><text x="${x+w-4}" y="${py(70)-5}" font-size="11" text-anchor="end">historical 70% reference</text>\n`;
+  for(const a of [0,.01,.025,.05,.1])s+=`<text x="${px(a)}" y="${y+h+18}" text-anchor="middle" font-size="12">${a*100}%</text>\n`;
+  rows.forEach((r,j)=>{
+   const key=panel===0?"base_retention":"teacher_overlap";
+   s+=`<polyline fill="none" stroke="${colors[j]}" stroke-width="2.5" points="${r.map(v=>px(v.alpha).toFixed(3)+","+py(100*v[key]).toFixed(3)).join(" ")}"/>\n`;
+   for(const v of r)s+=`<circle cx="${px(v.alpha).toFixed(3)}" cy="${py(100*v[key]).toFixed(3)}" r="3.5" fill="${colors[j]}"/>\n`;
+  });
+ }
+ s+='<text x="75" y="391" font-size="13" fill="#315f96">● Unit Bliss base</text><text x="250" y="391" font-size="13" fill="#16877c">● Configured static base</text>\n<text x="30" y="423" font-size="16" font-weight="bold">Retention across retrieval depths (%)</text>\n';
+ const xx=[30,270,450,630,810],yy=449;
+ ["Base / depth","1%","2.5%","5%","10%"].forEach((v,i)=>{s+=`<text x="${xx[i]}" y="${yy}" font-size="13" font-weight="bold">${v}</text>\n`;});
+ bases.forEach((base,j)=>{[10,20,50].forEach((k,i)=>{
+  const y=471+(j*3+i)*24;
+  s+=`<text x="30" y="${y}" font-size="13">${j?"Configured":"Unit"} K${k}</text>\n`;
+  Object.entries(d.primary_endpoints).filter(([,r])=>r.base===base&&!r.replay_control).sort((a,b)=>a[1].alpha-b[1].alpha).forEach(([n],l)=>{s+=`<text x="${xx[l+1]}" y="${y}" font-size="13">${(100*overlap(base,n,k)).toFixed(2)}</text>\n`;});
+ });});
+ return s+'<text x="30" y="630" font-size="13">Alpha mixes globally calibrated squared costs, not feature counts or local influence.</text>\n<text x="30" y="651" font-size="13">Teacher is part of the hybrid. No independent musical-quality or adaptive-runtime claim.</text>\n</g>\n</svg>\n';
+}
+const dhRaw=fs.readFileSync(path.join(root,'data/dh-01.json'));
+if(crypto.createHash('sha256').update(dhRaw).digest('hex')!=='176408cb5b3642e96ca39c6cee5840745163fd88d3a4af28e0564989437048f9') throw Error('DH-01 original checksum mismatch');
+const dhReport=JSON.parse(dhRaw.toString('utf8'));
+if(dhReport.status!=='PASS'||dhReport.test_feature_rows_read!==0||dhReport.nq03a_replay_max_abs_error!==0||dhReport.flr06_shared_replay_max_abs_error!==0||dhReport.methods.length!==23||Object.values(dhReport.scopes).some(s=>Object.keys(s.overlap).length!==253)) throw Error('DH-01 report contract');
+const dhTarget=path.join(root,'figures/dh-01-small-alpha.svg');
+const dhSvg=renderDH(dhReport);
+if(process.argv.includes('--check')){if(!fs.readFileSync(dhTarget).equals(Buffer.from(dhSvg,'utf8'))) throw Error('DH-01 figure differs');}else fs.writeFileSync(dhTarget,dhSvg,'utf8');
+console.log('DH-01 original checksum and figure regeneration: PASS');
