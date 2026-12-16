@@ -123,3 +123,10 @@ index of October–December experiments, original source revisions, recovered
 aggregates, negative outcomes and explicit missing evidence. Read its evidence
 chain before selecting a new research gate. Do not reclassify exploratory or
 synthetic historical results as independent musical-quality evidence.
+
+## Post-DH-01 quality gate
+
+See [HQ-01 prospective quality protocol](hq-01-quality-gate.md). The
+fixed descriptive candidate panel separates direct hybrid and teacher
+transfer, with external asset recovery first and optional local
+blinded judgments only by agreement. No FLR-07 reuse or new fit.
