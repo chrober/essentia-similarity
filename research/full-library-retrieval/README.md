@@ -278,3 +278,63 @@ error >1e-10. No calibration or test feature rows read. No final
 selection or human quality claim. Subsequent blend must preserve
 original Bliss information, especially tempo; do not adopt any
 low-rank arm as production default based on proxy alone.
+
+## FLR-06 — prospective blend calibration and selection (before FLR-05 results)
+
+The raw static unit Bliss geometry is the preservation reference, not
+yet the actual configured mixer. Evaluate two distinct families:
+(1) teacher-transferred Bliss transforms, requiring only Bliss at
+inference; (2) direct Bliss/Essentia hybrid, requiring both pinned
+teacher heads at inference. The latter partly contains the reference
+teacher itself; increased teacher overlap is not evidence of
+successful transfer or human-quality improvement.
+
+For every component use the mean squared distance over all unordered
+distinct pairs of the 6503 frozen CALIBRATION tracks as its scale.
+For a coordinate matrix X with n rows, compute exactly algebraically
+s=2 sum_i ||X_i-mean(X)||^2/(n-1), without materializing n^2 pairs.
+Equal track-pair weighting, no group conditioning. Use only TRAIN
+scaling and frozen model transforms; no refit on calibration.
+Require finite positive scales, complete common calibration coverage,
+and record calibration counts and scales. This is a fixed mean-scale
+convention (not a claim that the distance distributions or local
+neighborhood scales match). Blend squared distances
+(1-alpha) d_raw^2/s_raw + alpha d_component^2/s_component
+for fixed alpha 0.25, 0.5, 0.75. Pure endpoints alpha 0 and 1 remain
+reference controls. For learned transforms the raw matrix in
+standardized space is diag(training_std^2); Cholesky gives a full-rank
+23D Euclidean factor for alpha<1, even if the learned term is low rank.
+For direct teacher, concatenate the per-track centered unit genre
+and mood coordinates divided by sqrt(8); squared distance equals
+equal-head cost. Concatenate the two scaled component embeddings
+for the direct hybrid. No inference-time teacher access in the
+transferred family, no implicit fallback for missing direct heads.
+
+Planned component candidates: both FLR-04 diagonals, FLR-05
+shrinkage Mahalanobis control, the best of six rotated scatter
+arms, and best of two axis-only controls. Pure-arm selection
+uses FLR-05 cross-component group-macro Top20 overlap with the
+combined teacher, descending; exact ties by lexicographic method
+name. Do not select by test results. Report all blend-grid points,
+both scopes and both macro aggregations at K=10/20/50, including
+teacher overlap and original Bliss neighborhood retention.
+Use unchanged validation candidate universe and self/group filters.
+For a possible FLR-07 shortlist, consider a preservation constraint
+of at least 0.70 cross-component group-macro Top20 overlap with
+static Bliss, plus strictly positive teacher improvement over static
+Bliss on that endpoint. Choose highest teacher overlap within each
+family subject to both conditions; exact ties prefer smaller alpha,
+then lexicographic method name. No eligible arm is a valid negative
+finding. Report the full tradeoff rather than only the shortlist.
+The 0.70 constraint is a prospective engineering choice, not a
+perceptually validated threshold. No production selection, no
+significance claim. Preserve pure controls for final comparison.
+Do not score the test partition until FLR-07's candidate set and
+protocol have been frozen.
+
+This commit implements only reusable numerical geometry, calibration
+and deterministic pure-arm selection with synthetic tests. The
+physical FLR-05 report has not yet been received; the FLR-06 CLI,
+report binding and real calibration/validation evaluation remain
+to be implemented after that report is archived. No calibration or
+test rows accessed by this commit.
