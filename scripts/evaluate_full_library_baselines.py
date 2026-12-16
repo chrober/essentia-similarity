@@ -83,7 +83,7 @@ def fit_scaling(train):
     require(np.isfinite(mu).all() and np.isfinite(sd).all() and (sd>1e-12).all(),"constant_training_coordinate")
     return mu,sd
 
-def evaluate(train, bliss, genre, mood, group_ids, ks=KS):
+def evaluate(train, bliss, genre, mood, group_ids, ks=KS, extra_weights=None):
     mu,sd = fit_scaling(train)
     g,vg = center_unit(genre)
     m,vm = center_unit(mood)
@@ -93,19 +93,30 @@ def evaluate(train, bliss, genre, mood, group_ids, ks=KS):
     require(n>depth and common.sum()>depth,"insufficient_common_validation")
     group_ids = np.asarray(group_ids)
     unique_groups = np.unique(group_ids)
+    extra_weights = extra_weights or {}
+    require(not set(extra_weights).intersection(METHODS), "duplicate_method")
+    methods = METHODS + tuple(extra_weights)
+    pairs = tuple(itertools.combinations(methods, 2))
     scopes = ("all_other_tracks","other_identity_groups")
-    acc = {s:{"queries":0,"groups":{},"sum":np.zeros((len(PAIRS),len(ks))),
-              "same_group":np.zeros((len(METHODS),len(ks)))} for s in scopes}
+    acc = {s:{"queries":0,"groups":{},"sum":np.zeros((len(pairs),len(ks))),
+              "same_group":np.zeros((len(methods),len(ks)))} for s in scopes}
     # Translation by the training mean preserves raw Euclidean geometry.
     raw = bliss-mu
     std = raw/sd
-    sq = [(a*a).sum(axis=1) for a in (raw,std)]
+    extra = []
+    for w in extra_weights.values():
+        w = np.asarray(w,dtype=np.float64)
+        require(w.shape==(23,) and np.isfinite(w).all() and (w>0).all(),"invalid_diagonal")
+        extra.append(std*np.sqrt(w))
+    coordinates = [raw,std,*extra]
+    sq = [(a*a).sum(axis=1) for a in coordinates]
     for start in range(0,n,128):
         stop = min(start+128,n)
         gc = (1-np.clip(g[start:stop]@g.T,-1,1))/2
         mc = (1-np.clip(m[start:stop]@m.T,-1,1))/2
-        mats = [np.maximum(0,sq[j][start:stop,None]+sq[j][None,:]-2*a[start:stop]@a.T)
-                for j,a in enumerate((raw,std))]+[gc,mc,(gc+mc)/2]
+        distances = [np.maximum(0,sq[j][start:stop,None]+sq[j][None,:]-2*a[start:stop]@a.T)
+                     for j,a in enumerate(coordinates)]
+        mats = distances[:2]+[gc,mc,(gc+mc)/2]+distances[2:]
         for offset,i in enumerate(range(start,stop)):
             if not common[i]:
                 continue
@@ -116,9 +127,9 @@ def evaluate(train, bliss, genre, mood, group_ids, ks=KS):
                     allowed &= group_ids!=group_ids[i]
                 if allowed.sum()<depth:
                     continue
-                orders = {name:top_order(mat[offset],allowed,depth) for name,mat in zip(METHODS,mats)}
+                orders = {name:top_order(mat[offset],allowed,depth) for name,mat in zip(methods,mats)}
                 scores = np.asarray([[len(set(orders[a][:k]) & set(orders[b][:k]))/k
-                                      for k in ks] for a,b in PAIRS])
+                                      for k in ks] for a,b in pairs])
                 state=acc[scope]
                 state["queries"]+=1
                 state["sum"]+=scores
@@ -126,7 +137,7 @@ def evaluate(train, bliss, genre, mood, group_ids, ks=KS):
                 gs[0]+=1
                 gs[1]+=scores
                 state["same_group"]+=np.asarray([[np.mean(group_ids[orders[a][:k]]==group_ids[i])
-                                                   for k in ks] for a in METHODS])
+                                                   for k in ks] for a in methods])
     result = {}
     for scope,state in acc.items():
         q=state["queries"]
@@ -136,9 +147,9 @@ def evaluate(train, bliss, genre, mood, group_ids, ks=KS):
         result[scope]={"queries":q,"requested_queries":n,"query_groups":len(state["groups"]),
             "requested_groups":len(unique_groups),
             "overlap":{a+"__"+b:{str(k):{"query_macro":float(qm[i,j]),"group_macro":float(gm[i,j])}
-                                   for j,k in enumerate(ks)} for i,(a,b) in enumerate(PAIRS)},
+                                   for j,k in enumerate(ks)} for i,(a,b) in enumerate(pairs)},
             "same_group_neighbor_fraction_query_macro":{a:{str(k):float(state["same_group"][i,j]/q)
-                for j,k in enumerate(ks)} for i,a in enumerate(METHODS)}}
+                for j,k in enumerate(ks)} for i,a in enumerate(methods)}}
     return {"validation_tracks":n,"genre_geometry_valid":int(vg.sum()),
             "mood_geometry_valid":int(vm.sum()),"common_geometry_valid":int(common.sum()),
             "scopes":result}

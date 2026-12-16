@@ -134,3 +134,50 @@ substantially changes Bliss retrieval without meaningful cross-group
 teacher gain. These are descriptive validation results, not tests of
 significance, not human quality. Static reference is not deployed
 configured Bliss. The test partition remains unscored.
+
+## FLR-04 — prospective diagonal ranking protocol v1
+
+Primary endpoint: validation other-identity-groups equal-component-macro
+Top20 overlap with the equal-head teacher; report all FLR-03 endpoints
+including both scopes, query macro, single heads and preservation of
+original Bliss neighborhoods. No selection on test; compare both arms
+and retain negative results. No significance inference yet. This
+protocol is informed by the measured FLR-03 validation, so validation
+is not an independent confirmatory set. Actual mixer config remains
+a separate baseline; no production metric or human quality claim.
+
+Train only: fit population standardization of all 23 Bliss coordinates
+on frozen train. Center and normalize each stored teacher head as FLR-03;
+use only valid dual-head candidates from OTHER identity components.
+For each eligible train group of size n, sample min(n,512,max(8,ceil(2 sqrt(n))))
+anchors without replacement using NumPy default_rng (seed 20261216).
+Exact candidate pool and tie break by key ordinal. Mine top20 teacher
+positives, 20 nearest standardized Bliss negatives outside teacher
+top100 and strictly worse than the worst positive, plus 20 random
+negatives from remaining eligible tracks outside this prefix and
+strictly worse (seed 20261217). Pair positive rank with negative order;
+40 triplets per anchor. Refuse insufficient negatives or a group
+without valid anchors. Track arm weights each anchor proportional to
+eligible group size / sampled group size. Group arm uses inverse sampled
+group size. Equal hard/random weighting within anchor, total mass 1.
+Both arms share samples, triplets, objective and regularization.
+
+Squared distance d_w = sum_i w_i ((x_i-y_i)/sd_i)^2; w sums to 1,
+each w >= .005. Loss weighted mean log(1+exp(-margin)) where margin
+is negative minus positive squared distance, plus .1*23/2 squared L2
+distance to uniform weights. Convex optimization by projected gradient
+with Armijo backtracking, max 500 iterations, refuse projected-gradient
+infinity residual >1e-8. Output 23 weights and raw coordinate multipliers
+sqrt(w)/sd, train-only scaling, sampling/fit summaries and full
+aggregate validation retrieval. No private song keys/triplets/rankings
+exported. Equal-weight same geometry as B1. This is a local ranking
+surrogate, not an optimizer of exact TopK itself.
+
+Verify byte-exact FLR-03, all source/model/split/manifest bindings,
+recompute all FLR-03 endpoints within 1e-10; refuse on mismatch.
+Additional validation arms use same batched f64 reference retrieval.
+Calibration and test feature rows still not read. No NAS/Pi, no new
+audio, no third-party dependency beyond NumPy. Later low-rank and
+blend experiments use separate frozen protocols. Preserve tempo;
+positive floor is only relative to standardized space, not a guarantee
+of perceptual tempo preservation.
