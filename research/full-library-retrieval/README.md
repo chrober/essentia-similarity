@@ -338,3 +338,45 @@ physical FLR-05 report has not yet been received; the FLR-06 CLI,
 report binding and real calibration/validation evaluation remain
 to be implemented after that report is archived. No calibration or
 test rows accessed by this commit.
+
+## FLR-05 — measured results (2026-12-16)
+
+[Original aggregate](data/flr-05.json), 372748 bytes, SHA-256
+f5711397092c70b424c0ee045459170f90b73c7de883d596fe2931dfdca271aa,
+Git blob 126c411143a0a6fe8b1387d2ef9732f33ffb6a28.
+Producer 65756c992181413209f22e76995f06a6ae34f159;
+CI 49842441303 and 49842441320 passed. Runtime 103.65 s.
+39016 training, 9754 validation, full common coverage; 3702 anchors,
+148080 triplets; FLR-04 replay error zero. Source bytes unchanged,
+calibration/test feature rows read zero. All nine matrices independently
+checked against L L^T, trace 1, expected rank, PSD to roundoff
+(max factor error 1.39e-17, min eigenvalue >= -1.35e-16).
+
+![FLR-05 retrieval and retention](figures/flr-05-retrieval-retention.svg)
+
+Primary cross-group group-macro Top20 percentages: static 1.934885,
+standardized 2.027631, diagonal track 2.169406, diagonal group 2.121330,
+Mahalanobis 1.9326; track scatter r2/r4/r8 1.0804/1.5377/1.8731,
+group scatter 1.3041/1.7535/2.1968; axis track/group 1.1619/1.1946.
+Best rotated arm scatter_group_r8 (+13.54% relative to static,
++1.26% relative to best diagonal, +0.0274 percentage points).
+It loses to diagonal track on query macro (2.2991 vs 2.4482%).
+Only 9.05% static Bliss retention at the primary K/scope/aggregation,
+vs 38.51% for diagonal track. Mahalanobis no meaningful primary gain.
+Small ranks are poor local retrieval proxies, despite favorable
+training generalized scatter ratios. Group weighting outperforms
+track weighting for all tested scatter ranks on primary endpoint.
+
+**Correction to axis-control interpretation:** the axis-only arm
+individually normalizes selected coordinate axes by sqrt(N_ii)
+but does not satisfy full L^T N L = I when N has off-diagonals.
+Max absolute residual before Frobenius normalization is 0.8630
+(track) and 0.8612 (group). Thus this is a sparse diagonal
+heuristic, not a constrained optimum comparable under the identical
+joint objective; lower mean diagonal ratios do not beat the
+generalized eigenvalue solution. Rankings remain valid empirical
+comparisons, but cannot isolate a causal rotation advantage.
+No change to the original report or retrospective reranking.
+FLR-06 uses the predeclared selection rule: scatter_group_r8,
+scatter_group_axis_r4. Retain the axis heuristic as explicitly
+labeled comparison. No statistical inference or human quality claim.

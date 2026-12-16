@@ -106,3 +106,20 @@ if (process.argv.includes('--check')) {
   if (!fs.readFileSync(diagTarget).equals(Buffer.from(diagSvg,'utf8'))) throw Error('FLR-04 figure differs');
   console.log('FLR-04 checksum and exact figure regeneration: PASS');
 } else fs.writeFileSync(diagTarget,diagSvg,'utf8');
+
+function renderScatter(d) {
+ const names=d.methods.filter(n=>!["genre_centered_cosine","mood_centered_cosine","equal_head_cost"].includes(n));
+ const o=d.scopes.other_identity_groups.overlap;
+ const score=(a,b)=>a===b?100:100*(o[a+"__"+b]||o[b+"__"+a])["20"].group_macro;
+ let s='<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="700" viewBox="0 0 1000 700" role="img" aria-labelledby="title">\n<title id="title">FLR-05: cross-group teacher overlap and Bliss retention</title>\n<rect width="1000" height="700" fill="#ffffff"/>\n<g font-family="Arial, sans-serif" fill="#17283c">\n<text x="30" y="40" font-size="24" font-weight="bold">FLR-05: cross-group teacher overlap and Bliss retention</text>\n<text x="30" y="68" font-size="14">Top20 group macro; 9,754 validation queries; 280 components; test unscored.</text>\n<text x="285" y="106" font-size="15" font-weight="bold">Combined teacher overlap (%)</text>\n<text x="665" y="106" font-size="15" font-weight="bold">Static Bliss retention (%)</text>\n';
+ names.forEach((name,i)=>{let y=126+i*38,a=score(name,"equal_head_cost"),b=score(name,"bliss_static_unit");let color=name==="scatter_group_r8"?"#188e83":"#6583a6";s+='<text x="30" y="'+(y+17)+'" font-size="13">'+name+'</text><rect x="285" y="'+y+'" width="'+(a*125).toFixed(3)+'" height="22" fill="'+color+'"/><text x="'+(291+a*125).toFixed(3)+'" y="'+(y+16)+'" font-size="12">'+a.toFixed(3)+'</text><rect x="665" y="'+y+'" width="'+(b*2.7).toFixed(3)+'" height="22" fill="#829ab6"/><text x="'+(671+b*2.7).toFixed(3)+'" y="'+(y+16)+'" font-size="12">'+b.toFixed(1)+'</text>\n';});
+ s+='<text x="30" y="650" font-size="13">Teacher agreement is a proxy. Axis-only controls use individual axis normalization, not joint N-orthogonality.</text>\n<text x="30" y="673" font-size="13">The strongest pure scatter arm preserves only 9.05% of original Bliss neighbors.</text>\n</g>\n</svg>\n';return s;
+}
+const scatterRaw=fs.readFileSync(path.join(root,'data/flr-05.json'));
+if (crypto.createHash('sha256').update(scatterRaw).digest('hex') !== 'f5711397092c70b424c0ee045459170f90b73c7de883d596fe2931dfdca271aa') throw Error('FLR-05 original checksum mismatch');
+const scatterTarget=path.join(root,'figures/flr-05-retrieval-retention.svg');
+const scatterSvg=renderScatter(JSON.parse(scatterRaw.toString('utf8')));
+if (process.argv.includes('--check')) {
+  if (!fs.readFileSync(scatterTarget).equals(Buffer.from(scatterSvg,'utf8'))) throw Error('FLR-05 figure differs');
+  console.log('FLR-05 checksum and exact figure regeneration: PASS');
+} else fs.writeFileSync(scatterTarget,scatterSvg,'utf8');
