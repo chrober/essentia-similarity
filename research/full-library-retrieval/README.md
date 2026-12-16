@@ -713,3 +713,49 @@ bytes unchanged. If authorization or endpoint fails, use the
 Information page as previously documented; do not circumvent it.
 Tests use a local mock HTTP server to verify exact query allowlist,
 projection, redaction, invalid endpoint and changing snapshot.
+
+### NQ-02C measured preference observation (2026-12-16)
+
+[Original aggregate](data/nq-02c-preferences.json), 1316 bytes,
+SHA-256 967053e026a9b5d17d5d05a28ed4dd0d7c763ef0d96daed4a4cb5c9ff2645fca,
+Git blob 7b84bc809b65b0a99fa17fe5d1ed00887b0fdd6c.
+Producer 02eec698936a1606594d67985de1ece149e20595; archive 49903658991, Rust 49903659040,
+native 49903659222 all passed. Lyrion 9.1.1, two snapshots agree.
+Group settings tempo/timbre/loudness/chroma 20/24/3/49 (not default
+4/30/9/57); adaptive weights on, forest off, three seed tracks,
+strict seed order on. Source-projected multipliers by group
+5.2083333/0.8333333/0.3472222/0.8954678. Squared coefficient
+mass shares 63.5984/11.3968/0.5653/24.4395 percent, NOT observed
+distance shares. For equal raw coordinate differences, tempo
+contribution is 39.0625 times one timbre feature, 225 times one
+loudness feature. No mutation commands sent. Actual installed
+plugin revision, binary, live adaptive geometry and matrix state
+remain unverified. NQ-02 preference observation complete; runtime
+qualification remains open. Static unit reference in FLR is not
+the observed configuration. FLR-07 claims unchanged.
+
+## NQ-03A — exploratory configured-static sensitivity
+
+A distinct post-FLR-07 exploration, not a second holdout test or
+native shadow evaluation. Do not access test feature rows or change
+the frozen winner. Use the same train/calibration/validation snapshots,
+verify the original report digests and frozen scales/feature order,
+replay all shared FLR-06 pairs and same-group endpoints within 1e-10.
+Evaluate original five controls, both original diagonals, frozen
+FLR-06 winner, observed static projection, and three prospective
+calibrated mixtures (10/25/50 percent frozen FLR-06 winner, rest
+configured projection): 12 static geometries, 66 pairs, both scopes,
+K10/20/50 and both macros. No refit. Use mean squared distinct
+unordered calibration-pair distance per component, then mix
+normalized squared costs. Report full raw multipliers and group
+coefficient shares and actual calibration mean squared distance
+shares from per-coordinate sample variances. Contributions are
+global pair averages, not local or adaptive effects. Primary
+descriptive endpoint cross-group group-macro K20 teacher overlap
+and retention of both configured and unit static references.
+No threshold-based selection, no new test score, no human-quality
+claim. The grid was chosen after FLR-07 and is exploratory; any
+future candidate needs new independent evaluation. Keep adaptive
+weighting and true native runtime shadow work separate. No changes
+to Bliss plugin or live settings; no further Pi inventory required
+for this static study.
