@@ -143,3 +143,64 @@ if (process.argv.includes('--check')) {
  if (!fs.readFileSync(blendTarget).equals(Buffer.from(blendSvg,'utf8'))) throw Error('FLR-06 figure differs');
  console.log('FLR-06 checksum and exact figure regeneration: PASS');
 } else fs.writeFileSync(blendTarget,blendSvg,'utf8');
+
+function verifyFinal(d,b){
+ const winner="blend_diagonal_track_weighted_a50",raw="bliss_static_unit",teacher="equal_head_cost";
+ const check=(v)=>{if(!v)throw Error("FLR-07 archive contract");};
+ check(d.schema==="wp3-flr07-frozen-test-v1"&&d.status==="PASS"&&d.selected_candidate===winner&&d.direct_hybrid_selected===null&&d.flr06_validation_replay_max_abs_error===0);
+ check(d.flr06_report_sha256==="8732cb510447f88c54ba14c59913f03f683bcdf430f746915a947ddf067f55a5"&&d.split_report_sha256===b.split_report_sha256&&d.private_manifest_sha256===b.private_manifest_sha256&&JSON.stringify(d.snapshot_digests)===JSON.stringify(b.snapshot_digests)&&JSON.stringify(d.model_pins)===JSON.stringify(b.model_pins));
+ check(d.test_tracks===9754&&d.test_groups===281&&d.test_feature_rows_read===9754&&d.common_geometry_valid===9754&&d.genre_geometry_valid===9754&&d.mood_geometry_valid===9754&&d.source_bytes_unchanged&&!d.test_used_for_selection&&!d.model_refitted&&!d.production_metric_selected&&!d.human_quality_evaluated&&!d.external_independent_test);
+ check(JSON.stringify(d.methods)===JSON.stringify([...b.methods.slice(0,16),winner])&&JSON.stringify(d.top_k)==="[10,20,50]");
+ for(const [name,s] of Object.entries(d.scopes)){
+  check(s.queries===9754&&s.requested_queries===9754&&s.query_groups===281&&s.requested_groups===281&&Object.keys(s.overlap).length===136);
+  for(let i=0;i<17;i++)for(let j=i+1;j<17;j++)for(const k of d.top_k){
+   const o=s.overlap[d.methods[i]+"__"+d.methods[j]][k];
+   check(["group_macro","query_macro"].every(n=>Number.isFinite(o[n])&&o[n]>=0&&o[n]<=1));
+  }
+  for(const n of d.methods)for(const k of d.top_k){const v=s.same_group_neighbor_fraction_query_macro[n][k];check(Number.isFinite(v)&&v>=0&&v<=1&&(name!=="other_identity_groups"||v===0));}
+ }
+ for(const [x,p] of [[b,d.validation_primary_endpoint],[d,d.test_primary_endpoint]]){
+  const o=x.scopes.other_identity_groups.overlap;
+  const a=o[raw+"__"+teacher]["20"].group_macro,c=o[teacher+"__"+winner]["20"].group_macro,r=o[raw+"__"+winner]["20"].group_macro;
+  check(a===p.baseline_teacher_overlap&&c===p.winner_teacher_overlap&&r===p.bliss_retention&&c-a===p.teacher_gain&&p.preservation_floor===.7&&p.both_criteria_met===(r>=.7&&c>a));
+ }
+}
+function exportProfile(b,d){
+ const name="blend_diagonal_track_weighted_a50",t=b.blend_models[name].standardized_transform,sd=b.training_std,cols=b.feature_columns;
+ if(b.flr07_provisional_shortlist.bliss_only!==name||t.length!==23||cols.length!==23||sd.length!==23||t.some((r,i)=>r.length!==23||r.some((v,j)=>!Number.isFinite(v)||(i===j?v<=0:v!==0)))||sd.some(v=>!Number.isFinite(v)||v<=0))throw Error("not positive diagonal");
+ const w=t.map((r,i)=>r[i]/sd[i]),m=Math.max(...w),s=b.calibration_scales,prior=d.models.diagonal_track_weighted.standardized_squared_coordinate_weights;
+ const err=Math.max(...w.map((v,i)=>Math.abs(v*v-(.5/s.bliss_static_unit+.5*prior[i]/(s.diagonal_track_weighted*sd[i]**2)))));
+ if(err>1e-12||!w.every(v=>Number.isFinite(v)&&v>0))throw Error("blend formula mismatch");
+ return {schema:"wp3-experimental-bliss-coordinate-profile-v1",status:"RESEARCH_ONLY",candidate:name,source_flr06_sha256:"8732cb510447f88c54ba14c59913f03f683bcdf430f746915a947ddf067f55a5",source_flr04_sha256:b.flr04_report_sha256,feature_order:cols,coordinate_multipliers:w,squared_distance_coefficients:w.map(v=>v*v),max_normalized_coordinate_multipliers:w.map(v=>v/m),normalization_divisor:m,normalization_preserves_rank_in_exact_arithmetic:true,requires_essentia_at_inference:false,requires_training_standardization_at_inference:false,reference_mixer_revision:"5f2430aae765521f71cb6cae47c90c7d3eff1fcc",native_retrieval_parity_verified:false,installed_configuration_verified:false,production_default:false,used_test_to_fit_or_select_weights:false};
+}
+function renderFinal(d){
+ const raw="bliss_static_unit",t="equal_head_cost",w=d.selected_candidate;
+ let s='<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="555" viewBox="0 0 1040 555" role="img" aria-labelledby="title">\n<title id="title">FLR-07 frozen holdout: teacher agreement and retention</title>\n<rect width="1040" height="555" fill="white"/>\n<g font-family="Arial, sans-serif" fill="#17283c">\n<text x="32" y="38" font-size="24" font-weight="bold">FLR-07: frozen holdout confirms both primary criteria</text>\n<text x="32" y="65" font-size="14">9,754 held-out tracks, 281 components; no refit or test-based selection.</text>\n<text x="32" y="104" font-size="16" font-weight="bold">Primary endpoint: cross-group group-macro Top20</text>\n';
+ for(const [i,p] of [d.validation_primary_endpoint,d.test_primary_endpoint].entries()){
+  const y=125+i*90;
+  s+=`<text x="32" y="${y+21}" font-size="15">${i?"Test":"Validation"}</text>\n`;
+  for(const [j,v] of [p.baseline_teacher_overlap,p.winner_teacher_overlap].entries()){
+   const z=y+j*28,b=v*12000;
+   s+=`<rect x="155" y="${z}" width="${b.toFixed(3)}" height="20" fill="${j?"#188e83":"#829ab6"}"/><text x="${(164+b).toFixed(3)}" y="${z+15}" font-size="13">${(100*v).toFixed(4)}%</text>\n`;
+  }
+  s+=`<text x="570" y="${y+15}" font-size="14">Bliss retention ${(100*p.bliss_retention).toFixed(2)}%</text><rect x="570" y="${y+25}" width="390" height="20" fill="#edf1f5"/><rect x="570" y="${y+25}" width="${(390*p.bliss_retention).toFixed(3)}" height="20" fill="#188e83"/><line x1="843" x2="843" y1="${y+22}" y2="${y+48}" stroke="#17283c" stroke-dasharray="3 2"/>\n`;
+ }
+ s+='<text x="32" y="305" font-size="13">Grey: static Bliss; teal: frozen blend. Dashed line: 70% retention floor.</text>\n<text x="32" y="342" font-size="16" font-weight="bold">Test: other neighborhood depths (secondary)</text>\n<text x="32" y="373" font-size="14">K</text><text x="155" y="373" font-size="14">Static teacher overlap</text><text x="410" y="373" font-size="14">Blend teacher overlap</text><text x="680" y="373" font-size="14">Bliss retention</text>\n';
+ const o=d.scopes.other_identity_groups.overlap;
+ for(const [i,k] of d.top_k.entries()){
+  const y=402+i*30;
+  const v=[o[raw+"__"+t][k].group_macro,o[t+"__"+w][k].group_macro,o[raw+"__"+w][k].group_macro];
+  s+=`<text x="32" y="${y}" font-size="14">${k}</text>${v.map((a,j)=>`<text x="${[155,410,680][j]}" y="${y}" font-size="14">${(100*a).toFixed(4)}%</text>`).join("")}\n`;
+ }
+ return s+'<text x="32" y="519" font-size="13">Teacher agreement is a proxy; no human quality, deployed-mixer or external validation claim.</text>\n</g>\n</svg>\n';
+}
+const finalRaw=fs.readFileSync(path.join(root,'data/flr-07.json'));
+if (crypto.createHash('sha256').update(finalRaw).digest('hex') !== '7e2b15bb309031d44785ab2173b9abd8c140529e6bdd461fc3cb40d204241a80') throw Error('FLR-07 original checksum mismatch');
+const finalReport=JSON.parse(finalRaw.toString('utf8')),blendReport=JSON.parse(blendRaw.toString('utf8'));
+verifyFinal(finalReport,blendReport);
+const frozenProfile=JSON.stringify(exportProfile(blendReport,JSON.parse(diagRaw.toString('utf8'))),null,2)+'\n';
+for(const [target,content] of [['figures/flr-07-holdout.svg',renderFinal(finalReport)],['data/experimental-bliss-coordinate-profile.json',frozenProfile]]){
+ const dest=path.join(root,target);
+ if(process.argv.includes('--check')){if(!fs.readFileSync(dest).equals(Buffer.from(content,'utf8')))throw Error(target+' differs');}else fs.writeFileSync(dest,content,'utf8');
+}
+console.log('FLR-07 original checksum, endpoint and frozen profile regeneration: PASS');

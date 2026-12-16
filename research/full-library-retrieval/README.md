@@ -455,3 +455,71 @@ independent test claim. All-library descriptive analysis preceded
 this split, so this is internal group-separated holdout, not pristine
 external validation. Exact configured deployed Bliss weights not
 verified. Explicit frozen-test opt-in required; export aggregate only.
+
+## FLR-07 — measured holdout results (2026-12-16)
+
+[Original aggregate](data/flr-07.json), 128213 bytes, SHA-256
+7e2b15bb309031d44785ab2173b9abd8c140529e6bdd461fc3cb40d204241a80; Git blob 18e373761daeb0da9e99359ad47431f4a842cde6. Producer 817526a87ad85cbf9abf5922867a9c4fc425edd3;
+CI 49848046810 and 49848046688 passed. Runtime 185.424 s.
+FLR-06 validation replay error exactly zero. All 9754 test tracks
+and 281 components represented in both scopes. 17 methods, 136 pairs,
+K=10/20/50; all cross-group same-group fractions zero. No test-based
+selection, no refit, source snapshots unchanged.
+
+![Frozen holdout results](figures/flr-07-holdout.svg)
+
+| Primary cross-group group-macro Top20 | Validation | Test |
+|---|---:|---:|
+| Static Bliss teacher overlap | 1.934885% | 1.876447% |
+| Frozen blend teacher overlap | 2.096600% | 2.114591% |
+| Gain (percentage points) | 0.161714 | 0.238144 |
+| Relative gain | 8.36% | 12.69% |
+| Bliss retention | 71.687488% | 71.901449% |
+| Both criteria met | yes | yes |
+
+Secondary test K10: 1.172324% -> 1.277192%, retention 69.937206%;
+K50: 3.547737% -> 3.821337%, retention 74.552294%. K10 narrowly
+misses the 70% floor (which was defined only for K20). All-other-track
+Top20 group macro: 4.734986% -> 5.587939%, retention 72.535800%.
+Combined teacher Top20 overlap remains small: +0.04763 common neighbors
+per query under group-macro averaging (not 12.69 percentage points).
+Pure diagonal track test overlap 2.143913%, retention 38.668745%;
+group 2.109338%, 41.399139%; Mahalanobis 1.776081%, 27.468111%;
+scatter group r8 1.903297%, 8.834755%. Controls are descriptive, not
+alternative candidates. No new selection based on test results.
+The aggregate does not provide per-component paired deltas, so no
+confidence interval or significance claim. Internal group-separated
+holdout only, no human quality or production claim. Freeze this test
+partition against future tuning; any further exploration on it is
+post-hoc and needs independent confirmation.
+
+## Transfer artifact — experimental coordinate weights
+
+[Machine-readable research profile](data/experimental-bliss-coordinate-profile.json)
+is derived solely from the already frozen FLR-06 factor and train
+standard deviations, not FLR-07 scores. For original Bliss features
+x,y, standardization cancels translation. If T=diag(t), then
+squared distance = sum_i ((t_i / sigma_i) * (x_i-y_i))^2.
+The profile contains both coordinate multipliers and squared
+coefficients, plus an optional common max-normalization (exact
+arithmetic rank invariant, absolute distances change). The generator
+verifies the diagonal blend formula against FLR-04 within 1e-12.
+Do not apply standardization twice or use squared coefficients as
+coordinate multipliers. No Essentia inference required. The pinned
+[bliss-mixer db.rs](https://github.com/chrober/bliss-mixer/blob/5f2430aae765521f71cb6cae47c90c7d3eff1fcc/src/db.rs#L30-L55)
+and [tree.rs](https://github.com/chrober/bliss-mixer/blob/5f2430aae765521f71cb6cae47c90c7d3eff1fcc/src/tree.rs#L45-L55)
+use f32 coordinate multiplication and SquaredEuclidean; SQL feature
+order matches the 23 fields. This is a mathematical transfer artifact,
+not an importable plugin preference or a native parity qualification.
+No live preferences or deployment changed.
+
+Next: (1) compare actual installed engine/weights and verify feature
+order, numeric precision, candidate exclusions and index behavior;
+(2) native shadow parity on synthetic and non-test tracks, including
+tie boundaries, no silent fallback and unchanged default;
+(3) separate blinded human A/B comparisons of disagreement cases on
+new or reserved independent tracks with predeclared endpoints,
+randomized order and group-aware analysis. Keep the independent
+Essentia engine and General + Personal Metric objectives separate
+from teacher-transfer claims. Direct hybrids with alpha below .25
+remain exploratory; do not use FLR-07 for choosing them.
