@@ -30,6 +30,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          path: research-source
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
@@ -45,16 +46,25 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          test ! -f Cargo.toml
+          test -f research-source/Cargo.toml
+          test -f pinned-mixer/Cargo.toml
           test "$(git -C pinned-mixer rev-parse HEAD)" = 5f2430aae765521f71cb6cae47c90c7d3eff1fcc
-          cp research/full-library-retrieval/native/frozen_profile_test.rs pinned-mixer/src/flr_profile_qualification.rs
+          cp research-source/research/full-library-retrieval/native/frozen_profile_test.rs pinned-mixer/src/flr_profile_qualification.rs
           printf '\n#[cfg(test)]\nmod flr_profile_qualification;\n' >> pinned-mixer/src/main.rs
           git -C pinned-mixer diff --exit-code -- Cargo.lock Cargo.toml src/db.rs src/tree.rs
       - name: Run real native database and index code on synthetic data
         shell: bash
         working-directory: pinned-mixer
         env:
-          FLR_PROFILE: ${{ github.workspace }}/research/full-library-retrieval/data/experimental-bliss-coordinate-profile.json
+          FLR_PROFILE: ${{ github.workspace }}/research-source/research/full-library-retrieval/data/experimental-bliss-coordinate-profile.json
         run: |
           set -euo pipefail
-          cargo test --locked flr_profile_qualification::frozen_profile_native_parity -- --exact --nocapture --test-threads=1
+          cargo metadata --locked --no-deps --format-version 1 > /dev/null
+          cargo test --locked flr_profile_qualification::frozen_profile_native_parity -- --exact --nocapture --test-threads=1 | tee flr-native-test.log
+          # A mistyped test filter can exit successfully with zero tests.
+          for profile in default raw max_normalized restored_default; do
+            grep -Fq "NATIVE_PROFILE $profile eligible=" flr-native-test.log
+          done
+          grep -Fq 'test result: ok. 1 passed; 0 failed;' flr-native-test.log
           git diff --exit-code -- Cargo.lock Cargo.toml src/db.rs src/tree.rs

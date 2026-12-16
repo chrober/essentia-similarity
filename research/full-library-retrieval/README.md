@@ -567,3 +567,24 @@ or reserved independent data; FLR-07 stays frozen.
 
 NQ-01 test and workflow are implemented, CI pending. No musical
 quality claim and no production default change.
+
+### NQ-01 CI infrastructure correction
+
+At eb51de24fbce4824153dd533dc7f62c6747c0a62, Research Archive
+CI 49864504944 and Rust Core CI 49864505009 both passed on Windows
+and Linux. The canonical profile line-ending fix is qualified.
+Native CI 49864505106 failed on both operating systems before
+compilation or test execution: a nested pinned-mixer checkout
+was implicitly discovered as part of the parent Cargo workspace
+("current package believes it's in a workspace when it's not").
+This is an infrastructure failure, not an observed numerical or
+retrieval failure. Use sibling checkouts research-source/ and
+pinned-mixer/ in a manifest-free job root, verify that layout,
+and preflight locked cargo metadata. Preserve the upstream
+Cargo.toml, Cargo.lock, db.rs and tree.rs; the original Rust test,
+fixture, profile, source revision, tolerances and dependencies
+are unchanged. Require all four NATIVE_PROFILE output markers
+and a one-passed-test summary in addition to cargo's success
+exit code, so an empty filtered test run cannot qualify.
+No library data or test partition access. Native qualification
+remains pending until both new jobs pass.
