@@ -187,3 +187,46 @@ and stat stamps checked before/after, no audio opening. Synthetic
 test covers archive binding, exact costs, missing heads, mismatch,
 matched endpoints, ties, duplicate refusal and no private identities.
 No real evaluation or source adapters yet; no external model fit.
+
+## HQ-01B measured asset inventory and HQ-01C feasibility correction
+
+Original operator aggregate: [hq-01-assets.json](../research/full-library-retrieval/data/hq-01-assets.json),
+3214 bytes including UTF-8 BOM and CRLF, SHA-256
+1b7904062f23bc26adb3bee4985d6edc1c338bf86a80adf121b4e8e44111f68b,
+Git blob 2b749b860448af79d3a798989c06c428caafa8e1.
+All twelve exact file/location checks returned NotFound; cache metadata
+query succeeded with zero entries for the exact key. No audio/database
+opened or cache restored. Five relevant historical Actions runs had
+empty artifact listings. No claim about arbitrary other paths, caches
+or current publisher availability. External evaluation remains blocked
+on real source assets; do not retry mass acquisition automatically.
+HQ-01A producer 05d7c457492c911baad9273a337664fde8a7da55:
+archive 49908427251, Rust 49908427118, native 49908427097 all passed.
+
+The original optional local pilot proposal of 24 trials per four
+contrasts needs 288 distinct identity groups if all three groups
+per unique trial are disjoint, but known validation has only 280.
+Supersede that burden proposal prospectively (no judgments collected)
+with 16 trials per contrast, 64 unique trials, 192 groups minimum;
+eight repeat judgments remain only a proposal. This is a feasibility
+choice, not a power calculation. No change to contrast panel or alpha.
+Implement aggregate-only scripts/assess_local_pilot_feasibility.py.
+Use exact archived panel, frozen global scales, NQ-03A raw multipliers,
+exact manifest and closed Bliss/Essentia digests. Only validation
+feature rows loaded; no new fit, no FLR-07 feature read. Compute
+mathematically equivalent f64 direct squared distances (not a
+bitwise replay of batched Gram costs); exact-key ordinal tie break.
+Reserve all 64 distinct anchor groups and draw anchors uniformly
+within those groups before inspecting rankings. Process the four
+balanced contrast assignments in a seeded randomized order. Rank
+against full cross-group common validation universe, then sample
+uniformly among feasible pairs from each exclusive top20 set, excluding
+all reserved anchor groups and previously used candidate groups.
+No replacement if a contrast cannot find a pair. This greedy algorithm
+does not certify globally maximal assignment; failure is a feasibility
+finding for this fixed procedure, not proof no assignment exists.
+Report per-contrast counts, shared top20 overlap and strict group
+disjointness only. No private trial list or judgments generated,
+audio access, playlist, native adaptive behavior, model fit or new
+quality claim. A real listening pilot still requires explicit agreement
+and separate frozen private manifest, blinding and repeat randomization.
