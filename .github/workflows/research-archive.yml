@@ -59,3 +59,9 @@ jobs:
 
       - name: Verify FLR-01 original and regenerate figure exactly
         run: node research/full-library-retrieval/generate_figures.mjs --check
+
+      - name: Verify native qualification evidence
+        run: python research/full-library-retrieval/verify_native_evidence.py
+      - name: Test read-only inventory on synthetic proc fixtures
+        if: runner.os == 'Linux'
+        run: python research/full-library-retrieval/native/test_inventory.py

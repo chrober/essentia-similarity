@@ -588,3 +588,48 @@ and a one-passed-test summary in addition to cargo's success
 exit code, so an empty filtered test run cannot qualify.
 No library data or test partition access. Native qualification
 remains pending until both new jobs pass.
+
+### NQ-01 measured qualification
+
+All three CI workflows at 974a6576bc52985cc4a4083881f371a6585ef58d succeeded:
+archive 49866089337, Rust core 49866089368 and native profile
+49866089482. [Extracted CI evidence](data/nq-01-native-ci.json)
+preserves timestamped result lines (not full original logs), job IDs,
+reference revision and profile blob. Both OS report identical metrics:
+497 eligible rows, 72 queries, 216 top-K checks and 5760 returned
+distances per configuration; four configurations and two OS give
+1728 checks and 46080 distances. Max scaled ideal error 3.866600905e-7
+vs fixed 2e-5. Default/restored: 125 strict / 91 ambiguous boundaries;
+raw/normalized: 138 / 78. All checks passed. This qualifies the
+synthetic native db/tree path only; no real-library or production
+parity claim. Do not edit the frozen profile flags or weights.
+
+## NQ-02 — installed process observation
+
+Read-only first, following the Pi operations access/inventory skill.
+Do not start or stop any service, modify preferences, run a mix,
+open audio/library DBs or use holdout rows. Use the existing SSH
+agent and strict host-key checking, recheck expected hostname. The
+local Python runner uses stdin to execute a short Perl observer on
+the Pi (no installed script or dependency installation). It observes
+matching running bliss-mixer and bliss-mixer-lab process names only,
+binary SHA256 and ELF machine, explicit 23 coordinate weights if
+unambiguous, and presence of --matrix. Missing arguments are not
+proof of installed defaults; binary hash is not source provenance.
+Compare process starttime, command line and exe link before/after;
+unreadable/changed processes are not reported as qualified. Resolve
+preferences only from exactly one observed slimserver process with
+an explicit absolute --prefsdir; read only allowlisted top-level
+numeric scalars from plugin/blissmixer.prefs. Unknown/quoted or
+structured preferences outside this narrow parser stay unknown.
+Do not export complete argv, filesystem paths, server names,
+credentials, library tracks, player state or matrix contents.
+The output contains selected nonsecret numerical settings and
+binary hashes; user reviews the aggregate before upload. Running
+processes may be absent, unreadable, or not match recognized names;
+a successful observation is not complete installed inventory.
+Per-request adaptive/forest/learned/guidance behavior, loaded plugin
+revision, binary build provenance and actual effective metrics
+require separate confirmation. Source defaults 4/30/9/57 map to
+unit multipliers in the inspected plugin; do not infer them from
+missing preferences. NQ-02 is not a deployment step.
