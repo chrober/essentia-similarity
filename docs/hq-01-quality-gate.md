@@ -120,3 +120,70 @@ No new listening interface, external acquisition or real evaluator
 implemented by this document. Technical retrieval/coverage and
 native shadow evaluation may continue independently, but are not
 a substitute for the quality gate. No main or integration changes.
+
+## HQ-01A implementation: retrospective external evaluation
+
+Rechecked historical MTT and CCMSim source evidence at 2026-12-16.
+No new audio acquisition, source probe or workstation inventory was
+performed. MTT's historical 7/30 stress result and expired/sibling
+cache restrictions remain a data gate; CCMSim metadata and 11
+third-party columns are not our feature rows. The original DH-01
+producer all three CI workflows passed; archival workflow 49907271506
+and native 49907270004 passed, Rust 49907269992 was cancelled (not a
+test pass). The documentation-only HQ-01 commit triggered no CI.
+
+Implemented scripts/evaluate_external_human_quality.py, a read-only
+external evaluator of U/T/H25/H50/E only. Uses exact archived FLR-06,
+DH-01 and association byte digests, exact feature order, model keys,
+label order, preprocessing, aggregation and validation metadata.
+U and E use frozen library calibration scales without fitting on the
+external data; T uses the exact raw-coordinate multipliers derived
+from the frozen standardized transform; hybrids use .025/.05.
+These are ideal float64 pair costs from stored f32 Bliss coordinates,
+not a native mixer execution. The original FLR snapshots are refused
+by digest, but this cannot prove a different snapshot contains no
+overlapping recordings. No test partition read or retraining.
+
+Private manifest schema hq01-external-clip-manifest-v1, exactly:
+schema, source (mtt or ccmsim), label_scope (retrospective_external),
+rights_and_clip_provenance_attested (true),
+bliss_extractor_compatibility_attested (true),
+snapshots (bliss and essentia SHA256), tracks, comparisons.
+Each track has clip_id, exact key, audio_sha256, bliss_audio_sha256
+(the latter must equal the former; it is operator evidence, not a
+verified Bliss DB field). Distinct clip IDs and keys; comparisons
+refer to zero-based track indices. MTT comparison: a,b,c,
+preferred_edge (ab/ac/bc or null for ambiguous).
+CCMSim comparison: a,b,ratings with all three keys
+overall_similarity, cultural_similarity, recommendation_level;
+each number in [0,1] or null. No duplicate unordered comparisons;
+source adapters must preserve the official vote/ambiguity rules and
+original clip identity. Manifest validation is not itself proof of
+annotation authenticity, rights, recording overlap or complete cohort.
+The evaluator checks Essentia's recorded audio digest and both head
+states against manifest; absent/degenerate/mismatched rows abstain.
+Bliss provenance requires separate authenticated extractor evidence.
+No fuzzy key matching or feature imputation.
+
+Use only when the actual external closed database copies and
+a source-verified private manifest exist. Pin manifest SHA256;
+--external-retrospective-opt-in --closed-snapshots-opt-in are required.
+CLI:
+`python scripts/evaluate_external_human_quality.py --bliss-db <external.db>
+--essentia-db <external-features.db> --manifest <private.json>
+--manifest-sha256 <sha256> --output <new-private-aggregate.json>
+--external-retrospective-opt-in --closed-snapshots-opt-in`
+No real-data command is ready until assets and manifest are verified.
+MTT outputs requested/decisive/ambiguous counts, per-method available
+and common coverage and accuracy, common paired discordance vs U.
+Preferred edge must beat both alternatives by >1e-12; ambiguous
+judgments excluded from accuracy but counted. CCMSim outputs
+midrank Spearman (negative costs vs labels) per objective, available
+and common cohorts; undefined correlations null. No pooled objectives.
+No group uncertainty or independent confirmatory claim. Outputs
+aggregate-only including manifest digest; review locally before
+sharing (small-cell disclosure still possible). Original DB hashes
+and stat stamps checked before/after, no audio opening. Synthetic
+test covers archive binding, exact costs, missing heads, mismatch,
+matched endpoints, ties, duplicate refusal and no private identities.
+No real evaluation or source adapters yet; no external model fit.
