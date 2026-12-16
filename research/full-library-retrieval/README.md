@@ -685,3 +685,31 @@ page, then inspect only named preference and plugin files. Observe
 a live mixer only during normal user-initiated activity if needed.
 NQ-02 remains incomplete; NQ-01 synthetic qualification and FLR-07
 holdout are unchanged. No deployment, restart, or test data access.
+
+### NQ-02C — direct read-only Lyrion queries
+
+Avoid additional process/path heuristics. The actual Lyrion source
+chrober/slimserver f33560dbe47c2d3968ea2f3a96a19c1bae92537f,
+Slim/Control/Request.pm and Queries.pm, registers version ? and
+pref <namespace>:<key> ? as queries; pref with a new value is a
+different command. Use slim.request via JSON-RPC with empty player
+ID and only the eight allowlisted plugin.blissmixer numeric keys.
+The local endpoint must be explicitly specified as a private IPv4
+HTTP address with port. No redirects, proxies, authentication
+attempts, port scan, or fallback probing; stop on HTTP/access
+failure. Version query confirms a recognizable Lyrion response,
+not cryptographic host identity. No credentials sent.
+Two consecutive preference snapshots and version checks must agree;
+not an atomic transaction. Missing/unparseable values remain null.
+No default substitution. If all four positive group weights are
+known, derive the 23 source-projected multipliers using the
+inspected lms-blissmixer c8f4b5556e52f7099f56eedd053e765a9adea7ff
+formula (4/30/9/57 denominators, group sizes 1/7/2/13).
+This is not verification of deployed code, live mixer weights,
+matrix use or per-request adaptive/forest behavior. No mutating
+commands, filesystem scans, track data or test features. Query
+requests may produce ordinary server logs; do not claim server
+bytes unchanged. If authorization or endpoint fails, use the
+Information page as previously documented; do not circumvent it.
+Tests use a local mock HTTP server to verify exact query allowlist,
+projection, redaction, invalid endpoint and changing snapshot.

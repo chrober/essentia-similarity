@@ -65,3 +65,6 @@ jobs:
       - name: Test read-only inventory on synthetic proc fixtures
         if: runner.os == 'Linux'
         run: python research/full-library-retrieval/native/test_inventory.py
+
+      - name: Test read-only Lyrion preference query contract
+        run: python research/full-library-retrieval/native/test_lyrion_preferences.py
