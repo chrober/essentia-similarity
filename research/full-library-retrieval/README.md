@@ -523,3 +523,47 @@ randomized order and group-aware analysis. Keep the independent
 Essentia engine and General + Personal Metric objectives separate
 from teacher-transfer claims. Direct hybrids with alpha below .25
 remain exploratory; do not use FLR-07 for choosing them.
+
+## Native transfer qualification — stage NQ-01 (2026-12-16)
+
+Archive CI 49859911631: Linux passed, Windows failed only the exact
+generated experimental profile JSON comparison. Likely Git automatic
+line-ending conversion; set -text for this generated JSON, preserving
+its canonical LF bytes. Original FLR reports and weights unchanged.
+Requalification required; do not claim Windows success before CI.
+
+Pinned reference mixer 5f2430aae765521f71cb6cae47c90c7d3eff1fcc
+(version 0.11.5), Cargo.lock Kiddo 5.3.0 (manifest's 5.0.3 is
+a semver requirement). Test workflow checks out the actual upstream
+source, appends a test module only to its temporary main.rs and
+does not modify db.rs, tree.rs, Cargo.toml or Cargo.lock. Uses the
+same Rust 1.97.1 as upstream test workflow, --locked, Linux/Windows,
+a single filtered test in a fresh process. No changes to either
+upstream repository or deployed mixer.
+
+Synthetic in-memory TracksV2 fixture with 512 pseudo-random rows,
+one zero seed, 15 ties/near ties and an ignored duplicate. Checks
+real db.load, get_raw_metrics, get_metrics and Tree.get_similars,
+default unit weights before initialization, exact archived raw
+multipliers, max-normalized multipliers, restored default. Verify
+23-dimensional field order, ignored-row handling (NULL eligible),
+f32 coordinate multiplication bitwise, top10/20/50 exact membership
+when the independent f64 oracle has a separated boundary, and
+mandatory/excluded membership outside the roundoff band otherwise.
+Compare returned native squared distances with independently computed
+f64 ideal and f64 sums of rounded f32 coordinates. Prospective
+tolerance 2e-5*max(1,distance) for bounded synthetic coordinates;
+this is a conservative engineering threshold, not a general error
+proof. Print aggregate counts and max errors. Exact native tie
+ordering is deliberately not assumed; self is included in this
+raw tree contract. Do not equate this test with full mix/API parity,
+candidate exclusion or absolute-distance normalization parity.
+No private feature rows, audio, train/validation/test data or live
+preferences read. Installed engine/weights and optional matrix,
+adaptive or guidance path remain unverified. Profile metadata
+continues to say native_retrieval_parity_verified=false until real
+end-to-end scope is qualified. A future shadow pilot must use new
+or reserved independent data; FLR-07 stays frozen.
+
+NQ-01 test and workflow are implemented, CI pending. No musical
+quality claim and no production default change.

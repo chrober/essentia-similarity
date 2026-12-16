@@ -1,0 +1,60 @@
+name: Pinned native Bliss profile qualification
+
+on:
+  pull_request:
+    paths:
+      - 'research/full-library-retrieval/**'
+      - '.github/workflows/native-bliss-profile.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'research/full-library-retrieval/**'
+      - '.github/workflows/native-bliss-profile.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-bliss-profile-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  qualify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: chrober/bliss-mixer
+          ref: 5f2430aae765521f71cb6cae47c90c7d3eff1fcc
+          path: pinned-mixer
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@1.97.1
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: pinned-mixer
+      - name: Verify pinned source and inject isolated research test
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C pinned-mixer rev-parse HEAD)" = 5f2430aae765521f71cb6cae47c90c7d3eff1fcc
+          cp research/full-library-retrieval/native/frozen_profile_test.rs pinned-mixer/src/flr_profile_qualification.rs
+          printf '\n#[cfg(test)]\nmod flr_profile_qualification;\n' >> pinned-mixer/src/main.rs
+          git -C pinned-mixer diff --exit-code -- Cargo.lock Cargo.toml src/db.rs src/tree.rs
+      - name: Run real native database and index code on synthetic data
+        shell: bash
+        working-directory: pinned-mixer
+        env:
+          FLR_PROFILE: ${{ github.workspace }}/research/full-library-retrieval/data/experimental-bliss-coordinate-profile.json
+        run: |
+          set -euo pipefail
+          cargo test --locked flr_profile_qualification::frozen_profile_native_parity -- --exact --nocapture --test-threads=1
+          git diff --exit-code -- Cargo.lock Cargo.toml src/db.rs src/tree.rs
