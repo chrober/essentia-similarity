@@ -1,0 +1,175 @@
+{
+  "schema": "historical-figure-manifest-v1",
+  "figures": [
+    {
+      "file": "retrieval-top20-overlap.svg",
+      "title": "Independent retrieval — shared Top-20 tracks",
+      "source": "data/hybrid-retrieval.json"
+    },
+    {
+      "file": "retrieval-rank-agreement.svg",
+      "title": "Complete-ranking agreement",
+      "source": "data/hybrid-retrieval.json"
+    },
+    {
+      "file": "retrieval-pool-recall-mean.svg",
+      "title": "Bliss-prefix recall — mean",
+      "source": "data/hybrid-retrieval.json"
+    },
+    {
+      "file": "retrieval-pool-recall-min.svg",
+      "title": "Bliss-prefix recall — min",
+      "source": "data/hybrid-retrieval.json"
+    },
+    {
+      "file": "retrieval-pool-recall-max.svg",
+      "title": "Bliss-prefix recall — max",
+      "source": "data/hybrid-retrieval.json"
+    },
+    {
+      "file": "retrieval-rank-vs-bliss.svg",
+      "title": "Agreement with static Bliss",
+      "source": "data/hybrid-retrieval.json"
+    },
+    {
+      "file": "retrieval-fusion-overlap.svg",
+      "title": "Fixed query-local fusion",
+      "source": "data/hybrid-retrieval.json"
+    },
+    {
+      "file": "retrieval-hybrid-budget-mean.svg",
+      "title": "Matched candidate budgets — mean recall",
+      "source": "data/hybrid-retrieval.json"
+    },
+    {
+      "file": "retrieval-hybrid-budget-min.svg",
+      "title": "Matched candidate budgets — min recall",
+      "source": "data/hybrid-retrieval.json"
+    },
+    {
+      "file": "retrieval-hybrid-budget-delta.svg",
+      "title": "Candidate budget — change relative to Bliss-only",
+      "source": "data/hybrid-retrieval.json"
+    },
+    {
+      "file": "retrieval-source-draws.svg",
+      "title": "Candidate-admission source reads",
+      "source": "data/hybrid-retrieval.json"
+    },
+    {
+      "file": "retrieval-observed-timing.svg",
+      "title": "Observed full-ranking retrieval timing",
+      "source": "data/hybrid-retrieval.json"
+    },
+    {
+      "file": "human-full_12-correlations.svg",
+      "title": "All 12 pairs — rank agreement with ratings",
+      "source": "data/human-pilot-replay.json"
+    },
+    {
+      "file": "human-music_11-correlations.svg",
+      "title": "Music-only 11 pairs — rank agreement with ratings",
+      "source": "data/human-pilot-replay.json"
+    },
+    {
+      "file": "human-nonmusic-exclusion-shift.svg",
+      "title": "Sensitivity to the declared nonmusic pair",
+      "source": "data/human-pilot-replay.json"
+    },
+    {
+      "file": "human-full_12-loo-1.svg",
+      "title": "Full 12 — Genre/style",
+      "source": "data/human-pilot-replay.json"
+    },
+    {
+      "file": "human-full_12-loo-2.svg",
+      "title": "Full 12 — Mood/energy",
+      "source": "data/human-pilot-replay.json"
+    },
+    {
+      "file": "human-full_12-loo-3.svg",
+      "title": "Full 12 — Timbre",
+      "source": "data/human-pilot-replay.json"
+    },
+    {
+      "file": "human-full_12-loo-4.svg",
+      "title": "Full 12 — Next-track",
+      "source": "data/human-pilot-replay.json"
+    },
+    {
+      "file": "human-music_11-loo-1.svg",
+      "title": "Music-only 11 — Genre/style",
+      "source": "data/human-pilot-replay.json"
+    },
+    {
+      "file": "human-music_11-loo-2.svg",
+      "title": "Music-only 11 — Mood/energy",
+      "source": "data/human-pilot-replay.json"
+    },
+    {
+      "file": "human-music_11-loo-3.svg",
+      "title": "Music-only 11 — Timbre",
+      "source": "data/human-pilot-replay.json"
+    },
+    {
+      "file": "human-music_11-loo-4.svg",
+      "title": "Music-only 11 — Next-track",
+      "source": "data/human-pilot-replay.json"
+    },
+    {
+      "file": "r7-teacher-neighbors.svg",
+      "title": "R7 — teacher-neighbor overlap",
+      "source": "originals/bliss-mood-poc/docs/wp3-r7-real-results-and-next-quality-gate-20261030.md"
+    },
+    {
+      "file": "r7-student-neighbor-deltas.svg",
+      "title": "R7 — changes relative to original Bliss",
+      "source": "originals/bliss-mood-poc/docs/wp3-r7-real-results-and-next-quality-gate-20261030.md"
+    },
+    {
+      "file": "r7-global-spearman-delta.svg",
+      "title": "R7 — global teacher-distance change",
+      "source": "originals/bliss-mood-poc/docs/wp3-r7-real-results-and-next-quality-gate-20261030.md"
+    },
+    {
+      "file": "r7-global-spearman.svg",
+      "title": "R7 — global teacher-distance agreement",
+      "source": "originals/bliss-mood-poc/docs/wp3-r7-real-results-and-next-quality-gate-20261030.md"
+    },
+    {
+      "file": "engineering-projection-size.svg",
+      "title": "Lossless consumer projection",
+      "source": "engineering-data/projection-report.json"
+    },
+    {
+      "file": "engineering-ab-prepare_ms.svg",
+      "title": "Projection A/B — Prepare",
+      "source": "engineering-data/projection-ab-report.json"
+    },
+    {
+      "file": "engineering-ab-session_ms.svg",
+      "title": "Projection A/B — full session",
+      "source": "engineering-data/projection-ab-report.json"
+    },
+    {
+      "file": "engineering-ab-samples.svg",
+      "title": "Projection A/B — individual sessions",
+      "source": "engineering-data/projection-ab-report.json"
+    },
+    {
+      "file": "engineering-baseline-phases.svg",
+      "title": "Full-library baseline — phase timing",
+      "source": "engineering-data/pi-phase-timing.json"
+    },
+    {
+      "file": "engineering-io-hash.svg",
+      "title": "Physical Pi — read vs SHA-256",
+      "source": "engineering-data/pi-io-profile-20261215-172640-8caaa120.json"
+    },
+    {
+      "file": "engineering-earlier-smoke.svg",
+      "title": "Earlier native sidecar smoke sessions",
+      "source": "engineering-data/guidance-real-sidecar-smoke.json + engineering-data/guidance-real-sidecar-smoke-pi.json"
+    }
+  ]
+}

@@ -48,3 +48,6 @@ jobs:
 
       - name: Verify recovered historical evidence and original source blobs
         run: python research/history/verify_history.py
+
+      - name: Check exact historical figure regeneration
+        run: node research/history/generate_history_figures.mjs --check

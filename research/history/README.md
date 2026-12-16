@@ -18,6 +18,7 @@ human quality.
 | [Recovered original similarity reports](data/README.md) | Complete hybrid retrieval and human pilot aggregates |
 | [Separate engineering evidence](engineering-data/README.md) | Six exact physical/native Guidance reports |
 | [December reproducible gallery](../bliss-essentia-association/README.md) | Both original full-library aggregates, 38 SVGs, generator and verifier |
+| [Historical figure gallery](FIGURES.md) | 34 generated SVGs, including unfavorable R7 results and separate engineering evidence |
 | [Missing evidence and nonclaims](GAPS.md) | Unavailable primary reports, artifact availability, private exclusions and scientific gaps |
 
 Preserve original aggregate bytes, digests and generating revisions

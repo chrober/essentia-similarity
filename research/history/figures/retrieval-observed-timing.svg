@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="528" viewBox="0 0 900 528" role="img" aria-labelledby="title description">
+<title id="title">Observed full-ranking retrieval timing</title><desc id="description">Internal geometry/retrieval vs fresh process wall time; different execution paths — Observed Windows runner timing; not a production performance comparison</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-size:12px;fill:#253247}.title{font-size:23px;font-weight:700}.sub{fill:#526477;font-size:13px}.tick{font-size:11px}.value{font-size:12px;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="900" height="528" fill="#fff" />
+<text x="24" y="33" class="title">Observed full-ranking retrieval timing</text>
+<text x="24" y="54" class="sub">Internal geometry/retrieval vs fresh process wall time; different execution paths</text>
+<text x="245" y="76" class="tick">Point = median; line = observed min–max; no controlled cache comparison</text>
+<line x1="245" y1="98" x2="245" y2="479" stroke="#8795a5" />
+<text x="245" y="496" class="tick" text-anchor="middle">0 ms</text>
+<line x1="349.6" y1="98" x2="349.6" y2="479" stroke="#e4e9ef" />
+<text x="349.6" y="496" class="tick" text-anchor="middle">16 ms</text>
+<line x1="454.2" y1="98" x2="454.2" y2="479" stroke="#e4e9ef" />
+<text x="454.2" y="496" class="tick" text-anchor="middle">32 ms</text>
+<line x1="558.8" y1="98" x2="558.8" y2="479" stroke="#e4e9ef" />
+<text x="558.8" y="496" class="tick" text-anchor="middle">48 ms</text>
+<line x1="663.4" y1="98" x2="663.4" y2="479" stroke="#e4e9ef" />
+<text x="663.4" y="496" class="tick" text-anchor="middle">64 ms</text>
+<line x1="768" y1="98" x2="768" y2="479" stroke="#e4e9ef" />
+<text x="768" y="496" class="tick" text-anchor="middle">80 ms</text>
+<text x="235" y="116" text-anchor="end">Bliss23 · Internal</text>
+<line x1="258.134" y1="112" x2="267.667" y2="112" stroke="#426a9a" stroke-width="2.5"/>
+<line x1="258.134" y1="108" x2="258.134" y2="116" stroke="#426a9a" />
+<line x1="267.667" y1="108" x2="267.667" y2="116" stroke="#426a9a" />
+<circle cx="258.969" cy="112" r="4.5" fill="#426a9a"/>
+<text x="777" y="116" class="value">2.14 ms</text>
+<text x="235" y="144" text-anchor="end">Genre cosine · Internal</text>
+<line x1="310.375" y1="140" x2="343.063" y2="140" stroke="#426a9a" stroke-width="2.5"/>
+<line x1="310.375" y1="136" x2="310.375" y2="144" stroke="#426a9a" />
+<line x1="343.063" y1="136" x2="343.063" y2="144" stroke="#426a9a" />
+<circle cx="313.644" cy="140" r="4.5" fill="#426a9a"/>
+<text x="777" y="144" class="value">10.50 ms</text>
+<text x="235" y="172" text-anchor="end">Genre cosine · Fresh process</text>
+<line x1="551.275" y1="168" x2="633.463" y2="168" stroke="#087f8c" stroke-width="2.5"/>
+<line x1="551.275" y1="164" x2="551.275" y2="172" stroke="#087f8c" />
+<line x1="633.463" y1="164" x2="633.463" y2="172" stroke="#087f8c" />
+<circle cx="591.059" cy="168" r="4.5" fill="#087f8c"/>
+<text x="777" y="172" class="value">52.93 ms</text>
+<text x="235" y="200" text-anchor="end">Genre CC · Internal</text>
+<line x1="310.375" y1="196" x2="362.675" y2="196" stroke="#426a9a" stroke-width="2.5"/>
+<line x1="310.375" y1="192" x2="310.375" y2="200" stroke="#426a9a" />
+<line x1="362.675" y1="192" x2="362.675" y2="200" stroke="#426a9a" />
+<circle cx="313.644" cy="196" r="4.5" fill="#426a9a"/>
+<text x="777" y="200" class="value">10.50 ms</text>
+<text x="235" y="228" text-anchor="end">Genre CC · Fresh process</text>
+<line x1="568.134" y1="224" x2="657.348" y2="224" stroke="#087f8c" stroke-width="2.5"/>
+<line x1="568.134" y1="220" x2="568.134" y2="228" stroke="#087f8c" />
+<line x1="657.348" y1="220" x2="657.348" y2="228" stroke="#087f8c" />
+<circle cx="584.629" cy="224" r="4.5" fill="#087f8c"/>
+<text x="777" y="228" class="value">51.95 ms</text>
+<text x="235" y="256" text-anchor="end">Genre Jaccard · Internal</text>
+<line x1="310.375" y1="252" x2="323.45" y2="252" stroke="#426a9a" stroke-width="2.5"/>
+<line x1="310.375" y1="248" x2="310.375" y2="256" stroke="#426a9a" />
+<line x1="323.45" y1="248" x2="323.45" y2="256" stroke="#426a9a" />
+<circle cx="316.913" cy="252" r="4.5" fill="#426a9a"/>
+<text x="777" y="256" class="value">11.00 ms</text>
+<text x="235" y="284" text-anchor="end">Genre Jaccard · Fresh process</text>
+<line x1="551.324" y1="280" x2="597.695" y2="280" stroke="#087f8c" stroke-width="2.5"/>
+<line x1="551.324" y1="276" x2="551.324" y2="284" stroke="#087f8c" />
+<line x1="597.695" y1="276" x2="597.695" y2="284" stroke="#087f8c" />
+<circle cx="581.458" cy="280" r="4.5" fill="#087f8c"/>
+<text x="777" y="284" class="value">51.47 ms</text>
+<text x="235" y="312" text-anchor="end">Mood cosine · Internal</text>
+<line x1="297.3" y1="308" x2="316.913" y2="308" stroke="#426a9a" stroke-width="2.5"/>
+<line x1="297.3" y1="304" x2="297.3" y2="312" stroke="#426a9a" />
+<line x1="316.913" y1="304" x2="316.913" y2="312" stroke="#426a9a" />
+<circle cx="297.3" cy="308" r="4.5" fill="#426a9a"/>
+<text x="777" y="312" class="value">8.00 ms</text>
+<text x="235" y="340" text-anchor="end">Mood cosine · Fresh process</text>
+<line x1="527.487" y1="336" x2="598.719" y2="336" stroke="#087f8c" stroke-width="2.5"/>
+<line x1="527.487" y1="332" x2="527.487" y2="340" stroke="#087f8c" />
+<line x1="598.719" y1="332" x2="598.719" y2="340" stroke="#087f8c" />
+<circle cx="564.226" cy="336" r="4.5" fill="#087f8c"/>
+<text x="777" y="340" class="value">48.83 ms</text>
+<text x="235" y="368" text-anchor="end">Mood CC · Internal</text>
+<line x1="297.3" y1="364" x2="329.988" y2="364" stroke="#426a9a" stroke-width="2.5"/>
+<line x1="297.3" y1="360" x2="297.3" y2="368" stroke="#426a9a" />
+<line x1="329.988" y1="360" x2="329.988" y2="368" stroke="#426a9a" />
+<circle cx="307.106" cy="364" r="4.5" fill="#426a9a"/>
+<text x="777" y="368" class="value">9.50 ms</text>
+<text x="235" y="396" text-anchor="end">Mood CC · Fresh process</text>
+<line x1="521.432" y1="392" x2="625.242" y2="392" stroke="#087f8c" stroke-width="2.5"/>
+<line x1="521.432" y1="388" x2="521.432" y2="396" stroke="#087f8c" />
+<line x1="625.242" y1="388" x2="625.242" y2="396" stroke="#087f8c" />
+<circle cx="567.666" cy="392" r="4.5" fill="#087f8c"/>
+<text x="777" y="396" class="value">49.36 ms</text>
+<text x="235" y="424" text-anchor="end">Mood Jaccard · Internal</text>
+<line x1="297.3" y1="420" x2="336.525" y2="420" stroke="#426a9a" stroke-width="2.5"/>
+<line x1="297.3" y1="416" x2="297.3" y2="424" stroke="#426a9a" />
+<line x1="336.525" y1="416" x2="336.525" y2="424" stroke="#426a9a" />
+<circle cx="303.837" cy="420" r="4.5" fill="#426a9a"/>
+<text x="777" y="424" class="value">9.00 ms</text>
+<text x="235" y="452" text-anchor="end">Mood Jaccard · Fresh process</text>
+<line x1="535.877" y1="448" x2="600.903" y2="448" stroke="#087f8c" stroke-width="2.5"/>
+<line x1="535.877" y1="444" x2="535.877" y2="452" stroke="#087f8c" />
+<line x1="600.903" y1="444" x2="600.903" y2="452" stroke="#087f8c" />
+<circle cx="565.692" cy="448" r="4.5" fill="#087f8c"/>
+<text x="777" y="452" class="value">49.05 ms</text>
+<text x="24" y="513" class="sub">Observed Windows runner timing; not a production performance comparison</text>
+</svg>

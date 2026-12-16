@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="1045" viewBox="0 0 920 1045" role="img" aria-labelledby="title description">
+<title id="title">Candidate-admission source reads</title><desc id="description">Inspected ordered source entries and skipped duplicates; not measured CPU work — 237 tracks · 10 seeds · 236 candidates per seed · exploratory, not human relevance</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-size:12px;fill:#253247}.title{font-size:23px;font-weight:700}.sub{fill:#526477;font-size:13px}.tick{font-size:11px}.value{font-size:12px;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="920" height="1045" fill="#fff" />
+<text x="24" y="33" class="title">Candidate-admission source reads</text>
+<text x="24" y="54" class="sub">Inspected ordered source entries and skipped duplicates; not measured CPU work</text>
+<rect x="210" y="70" width="12" height="12" fill="#426a9a" />
+<text x="227" y="80" class="tick">Total draws</text>
+<rect x="380" y="70" width="12" height="12" fill="#087f8c" />
+<text x="397" y="80" class="tick">Duplicate draws</text>
+<line x1="210" y1="100" x2="210" y2="996" stroke="#d4dce4" />
+<text x="210" y="1013" class="tick" text-anchor="middle">0</text>
+<line x1="334" y1="100" x2="334" y2="996" stroke="#d4dce4" />
+<text x="334" y="1013" class="tick" text-anchor="middle">100</text>
+<line x1="458" y1="100" x2="458" y2="996" stroke="#d4dce4" />
+<text x="458" y="1013" class="tick" text-anchor="middle">200</text>
+<line x1="582" y1="100" x2="582" y2="996" stroke="#d4dce4" />
+<text x="582" y="1013" class="tick" text-anchor="middle">300</text>
+<line x1="706" y1="100" x2="706" y2="996" stroke="#d4dce4" />
+<text x="706" y="1013" class="tick" text-anchor="middle">400</text>
+<line x1="830" y1="100" x2="830" y2="996" stroke="#d4dce4" />
+<text x="830" y="1013" class="tick" text-anchor="middle">500</text>
+<text x="202" y="124.2" text-anchor="end">D=20 · Bliss only</text>
+<rect x="210" y="105" width="24.8" height="12" fill="#426a9a" />
+<text x="239.8" y="115" class="value">20.0</text>
+<rect x="210" y="122" width="0" height="12" fill="#087f8c" />
+<text x="215" y="132" class="value">0.0</text>
+<text x="202" y="168.2" text-anchor="end">D=20 · Genre only</text>
+<rect x="210" y="149" width="24.8" height="12" fill="#426a9a" />
+<text x="239.8" y="159" class="value">20.0</text>
+<rect x="210" y="166" width="0" height="12" fill="#087f8c" />
+<text x="215" y="176" class="value">0.0</text>
+<text x="202" y="212.2" text-anchor="end">D=20 · Mood only</text>
+<rect x="210" y="193" width="24.8" height="12" fill="#426a9a" />
+<text x="239.8" y="203" class="value">20.0</text>
+<rect x="210" y="210" width="0" height="12" fill="#087f8c" />
+<text x="215" y="220" class="value">0.0</text>
+<text x="202" y="256.2" text-anchor="end">D=20 · Essentia union</text>
+<rect x="210" y="237" width="30.504" height="12" fill="#426a9a" />
+<text x="245.504" y="247" class="value">24.6</text>
+<rect x="210" y="254" width="5.704" height="12" fill="#087f8c" />
+<text x="220.704" y="264" class="value">4.6</text>
+<text x="202" y="300.2" text-anchor="end">D=20 · Hybrid union</text>
+<rect x="210" y="281" width="29.512" height="12" fill="#426a9a" />
+<text x="244.512" y="291" class="value">23.8</text>
+<rect x="210" y="298" width="4.712" height="12" fill="#087f8c" />
+<text x="219.712" y="308" class="value">3.8</text>
+<text x="202" y="344.2" text-anchor="end">D=50 · Bliss only</text>
+<rect x="210" y="325" width="62" height="12" fill="#426a9a" />
+<text x="277" y="335" class="value">50.0</text>
+<rect x="210" y="342" width="0" height="12" fill="#087f8c" />
+<text x="215" y="352" class="value">0.0</text>
+<text x="202" y="388.2" text-anchor="end">D=50 · Genre only</text>
+<rect x="210" y="369" width="62" height="12" fill="#426a9a" />
+<text x="277" y="379" class="value">50.0</text>
+<rect x="210" y="386" width="0" height="12" fill="#087f8c" />
+<text x="215" y="396" class="value">0.0</text>
+<text x="202" y="432.2" text-anchor="end">D=50 · Mood only</text>
+<rect x="210" y="413" width="62" height="12" fill="#426a9a" />
+<text x="277" y="423" class="value">50.0</text>
+<rect x="210" y="430" width="0" height="12" fill="#087f8c" />
+<text x="215" y="440" class="value">0.0</text>
+<text x="202" y="476.2" text-anchor="end">D=50 · Essentia union</text>
+<rect x="210" y="457" width="89.28" height="12" fill="#426a9a" />
+<text x="304.28" y="467" class="value">72.0</text>
+<rect x="210" y="474" width="27.28" height="12" fill="#087f8c" />
+<text x="242.28" y="484" class="value">22.0</text>
+<text x="202" y="520.2" text-anchor="end">D=50 · Hybrid union</text>
+<rect x="210" y="501" width="84.568" height="12" fill="#426a9a" />
+<text x="299.568" y="511" class="value">68.2</text>
+<rect x="210" y="518" width="22.568" height="12" fill="#087f8c" />
+<text x="237.568" y="528" class="value">18.2</text>
+<text x="202" y="564.2" text-anchor="end">D=100 · Bliss only</text>
+<rect x="210" y="545" width="124" height="12" fill="#426a9a" />
+<text x="339" y="555" class="value">100.0</text>
+<rect x="210" y="562" width="0" height="12" fill="#087f8c" />
+<text x="215" y="572" class="value">0.0</text>
+<text x="202" y="608.2" text-anchor="end">D=100 · Genre only</text>
+<rect x="210" y="589" width="124" height="12" fill="#426a9a" />
+<text x="339" y="599" class="value">100.0</text>
+<rect x="210" y="606" width="0" height="12" fill="#087f8c" />
+<text x="215" y="616" class="value">0.0</text>
+<text x="202" y="652.2" text-anchor="end">D=100 · Mood only</text>
+<rect x="210" y="633" width="124" height="12" fill="#426a9a" />
+<text x="339" y="643" class="value">100.0</text>
+<rect x="210" y="650" width="0" height="12" fill="#087f8c" />
+<text x="215" y="660" class="value">0.0</text>
+<text x="202" y="696.2" text-anchor="end">D=100 · Essentia union</text>
+<rect x="210" y="677" width="196.788" height="12" fill="#426a9a" />
+<text x="411.788" y="687" class="value">158.7</text>
+<rect x="210" y="694" width="72.788" height="12" fill="#087f8c" />
+<text x="287.788" y="704" class="value">58.7</text>
+<text x="202" y="740.2" text-anchor="end">D=100 · Hybrid union</text>
+<rect x="210" y="721" width="211.792" height="12" fill="#426a9a" />
+<text x="426.792" y="731" class="value">170.8</text>
+<rect x="210" y="738" width="87.792" height="12" fill="#087f8c" />
+<text x="302.792" y="748" class="value">70.8</text>
+<text x="202" y="784.2" text-anchor="end">D=200 · Bliss only</text>
+<rect x="210" y="765" width="248" height="12" fill="#426a9a" />
+<text x="463" y="775" class="value">200.0</text>
+<rect x="210" y="782" width="0" height="12" fill="#087f8c" />
+<text x="215" y="792" class="value">0.0</text>
+<text x="202" y="828.2" text-anchor="end">D=200 · Genre only</text>
+<rect x="210" y="809" width="248" height="12" fill="#426a9a" />
+<text x="463" y="819" class="value">200.0</text>
+<rect x="210" y="826" width="0" height="12" fill="#087f8c" />
+<text x="215" y="836" class="value">0.0</text>
+<text x="202" y="872.2" text-anchor="end">D=200 · Mood only</text>
+<rect x="210" y="853" width="248" height="12" fill="#426a9a" />
+<text x="463" y="863" class="value">200.0</text>
+<rect x="210" y="870" width="0" height="12" fill="#087f8c" />
+<text x="215" y="880" class="value">0.0</text>
+<text x="202" y="916.2" text-anchor="end">D=200 · Essentia union</text>
+<rect x="210" y="897" width="451.36" height="12" fill="#426a9a" />
+<text x="666.36" y="907" class="value">364.0</text>
+<rect x="210" y="914" width="203.36" height="12" fill="#087f8c" />
+<text x="418.36" y="924" class="value">164.0</text>
+<text x="202" y="960.2" text-anchor="end">D=200 · Hybrid union</text>
+<rect x="210" y="941" width="588.876" height="12" fill="#426a9a" />
+<text x="803.876" y="951" class="value">474.9</text>
+<rect x="210" y="958" width="340.876" height="12" fill="#087f8c" />
+<text x="555.876" y="968" class="value">274.9</text>
+<text x="24" y="1030" class="sub">237 tracks · 10 seeds · 236 candidates per seed · exploratory, not human relevance</text>
+</svg>

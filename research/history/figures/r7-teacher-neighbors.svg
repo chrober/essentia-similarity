@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="448" viewBox="0 0 820 448" role="img" aria-labelledby="title description">
+<title id="title">R7 — teacher-neighbor overlap</title><desc id="description">All documented representations; same-head teacher agreement is circular — 240 songs · 239 candidates/query · 30 Oct 2026 · rounded original documented results</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-size:12px;fill:#253247}.title{font-size:23px;font-weight:700}.sub{fill:#526477;font-size:13px}.tick{font-size:11px}.value{font-size:12px;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="820" height="448" fill="#fff" />
+<text x="24" y="33" class="title">R7 — teacher-neighbor overlap</text>
+<text x="24" y="54" class="sub">All documented representations; same-head teacher agreement is circular</text>
+<text x="259" y="128" text-anchor="middle" class="tick">Mood @5</text>
+<text x="345" y="128" text-anchor="middle" class="tick">Mood @10</text>
+<text x="431" y="128" text-anchor="middle" class="tick">Mood @20</text>
+<text x="517" y="128" text-anchor="middle" class="tick">Genre @5</text>
+<text x="603" y="128" text-anchor="middle" class="tick">Genre @10</text>
+<text x="689" y="128" text-anchor="middle" class="tick">Genre @20</text>
+<text x="208" y="159" text-anchor="end">Raw Bliss23</text>
+<rect x="216" y="140" width="85" height="28" fill="#f5efea" />
+<text x="259" y="159" text-anchor="middle" class="value" style="fill:#253247">6.25%</text>
+<rect x="302" y="140" width="85" height="28" fill="#f2e5df" />
+<text x="345" y="159" text-anchor="middle" class="value" style="fill:#253247">11.92%</text>
+<rect x="388" y="140" width="85" height="28" fill="#edd8cf" />
+<text x="431" y="159" text-anchor="middle" class="value" style="fill:#253247">19.85%</text>
+<rect x="474" y="140" width="85" height="28" fill="#f4ece7" />
+<text x="517" y="159" text-anchor="middle" class="value" style="fill:#253247">7.92%</text>
+<rect x="560" y="140" width="85" height="28" fill="#f1e5de" />
+<text x="603" y="159" text-anchor="middle" class="value" style="fill:#253247">12.21%</text>
+<rect x="646" y="140" width="85" height="28" fill="#edd8cf" />
+<text x="689" y="159" text-anchor="middle" class="value" style="fill:#253247">19.69%</text>
+<text x="208" y="188" text-anchor="end">Old-fit scaled Bliss23</text>
+<rect x="216" y="169" width="85" height="28" fill="#f5eee8" />
+<text x="259" y="188" text-anchor="middle" class="value" style="fill:#253247">7.17%</text>
+<rect x="302" y="169" width="85" height="28" fill="#f2e6df" />
+<text x="345" y="188" text-anchor="middle" class="value" style="fill:#253247">11.75%</text>
+<rect x="388" y="169" width="85" height="28" fill="#edd8cf" />
+<text x="431" y="188" text-anchor="middle" class="value" style="fill:#253247">19.85%</text>
+<rect x="474" y="169" width="85" height="28" fill="#f4ede8" />
+<text x="517" y="188" text-anchor="middle" class="value" style="fill:#253247">7.50%</text>
+<rect x="560" y="169" width="85" height="28" fill="#f2e6df" />
+<text x="603" y="188" text-anchor="middle" class="value" style="fill:#253247">11.75%</text>
+<rect x="646" y="169" width="85" height="28" fill="#edd8cf" />
+<text x="689" y="188" text-anchor="middle" class="value" style="fill:#253247">19.40%</text>
+<text x="208" y="217" text-anchor="end">Frozen Mood Ridge</text>
+<rect x="216" y="198" width="85" height="28" fill="#f4ebe5" />
+<text x="259" y="217" text-anchor="middle" class="value" style="fill:#253247">8.58%</text>
+<rect x="302" y="198" width="85" height="28" fill="#f1e5de" />
+<text x="345" y="217" text-anchor="middle" class="value" style="fill:#253247">12.29%</text>
+<rect x="388" y="198" width="85" height="28" fill="#ecd6cc" />
+<text x="431" y="217" text-anchor="middle" class="value" style="fill:#253247">20.92%</text>
+<rect x="474" y="198" width="85" height="28" fill="#f5f0eb" />
+<text x="517" y="217" text-anchor="middle" class="value" style="fill:#253247">5.67%</text>
+<rect x="560" y="198" width="85" height="28" fill="#f2e6df" />
+<text x="603" y="217" text-anchor="middle" class="value" style="fill:#253247">11.79%</text>
+<rect x="646" y="198" width="85" height="28" fill="#ecd7cd" />
+<text x="689" y="217" text-anchor="middle" class="value" style="fill:#253247">20.38%</text>
+<text x="208" y="246" text-anchor="end">Frozen Genre PLS2</text>
+<rect x="216" y="227" width="85" height="28" fill="#f7f3ef" />
+<text x="259" y="246" text-anchor="middle" class="value" style="fill:#253247">3.83%</text>
+<rect x="302" y="227" width="85" height="28" fill="#f3eae4" />
+<text x="345" y="246" text-anchor="middle" class="value" style="fill:#253247">9.08%</text>
+<rect x="388" y="227" width="85" height="28" fill="#eedcd3" />
+<text x="431" y="246" text-anchor="middle" class="value" style="fill:#253247">17.52%</text>
+<rect x="474" y="227" width="85" height="28" fill="#f6f2ee" />
+<text x="517" y="246" text-anchor="middle" class="value" style="fill:#253247">4.42%</text>
+<rect x="560" y="227" width="85" height="28" fill="#f3e9e4" />
+<text x="603" y="246" text-anchor="middle" class="value" style="fill:#253247">9.54%</text>
+<rect x="646" y="227" width="85" height="28" fill="#eedbd3" />
+<text x="689" y="246" text-anchor="middle" class="value" style="fill:#253247">17.85%</text>
+<text x="208" y="275" text-anchor="end">Native Mood56 cosine</text>
+<rect x="216" y="256" width="85" height="28" fill="#d18c75" />
+<text x="259" y="275" text-anchor="middle" class="value" style="fill:#253247">63.83%</text>
+<rect x="302" y="256" width="85" height="28" fill="#ce8269" />
+<text x="345" y="275" text-anchor="middle" class="value" style="fill:#fff">69.38%</text>
+<rect x="388" y="256" width="85" height="28" fill="#ca785e" />
+<text x="431" y="275" text-anchor="middle" class="value" style="fill:#fff">75.15%</text>
+<rect x="474" y="256" width="85" height="28" fill="#e7c9bd" />
+<text x="517" y="275" text-anchor="middle" class="value" style="fill:#253247">28.58%</text>
+<rect x="560" y="256" width="85" height="28" fill="#e3bdb0" />
+<text x="603" y="275" text-anchor="middle" class="value" style="fill:#253247">35.00%</text>
+<rect x="646" y="256" width="85" height="28" fill="#ddac9c" />
+<text x="689" y="275" text-anchor="middle" class="value" style="fill:#253247">44.81%</text>
+<text x="208" y="304" text-anchor="end">Native Genre87 cosine</text>
+<rect x="216" y="285" width="85" height="28" fill="#e9cec3" />
+<text x="259" y="304" text-anchor="middle" class="value" style="fill:#253247">25.67%</text>
+<rect x="302" y="285" width="85" height="28" fill="#e5c2b5" />
+<text x="345" y="304" text-anchor="middle" class="value" style="fill:#253247">32.42%</text>
+<rect x="388" y="285" width="85" height="28" fill="#dfb1a1" />
+<text x="431" y="304" text-anchor="middle" class="value" style="fill:#253247">42.19%</text>
+<rect x="474" y="285" width="85" height="28" fill="#ca765b" />
+<text x="517" y="304" text-anchor="middle" class="value" style="fill:#fff">76.42%</text>
+<rect x="560" y="285" width="85" height="28" fill="#c76e52" />
+<text x="603" y="304" text-anchor="middle" class="value" style="fill:#fff">80.83%</text>
+<rect x="646" y="285" width="85" height="28" fill="#c5694d" />
+<text x="689" y="304" text-anchor="middle" class="value" style="fill:#fff">83.54%</text>
+<text x="208" y="333" text-anchor="end">Native EffNet1280 cosine</text>
+<rect x="216" y="314" width="85" height="28" fill="#e8ccc0" />
+<text x="259" y="333" text-anchor="middle" class="value" style="fill:#253247">26.75%</text>
+<rect x="302" y="314" width="85" height="28" fill="#e5c1b4" />
+<text x="345" y="333" text-anchor="middle" class="value" style="fill:#253247">32.92%</text>
+<rect x="388" y="314" width="85" height="28" fill="#dfb3a3" />
+<text x="431" y="333" text-anchor="middle" class="value" style="fill:#253247">41.15%</text>
+<rect x="474" y="314" width="85" height="28" fill="#e5c2b5" />
+<text x="517" y="333" text-anchor="middle" class="value" style="fill:#253247">32.42%</text>
+<rect x="560" y="314" width="85" height="28" fill="#e0b5a6" />
+<text x="603" y="333" text-anchor="middle" class="value" style="fill:#253247">39.75%</text>
+<rect x="646" y="314" width="85" height="28" fill="#dba795" />
+<text x="689" y="333" text-anchor="middle" class="value" style="fill:#253247">48.13%</text>
+<text x="208" y="362" text-anchor="end">Old-fit centered Mood cosine</text>
+<rect x="216" y="343" width="85" height="28" fill="#d18972" />
+<text x="259" y="362" text-anchor="middle" class="value" style="fill:#253247">65.17%</text>
+<rect x="302" y="343" width="85" height="28" fill="#cf866e" />
+<text x="345" y="362" text-anchor="middle" class="value" style="fill:#fff">67.33%</text>
+<rect x="388" y="343" width="85" height="28" fill="#cd8168" />
+<text x="431" y="362" text-anchor="middle" class="value" style="fill:#fff">70.19%</text>
+<rect x="474" y="343" width="85" height="28" fill="#ead1c7" />
+<text x="517" y="362" text-anchor="middle" class="value" style="fill:#253247">23.58%</text>
+<rect x="560" y="343" width="85" height="28" fill="#e6c5b8" />
+<text x="603" y="362" text-anchor="middle" class="value" style="fill:#253247">30.75%</text>
+<rect x="646" y="343" width="85" height="28" fill="#e0b4a5" />
+<text x="689" y="362" text-anchor="middle" class="value" style="fill:#253247">40.31%</text>
+<rect x="216" y="383" width="5.1" height="10" fill="#f9faf7" />
+<rect x="221" y="383" width="5.1" height="10" fill="#f8f7f4" />
+<rect x="226" y="383" width="5.1" height="10" fill="#f7f4f0" />
+<rect x="231" y="383" width="5.1" height="10" fill="#f6f1ed" />
+<rect x="236" y="383" width="5.1" height="10" fill="#f5eee9" />
+<rect x="241" y="383" width="5.1" height="10" fill="#f4ebe6" />
+<rect x="246" y="383" width="5.1" height="10" fill="#f3e8e2" />
+<rect x="251" y="383" width="5.1" height="10" fill="#f2e5df" />
+<rect x="256" y="383" width="5.1" height="10" fill="#f1e3db" />
+<rect x="261" y="383" width="5.1" height="10" fill="#f0e0d8" />
+<rect x="266" y="383" width="5.1" height="10" fill="#eeddd4" />
+<rect x="271" y="383" width="5.1" height="10" fill="#eddad1" />
+<rect x="276" y="383" width="5.1" height="10" fill="#ecd7ce" />
+<rect x="281" y="383" width="5.1" height="10" fill="#ebd4ca" />
+<rect x="286" y="383" width="5.1" height="10" fill="#ead1c7" />
+<rect x="291" y="383" width="5.1" height="10" fill="#e9cec3" />
+<rect x="296" y="383" width="5.1" height="10" fill="#e8cbc0" />
+<rect x="301" y="383" width="5.1" height="10" fill="#e7c8bc" />
+<rect x="306" y="383" width="5.1" height="10" fill="#e6c5b9" />
+<rect x="311" y="383" width="5.1" height="10" fill="#e5c2b5" />
+<rect x="316" y="383" width="5.1" height="10" fill="#e4bfb2" />
+<rect x="321" y="383" width="5.1" height="10" fill="#e3bcae" />
+<rect x="326" y="383" width="5.1" height="10" fill="#e2b9ab" />
+<rect x="331" y="383" width="5.1" height="10" fill="#e1b7a7" />
+<rect x="336" y="383" width="5.1" height="10" fill="#e0b4a4" />
+<rect x="341" y="383" width="5.1" height="10" fill="#dfb1a1" />
+<rect x="346" y="383" width="5.1" height="10" fill="#deae9d" />
+<rect x="351" y="383" width="5.1" height="10" fill="#ddab9a" />
+<rect x="356" y="383" width="5.1" height="10" fill="#dca896" />
+<rect x="361" y="383" width="5.1" height="10" fill="#dba593" />
+<rect x="366" y="383" width="5.1" height="10" fill="#d9a28f" />
+<rect x="371" y="383" width="5.1" height="10" fill="#d89f8c" />
+<rect x="376" y="383" width="5.1" height="10" fill="#d79c88" />
+<rect x="381" y="383" width="5.1" height="10" fill="#d69985" />
+<rect x="386" y="383" width="5.1" height="10" fill="#d59681" />
+<rect x="391" y="383" width="5.1" height="10" fill="#d4937e" />
+<rect x="396" y="383" width="5.1" height="10" fill="#d3907b" />
+<rect x="401" y="383" width="5.1" height="10" fill="#d28e77" />
+<rect x="406" y="383" width="5.1" height="10" fill="#d18b74" />
+<rect x="411" y="383" width="5.1" height="10" fill="#d08870" />
+<rect x="416" y="383" width="5.1" height="10" fill="#cf856d" />
+<rect x="421" y="383" width="5.1" height="10" fill="#ce8269" />
+<rect x="426" y="383" width="5.1" height="10" fill="#cd7f66" />
+<rect x="431" y="383" width="5.1" height="10" fill="#cc7c62" />
+<rect x="436" y="383" width="5.1" height="10" fill="#cb795f" />
+<rect x="441" y="383" width="5.1" height="10" fill="#ca765b" />
+<rect x="446" y="383" width="5.1" height="10" fill="#c97358" />
+<rect x="451" y="383" width="5.1" height="10" fill="#c87054" />
+<rect x="456" y="383" width="5.1" height="10" fill="#c76d51" />
+<rect x="461" y="383" width="5.1" height="10" fill="#c66a4e" />
+<rect x="466" y="383" width="5.1" height="10" fill="#c4674a" />
+<rect x="471" y="383" width="5.1" height="10" fill="#c36447" />
+<rect x="476" y="383" width="5.1" height="10" fill="#c26243" />
+<rect x="481" y="383" width="5.1" height="10" fill="#c15f40" />
+<rect x="486" y="383" width="5.1" height="10" fill="#c05c3c" />
+<rect x="491" y="383" width="5.1" height="10" fill="#bf5939" />
+<rect x="496" y="383" width="5.1" height="10" fill="#be5635" />
+<rect x="501" y="383" width="5.1" height="10" fill="#bd5332" />
+<rect x="506" y="383" width="5.1" height="10" fill="#bc502e" />
+<rect x="511" y="383" width="5.1" height="10" fill="#bb4d2b" />
+<text x="216" y="407" class="tick">0%</text>
+<text x="516" y="407" class="tick" text-anchor="end">100%</text>
+<text x="24" y="433" class="sub">240 songs · 239 candidates/query · 30 Oct 2026 · rounded original documented results</text>
+</svg>

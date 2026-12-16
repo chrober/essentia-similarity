@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="297" viewBox="0 0 920 297" role="img" aria-labelledby="title description">
+<title id="title">R7 — global teacher-distance agreement</title><desc id="description">Pair-rank correlation can improve while local neighborhoods worsen — 240 songs · 239 candidates/query · 30 Oct 2026 · rounded original documented results</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-size:12px;fill:#253247}.title{font-size:23px;font-weight:700}.sub{fill:#526477;font-size:13px}.tick{font-size:11px}.value{font-size:12px;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="920" height="297" fill="#fff" />
+<text x="24" y="33" class="title">R7 — global teacher-distance agreement</text>
+<text x="24" y="54" class="sub">Pair-rank correlation can improve while local neighborhoods worsen</text>
+<rect x="210" y="70" width="12" height="12" fill="#426a9a" />
+<text x="227" y="80" class="tick">Original Bliss</text>
+<rect x="380" y="70" width="12" height="12" fill="#087f8c" />
+<text x="397" y="80" class="tick">Frozen candidate</text>
+<line x1="210" y1="100" x2="210" y2="248" stroke="#d4dce4" />
+<text x="210" y="265" class="tick" text-anchor="middle">0</text>
+<line x1="334" y1="100" x2="334" y2="248" stroke="#d4dce4" />
+<text x="334" y="265" class="tick" text-anchor="middle">0.2</text>
+<line x1="458" y1="100" x2="458" y2="248" stroke="#d4dce4" />
+<text x="458" y="265" class="tick" text-anchor="middle">0.4</text>
+<line x1="582" y1="100" x2="582" y2="248" stroke="#d4dce4" />
+<text x="582" y="265" class="tick" text-anchor="middle">0.6</text>
+<line x1="706" y1="100" x2="706" y2="248" stroke="#d4dce4" />
+<text x="706" y="265" class="tick" text-anchor="middle">0.8</text>
+<line x1="830" y1="100" x2="830" y2="248" stroke="#d4dce4" />
+<text x="830" y="265" class="tick" text-anchor="middle">1</text>
+<text x="202" y="124.2" text-anchor="end">Mood Ridge -&gt; Mood teacher</text>
+<rect x="210" y="105" width="240.533" height="12" fill="#426a9a" />
+<text x="455.533" y="115" class="value">0.3880</text>
+<rect x="210" y="122" width="272.202" height="12" fill="#087f8c" />
+<text x="487.202" y="132" class="value">0.4390</text>
+<text x="202" y="168.2" text-anchor="end">Mood Ridge -&gt; Genre teacher</text>
+<rect x="210" y="149" width="267.126" height="12" fill="#426a9a" />
+<text x="482.126" y="159" class="value">0.4308</text>
+<rect x="210" y="166" width="296.444" height="12" fill="#087f8c" />
+<text x="511.444" y="176" class="value">0.4781</text>
+<text x="202" y="212.2" text-anchor="end">Genre PLS2 -&gt; Genre teacher</text>
+<rect x="210" y="193" width="267.126" height="12" fill="#426a9a" />
+<text x="482.126" y="203" class="value">0.4308</text>
+<rect x="210" y="210" width="273.74" height="12" fill="#087f8c" />
+<text x="488.74" y="220" class="value">0.4415</text>
+<text x="24" y="282" class="sub">240 songs · 239 candidates/query · 30 Oct 2026 · rounded original documented results</text>
+</svg>
