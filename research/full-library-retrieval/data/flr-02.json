@@ -1,0 +1,62 @@
+{
+  "schema": "wp3-flr02-split-report-v1",
+  "status": "SPLIT_READY",
+  "protocol": "wp3-flr02-conservative-60-10-15-15-v1",
+  "seed": "20261216",
+  "flr01_exact_replay": true,
+  "flr01_report_sha256": "b648da85a7ef9cface5ca971b610080fc294febf74d74ef14b8573bdefb6c13f",
+  "snapshot_digests": {
+    "bliss": "6f32cbbe70ad26b9b35be733e1f6848e692253d4a8c28eb715e1ee2a5c424796",
+    "essentia": "8ea929a2c243e8a2df2d720d73e2fa06aff9e68b24ee9348c6849a8652e877d2",
+    "identity": "4011e206a9ff69ffc700e81de6e8d22cac8670274c4d55ccba15e78d096cdf04",
+    "library": "2603e47dc3947b3551d963be24d04e51ddfe5cbd2847b2fda105a88a5f984b5a"
+  },
+  "matched_tracks": 65028,
+  "excluded_unverified_artist_album": 1,
+  "conservative_graph_with_lms_id_and_stored_audio_sha": {
+    "components": 1112,
+    "tracks": 65027,
+    "largest_component_tracks": 26438,
+    "largest_component_fraction": 0.4065695787903486,
+    "top_five_component_tracks": 28384,
+    "singleton_components": 3,
+    "components_at_least_50_tracks": 204,
+    "components_at_least_1000_tracks": 1
+  },
+  "partitions": {
+    "train": {
+      "tracks": 39016,
+      "groups": 287,
+      "target_percent": 60,
+      "actual_percent": 59.99969243544989
+    },
+    "calibration": {
+      "tracks": 6503,
+      "groups": 264,
+      "target_percent": 10,
+      "actual_percent": 10.000461346825166
+    },
+    "validation": {
+      "tracks": 9754,
+      "groups": 280,
+      "target_percent": 15,
+      "actual_percent": 14.999923108862472
+    },
+    "test": {
+      "tracks": 9754,
+      "groups": 281,
+      "target_percent": 15,
+      "actual_percent": 14.999923108862472
+    }
+  },
+  "largest_component_train_only": true,
+  "known_identity_edges_disjoint": true,
+  "min_groups_per_partition": 20,
+  "tolerance_percentage_points": 2,
+  "source_bytes_unchanged": true,
+  "live_catalog_freshness_verified": false,
+  "audio_identity_verified": false,
+  "external_independent_test": false,
+  "model_fitted": false,
+  "private_manifest_sha256": "2084e40d468b90a1b9640eda148b3228d8d1a9c6dc6a823742db7cd631d70d89"
+}

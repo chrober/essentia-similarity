@@ -57,3 +57,49 @@ experiment, not a basis for choosing this primary split. Full library
 was previously explored; no pristine external holdout or human-quality
 claim. Teacher geometry and metric hyperparameters still need a separate
 prospective protocol before fitting. FLR-02 qualifies grouping only.
+
+## FLR-02 — measured split (2026-12-16)
+
+[Original aggregate](data/flr-02.json), SHA-256
+5691b532d14de7d390486379f26d17cca36ba498d3541e7c16c7b9a2728a9fb3.
+Producer 6ae034a14984f449041488b1c3f561fbfbc2dc06, CI
+49814563935 and 49814564274 passed. Exact FLR-01 replay; all four
+sources unchanged. 65027 tracks, 1112 groups, one excluded key.
+Train 39016/287 groups; calibration 6503/264; validation 9754/280;
+test 9754/281. Largest component 26438 train only. Additional LMS and
+stored audio hash edges do not merge any previous conservative component.
+No known identity edge crosses partitions. Manifest SHA-256 is bound
+in the aggregate; manifest stays private. No independent audio/current
+catalog certification or untouched external test.
+
+![FLR-02 split](figures/flr-02-partitions.svg)
+
+## FLR-03 — frozen validation baseline protocol v1
+
+Compare unit-coordinate raw Bliss squared Euclidean against Bliss
+standardized with TRAIN-only population mean/std (ddof=0, refuse
+constant coordinates). The unit-weight geometry is a static reference,
+not the user's actual mixer settings; f32 stored coordinates, f64
+distance accumulation, not bit-identical native KD-tree. No teacher fit.
+Teacher references are the existing affine centered cosine per head
+and equal mean of the two costs: (1-clipped cosine)/2, per-track label
+centering, per-head variance >1e-10 and squared norm >1e-12 as native.
+No claim of bitwise parity. All eligible validation queries, exhaustive
+candidate retrieval within validation, self excluded; separate secondary
+scope excludes the entire query identity component. Compare all ten
+method pairs at K=10/20/50; report query-macro and equal-component-macro
+overlap and same-group neighbor fraction. Only common nondegenerate
+dual-head rows; coverage denominators include all requested queries
+and groups, no missing-value imputation. Refuse insufficient common
+coverage for a scope rather than invent results. Stable ties by exact
+key ordinal; batched f64 distances, no ANN. No calibration or test
+feature rows queried (full source file hashing for provenance only).
+No teacher or production winner selection; no human quality claim.
+
+Bind all four frozen source digests, exact model pins and ordered
+labels, FLR-02 aggregate and private manifest SHA-256. No new audio,
+NAS, Pi or LMS calls. Local NumPy research environment only (existing
+Python 3.15 / NumPy 2.5.4 from CCA; CI Python 3.12 / NumPy 2.3.5).
+New aggregate only; no per-track vectors, keys or ranking rows.
+Future diagonal/low-rank training and test execution need separate
+prospective protocols. No metric tuning on test.
