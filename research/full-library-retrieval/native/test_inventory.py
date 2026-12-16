@@ -47,6 +47,34 @@ class InventoryTests(unittest.TestCase):
             report["mixers"][0]["extra"]="secret"
             with self.assertRaises(ValueError):
                 validate(report)
+    def test_source_layout_without_explicit_prefsdir(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=pathlib.Path(td)
+            (root/"slimserver.pl").write_text("# not executed")
+            (root/"prefs/plugin").mkdir(parents=True)
+            (root/"prefs/server.prefs").write_text("password: PRIVATE\n")
+            (root/"prefs/plugin/blissmixer.prefs").write_text("weight_tempo: 7\nweight_chroma: 57\n")
+            (root/"prefs/learned_matrix.json").write_text("PRIVATE_MATRIX")
+            proc=root/"proc/10"
+            proc.mkdir(parents=True)
+            (proc/"comm").write_text("perl\n")
+            (proc/"cmdline").write_bytes(b"perl\0"+str(root/"slimserver.pl").encode()+b"\0")
+            def observe():
+                raw=subprocess.check_output(["perl","-e",'require $ARGV[0]; print JSON::PP->new->canonical->encode(inventory($ARGV[1]));',str(HERE/"inventory_bliss_processes.pl"),str(proc.parent)])
+                self.assertNotIn(str(root).encode(),raw)
+                self.assertNotIn(b"PRIVATE",raw)
+                return validate(json.loads(raw))["preferences"]
+            p=observe()
+            self.assertEqual(p["discovery_method"],"unix_source_layout_candidate")
+            self.assertEqual(p["values"],{"weight_tempo":7,"weight_chroma":57})
+            self.assertTrue(p["server_prefs_present"])
+            self.assertTrue(p["matrix_file_candidates"]["learned_matrix"])
+            # An ambiguous explicit argument must not silently fall back.
+            (proc/"cmdline").write_bytes(b"perl\0"+str(root/"slimserver.pl").encode()+b"\0--prefsdir\0")
+            p=observe()
+            self.assertEqual(p["discovery_method"],"ambiguous_argument")
+            self.assertEqual(p["values"],{})
+
     def test_absence_and_duplicates(self):
         with tempfile.TemporaryDirectory() as td:
             root=pathlib.Path(td)

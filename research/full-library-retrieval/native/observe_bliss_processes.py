@@ -18,7 +18,7 @@ def validate(d):
             raise ValueError("unexpected inventory schema")
     check(set(d)=={"schema","status","remote_mutations_performed","audio_or_library_db_opened",
                   "scope","mixers","matching_lyrion_processes","unreadable_or_changed_processes","preferences"})
-    check(d["schema"]=="nq02-bliss-process-inventory-v1" and d["status"]=="OBSERVED"
+    check(d["schema"]=="nq02-bliss-process-inventory-v2" and d["status"]=="OBSERVED"
           and d["remote_mutations_performed"] is False and d["audio_or_library_db_opened"] is False
           and d["scope"]=="proc_and_allowlisted_preferences_only")
     for n in ("matching_lyrion_processes","unreadable_or_changed_processes"):
@@ -41,10 +41,14 @@ def validate(d):
             check(w["state"] in {"absent","unparsed"} and w["values"] is None)
         check(m["matrix_argument"] in {"absent","present","ambiguous"})
     p=d["preferences"]
-    check(set(p)=={"state","values"} and p["state"] in {"not_discovered","not_readable","observed_allowlisted_scalars"})
+    check(set(p)=={"state","values","discovery_method","server_prefs_present","matrix_file_candidates"} and p["state"] in {"not_discovered","not_readable","observed_allowlisted_scalars"})
     check(isinstance(p["values"],dict) and set(p["values"])<=PREFS
           and all(type(v) is int and 0<=v<=999999 for v in p["values"].values()))
     check(p["state"]=="observed_allowlisted_scalars" or not p["values"])
+    check(p["discovery_method"] in {"explicit_argument","unix_source_layout_candidate","ambiguous_argument","unresolved"})
+    check(type(p["server_prefs_present"]) is bool)
+    check(set(p["matrix_file_candidates"])=={"learned_matrix","legacy_lab_matrix"}
+          and all(type(v) is bool for v in p["matrix_file_candidates"].values()))
     return d
 
 def main():

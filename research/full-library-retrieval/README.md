@@ -633,3 +633,34 @@ revision, binary build provenance and actual effective metrics
 require separate confirmation. Source defaults 4/30/9/57 map to
 unit multipliers in the inspected plugin; do not infer them from
 missing preferences. NQ-02 is not a deployment step.
+
+### NQ-02 first physical observation and source-layout fallback
+
+Original aggregate [nq-02-first-observation.json](data/nq-02-first-observation.json)
+SHA256 a1eb85db71e5212c00506ad0dba04162c8df017a54a0c6e67cf1ef6df43ad121,
+Git blob e88fd3f2402db262d74bfa4628eb0c74ebc333e2.
+Producer 30da6c1b7fe7ab19cc4099d43f4e802f80a6fb1d, all three
+CI workflows passed (49894981296, 49894981173, 49894981226).
+One Lyrion process, zero observed mixer processes, preferences
+not discovered, one unreadable/changed process. No remote mutation
+or audio/library DB opening reported. Observation successful but
+incomplete; no effective configuration or installed version claim.
+
+Both inspected Bliss plugins set STOP_MIXER=60*60 and stop the mixer
+on their timer; absence can be normal but the report does not establish
+why. Lyrion Slim/Utils/Prefs.pm parses prefsdir before falling back to
+OSDetect::dirsFor('prefs'); Slim/Utils/OS/Unix.pm defaults to $Bin/prefs,
+and pCP delegates this directory lookup. Version 2 observer adds the
+source-layout candidate derived from the recognized server script
+path, resolving relative paths via proc cwd when accessible.
+Explicit absolute or relative prefsdir takes precedence; ambiguous
+arguments refuse fallback. Only a single matching server is used.
+Report discovery method, server.prefs existence, and existence of
+the two known Lab matrix filename candidates, without opening matrix
+contents. Disk preferences are not a live effective metric; a source
+layout candidate is not proof of actual preference directory.
+No probing of unrelated paths, no service starts, no playlist
+generation. Retry the observation once. If no useful preferences or
+processes are discovered, use verified Lyrion Information-page paths
+or observe during a normal user-initiated run, rather than fabricate
+a configuration. No FLR-07 access or selection changes.

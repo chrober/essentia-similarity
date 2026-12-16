@@ -5,7 +5,8 @@ use warnings;
 use JSON::PP ();
 use Digest::SHA ();
 use Sys::Hostname ();
-use File::Basename qw(basename);
+use File::Basename qw(basename dirname);
+use Cwd qw(abs_path);
 
 sub bytes {
     my ($path,$cap)=@_;
@@ -97,6 +98,31 @@ sub preferences {
     return {state=>'observed_allowlisted_scalars',values=>\%values};
 }
 
+# Explicit start argument takes precedence; never override an ambiguous option.
+# Resolve relative paths only against the observed server cwd. Without an
+# argument, inspect the Unix source-layout candidate $Bin/prefs.
+sub preference_candidate {
+    my ($dir,$args,$script)=@_;
+    my ($state,$path)=option($args,'--prefsdir','-prefsdir');
+    return [undef,'ambiguous_argument'] if $state eq 'ambiguous';
+    my $cwd=readlink("$dir/cwd");
+    my $resolve=sub {
+        my ($p)=@_;
+        return undef unless defined $p && length($p);
+        if($p!~m{\A/}){
+            return undef unless defined($cwd) && $cwd=~m{\A/};
+            $p="$cwd/$p";
+        }
+        return abs_path($p);
+    };
+    if($state eq 'present'){
+        return [$resolve->($path),'explicit_argument'];
+    }
+    my $source=$resolve->($script);
+    return [undef,'unresolved'] unless defined($source) && -f $source;
+    return [dirname($source).'/prefs','unix_source_layout_candidate'];
+}
+
 sub inventory {
     my ($root)=@_;
     my @mixers;
@@ -128,13 +154,22 @@ sub inventory {
             }
             push @mixers,{kind=>$comm,executable=>$binary,weights=>$w,matrix_argument=>$matrix};
         } else {
-            next unless grep {basename($_) eq 'slimserver.pl' || basename($_) eq 'slimserver'} @args[0..($#args<2?$#args:2)];
-            my ($state,$path)=option(\@args,'--prefsdir');
-            push @servers,($state eq 'present'?$path:undef);
+            my @scripts=grep {basename($_) eq 'slimserver.pl' || basename($_) eq 'slimserver'} @args[0..($#args<4?$#args:4)];
+            next unless @scripts==1;
+            push @servers,preference_candidate($dir,\@args,$scripts[0]);
         }
     }
-    my $prefs=@servers==1 ? preferences($servers[0]) : {state=>'not_discovered',values=>{}};
-    return {schema=>'nq02-bliss-process-inventory-v1',status=>'OBSERVED',
+    my ($prefdir,$method)=@servers==1 ? @{$servers[0]} : (undef,'unresolved');
+    my $prefs=preferences($prefdir);
+    $prefs->{discovery_method}=$method;
+    # A preference file is disk evidence only. Do not infer active
+    # matrix use merely from the presence of a candidate matrix.
+    $prefs->{server_prefs_present}=defined($prefdir) && -f "$prefdir/server.prefs" ? JSON::PP::true() : JSON::PP::false();
+    $prefs->{matrix_file_candidates}={
+        learned_matrix=>defined($prefdir) && -f "$prefdir/learned_matrix.json" ? JSON::PP::true() : JSON::PP::false(),
+        legacy_lab_matrix=>defined($prefdir) && -f "$prefdir/blissmixer-lab-matrix.json" ? JSON::PP::true() : JSON::PP::false(),
+    };
+    return {schema=>'nq02-bliss-process-inventory-v2',status=>'OBSERVED',
         remote_mutations_performed=>JSON::PP::false(),audio_or_library_db_opened=>JSON::PP::false(),
         scope=>'proc_and_allowlisted_preferences_only',mixers=>\@mixers,
         matching_lyrion_processes=>scalar(@servers),unreadable_or_changed_processes=>$unreadable,
