@@ -56,3 +56,32 @@ if (process.argv.includes('--check')) {
   if (!fs.readFileSync(splitTarget).equals(Buffer.from(splitSvg,'utf8'))) throw Error('FLR-02 figure differs');
   console.log('FLR-02 checksum and exact figure regeneration: PASS');
 } else fs.writeFileSync(splitTarget,splitSvg,'utf8');
+
+function renderBaseline(d) {
+ const arms=[["All other tracks",d.scopes.all_other_tracks],["Other identity groups",d.scopes.other_identity_groups]];
+ const names=["bliss_static_unit","bliss_train_standardized"];
+ const colors=["#829ab6","#168b80"];
+ let s='<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620" role="img" aria-labelledby="title">\n<title id="title">FLR-03: baseline overlap with combined teacher</title>\n<rect width="1000" height="620" fill="#ffffff"/>\n<g font-family="Arial, sans-serif" fill="#17283c">\n<text x="40" y="46" font-size="26" font-weight="bold">FLR-03: baseline overlap with combined teacher</text>\n<text x="40" y="76" font-size="15">9,754 validation queries; 280 components; common coverage 100%; test not evaluated.</text>\n';
+ arms.forEach(([label,a],i)=>{
+  let ox=40+i*480;
+  s+='<text x="'+ox+'" y="122" font-size="19" font-weight="bold">'+label+'</text>\n';
+  for(let j=0;j<=7;j++){let y=460-40*j;s+='<line x1="'+(ox+36)+'" x2="'+(ox+420)+'" y1="'+y+'" y2="'+y+'" stroke="#e1e6eb"/><text x="'+(ox+28)+'" y="'+(y+4)+'" text-anchor="end" font-size="12">'+j+'%</text>\n';}
+  [10,20,50].forEach((k,j)=>{
+   names.forEach((name,m)=>{
+    const v=a.overlap[name+"__equal_head_cost"][String(k)].query_macro*100;
+    const x=ox+57+j*125+m*49,h=v*40;
+    s+='<rect x="'+x+'" y="'+(460-h).toFixed(3)+'" width="46" height="'+h.toFixed(3)+'" fill="'+colors[m]+'"/>\n<text x="'+(x+23)+'" y="'+(454-h).toFixed(3)+'" text-anchor="middle" font-size="12">'+v.toFixed(2)+'</text>\n';
+   });
+   s+='<text x="'+(ox+105+j*125)+'" y="484" text-anchor="middle" font-size="14">Top '+k+'</text>\n';
+  });
+ });
+ s+='<rect x="40" y="520" width="18" height="18" fill="#829ab6"/><text x="66" y="534" font-size="15">Static unit Bliss</text>\n<rect x="290" y="520" width="18" height="18" fill="#168b80"/><text x="316" y="534" font-size="15">Train-standardized Bliss</text>\n<text x="40" y="582" font-size="14">Query-macro overlap (%) with equal Genre/Mood cost; proxy agreement, not human musical quality.</text>\n</g>\n</svg>\n';return s;
+}
+const baselineRaw=fs.readFileSync(path.join(root,'data/flr-03.json'));
+if (crypto.createHash('sha256').update(baselineRaw).digest('hex') !== '6cd3ccd7b1efd74d72ce075c54d5f1b74c3a073e0db3b1e2be5a6f4abed72142') throw Error('FLR-03 original checksum mismatch');
+const baselineTarget=path.join(root,'figures/flr-03-baseline-overlap.svg');
+const baselineSvg=renderBaseline(JSON.parse(baselineRaw.toString('utf8')));
+if (process.argv.includes('--check')) {
+  if (!fs.readFileSync(baselineTarget).equals(Buffer.from(baselineSvg,'utf8'))) throw Error('FLR-03 figure differs');
+  console.log('FLR-03 checksum and exact figure regeneration: PASS');
+} else fs.writeFileSync(baselineTarget,baselineSvg,'utf8');

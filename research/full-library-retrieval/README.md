@@ -103,3 +103,34 @@ Python 3.15 / NumPy 2.5.4 from CCA; CI Python 3.12 / NumPy 2.3.5).
 New aggregate only; no per-track vectors, keys or ranking rows.
 Future diagonal/low-rank training and test execution need separate
 prospective protocols. No metric tuning on test.
+
+## FLR-03 — measured baseline results, 2026-12-16
+
+[Original report](data/flr-03.json), SHA-256
+6cd3ccd7b1efd74d72ce075c54d5f1b74c3a073e0db3b1e2be5a6f4abed72142.
+Producer b7e2f54b19aa090668bd232597731710831d001b; CI 49829878892
+and 49829878775 passed. Report 12114 bytes, exact Git blob
+53baf848ea31570e7d23d451a9cb43fcbdd577f0. Python 3.15.0 / NumPy
+2.5.4, isolated environment, 33.37 s. All 9754 validation queries and
+280 groups valid in both scopes. All four source digests and frozen
+manifest matched, source bytes unchanged, no calibration or test
+feature rows read. No fitting except train-only Bliss standardization.
+
+![FLR-03 baseline overlap](figures/flr-03-baseline-overlap.svg)
+
+Combined teacher, query-macro percentages (raw / standardized):
+all tracks K10 5.1804 / 5.8161; K20 5.1461 / 5.7366;
+K50 5.9867 / 6.4271. Other groups K10 1.4404 / 1.4445;
+K20 2.2176 / 2.2427; K50 3.8589 / 3.9135.
+Cross-group improvement is very small. Group-macro shows a small
+positive difference too. Same-component neighbors at K20: raw
+12.50%, standardized 14.06%, genre 25.89%, mood 23.58%, combined
+28.71%. Removal of components is a strong stress condition, not
+a pure duplicate/artist filter. Genre/mood agreement K20 is
+20.22% all vs 15.12% other groups; combined overlaps more with mood
+than genre, despite equal nominal head weights. Raw/standardized
+mutual overlap K20 48.33% all / 47.01% other groups. Standardization
+substantially changes Bliss retrieval without meaningful cross-group
+teacher gain. These are descriptive validation results, not tests of
+significance, not human quality. Static reference is not deployed
+configured Bliss. The test partition remains unscored.
