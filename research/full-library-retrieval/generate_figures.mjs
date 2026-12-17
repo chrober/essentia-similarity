@@ -315,3 +315,35 @@ for(const [name,arm] of Object.entries(dsReport.arms)){
  for(const r of arm.runs)if(r.playlist_tracks!==50||r.refill_requests!==10||r.returned_candidates!==50||r.discarded_duplicates!==0||r.appended_tracks!==47||r.native_algorithm_counts[name==='configured_adaptive_no_matrix'?'variance-based':'no_adaptive_debug']!==10)throw Error('DS-02B accounting');
 }
 console.log('DS-02B original checksum and trajectory accounting: PASS');
+
+function verifyDS04(d){
+ if(d.schema!=="ds04a-native-playlist-diagnostics-v1"||d.status!=="OBSERVED"||d.unique_playlist_tracks!==160||d.initial_tracks!==3||d.generated_tracks_per_arm!==47||d.native_report_sha256!=="bdf78fe5237d789b04d7a2eb1df97240e50d13b290461733fd1e7bd7a2dafec6"||d.test_feature_rows_read!==0||d.human_quality_evaluated!==false||d.private_playlist_origin_cryptographically_bound_to_original_run!==false||!d.source_bytes_unchanged||Object.keys(d.arms).length!==4||Object.keys(d.pairwise).length!==6)throw Error("DS04 report contract");
+ for(const a of Object.values(d.arms)){
+  if(a.generated_tracks!==47||a.blocks.map(b=>b.tracks).join(",")!=="10,10,10,10,7")throw Error("DS04 block count");
+  for(const [k,f] of [["adjacent","adjacent_mean"],["initial_seed_distance","initial_seed_mean"]])
+   for(const [m,v] of Object.entries(a[k]))if(Math.abs(a.blocks.reduce((s,b)=>s+b.tracks*b[f][m],0)/47-v.mean)>1e-12||!Number.isFinite(v.mean)||v.mean<0||v.mean>v.max)throw Error("DS04 block replay");
+  for(const k of ["artist_credit","album_credit","conservative_identity_group"])if(a[k].known_generated+a[k].missing_generated!==47||a[k].unique_generated>a[k].known_generated||a[k].repeat_within_previous_8>47)throw Error("DS04 identity accounting");
+ }
+ for(const v of Object.values(d.pairwise))if(Math.abs(v.generated_overlap-v.shared_generated_tracks/47)>1e-12||Math.abs(v.generated_jaccard-v.shared_generated_tracks/(94-v.shared_generated_tracks))>1e-12)throw Error("DS04 pair accounting");
+}
+function renderDS04(d){
+ const arms=["unit_static","frozen_transfer_static","configured_static","configured_adaptive_no_matrix"],labels=["Unit","Learned","Configured","Adaptive"],colors=["#496c9b","#16877c","#8065b0","#b07940"];
+ const metrics=["bliss_unit_squared","genre_centered_cost","mood_centered_cost","tempo_coordinate_absolute"],names=["Bliss squared","Genre cost","Mood cost","Tempo coordinate"];
+ let s='<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="700" viewBox="0 0 1040 700" role="img" aria-labelledby="title">\n<title id="title">DS-04A native playlist diagnostics</title>\n<rect width="1040" height="700" fill="white"/>\n<g font-family="Arial,sans-serif" fill="#17283c">\n<text x="30" y="34" font-size="24" font-weight="bold">DS-04A: native playlist diagnostics</text>\n<text x="30" y="57" font-size="14">One scenario, 47 generated tracks per arm. Common reference distances; not human quality.</text>\n';
+ metrics.forEach((m,j)=>{
+ const x=75+(j%2)*500,y=110+Math.floor(j/2)*250,w=405,h=165;
+ const max=[.8,.4,.4,.24][j];
+ s+=`<text x="${x}" y="${y-15}" font-size="15" font-weight="bold">${names[j]}: initial seed distance</text>\n`;
+ for(let i=0;i<=4;i++){const v=max*i/4,yy=y+h*(1-i/4);s+=`<path d="M${x} ${yy}h${w}" stroke="#dce3e9"/><text x="${x-9}" y="${yy+4}" text-anchor="end" font-size="12">${v.toFixed(2)}</text>\n`;}
+ arms.forEach((a,i)=>{const pts=d.arms[a].blocks.map((b,k)=>[x+20+k*90,y+h*(1-b.initial_seed_mean[m]/max)]);s+=`<polyline points="${pts.map(p=>p.map(v=>v.toFixed(3)).join(",")).join(" ")}" fill="none" stroke="${colors[i]}" stroke-width="2.5"/>\n`;pts.forEach(([cx,cy])=>s+=`<circle cx="${cx}" cy="${cy.toFixed(3)}" r="3" fill="${colors[i]}"/>\n`);});
+ ["1-10","11-20","21-30","31-40","41-47"].forEach((v,k)=>s+=`<text x="${x+20+k*90}" y="${y+h+18}" text-anchor="middle" font-size="12">${v}</text>\n`);
+ });
+ labels.forEach((v,i)=>{const x=75+i*235;s+=`<rect x="${x}" y="596" width="12" height="12" fill="${colors[i]}"/><text x="${x+18}" y="607" font-size="13">${v}</text>\n`;});
+ s+='<text x="30" y="644" font-size="13">Blocks contain 10/10/10/10/7 tracks. The same three initial seeds are used for each arm.</text>\n<text x="30" y="665" font-size="13">Native static and adaptive selectors differ; no production or population-level claim.</text>\n</g>\n</svg>\n';return s;
+}
+const ds04Raw=fs.readFileSync(path.join(root,'data/ds-04a-diagnostics.json'));
+if(crypto.createHash('sha256').update(ds04Raw).digest('hex')!=='edeec28f97ced2a9aebe8f32b1e1eabc70ed0c4eb6add75956d53959750de89e')throw Error('DS04 checksum');
+const ds04=JSON.parse(ds04Raw.toString('utf8'));verifyDS04(ds04);
+const ds04target=path.join(root,'figures/ds-04a-seed-drift.svg');const ds04svg=renderDS04(ds04);
+if(process.argv.includes('--check')){if(!fs.readFileSync(ds04target).equals(Buffer.from(ds04svg,'utf8')))throw Error('DS04 figure differs');}else fs.writeFileSync(ds04target,ds04svg,'utf8');
+console.log('DS04 original checksum, accounting and figure: PASS');

@@ -1,0 +1,733 @@
+{
+  "schema": "ds04a-native-playlist-diagnostics-v1",
+  "status": "OBSERVED",
+  "scope": "one_known_validation_scenario",
+  "native_report_sha256": "bdf78fe5237d789b04d7a2eb1df97240e50d13b290461733fd1e7bd7a2dafec6",
+  "private_playlist_sha256": "1bd96ad520518c9269cc55cfeb4adbcb7c8b5878e748c3ff5b9ad49e3142925e",
+  "snapshot_digests": {
+    "bliss": "6f32cbbe70ad26b9b35be733e1f6848e692253d4a8c28eb715e1ee2a5c424796",
+    "essentia": "8ea929a2c243e8a2df2d720d73e2fa06aff9e68b24ee9348c6849a8652e877d2"
+  },
+  "private_manifest_sha256": "2084e40d468b90a1b9640eda148b3228d8d1a9c6dc6a823742db7cd631d70d89",
+  "model_pins": {
+    "genre": "ab1f5ebacae1ade6a5c89f38c766df05d97610ed54f36d2199b7b482c5601bf4",
+    "moodtheme": "aafa5af7fd4bb04375a9583c268c6fccc3c4c9722484b97b31bd2e422e11be16"
+  },
+  "unique_playlist_tracks": 160,
+  "initial_tracks": 3,
+  "generated_tracks_per_arm": 47,
+  "arms": {
+    "unit_static": {
+      "generated_tracks": 47,
+      "adjacent": {
+        "bliss_unit_squared": {
+          "mean": 0.09599373461025812,
+          "median": 0.07646501144323992,
+          "p90": 0.19507342167247685,
+          "max": 0.22662260582703908
+        },
+        "genre_centered_cost": {
+          "mean": 0.23830944604405807,
+          "median": 0.22496773446869872,
+          "p90": 0.4299050988265869,
+          "max": 0.5107449765468242
+        },
+        "mood_centered_cost": {
+          "mean": 0.23048560251796288,
+          "median": 0.2071640448872179,
+          "p90": 0.44810863050511385,
+          "max": 0.4784578322322676
+        },
+        "tempo_coordinate_absolute": {
+          "mean": 0.07959254751814172,
+          "median": 0.06055879592895508,
+          "p90": 0.16713194847106932,
+          "max": 0.2891486883163452
+        }
+      },
+      "initial_seed_distance": {
+        "bliss_unit_squared": {
+          "mean": 0.3820328780625564,
+          "median": 0.35560454429675187,
+          "p90": 0.5605058366460242,
+          "max": 0.6922607922361111
+        },
+        "genre_centered_cost": {
+          "mean": 0.3268976432743194,
+          "median": 0.3462193161059333,
+          "p90": 0.42637805371648363,
+          "max": 0.4654931822123101
+        },
+        "mood_centered_cost": {
+          "mean": 0.2564862274057904,
+          "median": 0.25520720068412966,
+          "p90": 0.3755540753405637,
+          "max": 0.4512515257927765
+        },
+        "tempo_coordinate_absolute": {
+          "mean": 0.11128717449539939,
+          "median": 0.1064318021138509,
+          "p90": 0.1913775126139323,
+          "max": 0.28539427121480304
+        }
+      },
+      "blocks": [
+        {
+          "generated_first": 1,
+          "generated_last": 10,
+          "tracks": 10,
+          "adjacent_mean": {
+            "bliss_unit_squared": 0.13232544369816104,
+            "genre_centered_cost": 0.26787882819160636,
+            "mood_centered_cost": 0.23043524077944527,
+            "tempo_coordinate_absolute": 0.12078371047973632
+          },
+          "initial_seed_mean": {
+            "bliss_unit_squared": 0.22407026448192108,
+            "genre_centered_cost": 0.24893322577292237,
+            "mood_centered_cost": 0.193939582947738,
+            "tempo_coordinate_absolute": 0.08169354200363159
+          }
+        },
+        {
+          "generated_first": 11,
+          "generated_last": 20,
+          "tracks": 10,
+          "adjacent_mean": {
+            "bliss_unit_squared": 0.07771279889157619,
+            "genre_centered_cost": 0.19386544148307835,
+            "mood_centered_cost": 0.18675735039868496,
+            "tempo_coordinate_absolute": 0.08592904806137085
+          },
+          "initial_seed_mean": {
+            "bliss_unit_squared": 0.30228871646919336,
+            "genre_centered_cost": 0.3219027310216827,
+            "mood_centered_cost": 0.24404533243784193,
+            "tempo_coordinate_absolute": 0.06717952092488608
+          }
+        },
+        {
+          "generated_first": 21,
+          "generated_last": 30,
+          "tracks": 10,
+          "adjacent_mean": {
+            "bliss_unit_squared": 0.051060280848990655,
+            "genre_centered_cost": 0.19985767922833642,
+            "mood_centered_cost": 0.15636234251035153,
+            "tempo_coordinate_absolute": 0.06114916801452637
+          },
+          "initial_seed_mean": {
+            "bliss_unit_squared": 0.3984275803136158,
+            "genre_centered_cost": 0.3813932366651578,
+            "mood_centered_cost": 0.2921813539700346,
+            "tempo_coordinate_absolute": 0.11644686063130696
+          }
+        },
+        {
+          "generated_first": 31,
+          "generated_last": 40,
+          "tracks": 10,
+          "adjacent_mean": {
+            "bliss_unit_squared": 0.10572729746496172,
+            "genre_centered_cost": 0.2687168569057194,
+            "mood_centered_cost": 0.26034142706815333,
+            "tempo_coordinate_absolute": 0.048922836780548096
+          },
+          "initial_seed_mean": {
+            "bliss_unit_squared": 0.46852666730333203,
+            "genre_centered_cost": 0.37690665640090615,
+            "mood_centered_cost": 0.27722067972817277,
+            "tempo_coordinate_absolute": 0.11715987523396809
+          }
+        },
+        {
+          "generated_first": 41,
+          "generated_last": 47,
+          "tracks": 7,
+          "adjacent_mean": {
+            "bliss_unit_squared": 0.12049247394931939,
+            "genre_centered_cost": 0.2710508437119038,
+            "mood_centered_cost": 0.3562656729682722,
+            "tempo_coordinate_absolute": 0.08185744285583496
+          },
+          "initial_seed_mean": {
+            "bliss_unit_squared": 0.5746304261799325,
+            "genre_centered_cost": 0.2961186764694745,
+            "mood_centered_cost": 0.28299759960489645,
+            "tempo_coordinate_absolute": 0.20081417333512078
+          }
+        }
+      ],
+      "artist_credit": {
+        "known_generated": 47,
+        "missing_generated": 0,
+        "unique_generated": 37,
+        "max_generated_per_identity": 2,
+        "repeat_within_previous_8": 0
+      },
+      "album_credit": {
+        "known_generated": 47,
+        "missing_generated": 0,
+        "unique_generated": 42,
+        "max_generated_per_identity": 2,
+        "repeat_within_previous_8": 0
+      },
+      "conservative_identity_group": {
+        "known_generated": 47,
+        "missing_generated": 0,
+        "unique_generated": 34,
+        "max_generated_per_identity": 3,
+        "repeat_within_previous_8": 3
+      },
+      "duration_known_generated": 47,
+      "duration_seconds_known_generated": 16469
+    },
+    "frozen_transfer_static": {
+      "generated_tracks": 47,
+      "adjacent": {
+        "bliss_unit_squared": {
+          "mean": 0.0717845351896661,
+          "median": 0.06307475788179318,
+          "p90": 0.12060620751406928,
+          "max": 0.19480802056706636
+        },
+        "genre_centered_cost": {
+          "mean": 0.25293579324841736,
+          "median": 0.26129809480770905,
+          "p90": 0.44665921163984046,
+          "max": 0.52115058663427
+        },
+        "mood_centered_cost": {
+          "mean": 0.1997114192756847,
+          "median": 0.14819312856440653,
+          "p90": 0.38851497620058945,
+          "max": 0.4639691721150123
+        },
+        "tempo_coordinate_absolute": {
+          "mean": 0.09627080470957655,
+          "median": 0.07066738605499268,
+          "p90": 0.1980792760848999,
+          "max": 0.36258840560913086
+        }
+      },
+      "initial_seed_distance": {
+        "bliss_unit_squared": {
+          "mean": 0.3461382752129877,
+          "median": 0.3295084875441366,
+          "p90": 0.5349335382189847,
+          "max": 0.6194307477155453
+        },
+        "genre_centered_cost": {
+          "mean": 0.31997829630371244,
+          "median": 0.3417764483515915,
+          "p90": 0.4069374398172328,
+          "max": 0.4464330587500258
+        },
+        "mood_centered_cost": {
+          "mean": 0.2464256350296101,
+          "median": 0.24206052918904422,
+          "p90": 0.3360272689232129,
+          "max": 0.39924006558330793
+        },
+        "tempo_coordinate_absolute": {
+          "mean": 0.11267459054365221,
+          "median": 0.1025553544362386,
+          "p90": 0.1913775126139323,
+          "max": 0.2594822247823079
+        }
+      },
+      "blocks": [
+        {
+          "generated_first": 1,
+          "generated_last": 10,
+          "tracks": 10,
+          "adjacent_mean": {
+            "bliss_unit_squared": 0.0899282309964935,
+            "genre_centered_cost": 0.2382931905302898,
+            "mood_centered_cost": 0.2193722161904613,
+            "tempo_coordinate_absolute": 0.10852047204971313
+          },
+          "initial_seed_mean": {
+            "bliss_unit_squared": 0.20531064342403527,
+            "genre_centered_cost": 0.2871636261819355,
+            "mood_centered_cost": 0.21969227841280925,
+            "tempo_coordinate_absolute": 0.10735130310058594
+          }
+        },
+        {
+          "generated_first": 11,
+          "generated_last": 20,
+          "tracks": 10,
+          "adjacent_mean": {
+            "bliss_unit_squared": 0.08730526861655293,
+            "genre_centered_cost": 0.23003737766819016,
+            "mood_centered_cost": 0.19814832101706836,
+            "tempo_coordinate_absolute": 0.11308076381683349
+          },
+          "initial_seed_mean": {
+            "bliss_unit_squared": 0.2908704018550275,
+            "genre_centered_cost": 0.2878630558476165,
+            "mood_centered_cost": 0.20359193594520875,
+            "tempo_coordinate_absolute": 0.10336428880691528
+          }
+        },
+        {
+          "generated_first": 21,
+          "generated_last": 30,
+          "tracks": 10,
+          "adjacent_mean": {
+            "bliss_unit_squared": 0.06480073259108891,
+            "genre_centered_cost": 0.16604530782065363,
+            "mood_centered_cost": 0.17719727470568417,
+            "tempo_coordinate_absolute": 0.11152079105377197
+          },
+          "initial_seed_mean": {
+            "bliss_unit_squared": 0.322701655870948,
+            "genre_centered_cost": 0.3102879928671915,
+            "mood_centered_cost": 0.21198567823085393,
+            "tempo_coordinate_absolute": 0.11251677274703979
+          }
+        },
+        {
+          "generated_first": 31,
+          "generated_last": 40,
+          "tracks": 10,
+          "adjacent_mean": {
+            "bliss_unit_squared": 0.05432531552513851,
+            "genre_centered_cost": 0.3698091352181793,
+            "mood_centered_cost": 0.26606412214907227,
+            "tempo_coordinate_absolute": 0.058932292461395266
+          },
+          "initial_seed_mean": {
+            "bliss_unit_squared": 0.45001323077378286,
+            "genre_centered_cost": 0.3624696115375423,
+            "mood_centered_cost": 0.3130383254531558,
+            "tempo_coordinate_absolute": 0.10001590251922607
+          }
+        },
+        {
+          "generated_first": 41,
+          "generated_last": 47,
+          "tracks": 7,
+          "adjacent_mean": {
+            "bliss_unit_squared": 0.05861109666022405,
+            "genre_centered_cost": 0.26373316718606915,
+            "mood_centered_cost": 0.11123105219061703,
+            "tempo_coordinate_absolute": 0.08631208964756557
+          },
+          "initial_seed_mean": {
+            "bliss_unit_squared": 0.5113628022532114,
+            "genre_centered_cost": 0.36587672313308917,
+            "mood_centered_cost": 0.2998460951387711,
+            "tempo_coordinate_absolute": 0.15188901197342644
+          }
+        }
+      ],
+      "artist_credit": {
+        "known_generated": 47,
+        "missing_generated": 0,
+        "unique_generated": 39,
+        "max_generated_per_identity": 3,
+        "repeat_within_previous_8": 0
+      },
+      "album_credit": {
+        "known_generated": 47,
+        "missing_generated": 0,
+        "unique_generated": 44,
+        "max_generated_per_identity": 2,
+        "repeat_within_previous_8": 0
+      },
+      "conservative_identity_group": {
+        "known_generated": 47,
+        "missing_generated": 0,
+        "unique_generated": 35,
+        "max_generated_per_identity": 5,
+        "repeat_within_previous_8": 4
+      },
+      "duration_known_generated": 47,
+      "duration_seconds_known_generated": 18278
+    },
+    "configured_static": {
+      "generated_tracks": 47,
+      "adjacent": {
+        "bliss_unit_squared": {
+          "mean": 0.10673220981224439,
+          "median": 0.09538661047896468,
+          "p90": 0.190833624250169,
+          "max": 0.2413404895530924
+        },
+        "genre_centered_cost": {
+          "mean": 0.21013238906350515,
+          "median": 0.21775794235235085,
+          "p90": 0.3792859344265252,
+          "max": 0.4335985166891166
+        },
+        "mood_centered_cost": {
+          "mean": 0.20703136801855618,
+          "median": 0.1711333790448114,
+          "p90": 0.41490906373234915,
+          "max": 0.5409108932680884
+        },
+        "tempo_coordinate_absolute": {
+          "mean": 0.018860951383063134,
+          "median": 0.01606166362762451,
+          "p90": 0.039498400688171384,
+          "max": 0.058994412422180176
+        }
+      },
+      "initial_seed_distance": {
+        "bliss_unit_squared": {
+          "mean": 0.5080169801112968,
+          "median": 0.5118436176306744,
+          "p90": 0.7922604484915517,
+          "max": 0.9679249952094852
+        },
+        "genre_centered_cost": {
+          "mean": 0.3292385512240354,
+          "median": 0.36740441314678307,
+          "p90": 0.42941510305752933,
+          "max": 0.4594409214239638
+        },
+        "mood_centered_cost": {
+          "mean": 0.2804111671298427,
+          "median": 0.2741837666738021,
+          "p90": 0.4086380641422912,
+          "max": 0.4520460617887534
+        },
+        "tempo_coordinate_absolute": {
+          "mean": 0.052916690812888724,
+          "median": 0.05183076858520508,
+          "p90": 0.06538657347361247,
+          "max": 0.07455722490946452
+        }
+      },
+      "blocks": [
+        {
+          "generated_first": 1,
+          "generated_last": 10,
+          "tracks": 10,
+          "adjacent_mean": {
+            "bliss_unit_squared": 0.12928048894333558,
+            "genre_centered_cost": 0.1811665213977884,
+            "mood_centered_cost": 0.12489827366996012,
+            "tempo_coordinate_absolute": 0.012995600700378418
+          },
+          "initial_seed_mean": {
+            "bliss_unit_squared": 0.22471123010550528,
+            "genre_centered_cost": 0.23500690543739222,
+            "mood_centered_cost": 0.17388619649821788,
+            "tempo_coordinate_absolute": 0.05394442876180013
+          }
+        },
+        {
+          "generated_first": 11,
+          "generated_last": 20,
+          "tracks": 10,
+          "adjacent_mean": {
+            "bliss_unit_squared": 0.11935112479226717,
+            "genre_centered_cost": 0.14770441683517693,
+            "mood_centered_cost": 0.15559924487785412,
+            "tempo_coordinate_absolute": 0.02692171335220337
+          },
+          "initial_seed_mean": {
+            "bliss_unit_squared": 0.35082115103765915,
+            "genre_centered_cost": 0.3204567098269818,
+            "mood_centered_cost": 0.22993182886115085,
+            "tempo_coordinate_absolute": 0.05213232040405273
+          }
+        },
+        {
+          "generated_first": 21,
+          "generated_last": 30,
+          "tracks": 10,
+          "adjacent_mean": {
+            "bliss_unit_squared": 0.0871403315002027,
+            "genre_centered_cost": 0.21816677360172224,
+            "mood_centered_cost": 0.23814292226906666,
+            "tempo_coordinate_absolute": 0.0159989595413208
+          },
+          "initial_seed_mean": {
+            "bliss_unit_squared": 0.544141957933134,
+            "genre_centered_cost": 0.36932329074689074,
+            "mood_centered_cost": 0.3001645540438664,
+            "tempo_coordinate_absolute": 0.05386709372202556
+          }
+        },
+        {
+          "generated_first": 31,
+          "generated_last": 40,
+          "tracks": 10,
+          "adjacent_mean": {
+            "bliss_unit_squared": 0.10766854424529022,
+            "genre_centered_cost": 0.22340352420564655,
+            "mood_centered_cost": 0.22352561317328093,
+            "tempo_coordinate_absolute": 0.016938388347625732
+          },
+          "initial_seed_mean": {
+            "bliss_unit_squared": 0.7623105184096184,
+            "genre_centered_cost": 0.39154299470677356,
+            "mood_centered_cost": 0.37488674210373635,
+            "tempo_coordinate_absolute": 0.05561936299006144
+          }
+        },
+        {
+          "generated_first": 41,
+          "generated_last": 47,
+          "tracks": 7,
+          "adjacent_mean": {
+            "bliss_unit_squared": 0.08314413805207568,
+            "genre_centered_cost": 0.310258560797343,
+            "mood_centered_cost": 0.3298305367100745,
+            "tempo_coordinate_absolute": 0.022559727941240584
+          },
+          "initial_seed_mean": {
+            "bliss_unit_squared": 0.7224213557673973,
+            "genre_centered_cost": 0.3301304143356116,
+            "mood_centered_cost": 0.34151880571898513,
+            "tempo_coordinate_absolute": 0.047350344203767325
+          }
+        }
+      ],
+      "artist_credit": {
+        "known_generated": 47,
+        "missing_generated": 0,
+        "unique_generated": 40,
+        "max_generated_per_identity": 3,
+        "repeat_within_previous_8": 0
+      },
+      "album_credit": {
+        "known_generated": 47,
+        "missing_generated": 0,
+        "unique_generated": 41,
+        "max_generated_per_identity": 2,
+        "repeat_within_previous_8": 1
+      },
+      "conservative_identity_group": {
+        "known_generated": 47,
+        "missing_generated": 0,
+        "unique_generated": 38,
+        "max_generated_per_identity": 3,
+        "repeat_within_previous_8": 1
+      },
+      "duration_known_generated": 47,
+      "duration_seconds_known_generated": 14469
+    },
+    "configured_adaptive_no_matrix": {
+      "generated_tracks": 47,
+      "adjacent": {
+        "bliss_unit_squared": {
+          "mean": 0.12542497096989966,
+          "median": 0.11533399823143498,
+          "p90": 0.22191453174667614,
+          "max": 0.4017317349287026
+        },
+        "genre_centered_cost": {
+          "mean": 0.20648245171571697,
+          "median": 0.18683610837441175,
+          "p90": 0.37754445264745234,
+          "max": 0.4364958036686389
+        },
+        "mood_centered_cost": {
+          "mean": 0.2195733238132788,
+          "median": 0.20643714264097762,
+          "p90": 0.4298394529108596,
+          "max": 0.5113652831295957
+        },
+        "tempo_coordinate_absolute": {
+          "mean": 0.15565956907069428,
+          "median": 0.1208353042602539,
+          "p90": 0.29168119430541994,
+          "max": 0.46904563903808594
+        }
+      },
+      "initial_seed_distance": {
+        "bliss_unit_squared": {
+          "mean": 0.33999079539781196,
+          "median": 0.33384955586578374,
+          "p90": 0.5118190826100291,
+          "max": 0.6816953556118127
+        },
+        "genre_centered_cost": {
+          "mean": 0.3164680048867095,
+          "median": 0.3299957002373811,
+          "p90": 0.42209701084100254,
+          "max": 0.4464330587500258
+        },
+        "mood_centered_cost": {
+          "mean": 0.2463084529622771,
+          "median": 0.23802500964962958,
+          "p90": 0.3429375016965102,
+          "max": 0.40806815293351045
+        },
+        "tempo_coordinate_absolute": {
+          "mean": 0.11217031242154166,
+          "median": 0.09439615408579509,
+          "p90": 0.19069300492604574,
+          "max": 0.3527121941248576
+        }
+      },
+      "blocks": [
+        {
+          "generated_first": 1,
+          "generated_last": 10,
+          "tracks": 10,
+          "adjacent_mean": {
+            "bliss_unit_squared": 0.1588217882448159,
+            "genre_centered_cost": 0.22207702510043306,
+            "mood_centered_cost": 0.2148435001947015,
+            "tempo_coordinate_absolute": 0.09538580179214477
+          },
+          "initial_seed_mean": {
+            "bliss_unit_squared": 0.2102394269719762,
+            "genre_centered_cost": 0.27178709013467034,
+            "mood_centered_cost": 0.1821246999034756,
+            "tempo_coordinate_absolute": 0.0769428054491679
+          }
+        },
+        {
+          "generated_first": 11,
+          "generated_last": 20,
+          "tracks": 10,
+          "adjacent_mean": {
+            "bliss_unit_squared": 0.11481791768570844,
+            "genre_centered_cost": 0.19200777445029782,
+            "mood_centered_cost": 0.20144678160192467,
+            "tempo_coordinate_absolute": 0.1835819125175476
+          },
+          "initial_seed_mean": {
+            "bliss_unit_squared": 0.26227177006795116,
+            "genre_centered_cost": 0.31405293755402675,
+            "mood_centered_cost": 0.24137880980059245,
+            "tempo_coordinate_absolute": 0.11144971052805583
+          }
+        },
+        {
+          "generated_first": 21,
+          "generated_last": 30,
+          "tracks": 10,
+          "adjacent_mean": {
+            "bliss_unit_squared": 0.17308497959955,
+            "genre_centered_cost": 0.17965529740751188,
+            "mood_centered_cost": 0.23064379152576558,
+            "tempo_coordinate_absolute": 0.23468801975250245
+          },
+          "initial_seed_mean": {
+            "bliss_unit_squared": 0.40543034631514996,
+            "genre_centered_cost": 0.31224628708612606,
+            "mood_centered_cost": 0.26054351198743114,
+            "tempo_coordinate_absolute": 0.13838730653127035
+          }
+        },
+        {
+          "generated_first": 31,
+          "generated_last": 40,
+          "tracks": 10,
+          "adjacent_mean": {
+            "bliss_unit_squared": 0.09922252333656126,
+            "genre_centered_cost": 0.19516691942318065,
+            "mood_centered_cost": 0.24618918462192724,
+            "tempo_coordinate_absolute": 0.1285414218902588
+          },
+          "initial_seed_mean": {
+            "bliss_unit_squared": 0.41527238838312713,
+            "genre_centered_cost": 0.34232985104122315,
+            "mood_centered_cost": 0.2585128706806121,
+            "tempo_coordinate_absolute": 0.11566348870595296
+          }
+        },
+        {
+          "generated_first": 41,
+          "generated_last": 47,
+          "tracks": 7,
+          "adjacent_mean": {
+            "bliss_unit_squared": 0.062214506702704044,
+            "genre_centered_cost": 0.2593721524034947,
+            "mood_centered_cost": 0.19838766282584488,
+            "tempo_coordinate_absolute": 0.12771831239972795
+          },
+          "initial_seed_mean": {
+            "bliss_unit_squared": 0.4353468666164453,
+            "genre_centered_cost": 0.352833510216412,
+            "mood_centered_cost": 0.3072711950722731,
+            "tempo_coordinate_absolute": 0.12108165309542704
+          }
+        }
+      ],
+      "artist_credit": {
+        "known_generated": 47,
+        "missing_generated": 0,
+        "unique_generated": 38,
+        "max_generated_per_identity": 3,
+        "repeat_within_previous_8": 0
+      },
+      "album_credit": {
+        "known_generated": 47,
+        "missing_generated": 0,
+        "unique_generated": 45,
+        "max_generated_per_identity": 2,
+        "repeat_within_previous_8": 0
+      },
+      "conservative_identity_group": {
+        "known_generated": 47,
+        "missing_generated": 0,
+        "unique_generated": 34,
+        "max_generated_per_identity": 3,
+        "repeat_within_previous_8": 2
+      },
+      "duration_known_generated": 47,
+      "duration_seconds_known_generated": 15753
+    }
+  },
+  "pairwise": {
+    "unit_static__frozen_transfer_static": {
+      "shared_generated_tracks": 13,
+      "generated_overlap": 0.2765957446808511,
+      "generated_jaccard": 0.16049382716049382,
+      "same_generated_position_count": 2,
+      "first_divergent_playlist_position": 5
+    },
+    "unit_static__configured_static": {
+      "shared_generated_tracks": 2,
+      "generated_overlap": 0.0425531914893617,
+      "generated_jaccard": 0.021739130434782608,
+      "same_generated_position_count": 1,
+      "first_divergent_playlist_position": 4
+    },
+    "unit_static__configured_adaptive_no_matrix": {
+      "shared_generated_tracks": 6,
+      "generated_overlap": 0.1276595744680851,
+      "generated_jaccard": 0.06818181818181818,
+      "same_generated_position_count": 0,
+      "first_divergent_playlist_position": 4
+    },
+    "frozen_transfer_static__configured_static": {
+      "shared_generated_tracks": 1,
+      "generated_overlap": 0.02127659574468085,
+      "generated_jaccard": 0.010752688172043012,
+      "same_generated_position_count": 0,
+      "first_divergent_playlist_position": 4
+    },
+    "frozen_transfer_static__configured_adaptive_no_matrix": {
+      "shared_generated_tracks": 9,
+      "generated_overlap": 0.19148936170212766,
+      "generated_jaccard": 0.10588235294117647,
+      "same_generated_position_count": 2,
+      "first_divergent_playlist_position": 4
+    },
+    "configured_static__configured_adaptive_no_matrix": {
+      "shared_generated_tracks": 4,
+      "generated_overlap": 0.0851063829787234,
+      "generated_jaccard": 0.044444444444444446,
+      "same_generated_position_count": 0,
+      "first_divergent_playlist_position": 4
+    }
+  },
+  "repeated_runs_counted_once": true,
+  "private_playlist_origin_cryptographically_bound_to_original_run": false,
+  "human_quality_evaluated": false,
+  "production_metric_selected": false,
+  "test_feature_rows_read": 0,
+  "audio_opened": false,
+  "player_commands_sent": false,
+  "source_bytes_unchanged": true
+}

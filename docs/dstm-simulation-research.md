@@ -236,3 +236,68 @@ No aggregate quality score, ranking, or teacher-as-human claim.
 No new generation, listening, LMS or personal metric training.
 Next: DS-03 hybrid trajectories on identical scenario; DS-06 exact
 LMS URL mapping and guarded playback. Private file remains local.
+
+## DS-04A measured playlist diagnostics (2026-12-17)
+
+[Original aggregate](../research/full-library-retrieval/data/ds-04a-diagnostics.json),
+25738 bytes SHA256 edeec28f97ced2a9aebe8f32b1e1eabc70ed0c4eb6add75956d53959750de89e, Git blob 981f9ff4ba262daf55d4b74a0164372d35b6bb0c.
+Producer b63e4f2f0d5c2f402d94106f6457d984a85a0042; all four workflows passed:
+core 50009427736, archive 50009427746, native profile 50009427741,
+native trajectory 50009427757. 160 unique tracks across four 50-track
+queues, 157 generated unique tracks, exact shared 3 seeds. Block
+weighted means and pair overlap/Jaccard arithmetic independently
+verified; original private keys not available remotely.
+
+![Seed drift](../research/full-library-retrieval/figures/ds-04a-seed-drift.svg)
+
+| Arm | Adjacent Bliss | Genre | Mood | Tempo | Mean seed Bliss |
+|---|---:|---:|---:|---:|---:|
+| U | .095994 | .238309 | .230486 | .079593 | .382033 |
+| T | .071785 | .252936 | .199711 | .096271 | .346138 |
+| C | .106732 | .210132 | .207031 | .018861 | .508017 |
+| Adaptive | .125425 | .206482 | .219573 | .155660 | .339991 |
+
+T vs U adjacent Bliss -25.22%, mood -13.35%, genre +6.14%,
+tempo +20.95%. Adaptive vs C tempo adjacent ~8.25x, mean Bliss
+seed distance lower; adaptive is not the installed matrix/guidance
+configuration. U/T shared 13/47; U/C 2/47; U/adaptive 6/47;
+T/C 1/47; T/adaptive 9/47; C/adaptive 4/47.
+First divergence position 5 U/T, position 4 others. This is not a
+matched comparison with prior top20 retention on another protocol.
+Artist credits 37/39/40/38, album credits 42/44/41/45, conservative
+groups 34/35/38/34. Artist previous-8 repeat counts all zero;
+C one album repeat, others zero, diagnostic credit definitions differ
+from native; no proof of native filter error. One scenario; repeated
+runs count once. No human-quality evidence or preferred arm selected.
+ 
+## DS-03A: common exact selector and frozen hybrid trajectories
+
+Use the identical DS-02B initial seeds, validation universe, queue
+policy and horizon; retain original native four playlists as references.
+For causal comparison of geometry, generate eight new arms under
+ONE common offline selection rule: U/T/C/CT/H25/H50/CH/E, where
+CT is configured + 10% frozen FLR-06, H25/H50 unit + 2.5/5% direct,
+CH configured + 1% direct, E equal-head Essentia. Same frozen global
+scales and multipliers, no alpha refit. Center each head, normalize,
+concatenate divided by sqrt(8*s_teacher); other embeddings scaled by
+frozen coordinate multipliers and calibration. Concatenate components
+with sqrt(1-alpha), sqrt(alpha). Rank by squared centroid distance,
+equivalent in rank to mean squared distance to the current seeds
+in that fixed geometry. This is NOT native static multi-seed scoring.
+Exact exhaustive float64, ordinal tie break, no random, no adaptive.
+Strict sequential title/key exclusion over full queue and known
+normalized artist/album credits over previous 8 positions, including
+earlier selections in same refill; missing credits do not block
+selection, no fallback, no album-artist various exception, no identity
+snapshot. This differs from native candidate/filter/fallback rules.
+Compare U/T/C under both selectors to expose selector confounding;
+do not attribute native-vs-common differences solely to the metric.
+Two deterministic runs per arm, no repeats counted as independent.
+Require exact private native playlist SHA from DS04A and replay its
+diagnostics (1e-10 tolerance), both closed snapshot digests verified.
+No test feature rows, no audio, no LMS. Incomplete arms recorded,
+no fixed-horizon quality comparison for them. Report all complete
+pairwise overlaps and same common diagnostics, separate native and
+common names. Private JSON bound into new report by digest; keep local.
+No general quality claim, no production defaults. CI synthetic geometry,
+filter, exact replay and archive tests. DS-06 playback remains separate.
