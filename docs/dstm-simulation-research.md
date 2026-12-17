@@ -133,3 +133,59 @@ ratings and paired comparisons. No automatic telemetry or learning.
 DS-08: permissioned playlist feedback, separate personal learner,
 independent evaluation, exact General fallback. Playlist ratings
 are not automatically pairwise training labels.
+
+## DS-02B: native release-backed trajectory runner
+
+DS-02A producer 92e409157d9d0c18466e7fc9c7b9fe40b7b23694:
+Rust 49995462108, archive 49995462065, native profile 49995462210
+all passed. Native v0.11.9 release API target is bac57fb1bfb94bfb6a415e9938db22b00e74e7a3.
+Pin the Windows and Linux x86-64 published asset SHA256 values in
+scripts/run_native_dstm.py. Separate CI downloads the exact asset
+and runs the real HTTP API, not an emulated mixer. No native source
+modification. Synthetic fixture 5200 tracks, 30-track horizon,
+four arms twice in fresh processes; require complete and exact
+queue replay, and variance-based debug header on every adaptive
+refill. Synthetic weighted arm is a test vector, not FLR-06.
+A failed or nondeterministic run is a qualification finding, not
+something to hide with a new seed.
+
+Real mode (after CI): exact FLR-02 manifest and frozen Bliss snapshot,
+9754 validation-only rows; never pass original DB to native.
+Create minimal disposable TracksV2 projection with original rowids,
+exact keys, 23 numeric columns and required metadata. NULL genre
+becomes empty string (native all-genres code unwraps NULL); count
+normalizations. No original triggers, unrelated tables or test rows.
+Use one group-uniform anchor and two unit-Bliss nearest tracks from
+distinct identity groups, seeded 20261217, fixed across arms.
+Four arms: unit static, frozen FLR-06 static multipliers, observed
+configured static, configured adaptive without learned matrix.
+Last is a variance-only native experiment, NOT actual deployed
+Lab behavior. No guidance, shuffle, genre/duration/BPM/Christmas
+filter, artist identity snapshot or personal matrix. Exact Bliss
+credit repeat mode, repeat windows 8/8, history 100, threshold 2,
+batch 5, strict tail 3, 50 track target; these are experiment
+settings, not installed prefs. Native may relax metadata constraints
+under fallback; only exact queue-key dedup is hard.
+
+Each run launches verified binary with explicit loopback address,
+OS-selected unused port (released before child bind; not a security
+boundary against another local process), no --lms, --upload or
+--matrix. Check readiness and child liveness, HTTP timeout and
+response bounds, strict response contract. No proxy or remote
+requests. Reap only owned child, then remove temporary projection;
+verify per-process copy and canonical bytes unchanged and no
+SQLite companion remains. Original snapshot and manifest checked
+again at end. No stdout/stderr with private track identities.
+Two fresh runs per arm; report exact trajectory replay or divergence,
+refill counts, algorithm header counts and request timing. Debug
+header proves an adaptive matrix was computed, not that no native
+fallback occurred. Do not compare timing as production benchmark.
+Real report may contain incomplete trajectories; no retries or
+silent fallback. Optional explicitly named private playlist JSON
+contains exact keys and stays on laptop, never upload. It is not
+yet an LMS playlist: exact URL mapping and guarded player action
+are separate future DS-06 work. No human quality claim.
+
+CI .github/workflows/dstm-native.yml qualifies actual released binary
+on synthetic data on Linux/Windows before any user run. No runtime
+CI result at implementation time.
