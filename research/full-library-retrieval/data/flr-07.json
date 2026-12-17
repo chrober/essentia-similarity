@@ -1,0 +1,4074 @@
+{
+  "schema": "wp3-flr07-frozen-test-v1",
+  "status": "PASS",
+  "flr06_report_sha256": "8732cb510447f88c54ba14c59913f03f683bcdf430f746915a947ddf067f55a5",
+  "flr06_validation_replay_max_abs_error": 0.0,
+  "split_report_sha256": "5691b532d14de7d390486379f26d17cca36ba498d3541e7c16c7b9a2728a9fb3",
+  "private_manifest_sha256": "2084e40d468b90a1b9640eda148b3228d8d1a9c6dc6a823742db7cd631d70d89",
+  "snapshot_digests": {
+    "bliss": "6f32cbbe70ad26b9b35be733e1f6848e692253d4a8c28eb715e1ee2a5c424796",
+    "essentia": "8ea929a2c243e8a2df2d720d73e2fa06aff9e68b24ee9348c6849a8652e877d2",
+    "identity": "4011e206a9ff69ffc700e81de6e8d22cac8670274c4d55ccba15e78d096cdf04",
+    "library": "2603e47dc3947b3551d963be24d04e51ddfe5cbd2847b2fda105a88a5f984b5a"
+  },
+  "model_pins": {
+    "genre": "ab1f5ebacae1ade6a5c89f38c766df05d97610ed54f36d2199b7b482c5601bf4",
+    "moodtheme": "aafa5af7fd4bb04375a9583c268c6fccc3c4c9722484b97b31bd2e422e11be16"
+  },
+  "methods": [
+    "bliss_static_unit",
+    "bliss_train_standardized",
+    "genre_centered_cosine",
+    "mood_centered_cosine",
+    "equal_head_cost",
+    "diagonal_track_weighted",
+    "diagonal_group_weighted",
+    "mahalanobis_shrinkage",
+    "scatter_track_r2",
+    "scatter_track_r4",
+    "scatter_track_r8",
+    "scatter_track_axis_r4",
+    "scatter_group_r2",
+    "scatter_group_r4",
+    "scatter_group_r8",
+    "scatter_group_axis_r4",
+    "blend_diagonal_track_weighted_a50"
+  ],
+  "top_k": [
+    10,
+    20,
+    50
+  ],
+  "selected_candidate": "blend_diagonal_track_weighted_a50",
+  "direct_hybrid_selected": null,
+  "validation_primary_endpoint": {
+    "baseline_teacher_overlap": 0.019348854301489492,
+    "winner_teacher_overlap": 0.020965998737169356,
+    "teacher_gain": 0.0016171444356798646,
+    "bliss_retention": 0.7168748804218005,
+    "preservation_floor": 0.7,
+    "both_criteria_met": true
+  },
+  "test_primary_endpoint": {
+    "baseline_teacher_overlap": 0.018764468925258442,
+    "winner_teacher_overlap": 0.021145910827612722,
+    "teacher_gain": 0.0023814419023542796,
+    "bliss_retention": 0.7190144894857979,
+    "preservation_floor": 0.7,
+    "both_criteria_met": true
+  },
+  "test_tracks": 9754,
+  "test_groups": 281,
+  "test_feature_rows_read": 9754,
+  "source_bytes_unchanged": true,
+  "test_used_for_selection": false,
+  "model_refitted": false,
+  "production_metric_selected": false,
+  "human_quality_evaluated": false,
+  "external_independent_test": false,
+  "numpy_version": "2.5.4",
+  "elapsed_seconds": 185.424,
+  "genre_geometry_valid": 9754,
+  "mood_geometry_valid": 9754,
+  "common_geometry_valid": 9754,
+  "scopes": {
+    "all_other_tracks": {
+      "queries": 9754,
+      "requested_queries": 9754,
+      "query_groups": 281,
+      "requested_groups": 281,
+      "overlap": {
+        "bliss_static_unit__bliss_train_standardized": {
+          "10": {
+            "query_macro": 0.45591552183719963,
+            "group_macro": 0.4575591638155402
+          },
+          "20": {
+            "query_macro": 0.4805464424851337,
+            "group_macro": 0.4806843060675293
+          },
+          "50": {
+            "query_macro": 0.5136190280910364,
+            "group_macro": 0.5137385360270426
+          }
+        },
+        "bliss_static_unit__genre_centered_cosine": {
+          "10": {
+            "query_macro": 0.041377896247694196,
+            "group_macro": 0.042902059974300494
+          },
+          "20": {
+            "query_macro": 0.042372360057414786,
+            "group_macro": 0.043084465030156935
+          },
+          "50": {
+            "query_macro": 0.051386098011072724,
+            "group_macro": 0.049898609485673505
+          }
+        },
+        "bliss_static_unit__mood_centered_cosine": {
+          "10": {
+            "query_macro": 0.040075866311257834,
+            "group_macro": 0.039703564571102586
+          },
+          "20": {
+            "query_macro": 0.041301004716016367,
+            "group_macro": 0.03908990861196297
+          },
+          "50": {
+            "query_macro": 0.04987492310846901,
+            "group_macro": 0.046683546601932246
+          }
+        },
+        "bliss_static_unit__equal_head_cost": {
+          "10": {
+            "query_macro": 0.04863645683822173,
+            "group_macro": 0.048700476196632835
+          },
+          "20": {
+            "query_macro": 0.04888250973959664,
+            "group_macro": 0.047349864546239157
+          },
+          "50": {
+            "query_macro": 0.05699405372154958,
+            "group_macro": 0.0539580705828153
+          }
+        },
+        "bliss_static_unit__diagonal_track_weighted": {
+          "10": {
+            "query_macro": 0.3737030961656841,
+            "group_macro": 0.3768190595853898
+          },
+          "20": {
+            "query_macro": 0.39847242157063695,
+            "group_macro": 0.39953345354180914
+          },
+          "50": {
+            "query_macro": 0.4353762558950375,
+            "group_macro": 0.4403071559630263
+          }
+        },
+        "bliss_static_unit__diagonal_group_weighted": {
+          "10": {
+            "query_macro": 0.4005536190280993,
+            "group_macro": 0.40389490762052754
+          },
+          "20": {
+            "query_macro": 0.424554029116259,
+            "group_macro": 0.42548365314721065
+          },
+          "50": {
+            "query_macro": 0.460705351650615,
+            "group_macro": 0.4655131499438335
+          }
+        },
+        "bliss_static_unit__mahalanobis_shrinkage": {
+          "10": {
+            "query_macro": 0.27581505023579805,
+            "group_macro": 0.2761217752510039
+          },
+          "20": {
+            "query_macro": 0.2931669058847645,
+            "group_macro": 0.291268765717409
+          },
+          "50": {
+            "query_macro": 0.3218248923518735,
+            "group_macro": 0.31920303772036573
+          }
+        },
+        "bliss_static_unit__scatter_track_r2": {
+          "10": {
+            "query_macro": 0.023826122616361817,
+            "group_macro": 0.02207349132722998
+          },
+          "20": {
+            "query_macro": 0.03596473241747199,
+            "group_macro": 0.03442479561086094
+          },
+          "50": {
+            "query_macro": 0.06355956530653852,
+            "group_macro": 0.06227124869319505
+          }
+        },
+        "bliss_static_unit__scatter_track_r4": {
+          "10": {
+            "query_macro": 0.04482263686692775,
+            "group_macro": 0.04351013063407131
+          },
+          "20": {
+            "query_macro": 0.059411523477549424,
+            "group_macro": 0.05798946813263491
+          },
+          "50": {
+            "query_macro": 0.09118310436743518,
+            "group_macro": 0.08925278992411353
+          }
+        },
+        "bliss_static_unit__scatter_track_r8": {
+          "10": {
+            "query_macro": 0.07180643838425686,
+            "group_macro": 0.07109088747885514
+          },
+          "20": {
+            "query_macro": 0.08629280295263239,
+            "group_macro": 0.08453964406824371
+          },
+          "50": {
+            "query_macro": 0.11672339553003346,
+            "group_macro": 0.11507851967730115
+          }
+        },
+        "bliss_static_unit__scatter_track_axis_r4": {
+          "10": {
+            "query_macro": 0.07266762353906599,
+            "group_macro": 0.07130908314015158
+          },
+          "20": {
+            "query_macro": 0.09886713143325511,
+            "group_macro": 0.0987103760577303
+          },
+          "50": {
+            "query_macro": 0.14639122411317892,
+            "group_macro": 0.1479924969667712
+          }
+        },
+        "bliss_static_unit__scatter_group_r2": {
+          "10": {
+            "query_macro": 0.024472011482467977,
+            "group_macro": 0.023237410000462234
+          },
+          "20": {
+            "query_macro": 0.03804592987492553,
+            "group_macro": 0.03704962511067664
+          },
+          "50": {
+            "query_macro": 0.06811974574533276,
+            "group_macro": 0.06771768197876768
+          }
+        },
+        "bliss_static_unit__scatter_group_r4": {
+          "10": {
+            "query_macro": 0.05293213040803976,
+            "group_macro": 0.05160336633085385
+          },
+          "20": {
+            "query_macro": 0.07122718884560114,
+            "group_macro": 0.06938986616750739
+          },
+          "50": {
+            "query_macro": 0.10774861595242684,
+            "group_macro": 0.10616693705094887
+          }
+        },
+        "bliss_static_unit__scatter_group_r8": {
+          "10": {
+            "query_macro": 0.08612876768505816,
+            "group_macro": 0.08672471932147616
+          },
+          "20": {
+            "query_macro": 0.10516711092884733,
+            "group_macro": 0.10500524419709369
+          },
+          "50": {
+            "query_macro": 0.14147221652654732,
+            "group_macro": 0.14157325014438868
+          }
+        },
+        "bliss_static_unit__scatter_group_axis_r4": {
+          "10": {
+            "query_macro": 0.09123436538856494,
+            "group_macro": 0.09589344417149359
+          },
+          "20": {
+            "query_macro": 0.1211297929054703,
+            "group_macro": 0.12449554810265845
+          },
+          "50": {
+            "query_macro": 0.1730838630305475,
+            "group_macro": 0.17753028810461827
+          }
+        },
+        "bliss_static_unit__blend_diagonal_track_weighted_a50": {
+          "10": {
+            "query_macro": 0.7075353701045795,
+            "group_macro": 0.707085714053905
+          },
+          "20": {
+            "query_macro": 0.724723190485949,
+            "group_macro": 0.7253579980011511
+          },
+          "50": {
+            "query_macro": 0.7456674184949807,
+            "group_macro": 0.748454824555475
+          }
+        },
+        "bliss_train_standardized__genre_centered_cosine": {
+          "10": {
+            "query_macro": 0.04687307771170944,
+            "group_macro": 0.050026396440845604
+          },
+          "20": {
+            "query_macro": 0.04752921878204077,
+            "group_macro": 0.04861402101184789
+          },
+          "50": {
+            "query_macro": 0.05609596063153507,
+            "group_macro": 0.05449850640606159
+          }
+        },
+        "bliss_train_standardized__mood_centered_cosine": {
+          "10": {
+            "query_macro": 0.044361287676851754,
+            "group_macro": 0.0447212995161532
+          },
+          "20": {
+            "query_macro": 0.045688948123849174,
+            "group_macro": 0.04446380151372878
+          },
+          "50": {
+            "query_macro": 0.05366413778962509,
+            "group_macro": 0.050595721069344735
+          }
+        },
+        "bliss_train_standardized__equal_head_cost": {
+          "10": {
+            "query_macro": 0.05506458888661292,
+            "group_macro": 0.05691678210716279
+          },
+          "20": {
+            "query_macro": 0.05497744515070977,
+            "group_macro": 0.054302791121378036
+          },
+          "50": {
+            "query_macro": 0.06217346729546703,
+            "group_macro": 0.059052183061396146
+          }
+        },
+        "bliss_train_standardized__diagonal_track_weighted": {
+          "10": {
+            "query_macro": 0.38973754357187723,
+            "group_macro": 0.39122710540297334
+          },
+          "20": {
+            "query_macro": 0.41405577199097815,
+            "group_macro": 0.41532542728001354
+          },
+          "50": {
+            "query_macro": 0.4495858109493706,
+            "group_macro": 0.45278439398316755
+          }
+        },
+        "bliss_train_standardized__diagonal_group_weighted": {
+          "10": {
+            "query_macro": 0.3896042649169673,
+            "group_macro": 0.3908768792646789
+          },
+          "20": {
+            "query_macro": 0.41261533729751876,
+            "group_macro": 0.4125352381877051
+          },
+          "50": {
+            "query_macro": 0.4482591757228002,
+            "group_macro": 0.4501381382744393
+          }
+        },
+        "bliss_train_standardized__mahalanobis_shrinkage": {
+          "10": {
+            "query_macro": 0.4024400246052996,
+            "group_macro": 0.3983825472340444
+          },
+          "20": {
+            "query_macro": 0.4211708017223708,
+            "group_macro": 0.4175518833526872
+          },
+          "50": {
+            "query_macro": 0.4502501537830788,
+            "group_macro": 0.44563727998172303
+          }
+        },
+        "bliss_train_standardized__scatter_track_r2": {
+          "10": {
+            "query_macro": 0.02267787574328414,
+            "group_macro": 0.02070886154002957
+          },
+          "20": {
+            "query_macro": 0.03478060282961053,
+            "group_macro": 0.032763895036479376
+          },
+          "50": {
+            "query_macro": 0.061144145991386525,
+            "group_macro": 0.05921903922053879
+          }
+        },
+        "bliss_train_standardized__scatter_track_r4": {
+          "10": {
+            "query_macro": 0.04598113594422949,
+            "group_macro": 0.04408221713228823
+          },
+          "20": {
+            "query_macro": 0.0605597703506268,
+            "group_macro": 0.05860944284325278
+          },
+          "50": {
+            "query_macro": 0.09302440024604934,
+            "group_macro": 0.09062184387821091
+          }
+        },
+        "bliss_train_standardized__scatter_track_r8": {
+          "10": {
+            "query_macro": 0.07481033422186238,
+            "group_macro": 0.07394129989826076
+          },
+          "20": {
+            "query_macro": 0.08878921468115336,
+            "group_macro": 0.08597924131980791
+          },
+          "50": {
+            "query_macro": 0.1205023580069661,
+            "group_macro": 0.11757335369485482
+          }
+        },
+        "bliss_train_standardized__scatter_track_axis_r4": {
+          "10": {
+            "query_macro": 0.04351035472626749,
+            "group_macro": 0.04275917636602333
+          },
+          "20": {
+            "query_macro": 0.05932437974164596,
+            "group_macro": 0.06040887598758889
+          },
+          "50": {
+            "query_macro": 0.09126102111953716,
+            "group_macro": 0.09313130494255953
+          }
+        },
+        "bliss_train_standardized__scatter_group_r2": {
+          "10": {
+            "query_macro": 0.02308796391224046,
+            "group_macro": 0.02098403983505225
+          },
+          "20": {
+            "query_macro": 0.03454480213246045,
+            "group_macro": 0.0326169762930931
+          },
+          "50": {
+            "query_macro": 0.062087348779986055,
+            "group_macro": 0.060921112204439624
+          }
+        },
+        "bliss_train_standardized__scatter_group_r4": {
+          "10": {
+            "query_macro": 0.05005126102112127,
+            "group_macro": 0.048320938535286795
+          },
+          "20": {
+            "query_macro": 0.06587553824072179,
+            "group_macro": 0.06384955674490918
+          },
+          "50": {
+            "query_macro": 0.10067664547877464,
+            "group_macro": 0.09908380846017308
+          }
+        },
+        "bliss_train_standardized__scatter_group_r8": {
+          "10": {
+            "query_macro": 0.08357596883330483,
+            "group_macro": 0.08347387236916712
+          },
+          "20": {
+            "query_macro": 0.10220935001024921,
+            "group_macro": 0.10151160841019603
+          },
+          "50": {
+            "query_macro": 0.13763584170596055,
+            "group_macro": 0.13597944085192523
+          }
+        },
+        "bliss_train_standardized__scatter_group_axis_r4": {
+          "10": {
+            "query_macro": 0.049159319253641406,
+            "group_macro": 0.05129455780632733
+          },
+          "20": {
+            "query_macro": 0.0657627639942587,
+            "group_macro": 0.06728324112348807
+          },
+          "50": {
+            "query_macro": 0.09814025015377861,
+            "group_macro": 0.10016748531302917
+          }
+        },
+        "bliss_train_standardized__blend_diagonal_track_weighted_a50": {
+          "10": {
+            "query_macro": 0.511615747385683,
+            "group_macro": 0.5135967163890435
+          },
+          "20": {
+            "query_macro": 0.5355187615337316,
+            "group_macro": 0.5364217353453944
+          },
+          "50": {
+            "query_macro": 0.566942792700428,
+            "group_macro": 0.5670572368081419
+          }
+        },
+        "genre_centered_cosine__mood_centered_cosine": {
+          "10": {
+            "query_macro": 0.1783575968833261,
+            "group_macro": 0.18536310364277447
+          },
+          "20": {
+            "query_macro": 0.19347447201147946,
+            "group_macro": 0.19626106640476232
+          },
+          "50": {
+            "query_macro": 0.2249477137584541,
+            "group_macro": 0.2266641255799677
+          }
+        },
+        "genre_centered_cosine__equal_head_cost": {
+          "10": {
+            "query_macro": 0.4164752921878206,
+            "group_macro": 0.42315667360058656
+          },
+          "20": {
+            "query_macro": 0.4420545417264728,
+            "group_macro": 0.44327072324402855
+          },
+          "50": {
+            "query_macro": 0.48481443510355093,
+            "group_macro": 0.48475562186279475
+          }
+        },
+        "genre_centered_cosine__diagonal_track_weighted": {
+          "10": {
+            "query_macro": 0.054633996309208566,
+            "group_macro": 0.05795406824087537
+          },
+          "20": {
+            "query_macro": 0.05409062948534186,
+            "group_macro": 0.05555039313014752
+          },
+          "50": {
+            "query_macro": 0.06138609801107082,
+            "group_macro": 0.059392172109870356
+          }
+        },
+        "genre_centered_cosine__diagonal_group_weighted": {
+          "10": {
+            "query_macro": 0.05332171416854819,
+            "group_macro": 0.05670468017498333
+          },
+          "20": {
+            "query_macro": 0.05313204839040676,
+            "group_macro": 0.05448063610360353
+          },
+          "50": {
+            "query_macro": 0.060570022554847947,
+            "group_macro": 0.059087580599428584
+          }
+        },
+        "genre_centered_cosine__mahalanobis_shrinkage": {
+          "10": {
+            "query_macro": 0.05368054131638513,
+            "group_macro": 0.05757688317563429
+          },
+          "20": {
+            "query_macro": 0.05065614107033291,
+            "group_macro": 0.051961097803105594
+          },
+          "50": {
+            "query_macro": 0.054554029116259714,
+            "group_macro": 0.05341096630436441
+          }
+        },
+        "genre_centered_cosine__scatter_track_r2": {
+          "10": {
+            "query_macro": 0.01129792905474661,
+            "group_macro": 0.010266652005196457
+          },
+          "20": {
+            "query_macro": 0.016326635226573797,
+            "group_macro": 0.014999856529359314
+          },
+          "50": {
+            "query_macro": 0.029788804592988355,
+            "group_macro": 0.02837244996234477
+          }
+        },
+        "genre_centered_cosine__scatter_track_r4": {
+          "10": {
+            "query_macro": 0.02296493746155368,
+            "group_macro": 0.021519568258265363
+          },
+          "20": {
+            "query_macro": 0.0279218782038149,
+            "group_macro": 0.026659813808268144
+          },
+          "50": {
+            "query_macro": 0.04145171211810551,
+            "group_macro": 0.03962751601115902
+          }
+        },
+        "genre_centered_cosine__scatter_track_r8": {
+          "10": {
+            "query_macro": 0.040485954480214074,
+            "group_macro": 0.04161341661565601
+          },
+          "20": {
+            "query_macro": 0.042823457043266726,
+            "group_macro": 0.04232009834592056
+          },
+          "50": {
+            "query_macro": 0.0527086323559568,
+            "group_macro": 0.050007468665898225
+          }
+        },
+        "genre_centered_cosine__scatter_track_axis_r4": {
+          "10": {
+            "query_macro": 0.015624359237235659,
+            "group_macro": 0.013922947212677835
+          },
+          "20": {
+            "query_macro": 0.019115234775477215,
+            "group_macro": 0.017395225783244216
+          },
+          "50": {
+            "query_macro": 0.03034037318023452,
+            "group_macro": 0.028244821038424957
+          }
+        },
+        "genre_centered_cosine__scatter_group_r2": {
+          "10": {
+            "query_macro": 0.012179618618002715,
+            "group_macro": 0.011326022920528821
+          },
+          "20": {
+            "query_macro": 0.018274554029116506,
+            "group_macro": 0.017353555048469877
+          },
+          "50": {
+            "query_macro": 0.03222677875743345,
+            "group_macro": 0.03085221502848195
+          }
+        },
+        "genre_centered_cosine__scatter_group_r4": {
+          "10": {
+            "query_macro": 0.027844986672133986,
+            "group_macro": 0.028422668835560945
+          },
+          "20": {
+            "query_macro": 0.03242259585811106,
+            "group_macro": 0.03269215803149946
+          },
+          "50": {
+            "query_macro": 0.0456305105597707,
+            "group_macro": 0.04470220045610878
+          }
+        },
+        "genre_centered_cosine__scatter_group_r8": {
+          "10": {
+            "query_macro": 0.043438589296700046,
+            "group_macro": 0.04654097573528759
+          },
+          "20": {
+            "query_macro": 0.04608878408858153,
+            "group_macro": 0.04763983622660767
+          },
+          "50": {
+            "query_macro": 0.0564383842526139,
+            "group_macro": 0.055374086007738584
+          }
+        },
+        "genre_centered_cosine__scatter_group_axis_r4": {
+          "10": {
+            "query_macro": 0.019704736518350984,
+            "group_macro": 0.019208080283191632
+          },
+          "20": {
+            "query_macro": 0.023190485954480894,
+            "group_macro": 0.02240447325950564
+          },
+          "50": {
+            "query_macro": 0.03286651630100526,
+            "group_macro": 0.030917995496183407
+          }
+        },
+        "genre_centered_cosine__blend_diagonal_track_weighted_a50": {
+          "10": {
+            "query_macro": 0.048595448021326065,
+            "group_macro": 0.050956308073590056
+          },
+          "20": {
+            "query_macro": 0.04916444535575421,
+            "group_macro": 0.05039850688200855
+          },
+          "50": {
+            "query_macro": 0.057480008201762724,
+            "group_macro": 0.05575167662781322
+          }
+        },
+        "mood_centered_cosine__equal_head_cost": {
+          "10": {
+            "query_macro": 0.47887020709452444,
+            "group_macro": 0.48493102277690886
+          },
+          "20": {
+            "query_macro": 0.5045981135944243,
+            "group_macro": 0.5094263847955944
+          },
+          "50": {
+            "query_macro": 0.5422165265532014,
+            "group_macro": 0.5458405107196977
+          }
+        },
+        "mood_centered_cosine__diagonal_track_weighted": {
+          "10": {
+            "query_macro": 0.051876153372977005,
+            "group_macro": 0.05294095649397382
+          },
+          "20": {
+            "query_macro": 0.05171211810539527,
+            "group_macro": 0.05063592360959522
+          },
+          "50": {
+            "query_macro": 0.05961246668033538,
+            "group_macro": 0.05587562039413691
+          }
+        },
+        "mood_centered_cosine__diagonal_group_weighted": {
+          "10": {
+            "query_macro": 0.05076891531679474,
+            "group_macro": 0.051404356917978615
+          },
+          "20": {
+            "query_macro": 0.05070740209145236,
+            "group_macro": 0.05011862077327831
+          },
+          "50": {
+            "query_macro": 0.058689768300183846,
+            "group_macro": 0.055119728999821864
+          }
+        },
+        "mood_centered_cosine__mahalanobis_shrinkage": {
+          "10": {
+            "query_macro": 0.04980520811974745,
+            "group_macro": 0.05147770443795647
+          },
+          "20": {
+            "query_macro": 0.04693971703916601,
+            "group_macro": 0.04685080854449791
+          },
+          "50": {
+            "query_macro": 0.051099036292803546,
+            "group_macro": 0.049036211179826664
+          }
+        },
+        "mood_centered_cosine__scatter_track_r2": {
+          "10": {
+            "query_macro": 0.010313717449251468,
+            "group_macro": 0.008880839816505249
+          },
+          "20": {
+            "query_macro": 0.015547467705556622,
+            "group_macro": 0.013746003098499137
+          },
+          "50": {
+            "query_macro": 0.027853188435514785,
+            "group_macro": 0.025963835245372484
+          }
+        },
+        "mood_centered_cosine__scatter_track_r4": {
+          "10": {
+            "query_macro": 0.021683411933565162,
+            "group_macro": 0.020161486315166902
+          },
+          "20": {
+            "query_macro": 0.026881279475088126,
+            "group_macro": 0.02550414050549895
+          },
+          "50": {
+            "query_macro": 0.03952019684232137,
+            "group_macro": 0.03714187823253071
+          }
+        },
+        "mood_centered_cosine__scatter_track_r8": {
+          "10": {
+            "query_macro": 0.039214681156449424,
+            "group_macro": 0.0382138103815554
+          },
+          "20": {
+            "query_macro": 0.04087553824072401,
+            "group_macro": 0.03883989396905117
+          },
+          "50": {
+            "query_macro": 0.050672544597088816,
+            "group_macro": 0.04705003770255553
+          }
+        },
+        "mood_centered_cosine__scatter_track_axis_r4": {
+          "10": {
+            "query_macro": 0.015080992413368568,
+            "group_macro": 0.014087831098272385
+          },
+          "20": {
+            "query_macro": 0.019238261226164035,
+            "group_macro": 0.017546587314711155
+          },
+          "50": {
+            "query_macro": 0.029325404962067838,
+            "group_macro": 0.0272164058225488
+          }
+        },
+        "mood_centered_cosine__scatter_group_r2": {
+          "10": {
+            "query_macro": 0.011554234160344321,
+            "group_macro": 0.010842242558363009
+          },
+          "20": {
+            "query_macro": 0.017075046134919083,
+            "group_macro": 0.0157770268237385
+          },
+          "50": {
+            "query_macro": 0.030727906499898403,
+            "group_macro": 0.028707585331965282
+          }
+        },
+        "mood_centered_cosine__scatter_group_r4": {
+          "10": {
+            "query_macro": 0.02615337297518905,
+            "group_macro": 0.025923922196582305
+          },
+          "20": {
+            "query_macro": 0.03062846011892697,
+            "group_macro": 0.030213109684460778
+          },
+          "50": {
+            "query_macro": 0.043530859134714446,
+            "group_macro": 0.04145960768745427
+          }
+        },
+        "mood_centered_cosine__scatter_group_r8": {
+          "10": {
+            "query_macro": 0.04066024195202066,
+            "group_macro": 0.04196721421883485
+          },
+          "20": {
+            "query_macro": 0.04327968013123067,
+            "group_macro": 0.04345963255073212
+          },
+          "50": {
+            "query_macro": 0.053561615747386104,
+            "group_macro": 0.05114806168749613
+          }
+        },
+        "mood_centered_cosine__scatter_group_axis_r4": {
+          "10": {
+            "query_macro": 0.01847447201148203,
+            "group_macro": 0.017967973517728147
+          },
+          "20": {
+            "query_macro": 0.022093500102522607,
+            "group_macro": 0.020788675534186615
+          },
+          "50": {
+            "query_macro": 0.031673159729342544,
+            "group_macro": 0.028930062141196
+          }
+        },
+        "mood_centered_cosine__blend_diagonal_track_weighted_a50": {
+          "10": {
+            "query_macro": 0.04679106007791807,
+            "group_macro": 0.04665157060546263
+          },
+          "20": {
+            "query_macro": 0.0475445970883766,
+            "group_macro": 0.04594202393003454
+          },
+          "50": {
+            "query_macro": 0.055839655525938205,
+            "group_macro": 0.05200377474168158
+          }
+        },
+        "equal_head_cost__diagonal_track_weighted": {
+          "10": {
+            "query_macro": 0.06478367849087883,
+            "group_macro": 0.06674889050304068
+          },
+          "20": {
+            "query_macro": 0.062492310846832544,
+            "group_macro": 0.06166714069741046
+          },
+          "50": {
+            "query_macro": 0.06864260816075163,
+            "group_macro": 0.06506049040045603
+          }
+        },
+        "equal_head_cost__diagonal_group_weighted": {
+          "10": {
+            "query_macro": 0.06327660446996408,
+            "group_macro": 0.0651061457864112
+          },
+          "20": {
+            "query_macro": 0.06115439819561327,
+            "group_macro": 0.06054440193092198
+          },
+          "50": {
+            "query_macro": 0.06744104982571038,
+            "group_macro": 0.0640757621738367
+          }
+        },
+        "equal_head_cost__mahalanobis_shrinkage": {
+          "10": {
+            "query_macro": 0.0627434898503207,
+            "group_macro": 0.06531214040107867
+          },
+          "20": {
+            "query_macro": 0.058217141685463984,
+            "group_macro": 0.058274865000923014
+          },
+          "50": {
+            "query_macro": 0.06023375025630354,
+            "group_macro": 0.05810678906976401
+          }
+        },
+        "equal_head_cost__scatter_track_r2": {
+          "10": {
+            "query_macro": 0.012230879639122215,
+            "group_macro": 0.010826616627775967
+          },
+          "20": {
+            "query_macro": 0.01745950379331581,
+            "group_macro": 0.015921806986367033
+          },
+          "50": {
+            "query_macro": 0.03104367438999481,
+            "group_macro": 0.029297650593660914
+          }
+        },
+        "equal_head_cost__scatter_track_r4": {
+          "10": {
+            "query_macro": 0.02653270453147359,
+            "group_macro": 0.023864424340729013
+          },
+          "20": {
+            "query_macro": 0.03142300594628004,
+            "group_macro": 0.029286860254684414
+          },
+          "50": {
+            "query_macro": 0.04489645273733882,
+            "group_macro": 0.04193551493523574
+          }
+        },
+        "equal_head_cost__scatter_track_r8": {
+          "10": {
+            "query_macro": 0.04801107238056308,
+            "group_macro": 0.047823708110266094
+          },
+          "20": {
+            "query_macro": 0.04896452737338771,
+            "group_macro": 0.047482606338896616
+          },
+          "50": {
+            "query_macro": 0.05820996514250508,
+            "group_macro": 0.05469571186751323
+          }
+        },
+        "equal_head_cost__scatter_track_axis_r4": {
+          "10": {
+            "query_macro": 0.017551773631330307,
+            "group_macro": 0.015684494766361374
+          },
+          "20": {
+            "query_macro": 0.021129792905475266,
+            "group_macro": 0.019372091467081402
+          },
+          "50": {
+            "query_macro": 0.032440024605290524,
+            "group_macro": 0.02999757447213473
+          }
+        },
+        "equal_head_cost__scatter_group_r2": {
+          "10": {
+            "query_macro": 0.013317613286856463,
+            "group_macro": 0.012069284388040266
+          },
+          "20": {
+            "query_macro": 0.019058847652245574,
+            "group_macro": 0.017341333573237864
+          },
+          "50": {
+            "query_macro": 0.03410703301209812,
+            "group_macro": 0.03197732345795636
+          }
+        },
+        "equal_head_cost__scatter_group_r4": {
+          "10": {
+            "query_macro": 0.032089399220832454,
+            "group_macro": 0.031552885765333355
+          },
+          "20": {
+            "query_macro": 0.03571355341398593,
+            "group_macro": 0.034851573352474324
+          },
+          "50": {
+            "query_macro": 0.04974779577609214,
+            "group_macro": 0.0477503328885672
+          }
+        },
+        "equal_head_cost__scatter_group_r8": {
+          "10": {
+            "query_macro": 0.05073815870412324,
+            "group_macro": 0.05274344827571172
+          },
+          "20": {
+            "query_macro": 0.05186077506664204,
+            "group_macro": 0.05223889947508853
+          },
+          "50": {
+            "query_macro": 0.06196637277014411,
+            "group_macro": 0.05952845133060813
+          }
+        },
+        "equal_head_cost__scatter_group_axis_r4": {
+          "10": {
+            "query_macro": 0.021478367849087018,
+            "group_macro": 0.020849447476582555
+          },
+          "20": {
+            "query_macro": 0.025399835964733265,
+            "group_macro": 0.023964104919196618
+          },
+          "50": {
+            "query_macro": 0.035179413573918954,
+            "group_macro": 0.032102272110124355
+          }
+        },
+        "equal_head_cost__blend_diagonal_track_weighted_a50": {
+          "10": {
+            "query_macro": 0.05723805618208136,
+            "group_macro": 0.05796494316712903
+          },
+          "20": {
+            "query_macro": 0.0567408242772216,
+            "group_macro": 0.05587939489938885
+          },
+          "50": {
+            "query_macro": 0.06436128767684815,
+            "group_macro": 0.06067129637040421
+          }
+        },
+        "diagonal_track_weighted__diagonal_group_weighted": {
+          "10": {
+            "query_macro": 0.7992618412958666,
+            "group_macro": 0.8011364410620031
+          },
+          "20": {
+            "query_macro": 0.8177927004306142,
+            "group_macro": 0.8179916266733727
+          },
+          "50": {
+            "query_macro": 0.841402501537816,
+            "group_macro": 0.8429767954068013
+          }
+        },
+        "diagonal_track_weighted__mahalanobis_shrinkage": {
+          "10": {
+            "query_macro": 0.25818125897067246,
+            "group_macro": 0.2614255966597737
+          },
+          "20": {
+            "query_macro": 0.27001230264506837,
+            "group_macro": 0.2711468353475115
+          },
+          "50": {
+            "query_macro": 0.2923293007996784,
+            "group_macro": 0.2948107186341807
+          }
+        },
+        "diagonal_track_weighted__scatter_track_r2": {
+          "10": {
+            "query_macro": 0.031566536805413055,
+            "group_macro": 0.02933708549925596
+          },
+          "20": {
+            "query_macro": 0.0483032602009465,
+            "group_macro": 0.04622632349994631
+          },
+          "50": {
+            "query_macro": 0.0857432848062294,
+            "group_macro": 0.08314173863921676
+          }
+        },
+        "diagonal_track_weighted__scatter_track_r4": {
+          "10": {
+            "query_macro": 0.06137994668854115,
+            "group_macro": 0.057798900502795535
+          },
+          "20": {
+            "query_macro": 0.08034652450276623,
+            "group_macro": 0.07780695411266544
+          },
+          "50": {
+            "query_macro": 0.12124256715193271,
+            "group_macro": 0.11857787093696125
+          }
+        },
+        "diagonal_track_weighted__scatter_track_r8": {
+          "10": {
+            "query_macro": 0.1003075661267237,
+            "group_macro": 0.09807187089871368
+          },
+          "20": {
+            "query_macro": 0.1172390814024974,
+            "group_macro": 0.1141343359271787
+          },
+          "50": {
+            "query_macro": 0.15522862415418828,
+            "group_macro": 0.15129406006106827
+          }
+        },
+        "diagonal_track_weighted__scatter_track_axis_r4": {
+          "10": {
+            "query_macro": 0.09293623128973406,
+            "group_macro": 0.09300100911852673
+          },
+          "20": {
+            "query_macro": 0.12319048595447644,
+            "group_macro": 0.12291821486589605
+          },
+          "50": {
+            "query_macro": 0.17902604059872634,
+            "group_macro": 0.1802211926896125
+          }
+        },
+        "diagonal_track_weighted__scatter_group_r2": {
+          "10": {
+            "query_macro": 0.029331556284600744,
+            "group_macro": 0.02780867860452647
+          },
+          "20": {
+            "query_macro": 0.04516095960631835,
+            "group_macro": 0.04348800215132533
+          },
+          "50": {
+            "query_macro": 0.07981546032396643,
+            "group_macro": 0.07805349538057618
+          }
+        },
+        "diagonal_track_weighted__scatter_group_r4": {
+          "10": {
+            "query_macro": 0.07029936436334255,
+            "group_macro": 0.06769135623386613
+          },
+          "20": {
+            "query_macro": 0.09216218987081987,
+            "group_macro": 0.08944751499373245
+          },
+          "50": {
+            "query_macro": 0.136434283370919,
+            "group_macro": 0.13399717228961244
+          }
+        },
+        "diagonal_track_weighted__scatter_group_r8": {
+          "10": {
+            "query_macro": 0.11559360262456833,
+            "group_macro": 0.11609041689762041
+          },
+          "20": {
+            "query_macro": 0.1386764404346901,
+            "group_macro": 0.13780588645883263
+          },
+          "50": {
+            "query_macro": 0.18183924543776875,
+            "group_macro": 0.18168192225620017
+          }
+        },
+        "diagonal_track_weighted__scatter_group_axis_r4": {
+          "10": {
+            "query_macro": 0.1024092679926258,
+            "group_macro": 0.10759633664660866
+          },
+          "20": {
+            "query_macro": 0.13399630920647457,
+            "group_macro": 0.13813755526698965
+          },
+          "50": {
+            "query_macro": 0.1895940127127317,
+            "group_macro": 0.1932757491523459
+          }
+        },
+        "diagonal_track_weighted__blend_diagonal_track_weighted_a50": {
+          "10": {
+            "query_macro": 0.5688230469550924,
+            "group_macro": 0.5725728754134548
+          },
+          "20": {
+            "query_macro": 0.5932848062333396,
+            "group_macro": 0.5946032414161907
+          },
+          "50": {
+            "query_macro": 0.628269427927,
+            "group_macro": 0.6322782774610923
+          }
+        },
+        "diagonal_group_weighted__mahalanobis_shrinkage": {
+          "10": {
+            "query_macro": 0.2552593807668581,
+            "group_macro": 0.25787161071487763
+          },
+          "20": {
+            "query_macro": 0.2664855443920442,
+            "group_macro": 0.26759852575870086
+          },
+          "50": {
+            "query_macro": 0.288636456838227,
+            "group_macro": 0.28979310780416484
+          }
+        },
+        "diagonal_group_weighted__scatter_track_r2": {
+          "10": {
+            "query_macro": 0.03166905884765217,
+            "group_macro": 0.029939187168153348
+          },
+          "20": {
+            "query_macro": 0.04834426901784209,
+            "group_macro": 0.04642383163984509
+          },
+          "50": {
+            "query_macro": 0.08587246257945087,
+            "group_macro": 0.08328800204356968
+          }
+        },
+        "diagonal_group_weighted__scatter_track_r4": {
+          "10": {
+            "query_macro": 0.06152347754767603,
+            "group_macro": 0.05835286363946462
+          },
+          "20": {
+            "query_macro": 0.0806745950379311,
+            "group_macro": 0.07859225588888255
+          },
+          "50": {
+            "query_macro": 0.12140250153782575,
+            "group_macro": 0.11872240779321273
+          }
+        },
+        "diagonal_group_weighted__scatter_track_r8": {
+          "10": {
+            "query_macro": 0.0990670494156307,
+            "group_macro": 0.09664631557792937
+          },
+          "20": {
+            "query_macro": 0.11567049415623949,
+            "group_macro": 0.11196710956960516
+          },
+          "50": {
+            "query_macro": 0.15357186795160474,
+            "group_macro": 0.1491358343076852
+          }
+        },
+        "diagonal_group_weighted__scatter_track_axis_r4": {
+          "10": {
+            "query_macro": 0.09864670904245124,
+            "group_macro": 0.09887573149750847
+          },
+          "20": {
+            "query_macro": 0.1310488004921023,
+            "group_macro": 0.1317581025840904
+          },
+          "50": {
+            "query_macro": 0.18987287266762357,
+            "group_macro": 0.1913177267417626
+          }
+        },
+        "diagonal_group_weighted__scatter_group_r2": {
+          "10": {
+            "query_macro": 0.030285011277424317,
+            "group_macro": 0.028954498336905967
+          },
+          "20": {
+            "query_macro": 0.046427106827971125,
+            "group_macro": 0.04461573267265333
+          },
+          "50": {
+            "query_macro": 0.08218166905884405,
+            "group_macro": 0.08095969155818172
+          }
+        },
+        "diagonal_group_weighted__scatter_group_r4": {
+          "10": {
+            "query_macro": 0.07393889686283031,
+            "group_macro": 0.07139995281204041
+          },
+          "20": {
+            "query_macro": 0.09710375230674309,
+            "group_macro": 0.0947977507192673
+          },
+          "50": {
+            "query_macro": 0.14326840270657606,
+            "group_macro": 0.1408881357429303
+          }
+        },
+        "diagonal_group_weighted__scatter_group_r8": {
+          "10": {
+            "query_macro": 0.12172442075046382,
+            "group_macro": 0.12160033728601823
+          },
+          "20": {
+            "query_macro": 0.14595037933155228,
+            "group_macro": 0.14607634252447102
+          },
+          "50": {
+            "query_macro": 0.19159114209555123,
+            "group_macro": 0.1909733148221259
+          }
+        },
+        "diagonal_group_weighted__scatter_group_axis_r4": {
+          "10": {
+            "query_macro": 0.11313307361083055,
+            "group_macro": 0.1186498884752512
+          },
+          "20": {
+            "query_macro": 0.1473908140250115,
+            "group_macro": 0.15261164450859369
+          },
+          "50": {
+            "query_macro": 0.20741029321304197,
+            "group_macro": 0.21139731059357197
+          }
+        },
+        "diagonal_group_weighted__blend_diagonal_track_weighted_a50": {
+          "10": {
+            "query_macro": 0.576768505228623,
+            "group_macro": 0.580718431746068
+          },
+          "20": {
+            "query_macro": 0.6004305925774046,
+            "group_macro": 0.6018099686181665
+          },
+          "50": {
+            "query_macro": 0.6365368054131606,
+            "group_macro": 0.640721980209637
+          }
+        },
+        "mahalanobis_shrinkage__scatter_track_r2": {
+          "10": {
+            "query_macro": 0.0162189870822223,
+            "group_macro": 0.01494139065903571
+          },
+          "20": {
+            "query_macro": 0.02322636866926467,
+            "group_macro": 0.021797557041115953
+          },
+          "50": {
+            "query_macro": 0.03886610621283607,
+            "group_macro": 0.03714498758740101
+          }
+        },
+        "mahalanobis_shrinkage__scatter_track_r4": {
+          "10": {
+            "query_macro": 0.039645273733853806,
+            "group_macro": 0.03797377554440343
+          },
+          "20": {
+            "query_macro": 0.050107648144354165,
+            "group_macro": 0.04898420642861248
+          },
+          "50": {
+            "query_macro": 0.07276194381791766,
+            "group_macro": 0.07140270556873303
+          }
+        },
+        "mahalanobis_shrinkage__scatter_track_r8": {
+          "10": {
+            "query_macro": 0.08811769530449623,
+            "group_macro": 0.08824325393014049
+          },
+          "20": {
+            "query_macro": 0.100133278654908,
+            "group_macro": 0.09949467804763606
+          },
+          "50": {
+            "query_macro": 0.12481033422185023,
+            "group_macro": 0.1242186661611142
+          }
+        },
+        "mahalanobis_shrinkage__scatter_track_axis_r4": {
+          "10": {
+            "query_macro": 0.038661062128358584,
+            "group_macro": 0.03735468058208538
+          },
+          "20": {
+            "query_macro": 0.050645888866109406,
+            "group_macro": 0.04992367427647791
+          },
+          "50": {
+            "query_macro": 0.07398195612056267,
+            "group_macro": 0.07465380654788875
+          }
+        },
+        "mahalanobis_shrinkage__scatter_group_r2": {
+          "10": {
+            "query_macro": 0.01680336272298506,
+            "group_macro": 0.016102457820094628
+          },
+          "20": {
+            "query_macro": 0.023651835144556852,
+            "group_macro": 0.02303542953453305
+          },
+          "50": {
+            "query_macro": 0.04065204018864087,
+            "group_macro": 0.04008293816884558
+          }
+        },
+        "mahalanobis_shrinkage__scatter_group_r4": {
+          "10": {
+            "query_macro": 0.04089604264917046,
+            "group_macro": 0.041381230216534316
+          },
+          "20": {
+            "query_macro": 0.05131740824277539,
+            "group_macro": 0.05077870231039178
+          },
+          "50": {
+            "query_macro": 0.07388148451916804,
+            "group_macro": 0.07318309678385909
+          }
+        },
+        "mahalanobis_shrinkage__scatter_group_r8": {
+          "10": {
+            "query_macro": 0.08880459298749835,
+            "group_macro": 0.09143048519416054
+          },
+          "20": {
+            "query_macro": 0.10265019479187747,
+            "group_macro": 0.10364697753116978
+          },
+          "50": {
+            "query_macro": 0.129021939717032,
+            "group_macro": 0.1293727994753744
+          }
+        },
+        "mahalanobis_shrinkage__scatter_group_axis_r4": {
+          "10": {
+            "query_macro": 0.03928644658601684,
+            "group_macro": 0.04094167441179873
+          },
+          "20": {
+            "query_macro": 0.05008714373590654,
+            "group_macro": 0.05116290144994358
+          },
+          "50": {
+            "query_macro": 0.0712794750871405,
+            "group_macro": 0.07212789526029913
+          }
+        },
+        "mahalanobis_shrinkage__blend_diagonal_track_weighted_a50": {
+          "10": {
+            "query_macro": 0.311913061308183,
+            "group_macro": 0.31312079472695564
+          },
+          "20": {
+            "query_macro": 0.32731699815460313,
+            "group_macro": 0.3257487589261188
+          },
+          "50": {
+            "query_macro": 0.3530182489235429,
+            "group_macro": 0.3520819542874771
+          }
+        },
+        "scatter_track_r2__scatter_track_r4": {
+          "10": {
+            "query_macro": 0.12376460939102236,
+            "group_macro": 0.12468351521908946
+          },
+          "20": {
+            "query_macro": 0.16545519786753976,
+            "group_macro": 0.16514798289582097
+          },
+          "50": {
+            "query_macro": 0.24312282140660005,
+            "group_macro": 0.24146979425858353
+          }
+        },
+        "scatter_track_r2__scatter_track_r8": {
+          "10": {
+            "query_macro": 0.0468115644863664,
+            "group_macro": 0.04600360012167981
+          },
+          "20": {
+            "query_macro": 0.07099138814845149,
+            "group_macro": 0.06994882496139973
+          },
+          "50": {
+            "query_macro": 0.11950789419724801,
+            "group_macro": 0.11712555283762112
+          }
+        },
+        "scatter_track_r2__scatter_track_axis_r4": {
+          "10": {
+            "query_macro": 0.012835759688332761,
+            "group_macro": 0.01127175699476413
+          },
+          "20": {
+            "query_macro": 0.021457863440640337,
+            "group_macro": 0.020650150967479384
+          },
+          "50": {
+            "query_macro": 0.04493951199507951,
+            "group_macro": 0.04388223657132546
+          }
+        },
+        "scatter_track_r2__scatter_group_r2": {
+          "10": {
+            "query_macro": 0.04201353290957684,
+            "group_macro": 0.04094962643008139
+          },
+          "20": {
+            "query_macro": 0.0671570637687101,
+            "group_macro": 0.06453837144558466
+          },
+          "50": {
+            "query_macro": 0.12207504613491438,
+            "group_macro": 0.11926216255732112
+          }
+        },
+        "scatter_track_r2__scatter_group_r4": {
+          "10": {
+            "query_macro": 0.06428132048390775,
+            "group_macro": 0.06262852226092681
+          },
+          "20": {
+            "query_macro": 0.0983493951199484,
+            "group_macro": 0.09592248224834668
+          },
+          "50": {
+            "query_macro": 0.16837810129177505,
+            "group_macro": 0.16598439394372358
+          }
+        },
+        "scatter_track_r2__scatter_group_r8": {
+          "10": {
+            "query_macro": 0.039696534754973305,
+            "group_macro": 0.03725857514471968
+          },
+          "20": {
+            "query_macro": 0.061067254459710126,
+            "group_macro": 0.05800718702071744
+          },
+          "50": {
+            "query_macro": 0.10562025835554385,
+            "group_macro": 0.10365590374164686
+          }
+        },
+        "scatter_track_r2__scatter_group_axis_r4": {
+          "10": {
+            "query_macro": 0.013635431617797561,
+            "group_macro": 0.013415383111168433
+          },
+          "20": {
+            "query_macro": 0.02242157063768774,
+            "group_macro": 0.022568463136942104
+          },
+          "50": {
+            "query_macro": 0.04291162599959011,
+            "group_macro": 0.042284033036926454
+          }
+        },
+        "scatter_track_r2__blend_diagonal_track_weighted_a50": {
+          "10": {
+            "query_macro": 0.027670699200327414,
+            "group_macro": 0.026394693920191364
+          },
+          "20": {
+            "query_macro": 0.04217756817716099,
+            "group_macro": 0.04047772363833373
+          },
+          "50": {
+            "query_macro": 0.0753742054541692,
+            "group_macro": 0.07318845761036057
+          }
+        },
+        "scatter_track_r4__scatter_track_r8": {
+          "10": {
+            "query_macro": 0.18052081197457054,
+            "group_macro": 0.1764414690296524
+          },
+          "20": {
+            "query_macro": 0.22511790034857493,
+            "group_macro": 0.22067508587629311
+          },
+          "50": {
+            "query_macro": 0.29914701660857723,
+            "group_macro": 0.2952181033454409
+          }
+        },
+        "scatter_track_r4__scatter_track_axis_r4": {
+          "10": {
+            "query_macro": 0.020330120976009246,
+            "group_macro": 0.01927566912677202
+          },
+          "20": {
+            "query_macro": 0.029808283781014445,
+            "group_macro": 0.029123461708240997
+          },
+          "50": {
+            "query_macro": 0.05608980930900138,
+            "group_macro": 0.05542204271852203
+          }
+        },
+        "scatter_track_r4__scatter_group_r2": {
+          "10": {
+            "query_macro": 0.06304080377281428,
+            "group_macro": 0.06004503609455425
+          },
+          "20": {
+            "query_macro": 0.09627332376460725,
+            "group_macro": 0.0927184178909605
+          },
+          "50": {
+            "query_macro": 0.1601271273323719,
+            "group_macro": 0.15564817450460766
+          }
+        },
+        "scatter_track_r4__scatter_group_r4": {
+          "10": {
+            "query_macro": 0.152501537830631,
+            "group_macro": 0.14821147836136017
+          },
+          "20": {
+            "query_macro": 0.20516198482673584,
+            "group_macro": 0.2023667418682286
+          },
+          "50": {
+            "query_macro": 0.29828788189461,
+            "group_macro": 0.2969407350620431
+          }
+        },
+        "scatter_track_r4__scatter_group_r8": {
+          "10": {
+            "query_macro": 0.130551568587247,
+            "group_macro": 0.12578155540696925
+          },
+          "20": {
+            "query_macro": 0.17066844371539644,
+            "group_macro": 0.16760493160903067
+          },
+          "50": {
+            "query_macro": 0.2411420955505396,
+            "group_macro": 0.23681917877772707
+          }
+        },
+        "scatter_track_r4__scatter_group_axis_r4": {
+          "10": {
+            "query_macro": 0.020965757637891543,
+            "group_macro": 0.02212097851442158
+          },
+          "20": {
+            "query_macro": 0.031187205249130233,
+            "group_macro": 0.032003724681752645
+          },
+          "50": {
+            "query_macro": 0.05440639737543614,
+            "group_macro": 0.05460391918956006
+          }
+        },
+        "scatter_track_r4__blend_diagonal_track_weighted_a50": {
+          "10": {
+            "query_macro": 0.053352470781220046,
+            "group_macro": 0.05093359846660187
+          },
+          "20": {
+            "query_macro": 0.07051466065203957,
+            "group_macro": 0.06904387760998994
+          },
+          "50": {
+            "query_macro": 0.10769530449046202,
+            "group_macro": 0.1053819802414514
+          }
+        },
+        "scatter_track_r8__scatter_track_axis_r4": {
+          "10": {
+            "query_macro": 0.028572893172031547,
+            "group_macro": 0.027216961664191335
+          },
+          "20": {
+            "query_macro": 0.039276194381794485,
+            "group_macro": 0.0384352007318758
+          },
+          "50": {
+            "query_macro": 0.06515890916546847,
+            "group_macro": 0.06373043756615762
+          }
+        },
+        "scatter_track_r8__scatter_group_r2": {
+          "10": {
+            "query_macro": 0.03471396350215317,
+            "group_macro": 0.03309656320857813
+          },
+          "20": {
+            "query_macro": 0.053290957555877747,
+            "group_macro": 0.05061672627690798
+          },
+          "50": {
+            "query_macro": 0.09450891941767134,
+            "group_macro": 0.09059194654276491
+          }
+        },
+        "scatter_track_r8__scatter_group_r4": {
+          "10": {
+            "query_macro": 0.10722780397786175,
+            "group_macro": 0.10447467889146124
+          },
+          "20": {
+            "query_macro": 0.14007586631125318,
+            "group_macro": 0.13668532967097027
+          },
+          "50": {
+            "query_macro": 0.2029731392249329,
+            "group_macro": 0.19876518830110965
+          }
+        },
+        "scatter_track_r8__scatter_group_r8": {
+          "10": {
+            "query_macro": 0.24203403731801765,
+            "group_macro": 0.24099234673841458
+          },
+          "20": {
+            "query_macro": 0.2834273118720522,
+            "group_macro": 0.2819980216777518
+          },
+          "50": {
+            "query_macro": 0.3494894402296653,
+            "group_macro": 0.347389388990872
+          }
+        },
+        "scatter_track_r8__scatter_group_axis_r4": {
+          "10": {
+            "query_macro": 0.03174082427721957,
+            "group_macro": 0.032679068771006466
+          },
+          "20": {
+            "query_macro": 0.042674800082020466,
+            "group_macro": 0.043240592368719424
+          },
+          "50": {
+            "query_macro": 0.06642608160754288,
+            "group_macro": 0.06540454687605406
+          }
+        },
+        "scatter_track_r8__blend_diagonal_track_weighted_a50": {
+          "10": {
+            "query_macro": 0.08569817510765373,
+            "group_macro": 0.08466327212591755
+          },
+          "20": {
+            "query_macro": 0.10235800697149595,
+            "group_macro": 0.10048724066793227
+          },
+          "50": {
+            "query_macro": 0.1379270043059196,
+            "group_macro": 0.13472373892685896
+          }
+        },
+        "scatter_track_axis_r4__scatter_group_r2": {
+          "10": {
+            "query_macro": 0.013204839040393455,
+            "group_macro": 0.012989656880113071
+          },
+          "20": {
+            "query_macro": 0.022298544187000967,
+            "group_macro": 0.02197149342840829
+          },
+          "50": {
+            "query_macro": 0.04532089399220864,
+            "group_macro": 0.044471379578593234
+          }
+        },
+        "scatter_track_axis_r4__scatter_group_r4": {
+          "10": {
+            "query_macro": 0.024615542341602705,
+            "group_macro": 0.023980945046958784
+          },
+          "20": {
+            "query_macro": 0.03678490875538444,
+            "group_macro": 0.03576312409552855
+          },
+          "50": {
+            "query_macro": 0.06735903219191927,
+            "group_macro": 0.06639975305028788
+          }
+        },
+        "scatter_track_axis_r4__scatter_group_r8": {
+          "10": {
+            "query_macro": 0.03326840270658206,
+            "group_macro": 0.031890156780618385
+          },
+          "20": {
+            "query_macro": 0.04653988107443403,
+            "group_macro": 0.045453537045099406
+          },
+          "50": {
+            "query_macro": 0.07799056797211053,
+            "group_macro": 0.07712582108688794
+          }
+        },
+        "scatter_track_axis_r4__scatter_group_axis_r4": {
+          "10": {
+            "query_macro": 0.2375948328890667,
+            "group_macro": 0.23395648479021364
+          },
+          "20": {
+            "query_macro": 0.2835298339142911,
+            "group_macro": 0.28035045760740496
+          },
+          "50": {
+            "query_macro": 0.3606417879844299,
+            "group_macro": 0.3586948025586333
+          }
+        },
+        "scatter_track_axis_r4__blend_diagonal_track_weighted_a50": {
+          "10": {
+            "query_macro": 0.07787574328481174,
+            "group_macro": 0.07731020989269886
+          },
+          "20": {
+            "query_macro": 0.1059257740414166,
+            "group_macro": 0.10721206095070317
+          },
+          "50": {
+            "query_macro": 0.15676235390608526,
+            "group_macro": 0.1583451939338728
+          }
+        },
+        "scatter_group_r2__scatter_group_r4": {
+          "10": {
+            "query_macro": 0.12654295673569954,
+            "group_macro": 0.12313208960404572
+          },
+          "20": {
+            "query_macro": 0.1708273528808682,
+            "group_macro": 0.16712246233285483
+          },
+          "50": {
+            "query_macro": 0.2455854008611811,
+            "group_macro": 0.2398319814164303
+          }
+        },
+        "scatter_group_r2__scatter_group_r8": {
+          "10": {
+            "query_macro": 0.05008201763379325,
+            "group_macro": 0.04815036109906424
+          },
+          "20": {
+            "query_macro": 0.07533319663727586,
+            "group_macro": 0.0722059859637302
+          },
+          "50": {
+            "query_macro": 0.12683616977649625,
+            "group_macro": 0.12229554853920478
+          }
+        },
+        "scatter_group_r2__scatter_group_axis_r4": {
+          "10": {
+            "query_macro": 0.014568382202173163,
+            "group_macro": 0.014488246136610474
+          },
+          "20": {
+            "query_macro": 0.02436948944023055,
+            "group_macro": 0.02428126161265317
+          },
+          "50": {
+            "query_macro": 0.0480459298749236,
+            "group_macro": 0.04770866147976472
+          }
+        },
+        "scatter_group_r2__blend_diagonal_track_weighted_a50": {
+          "10": {
+            "query_macro": 0.028091039573507715,
+            "group_macro": 0.026395538542535835
+          },
+          "20": {
+            "query_macro": 0.04271580889891607,
+            "group_macro": 0.041637062133558625
+          },
+          "50": {
+            "query_macro": 0.07616977650194495,
+            "group_macro": 0.07474670887416687
+          }
+        },
+        "scatter_group_r4__scatter_group_r8": {
+          "10": {
+            "query_macro": 0.19020914496616348,
+            "group_macro": 0.1871980308548811
+          },
+          "20": {
+            "query_macro": 0.23693869181874117,
+            "group_macro": 0.23349234302980332
+          },
+          "50": {
+            "query_macro": 0.31145581299980324,
+            "group_macro": 0.3069103795458031
+          }
+        },
+        "scatter_group_r4__scatter_group_axis_r4": {
+          "10": {
+            "query_macro": 0.030100471601394105,
+            "group_macro": 0.03178140575340118
+          },
+          "20": {
+            "query_macro": 0.043243797416447335,
+            "group_macro": 0.04390849031227792
+          },
+          "50": {
+            "query_macro": 0.07246257945457925,
+            "group_macro": 0.07216512088892671
+          }
+        },
+        "scatter_group_r4__blend_diagonal_track_weighted_a50": {
+          "10": {
+            "query_macro": 0.06168751281525829,
+            "group_macro": 0.06042481068109742
+          },
+          "20": {
+            "query_macro": 0.08273016198482418,
+            "group_macro": 0.0812258837475072
+          },
+          "50": {
+            "query_macro": 0.12427927004305332,
+            "group_macro": 0.12207116393927388
+          }
+        },
+        "scatter_group_r8__scatter_group_axis_r4": {
+          "10": {
+            "query_macro": 0.04025015378306435,
+            "group_macro": 0.0422273356438307
+          },
+          "20": {
+            "query_macro": 0.054305925774044445,
+            "group_macro": 0.05506648389370947
+          },
+          "50": {
+            "query_macro": 0.08375230674594655,
+            "group_macro": 0.08395427262432839
+          }
+        },
+        "scatter_group_r8__blend_diagonal_track_weighted_a50": {
+          "10": {
+            "query_macro": 0.10189665778142981,
+            "group_macro": 0.10226738337225916
+          },
+          "20": {
+            "query_macro": 0.1232827557924914,
+            "group_macro": 0.12388636971843463
+          },
+          "50": {
+            "query_macro": 0.16453352470780921,
+            "group_macro": 0.16401273042841277
+          }
+        },
+        "scatter_group_axis_r4__blend_diagonal_track_weighted_a50": {
+          "10": {
+            "query_macro": 0.0920032807053581,
+            "group_macro": 0.09624778551884874
+          },
+          "20": {
+            "query_macro": 0.12132971088783585,
+            "group_macro": 0.1253175200204649
+          },
+          "50": {
+            "query_macro": 0.17582120155833084,
+            "group_macro": 0.18069453573070993
+          }
+        }
+      },
+      "same_group_neighbor_fraction_query_macro": {
+        "bliss_static_unit": {
+          "10": 0.12707607135534166,
+          "20": 0.1026706992003249,
+          "50": 0.07604880049210179
+        },
+        "bliss_train_standardized": {
+          "10": 0.1482058642608135,
+          "20": 0.11855648964526917,
+          "50": 0.08727701455812599
+        },
+        "genre_centered_cosine": {
+          "10": 0.3000102522042167,
+          "20": 0.24422800902193834,
+          "50": 0.1792351855648897
+        },
+        "mood_centered_cosine": {
+          "10": 0.2770760713553324,
+          "20": 0.22256510149681888,
+          "50": 0.163772811154392
+        },
+        "equal_head_cost": {
+          "10": 0.34766249743694366,
+          "20": 0.2776450686897683,
+          "50": 0.19978060282960292
+        },
+        "diagonal_track_weighted": {
+          "10": 0.16297929054746296,
+          "20": 0.12891121591141605,
+          "50": 0.09296083657986008
+        },
+        "diagonal_group_weighted": {
+          "10": 0.15888866106212357,
+          "20": 0.12546647529218324,
+          "50": 0.09074225958580635
+        },
+        "mahalanobis_shrinkage": {
+          "10": 0.1730674595037888,
+          "20": 0.13380151732622034,
+          "50": 0.09393889686282078
+        },
+        "scatter_track_r2": {
+          "10": 0.04272093500102649,
+          "20": 0.04111133893787362,
+          "50": 0.0386590116875133
+        },
+        "scatter_track_r4": {
+          "10": 0.07233955300389912,
+          "20": 0.0650143530859133,
+          "50": 0.05607750666393249
+        },
+        "scatter_track_r8": {
+          "10": 0.12361082632766174,
+          "20": 0.10326020094319951,
+          "50": 0.07951609596062807
+        },
+        "scatter_track_axis_r4": {
+          "10": 0.05249128562641158,
+          "20": 0.04804695509534792,
+          "50": 0.04215501332786556
+        },
+        "scatter_group_r2": {
+          "10": 0.043612876768506406,
+          "20": 0.043443715398812734,
+          "50": 0.04112364158294063
+        },
+        "scatter_group_r4": {
+          "10": 0.08095140455198287,
+          "20": 0.0720832478982968,
+          "50": 0.06093500102521871
+        },
+        "scatter_group_r8": {
+          "10": 0.12718884560180488,
+          "20": 0.10569509944637748,
+          "50": 0.08203198687717467
+        },
+        "scatter_group_axis_r4": {
+          "10": 0.061492720935003575,
+          "20": 0.055525938076688625,
+          "50": 0.04643633381176953
+        },
+        "blend_diagonal_track_weighted_a50": {
+          "10": 0.1464834939511972,
+          "20": 0.11706992003280334,
+          "50": 0.08554234160344051
+        }
+      }
+    },
+    "other_identity_groups": {
+      "queries": 9754,
+      "requested_queries": 9754,
+      "query_groups": 281,
+      "requested_groups": 281,
+      "overlap": {
+        "bliss_static_unit__bliss_train_standardized": {
+          "10": {
+            "query_macro": 0.43772811154399,
+            "group_macro": 0.44246043679636105
+          },
+          "20": {
+            "query_macro": 0.46779782653270374,
+            "group_macro": 0.46966239352604944
+          },
+          "50": {
+            "query_macro": 0.5065491080582297,
+            "group_macro": 0.5077002171154325
+          }
+        },
+        "bliss_static_unit__genre_centered_cosine": {
+          "10": {
+            "query_macro": 0.010036907935205971,
+            "group_macro": 0.01101131099815174
+          },
+          "20": {
+            "query_macro": 0.01714168546237448,
+            "group_macro": 0.017912129121560857
+          },
+          "50": {
+            "query_macro": 0.03245437769120417,
+            "group_macro": 0.03307623432758789
+          }
+        },
+        "bliss_static_unit__mood_centered_cosine": {
+          "10": {
+            "query_macro": 0.010436743899938372,
+            "group_macro": 0.00944378466848369
+          },
+          "20": {
+            "query_macro": 0.0169366413778963,
+            "group_macro": 0.015831619581504655
+          },
+          "50": {
+            "query_macro": 0.031531679311052566,
+            "group_macro": 0.030403458632874508
+          }
+        },
+        "bliss_static_unit__equal_head_cost": {
+          "10": {
+            "query_macro": 0.011759278244822483,
+            "group_macro": 0.01172324334812315
+          },
+          "20": {
+            "query_macro": 0.01904859544802162,
+            "group_macro": 0.018764468925258442
+          },
+          "50": {
+            "query_macro": 0.035812999794956606,
+            "group_macro": 0.03547736582093003
+          }
+        },
+        "bliss_static_unit__diagonal_track_weighted": {
+          "10": {
+            "query_macro": 0.35648964527374255,
+            "group_macro": 0.35866318095807787
+          },
+          "20": {
+            "query_macro": 0.3852368259175725,
+            "group_macro": 0.3866874461827424
+          },
+          "50": {
+            "query_macro": 0.4288681566537048,
+            "group_macro": 0.43421632395943477
+          }
+        },
+        "bliss_static_unit__diagonal_group_weighted": {
+          "10": {
+            "query_macro": 0.3843653885585495,
+            "group_macro": 0.3878668108464811
+          },
+          "20": {
+            "query_macro": 0.4122103752306748,
+            "group_macro": 0.41399138837511507
+          },
+          "50": {
+            "query_macro": 0.4544310026655853,
+            "group_macro": 0.4596222720900355
+          }
+        },
+        "bliss_static_unit__mahalanobis_shrinkage": {
+          "10": {
+            "query_macro": 0.24725240926798947,
+            "group_macro": 0.25029567053657226
+          },
+          "20": {
+            "query_macro": 0.2738876358417063,
+            "group_macro": 0.2746811082882625
+          },
+          "50": {
+            "query_macro": 0.30944638097192373,
+            "group_macro": 0.3090071735448891
+          }
+        },
+        "bliss_static_unit__scatter_track_r2": {
+          "10": {
+            "query_macro": 0.01908960426491643,
+            "group_macro": 0.01816908106959549
+          },
+          "20": {
+            "query_macro": 0.032171416854625524,
+            "group_macro": 0.031104340284774375
+          },
+          "50": {
+            "query_macro": 0.060463399630919366,
+            "group_macro": 0.05941025058349239
+          }
+        },
+        "bliss_static_unit__scatter_track_r4": {
+          "10": {
+            "query_macro": 0.03298134098831256,
+            "group_macro": 0.03277387505193675
+          },
+          "20": {
+            "query_macro": 0.04963604675005442,
+            "group_macro": 0.048883418023232976
+          },
+          "50": {
+            "query_macro": 0.08409678080787063,
+            "group_macro": 0.08277496175506242
+          }
+        },
+        "bliss_static_unit__scatter_track_r8": {
+          "10": {
+            "query_macro": 0.049138814845193446,
+            "group_macro": 0.04875696176060352
+          },
+          "20": {
+            "query_macro": 0.06860775066639314,
+            "group_macro": 0.06804761743180944
+          },
+          "50": {
+            "query_macro": 0.1059565306540877,
+            "group_macro": 0.10520705347524954
+          }
+        },
+        "bliss_static_unit__scatter_track_axis_r4": {
+          "10": {
+            "query_macro": 0.06664957965963096,
+            "group_macro": 0.06662166747555996
+          },
+          "20": {
+            "query_macro": 0.09433565716628796,
+            "group_macro": 0.09480742223767721
+          },
+          "50": {
+            "query_macro": 0.1439778552388713,
+            "group_macro": 0.1454571475518682
+          }
+        },
+        "bliss_static_unit__scatter_group_r2": {
+          "10": {
+            "query_macro": 0.020668443715398225,
+            "group_macro": 0.019812856412520338
+          },
+          "20": {
+            "query_macro": 0.03415009226983998,
+            "group_macro": 0.033466747554719505
+          },
+          "50": {
+            "query_macro": 0.064976419930283,
+            "group_macro": 0.06448960058225822
+          }
+        },
+        "bliss_static_unit__scatter_group_r4": {
+          "10": {
+            "query_macro": 0.03996309206479486,
+            "group_macro": 0.03934524173175938
+          },
+          "20": {
+            "query_macro": 0.06030859134714102,
+            "group_macro": 0.0591847456008449
+          },
+          "50": {
+            "query_macro": 0.10007996719294318,
+            "group_macro": 0.09909076470993902
+          }
+        },
+        "bliss_static_unit__scatter_group_r8": {
+          "10": {
+            "query_macro": 0.06279475087144067,
+            "group_macro": 0.06391304638532155
+          },
+          "20": {
+            "query_macro": 0.0879075251178983,
+            "group_macro": 0.08834754698919296
+          },
+          "50": {
+            "query_macro": 0.13049620668443138,
+            "group_macro": 0.131590306119107
+          }
+        },
+        "bliss_static_unit__scatter_group_axis_r4": {
+          "10": {
+            "query_macro": 0.08498052081198057,
+            "group_macro": 0.08910304055280789
+          },
+          "20": {
+            "query_macro": 0.1165368054131596,
+            "group_macro": 0.11977122952428687
+          },
+          "50": {
+            "query_macro": 0.17079762148861583,
+            "group_macro": 0.17467694774689382
+          }
+        },
+        "bliss_static_unit__blend_diagonal_track_weighted_a50": {
+          "10": {
+            "query_macro": 0.6980418289932414,
+            "group_macro": 0.6993720636860687
+          },
+          "20": {
+            "query_macro": 0.717151937666592,
+            "group_macro": 0.7190144894857979
+          },
+          "50": {
+            "query_macro": 0.7419848267377522,
+            "group_macro": 0.7455229447363342
+          }
+        },
+        "bliss_train_standardized__genre_centered_cosine": {
+          "10": {
+            "query_macro": 0.01121591142095537,
+            "group_macro": 0.01201683919886297
+          },
+          "20": {
+            "query_macro": 0.017777322124256877,
+            "group_macro": 0.01878056628634164
+          },
+          "50": {
+            "query_macro": 0.03345089194176798,
+            "group_macro": 0.03410009054830847
+          }
+        },
+        "bliss_train_standardized__mood_centered_cosine": {
+          "10": {
+            "query_macro": 0.010354726266147111,
+            "group_macro": 0.00955570039356296
+          },
+          "20": {
+            "query_macro": 0.017151937666598453,
+            "group_macro": 0.01664786268850349
+          },
+          "50": {
+            "query_macro": 0.03207709657576443,
+            "group_macro": 0.031191970772669986
+          }
+        },
+        "bliss_train_standardized__equal_head_cost": {
+          "10": {
+            "query_macro": 0.012456428132048208,
+            "group_macro": 0.01259447896439451
+          },
+          "20": {
+            "query_macro": 0.01984314127537461,
+            "group_macro": 0.019921700016099744
+          },
+          "50": {
+            "query_macro": 0.03675825302440087,
+            "group_macro": 0.03649171246578024
+          }
+        },
+        "bliss_train_standardized__diagonal_track_weighted": {
+          "10": {
+            "query_macro": 0.3677773221242667,
+            "group_macro": 0.36967250928090956
+          },
+          "20": {
+            "query_macro": 0.3979136764404364,
+            "group_macro": 0.4000031513813039
+          },
+          "50": {
+            "query_macro": 0.4402563051056195,
+            "group_macro": 0.44496261986729874
+          }
+        },
+        "bliss_train_standardized__diagonal_group_weighted": {
+          "10": {
+            "query_macro": 0.3668443715398924,
+            "group_macro": 0.36834873705763294
+          },
+          "20": {
+            "query_macro": 0.3965347549723181,
+            "group_macro": 0.3975596773944544
+          },
+          "50": {
+            "query_macro": 0.4389296698790493,
+            "group_macro": 0.44179545423908506
+          }
+        },
+        "bliss_train_standardized__mahalanobis_shrinkage": {
+          "10": {
+            "query_macro": 0.3712118105392743,
+            "group_macro": 0.36955741020094085
+          },
+          "20": {
+            "query_macro": 0.39860570022555014,
+            "group_macro": 0.39849900060512694
+          },
+          "50": {
+            "query_macro": 0.43596063153580344,
+            "group_macro": 0.4343990749023299
+          }
+        },
+        "bliss_train_standardized__scatter_track_r2": {
+          "10": {
+            "query_macro": 0.018218166905884264,
+            "group_macro": 0.01749879725239658
+          },
+          "20": {
+            "query_macro": 0.030382407217553378,
+            "group_macro": 0.029002855063896445
+          },
+          "50": {
+            "query_macro": 0.05765839655525866,
+            "group_macro": 0.05602434873648947
+          }
+        },
+        "bliss_train_standardized__scatter_track_r4": {
+          "10": {
+            "query_macro": 0.03323764609391034,
+            "group_macro": 0.03323394288095506
+          },
+          "20": {
+            "query_macro": 0.04959503793315883,
+            "group_macro": 0.048214772521999134
+          },
+          "50": {
+            "query_macro": 0.08468320688947772,
+            "group_macro": 0.08301477796306164
+          }
+        },
+        "bliss_train_standardized__scatter_track_r8": {
+          "10": {
+            "query_macro": 0.0484211605495199,
+            "group_macro": 0.04787785989998228
+          },
+          "20": {
+            "query_macro": 0.06834631945868347,
+            "group_macro": 0.06689286716473825
+          },
+          "50": {
+            "query_macro": 0.10715398810743998,
+            "group_macro": 0.10537185084666616
+          }
+        },
+        "bliss_train_standardized__scatter_track_axis_r4": {
+          "10": {
+            "query_macro": 0.035380356776707374,
+            "group_macro": 0.03639720316835174
+          },
+          "20": {
+            "query_macro": 0.05290137379536948,
+            "group_macro": 0.05489873054363605
+          },
+          "50": {
+            "query_macro": 0.08681976624974043,
+            "group_macro": 0.08939220620122212
+          }
+        },
+        "bliss_train_standardized__scatter_group_r2": {
+          "10": {
+            "query_macro": 0.018043879434077873,
+            "group_macro": 0.016863259812710158
+          },
+          "20": {
+            "query_macro": 0.02990567972114132,
+            "group_macro": 0.02871273470150232
+          },
+          "50": {
+            "query_macro": 0.05828173057207226,
+            "group_macro": 0.05754155193125691
+          }
+        },
+        "bliss_train_standardized__scatter_group_r4": {
+          "10": {
+            "query_macro": 0.03467295468525759,
+            "group_macro": 0.03395759510270178
+          },
+          "20": {
+            "query_macro": 0.052962887020712744,
+            "group_macro": 0.05178991329805303
+          },
+          "50": {
+            "query_macro": 0.09155013327865101,
+            "group_macro": 0.09059666002030914
+          }
+        },
+        "bliss_train_standardized__scatter_group_r8": {
+          "10": {
+            "query_macro": 0.05705351650605152,
+            "group_macro": 0.057497972749911884
+          },
+          "20": {
+            "query_macro": 0.08142300594627688,
+            "group_macro": 0.08166858837861964
+          },
+          "50": {
+            "query_macro": 0.12422595858108954,
+            "group_macro": 0.12384149734037861
+          }
+        },
+        "bliss_train_standardized__scatter_group_axis_r4": {
+          "10": {
+            "query_macro": 0.03946073405782346,
+            "group_macro": 0.042427267849556395
+          },
+          "20": {
+            "query_macro": 0.05854521222062913,
+            "group_macro": 0.06047403566535899
+          },
+          "50": {
+            "query_macro": 0.09314947713758087,
+            "group_macro": 0.09573657974005084
+          }
+        },
+        "bliss_train_standardized__blend_diagonal_track_weighted_a50": {
+          "10": {
+            "query_macro": 0.49218782038138087,
+            "group_macro": 0.4958333109201103
+          },
+          "20": {
+            "query_macro": 0.5228265327045337,
+            "group_macro": 0.5251586604470695
+          },
+          "50": {
+            "query_macro": 0.5593541111338887,
+            "group_macro": 0.5602147840675562
+          }
+        },
+        "genre_centered_cosine__mood_centered_cosine": {
+          "10": {
+            "query_macro": 0.10955505433668813,
+            "group_macro": 0.11302619124872336
+          },
+          "20": {
+            "query_macro": 0.13904039368463852,
+            "group_macro": 0.14451945227905935
+          },
+          "50": {
+            "query_macro": 0.18758663112568924,
+            "group_macro": 0.19520566254192626
+          }
+        },
+        "genre_centered_cosine__equal_head_cost": {
+          "10": {
+            "query_macro": 0.3503178183309407,
+            "group_macro": 0.3530630595151115
+          },
+          "20": {
+            "query_macro": 0.3944228009021956,
+            "group_macro": 0.39762596630346014
+          },
+          "50": {
+            "query_macro": 0.45630305515686315,
+            "group_macro": 0.45966119877471545
+          }
+        },
+        "genre_centered_cosine__diagonal_track_weighted": {
+          "10": {
+            "query_macro": 0.011841295878613744,
+            "group_macro": 0.012998038948771773
+          },
+          "20": {
+            "query_macro": 0.018899938486774896,
+            "group_macro": 0.020119955145622228
+          },
+          "50": {
+            "query_macro": 0.0353844576583971,
+            "group_macro": 0.036138640492429576
+          }
+        },
+        "genre_centered_cosine__diagonal_group_weighted": {
+          "10": {
+            "query_macro": 0.012025835554644083,
+            "group_macro": 0.01298924774283337
+          },
+          "20": {
+            "query_macro": 0.018997334426902036,
+            "group_macro": 0.020116997666121426
+          },
+          "50": {
+            "query_macro": 0.03557104777527218,
+            "group_macro": 0.036411915627347614
+          }
+        },
+        "genre_centered_cosine__mahalanobis_shrinkage": {
+          "10": {
+            "query_macro": 0.01015993438589286,
+            "group_macro": 0.010902507843631514
+          },
+          "20": {
+            "query_macro": 0.01582427721960218,
+            "group_macro": 0.016389095622297505
+          },
+          "50": {
+            "query_macro": 0.029610416239492246,
+            "group_macro": 0.03038393231113924
+          }
+        },
+        "genre_centered_cosine__scatter_track_r2": {
+          "10": {
+            "query_macro": 0.005454172647119178,
+            "group_macro": 0.005110679021433624
+          },
+          "20": {
+            "query_macro": 0.01052901373795338,
+            "group_macro": 0.010125905365593666
+          },
+          "50": {
+            "query_macro": 0.023801517326226283,
+            "group_macro": 0.023449660178239053
+          }
+        },
+        "genre_centered_cosine__scatter_track_r4": {
+          "10": {
+            "query_macro": 0.008427311872052473,
+            "group_macro": 0.008515605518342836
+          },
+          "20": {
+            "query_macro": 0.014470986262046069,
+            "group_macro": 0.01440793531063035
+          },
+          "50": {
+            "query_macro": 0.029114209555055347,
+            "group_macro": 0.028962886487518862
+          }
+        },
+        "genre_centered_cosine__scatter_track_r8": {
+          "10": {
+            "query_macro": 0.00928849702686072,
+            "group_macro": 0.009871071983227557
+          },
+          "20": {
+            "query_macro": 0.016034447406192264,
+            "group_macro": 0.01644029208291149
+          },
+          "50": {
+            "query_macro": 0.03157678900963776,
+            "group_macro": 0.03132753987225247
+          }
+        },
+        "genre_centered_cosine__scatter_track_axis_r4": {
+          "10": {
+            "query_macro": 0.005946278449866774,
+            "group_macro": 0.005790381194609724
+          },
+          "20": {
+            "query_macro": 0.01018556489645246,
+            "group_macro": 0.009757209835650267
+          },
+          "50": {
+            "query_macro": 0.02255074841090933,
+            "group_macro": 0.02188946976273923
+          }
+        },
+        "genre_centered_cosine__scatter_group_r2": {
+          "10": {
+            "query_macro": 0.006551158499077363,
+            "group_macro": 0.006670188293763764
+          },
+          "20": {
+            "query_macro": 0.012200123026450347,
+            "group_macro": 0.012352738033852088
+          },
+          "50": {
+            "query_macro": 0.025542341603445894,
+            "group_macro": 0.025827415930573073
+          }
+        },
+        "genre_centered_cosine__scatter_group_r4": {
+          "10": {
+            "query_macro": 0.009216731597293365,
+            "group_macro": 0.009928143495645896
+          },
+          "20": {
+            "query_macro": 0.01570637687102716,
+            "group_macro": 0.016833667470769673
+          },
+          "50": {
+            "query_macro": 0.031086733647734878,
+            "group_macro": 0.031857819800628906
+          }
+        },
+        "genre_centered_cosine__scatter_group_r8": {
+          "10": {
+            "query_macro": 0.010836579864670797,
+            "group_macro": 0.012539105060690765
+          },
+          "20": {
+            "query_macro": 0.01778757432848079,
+            "group_macro": 0.01895802118510207
+          },
+          "50": {
+            "query_macro": 0.03474472011482522,
+            "group_macro": 0.03542877228636229
+          }
+        },
+        "genre_centered_cosine__scatter_group_axis_r4": {
+          "10": {
+            "query_macro": 0.006715193766659884,
+            "group_macro": 0.0068544056965945885
+          },
+          "20": {
+            "query_macro": 0.011082632766044402,
+            "group_macro": 0.011670547062705776
+          },
+          "50": {
+            "query_macro": 0.023157678900964745,
+            "group_macro": 0.0230819494265858
+          }
+        },
+        "genre_centered_cosine__blend_diagonal_track_weighted_a50": {
+          "10": {
+            "query_macro": 0.011195407012507543,
+            "group_macro": 0.012159015412848622
+          },
+          "20": {
+            "query_macro": 0.01826430182489256,
+            "group_macro": 0.01951724384812879
+          },
+          "50": {
+            "query_macro": 0.03494976419930338,
+            "group_macro": 0.03580181571390172
+          }
+        },
+        "mood_centered_cosine__equal_head_cost": {
+          "10": {
+            "query_macro": 0.41769530449046455,
+            "group_macro": 0.4256059370497007
+          },
+          "20": {
+            "query_macro": 0.4602983391429171,
+            "group_macro": 0.47012208091083213
+          },
+          "50": {
+            "query_macro": 0.5148964527373334,
+            "group_macro": 0.5253822400289999
+          }
+        },
+        "mood_centered_cosine__diagonal_track_weighted": {
+          "10": {
+            "query_macro": 0.01108263276604456,
+            "group_macro": 0.010620171387912497
+          },
+          "20": {
+            "query_macro": 0.018715398810744573,
+            "group_macro": 0.018069218400197647
+          },
+          "50": {
+            "query_macro": 0.03482263686692704,
+            "group_macro": 0.033716451926372064
+          }
+        },
+        "mood_centered_cosine__diagonal_group_weighted": {
+          "10": {
+            "query_macro": 0.011185154808283644,
+            "group_macro": 0.01039416021463176
+          },
+          "20": {
+            "query_macro": 0.018858929669879267,
+            "group_macro": 0.018058427696693656
+          },
+          "50": {
+            "query_macro": 0.03482673774861662,
+            "group_macro": 0.03359241025392343
+          }
+        },
+        "mood_centered_cosine__mahalanobis_shrinkage": {
+          "10": {
+            "query_macro": 0.008601599343858896,
+            "group_macro": 0.008395450908467002
+          },
+          "20": {
+            "query_macro": 0.014327455402911405,
+            "group_macro": 0.014336292671964101
+          },
+          "50": {
+            "query_macro": 0.0277978265327055,
+            "group_macro": 0.02789132141385358
+          }
+        },
+        "mood_centered_cosine__scatter_track_r2": {
+          "10": {
+            "query_macro": 0.005013327865491124,
+            "group_macro": 0.004535580272649243
+          },
+          "20": {
+            "query_macro": 0.009693459093704889,
+            "group_macro": 0.00905773733752118
+          },
+          "50": {
+            "query_macro": 0.02197662497437046,
+            "group_macro": 0.021191943783517242
+          }
+        },
+        "mood_centered_cosine__scatter_track_r4": {
+          "10": {
+            "query_macro": 0.007053516506048841,
+            "group_macro": 0.006685368439201505
+          },
+          "20": {
+            "query_macro": 0.01339450481853559,
+            "group_macro": 0.013051089068161218
+          },
+          "50": {
+            "query_macro": 0.02760508509329624,
+            "group_macro": 0.026563937528828078
+          }
+        },
+        "mood_centered_cosine__scatter_track_r8": {
+          "10": {
+            "query_macro": 0.008437564076276374,
+            "group_macro": 0.007767127545798896
+          },
+          "20": {
+            "query_macro": 0.015209144966167525,
+            "group_macro": 0.014277443051603929
+          },
+          "50": {
+            "query_macro": 0.03060282960836672,
+            "group_macro": 0.029468701976899457
+          }
+        },
+        "mood_centered_cosine__scatter_track_axis_r4": {
+          "10": {
+            "query_macro": 0.005966782858314592,
+            "group_macro": 0.006017196617970804
+          },
+          "20": {
+            "query_macro": 0.010426491695714288,
+            "group_macro": 0.009852318949088217
+          },
+          "50": {
+            "query_macro": 0.02162599958991284,
+            "group_macro": 0.021029372206448255
+          }
+        },
+        "mood_centered_cosine__scatter_group_r2": {
+          "10": {
+            "query_macro": 0.006028296083658042,
+            "group_macro": 0.005709560192915892
+          },
+          "20": {
+            "query_macro": 0.010985236825917268,
+            "group_macro": 0.010678652657664768
+          },
+          "50": {
+            "query_macro": 0.024668853803568716,
+            "group_macro": 0.023857751402757428
+          }
+        },
+        "mood_centered_cosine__scatter_group_r4": {
+          "10": {
+            "query_macro": 0.007883945048185362,
+            "group_macro": 0.007555632481560116
+          },
+          "20": {
+            "query_macro": 0.014353085913471111,
+            "group_macro": 0.014344517523627219
+          },
+          "50": {
+            "query_macro": 0.02985851958171097,
+            "group_macro": 0.029085761881479273
+          }
+        },
+        "mood_centered_cosine__scatter_group_r8": {
+          "10": {
+            "query_macro": 0.008796391224113145,
+            "group_macro": 0.009366243509980984
+          },
+          "20": {
+            "query_macro": 0.016429157268812767,
+            "group_macro": 0.0163158299533995
+          },
+          "50": {
+            "query_macro": 0.0326102111954078,
+            "group_macro": 0.03205279256081827
+          }
+        },
+        "mood_centered_cosine__scatter_group_axis_r4": {
+          "10": {
+            "query_macro": 0.006325610006151378,
+            "group_macro": 0.0060166588410975
+          },
+          "20": {
+            "query_macro": 0.010564896452737053,
+            "group_macro": 0.010362236614010506
+          },
+          "50": {
+            "query_macro": 0.022114004510970817,
+            "group_macro": 0.021152491026722252
+          }
+        },
+        "mood_centered_cosine__blend_diagonal_track_weighted_a50": {
+          "10": {
+            "query_macro": 0.01102111954070112,
+            "group_macro": 0.010159658845951632
+          },
+          "20": {
+            "query_macro": 0.018197662497437123,
+            "group_macro": 0.017708363262670272
+          },
+          "50": {
+            "query_macro": 0.033986057002256015,
+            "group_macro": 0.032768638153389894
+          }
+        },
+        "equal_head_cost__diagonal_track_weighted": {
+          "10": {
+            "query_macro": 0.013553413984006326,
+            "group_macro": 0.014148945704623012
+          },
+          "20": {
+            "query_macro": 0.020811974574533938,
+            "group_macro": 0.021439129805185957
+          },
+          "50": {
+            "query_macro": 0.03907320073815927,
+            "group_macro": 0.03911364491693721
+          }
+        },
+        "equal_head_cost__diagonal_group_weighted": {
+          "10": {
+            "query_macro": 0.01345089194176727,
+            "group_macro": 0.01364555695265825
+          },
+          "20": {
+            "query_macro": 0.020709452532294847,
+            "group_macro": 0.021093379715055555
+          },
+          "50": {
+            "query_macro": 0.03903629280295314,
+            "group_macro": 0.038785109105155834
+          }
+        },
+        "equal_head_cost__mahalanobis_shrinkage": {
+          "10": {
+            "query_macro": 0.010549518146401354,
+            "group_macro": 0.010806279945884697
+          },
+          "20": {
+            "query_macro": 0.017228829198277767,
+            "group_macro": 0.017760810479850623
+          },
+          "50": {
+            "query_macro": 0.03216116465040039,
+            "group_macro": 0.03271338914210897
+          }
+        },
+        "equal_head_cost__scatter_track_r2": {
+          "10": {
+            "query_macro": 0.005361902809104004,
+            "group_macro": 0.005096501479400557
+          },
+          "20": {
+            "query_macro": 0.010554644248513127,
+            "group_macro": 0.010322750573668443
+          },
+          "50": {
+            "query_macro": 0.02443715398810846,
+            "group_macro": 0.023828461628026036
+          }
+        },
+        "equal_head_cost__scatter_track_r4": {
+          "10": {
+            "query_macro": 0.008693869181874071,
+            "group_macro": 0.008221538363308214
+          },
+          "20": {
+            "query_macro": 0.015496206684437077,
+            "group_macro": 0.015048611121257632
+          },
+          "50": {
+            "query_macro": 0.031320483904040144,
+            "group_macro": 0.0301323150183339
+          }
+        },
+        "equal_head_cost__scatter_track_r8": {
+          "10": {
+            "query_macro": 0.01036497847037103,
+            "group_macro": 0.010203933166783708
+          },
+          "20": {
+            "query_macro": 0.01732109903629294,
+            "group_macro": 0.017172278396822574
+          },
+          "50": {
+            "query_macro": 0.03457863440639788,
+            "group_macro": 0.03392288886040523
+          }
+        },
+        "equal_head_cost__scatter_track_axis_r4": {
+          "10": {
+            "query_macro": 0.006438384252614371,
+            "group_macro": 0.006084199728599092
+          },
+          "20": {
+            "query_macro": 0.010939101906909679,
+            "group_macro": 0.010457387737844664
+          },
+          "50": {
+            "query_macro": 0.023885585400862386,
+            "group_macro": 0.0229947484326809
+          }
+        },
+        "equal_head_cost__scatter_group_r2": {
+          "10": {
+            "query_macro": 0.006530654090629545,
+            "group_macro": 0.006090588625333774
+          },
+          "20": {
+            "query_macro": 0.012046339963091715,
+            "group_macro": 0.011661735394190346
+          },
+          "50": {
+            "query_macro": 0.02734672954685367,
+            "group_macro": 0.02641268257507926
+          }
+        },
+        "equal_head_cost__scatter_group_r4": {
+          "10": {
+            "query_macro": 0.009421775681771516,
+            "group_macro": 0.009620491314539285
+          },
+          "20": {
+            "query_macro": 0.0164394094730367,
+            "group_macro": 0.016978518586236387
+          },
+          "50": {
+            "query_macro": 0.03410088168956398,
+            "group_macro": 0.033492929115456344
+          }
+        },
+        "equal_head_cost__scatter_group_r8": {
+          "10": {
+            "query_macro": 0.010928849702685947,
+            "group_macro": 0.011636480829184427
+          },
+          "20": {
+            "query_macro": 0.0188127947508717,
+            "group_macro": 0.01903297007138308
+          },
+          "50": {
+            "query_macro": 0.03766659831863912,
+            "group_macro": 0.03720921130428253
+          }
+        },
+        "equal_head_cost__scatter_group_axis_r4": {
+          "10": {
+            "query_macro": 0.0070227598933771136,
+            "group_macro": 0.006874252956262707
+          },
+          "20": {
+            "query_macro": 0.011605495181463702,
+            "group_macro": 0.011733676207055217
+          },
+          "50": {
+            "query_macro": 0.024375640762765084,
+            "group_macro": 0.02348808839128155
+          }
+        },
+        "equal_head_cost__blend_diagonal_track_weighted_a50": {
+          "10": {
+            "query_macro": 0.012753742054541528,
+            "group_macro": 0.012771921695474276
+          },
+          "20": {
+            "query_macro": 0.02061205659216772,
+            "group_macro": 0.021145910827612722
+          },
+          "50": {
+            "query_macro": 0.038492925979086136,
+            "group_macro": 0.038213374079174675
+          }
+        },
+        "diagonal_track_weighted__diagonal_group_weighted": {
+          "10": {
+            "query_macro": 0.7895735083042776,
+            "group_macro": 0.7911158403388582
+          },
+          "20": {
+            "query_macro": 0.8106007791675424,
+            "group_macro": 0.8116863122682928
+          },
+          "50": {
+            "query_macro": 0.8384560180438727,
+            "group_macro": 0.8407841033915581
+          }
+        },
+        "diagonal_track_weighted__mahalanobis_shrinkage": {
+          "10": {
+            "query_macro": 0.22274964117284762,
+            "group_macro": 0.22831106137815058
+          },
+          "20": {
+            "query_macro": 0.24383329915931853,
+            "group_macro": 0.2478222873114675
+          },
+          "50": {
+            "query_macro": 0.2761861800287065,
+            "group_macro": 0.28140851251735
+          }
+        },
+        "diagonal_track_weighted__scatter_track_r2": {
+          "10": {
+            "query_macro": 0.026778757432847244,
+            "group_macro": 0.025679131097309228
+          },
+          "20": {
+            "query_macro": 0.04393069509944942,
+            "group_macro": 0.0423564035953362
+          },
+          "50": {
+            "query_macro": 0.08203813819970944,
+            "group_macro": 0.07981561103080333
+          }
+        },
+        "diagonal_track_weighted__scatter_track_r4": {
+          "10": {
+            "query_macro": 0.04604264916957318,
+            "group_macro": 0.04456849916970053
+          },
+          "20": {
+            "query_macro": 0.06736723395530078,
+            "group_macro": 0.06579187217883568
+          },
+          "50": {
+            "query_macro": 0.11174697559975018,
+            "group_macro": 0.10978272098609429
+          }
+        },
+        "diagonal_track_weighted__scatter_track_r8": {
+          "10": {
+            "query_macro": 0.06679311051876523,
+            "group_macro": 0.06570594604152943
+          },
+          "20": {
+            "query_macro": 0.0922852163215069,
+            "group_macro": 0.0906826003414455
+          },
+          "50": {
+            "query_macro": 0.13961861800286599,
+            "group_macro": 0.13703276806236692
+          }
+        },
+        "diagonal_track_weighted__scatter_track_axis_r4": {
+          "10": {
+            "query_macro": 0.08520606930490678,
+            "group_macro": 0.08626914974575958
+          },
+          "20": {
+            "query_macro": 0.11640352675825014,
+            "group_macro": 0.11722075378940323
+          },
+          "50": {
+            "query_macro": 0.17516711092884799,
+            "group_macro": 0.1765744200467893
+          }
+        },
+        "diagonal_track_weighted__scatter_group_r2": {
+          "10": {
+            "query_macro": 0.024143940947302916,
+            "group_macro": 0.02372561554011311
+          },
+          "20": {
+            "query_macro": 0.0401373795366029,
+            "group_macro": 0.039199589070478755
+          },
+          "50": {
+            "query_macro": 0.07583145376255612,
+            "group_macro": 0.0744280158329962
+          }
+        },
+        "diagonal_track_weighted__scatter_group_r4": {
+          "10": {
+            "query_macro": 0.0516095960631556,
+            "group_macro": 0.05007332684313012
+          },
+          "20": {
+            "query_macro": 0.07724010662292272,
+            "group_macro": 0.0754516687979727
+          },
+          "50": {
+            "query_macro": 0.12606520401885926,
+            "group_macro": 0.12427440800844446
+          }
+        },
+        "diagonal_track_weighted__scatter_group_r8": {
+          "10": {
+            "query_macro": 0.08328890711503546,
+            "group_macro": 0.08426406588908546
+          },
+          "20": {
+            "query_macro": 0.11320996514250298,
+            "group_macro": 0.11343248361899011
+          },
+          "50": {
+            "query_macro": 0.16629895427516717,
+            "group_macro": 0.16720162232921054
+          }
+        },
+        "diagonal_track_weighted__scatter_group_axis_r4": {
+          "10": {
+            "query_macro": 0.09275169161370374,
+            "group_macro": 0.09762429865584102
+          },
+          "20": {
+            "query_macro": 0.12648144351035037,
+            "group_macro": 0.13124983079793556
+          },
+          "50": {
+            "query_macro": 0.18527168341193168,
+            "group_macro": 0.1893294462941171
+          }
+        },
+        "diagonal_track_weighted__blend_diagonal_track_weighted_a50": {
+          "10": {
+            "query_macro": 0.5558950174287444,
+            "group_macro": 0.5590954497949653
+          },
+          "20": {
+            "query_macro": 0.5847293418084866,
+            "group_macro": 0.5857488691363726
+          },
+          "50": {
+            "query_macro": 0.6242669673979853,
+            "group_macro": 0.6283474289914325
+          }
+        },
+        "diagonal_group_weighted__mahalanobis_shrinkage": {
+          "10": {
+            "query_macro": 0.21983801517325802,
+            "group_macro": 0.22482688959248268
+          },
+          "20": {
+            "query_macro": 0.2411831043674395,
+            "group_macro": 0.24469259157275314
+          },
+          "50": {
+            "query_macro": 0.27262661472216587,
+            "group_macro": 0.2761608762294389
+          }
+        },
+        "diagonal_group_weighted__scatter_track_r2": {
+          "10": {
+            "query_macro": 0.026973549313101516,
+            "group_macro": 0.026135746391681085
+          },
+          "20": {
+            "query_macro": 0.043879434078329956,
+            "group_macro": 0.042846787971531235
+          },
+          "50": {
+            "query_macro": 0.08223293007996367,
+            "group_macro": 0.07991606780532515
+          }
+        },
+        "diagonal_group_weighted__scatter_track_r4": {
+          "10": {
+            "query_macro": 0.04616567562026006,
+            "group_macro": 0.04509157861365896
+          },
+          "20": {
+            "query_macro": 0.0679567356981753,
+            "group_macro": 0.06668297877211912
+          },
+          "50": {
+            "query_macro": 0.11194381792084915,
+            "group_macro": 0.10988488120035411
+          }
+        },
+        "diagonal_group_weighted__scatter_track_r8": {
+          "10": {
+            "query_macro": 0.06655730982161552,
+            "group_macro": 0.06562548017796523
+          },
+          "20": {
+            "query_macro": 0.09152655320893777,
+            "group_macro": 0.0895207466794457
+          },
+          "50": {
+            "query_macro": 0.13823662087348298,
+            "group_macro": 0.1351533925278941
+          }
+        },
+        "diagonal_group_weighted__scatter_track_axis_r4": {
+          "10": {
+            "query_macro": 0.09120360877589345,
+            "group_macro": 0.09312704182151864
+          },
+          "20": {
+            "query_macro": 0.12498974779577293,
+            "group_macro": 0.12613981081068118
+          },
+          "50": {
+            "query_macro": 0.18639737543571844,
+            "group_macro": 0.18798062807937854
+          }
+        },
+        "diagonal_group_weighted__scatter_group_r2": {
+          "10": {
+            "query_macro": 0.025220422390813218,
+            "group_macro": 0.024973550122527877
+          },
+          "20": {
+            "query_macro": 0.04157268812795026,
+            "group_macro": 0.04031741592115472
+          },
+          "50": {
+            "query_macro": 0.0780356776706961,
+            "group_macro": 0.07720979255511355
+          }
+        },
+        "diagonal_group_weighted__scatter_group_r4": {
+          "10": {
+            "query_macro": 0.055966782858316855,
+            "group_macro": 0.054774938955593176
+          },
+          "20": {
+            "query_macro": 0.08297621488619875,
+            "group_macro": 0.08173382234553157
+          },
+          "50": {
+            "query_macro": 0.13308181258970148,
+            "group_macro": 0.13127279301978523
+          }
+        },
+        "diagonal_group_weighted__scatter_group_r8": {
+          "10": {
+            "query_macro": 0.08980930900144167,
+            "group_macro": 0.09059892846800974
+          },
+          "20": {
+            "query_macro": 0.12187820381381663,
+            "group_macro": 0.12285641886474369
+          },
+          "50": {
+            "query_macro": 0.17644453557514775,
+            "group_macro": 0.17696758428865955
+          }
+        },
+        "diagonal_group_weighted__scatter_group_axis_r4": {
+          "10": {
+            "query_macro": 0.10444945663318377,
+            "group_macro": 0.11028125775773504
+          },
+          "20": {
+            "query_macro": 0.1404859544802099,
+            "group_macro": 0.14576901994393476
+          },
+          "50": {
+            "query_macro": 0.20360262456428257,
+            "group_macro": 0.20787764741770212
+          }
+        },
+        "diagonal_group_weighted__blend_diagonal_track_weighted_a50": {
+          "10": {
+            "query_macro": 0.5638609801107226,
+            "group_macro": 0.56802948939661
+          },
+          "20": {
+            "query_macro": 0.5919417674800072,
+            "group_macro": 0.5937293347279718
+          },
+          "50": {
+            "query_macro": 0.6325897067869541,
+            "group_macro": 0.6366358541189316
+          }
+        },
+        "mahalanobis_shrinkage__scatter_track_r2": {
+          "10": {
+            "query_macro": 0.011256920237850987,
+            "group_macro": 0.010735137116318063
+          },
+          "20": {
+            "query_macro": 0.018612876768505558,
+            "group_macro": 0.017810402971544872
+          },
+          "50": {
+            "query_macro": 0.03448431412753797,
+            "group_macro": 0.03346368955435846
+          }
+        },
+        "mahalanobis_shrinkage__scatter_track_r4": {
+          "10": {
+            "query_macro": 0.025825302440023797,
+            "group_macro": 0.02611936215737897
+          },
+          "20": {
+            "query_macro": 0.03846114414599394,
+            "group_macro": 0.038458465378563754
+          },
+          "50": {
+            "query_macro": 0.06357801927414213,
+            "group_macro": 0.06329911206446148
+          }
+        },
+        "mahalanobis_shrinkage__scatter_track_r8": {
+          "10": {
+            "query_macro": 0.05784293623129257,
+            "group_macro": 0.058626216158923876
+          },
+          "20": {
+            "query_macro": 0.07695817100676493,
+            "group_macro": 0.07819475666452642
+          },
+          "50": {
+            "query_macro": 0.10958581094934955,
+            "group_macro": 0.11052284912511195
+          }
+        },
+        "mahalanobis_shrinkage__scatter_track_axis_r4": {
+          "10": {
+            "query_macro": 0.02953660036907901,
+            "group_macro": 0.02963901743264218
+          },
+          "20": {
+            "query_macro": 0.043038753331969215,
+            "group_macro": 0.04357405047076719
+          },
+          "50": {
+            "query_macro": 0.06849292597908288,
+            "group_macro": 0.07002328545315176
+          }
+        },
+        "mahalanobis_shrinkage__scatter_group_r2": {
+          "10": {
+            "query_macro": 0.011215911420955347,
+            "group_macro": 0.011525479055696798
+          },
+          "20": {
+            "query_macro": 0.018336067254459965,
+            "group_macro": 0.018460207264016943
+          },
+          "50": {
+            "query_macro": 0.035989337707607566,
+            "group_macro": 0.036108978788038766
+          }
+        },
+        "mahalanobis_shrinkage__scatter_group_r4": {
+          "10": {
+            "query_macro": 0.023549313102316293,
+            "group_macro": 0.023833474423087385
+          },
+          "20": {
+            "query_macro": 0.037400041008819135,
+            "group_macro": 0.037845389271568934
+          },
+          "50": {
+            "query_macro": 0.06347549723190284,
+            "group_macro": 0.06366784302629232
+          }
+        },
+        "mahalanobis_shrinkage__scatter_group_r8": {
+          "10": {
+            "query_macro": 0.05814025015378585,
+            "group_macro": 0.05972199991173522
+          },
+          "20": {
+            "query_macro": 0.07927516916136805,
+            "group_macro": 0.08085022043101071
+          },
+          "50": {
+            "query_macro": 0.11355341398400184,
+            "group_macro": 0.1153126814148504
+          }
+        },
+        "mahalanobis_shrinkage__scatter_group_axis_r4": {
+          "10": {
+            "query_macro": 0.028316588066433775,
+            "group_macro": 0.030553112072109978
+          },
+          "20": {
+            "query_macro": 0.04106007791675474,
+            "group_macro": 0.042852816206722925
+          },
+          "50": {
+            "query_macro": 0.06500922698379923,
+            "group_macro": 0.06657934104338871
+          }
+        },
+        "mahalanobis_shrinkage__blend_diagonal_track_weighted_a50": {
+          "10": {
+            "query_macro": 0.2781012917777322,
+            "group_macro": 0.2828606785558956
+          },
+          "20": {
+            "query_macro": 0.303931720319871,
+            "group_macro": 0.3056845565352992
+          },
+          "50": {
+            "query_macro": 0.33821816690590784,
+            "group_macro": 0.3398608508027381
+          }
+        },
+        "scatter_track_r2__scatter_track_r4": {
+          "10": {
+            "query_macro": 0.12172442075046461,
+            "group_macro": 0.12269027455296058
+          },
+          "20": {
+            "query_macro": 0.16383534960016227,
+            "group_macro": 0.16342135917179537
+          },
+          "50": {
+            "query_macro": 0.24254049620668228,
+            "group_macro": 0.2402714067298779
+          }
+        },
+        "scatter_track_r2__scatter_track_r8": {
+          "10": {
+            "query_macro": 0.043469345909372,
+            "group_macro": 0.04276050525515309
+          },
+          "20": {
+            "query_macro": 0.06758765634611459,
+            "group_macro": 0.06671305564386208
+          },
+          "50": {
+            "query_macro": 0.11749026040598295,
+            "group_macro": 0.11522204137941443
+          }
+        },
+        "scatter_track_r2__scatter_track_axis_r4": {
+          "10": {
+            "query_macro": 0.01055977035062525,
+            "group_macro": 0.009676117550050448
+          },
+          "20": {
+            "query_macro": 0.01912036087758906,
+            "group_macro": 0.018635257476100956
+          },
+          "50": {
+            "query_macro": 0.04345499282345754,
+            "group_macro": 0.04225982923774395
+          }
+        },
+        "scatter_track_r2__scatter_group_r2": {
+          "10": {
+            "query_macro": 0.040475702275990344,
+            "group_macro": 0.03904681879789986
+          },
+          "20": {
+            "query_macro": 0.06544494566331772,
+            "group_macro": 0.06271498112509327
+          },
+          "50": {
+            "query_macro": 0.12103957350829957,
+            "group_macro": 0.11782764731409474
+          }
+        },
+        "scatter_track_r2__scatter_group_r4": {
+          "10": {
+            "query_macro": 0.06110313717449565,
+            "group_macro": 0.0596111875375362
+          },
+          "20": {
+            "query_macro": 0.09622718884559975,
+            "group_macro": 0.09352470898805024
+          },
+          "50": {
+            "query_macro": 0.1673323764609364,
+            "group_macro": 0.164603479333156
+          }
+        },
+        "scatter_track_r2__scatter_group_r8": {
+          "10": {
+            "query_macro": 0.03512405167110968,
+            "group_macro": 0.03321850900622083
+          },
+          "20": {
+            "query_macro": 0.057258560590529424,
+            "group_macro": 0.05466843393572364
+          },
+          "50": {
+            "query_macro": 0.10330531064178514,
+            "group_macro": 0.10144892264691889
+          }
+        },
+        "scatter_track_r2__scatter_group_axis_r4": {
+          "10": {
+            "query_macro": 0.01042649169571446,
+            "group_macro": 0.010963392861764903
+          },
+          "20": {
+            "query_macro": 0.01904859544802171,
+            "group_macro": 0.019803791177379227
+          },
+          "50": {
+            "query_macro": 0.04062743489850339,
+            "group_macro": 0.040203049998744515
+          }
+        },
+        "scatter_track_r2__blend_diagonal_track_weighted_a50": {
+          "10": {
+            "query_macro": 0.02316998154603169,
+            "group_macro": 0.022618656165295965
+          },
+          "20": {
+            "query_macro": 0.03827660446996364,
+            "group_macro": 0.03687536734865157
+          },
+          "50": {
+            "query_macro": 0.07220217346729255,
+            "group_macro": 0.07028979416739832
+          }
+        },
+        "scatter_track_r4__scatter_track_r8": {
+          "10": {
+            "query_macro": 0.17089399220832138,
+            "group_macro": 0.16784879381336681
+          },
+          "20": {
+            "query_macro": 0.2175261431207714,
+            "group_macro": 0.21374251338539627
+          },
+          "50": {
+            "query_macro": 0.29509534549928845,
+            "group_macro": 0.2907365277294151
+          }
+        },
+        "scatter_track_r4__scatter_track_axis_r4": {
+          "10": {
+            "query_macro": 0.014937461554233826,
+            "group_macro": 0.014908468534612505
+          },
+          "20": {
+            "query_macro": 0.025338322739389924,
+            "group_macro": 0.02490258025128424
+          },
+          "50": {
+            "query_macro": 0.05259380766864969,
+            "group_macro": 0.05209267406720981
+          }
+        },
+        "scatter_track_r4__scatter_group_r2": {
+          "10": {
+            "query_macro": 0.0596473241747002,
+            "group_macro": 0.056737054893704085
+          },
+          "20": {
+            "query_macro": 0.09346934590936859,
+            "group_macro": 0.08925909432202292
+          },
+          "50": {
+            "query_macro": 0.15894812384662266,
+            "group_macro": 0.1536424576299653
+          }
+        },
+        "scatter_track_r4__scatter_group_r4": {
+          "10": {
+            "query_macro": 0.14377691203608664,
+            "group_macro": 0.14026063192158233
+          },
+          "20": {
+            "query_macro": 0.199097806028294,
+            "group_macro": 0.1963689523388856
+          },
+          "50": {
+            "query_macro": 0.29566536805413457,
+            "group_macro": 0.2934615451142781
+          }
+        },
+        "scatter_track_r4__scatter_group_r8": {
+          "10": {
+            "query_macro": 0.1194279270043094,
+            "group_macro": 0.11650604101949788
+          },
+          "20": {
+            "query_macro": 0.16339450481853335,
+            "group_macro": 0.16070127376942958
+          },
+          "50": {
+            "query_macro": 0.236243592372357,
+            "group_macro": 0.23165817603749367
+          }
+        },
+        "scatter_track_r4__scatter_group_axis_r4": {
+          "10": {
+            "query_macro": 0.014219807258560292,
+            "group_macro": 0.01564437285707936
+          },
+          "20": {
+            "query_macro": 0.025210170186590972,
+            "group_macro": 0.026552533749849092
+          },
+          "50": {
+            "query_macro": 0.04988312487184838,
+            "group_macro": 0.05054065778837687
+          }
+        },
+        "scatter_track_r4__blend_diagonal_track_weighted_a50": {
+          "10": {
+            "query_macro": 0.03949149067049516,
+            "group_macro": 0.0390143743750612
+          },
+          "20": {
+            "query_macro": 0.059795981135946,
+            "group_macro": 0.058970822932833976
+          },
+          "50": {
+            "query_macro": 0.09981340988312205,
+            "group_macro": 0.09809039638476927
+          }
+        },
+        "scatter_track_r8__scatter_track_axis_r4": {
+          "10": {
+            "query_macro": 0.020135329095755022,
+            "group_macro": 0.020248635607526953
+          },
+          "20": {
+            "query_macro": 0.03250973959401439,
+            "group_macro": 0.032608529904096545
+          },
+          "50": {
+            "query_macro": 0.060051261021118844,
+            "group_macro": 0.059407220567317565
+          }
+        },
+        "scatter_track_r8__scatter_group_r2": {
+          "10": {
+            "query_macro": 0.02981340988312439,
+            "group_macro": 0.028778218124634956
+          },
+          "20": {
+            "query_macro": 0.04945663317613587,
+            "group_macro": 0.046842829132507625
+          },
+          "50": {
+            "query_macro": 0.09199302850112447,
+            "group_macro": 0.08790908672203868
+          }
+        },
+        "scatter_track_r8__scatter_group_r4": {
+          "10": {
+            "query_macro": 0.09214681156449284,
+            "group_macro": 0.08917762320728036
+          },
+          "20": {
+            "query_macro": 0.12911113389378417,
+            "group_macro": 0.12599154863985043
+          },
+          "50": {
+            "query_macro": 0.1962887020709448,
+            "group_macro": 0.19201681036744817
+          }
+        },
+        "scatter_track_r8__scatter_group_r8": {
+          "10": {
+            "query_macro": 0.21776706992002856,
+            "group_macro": 0.21717116561726524
+          },
+          "20": {
+            "query_macro": 0.2670084068074628,
+            "group_macro": 0.2654818370962681
+          },
+          "50": {
+            "query_macro": 0.339676030346539,
+            "group_macro": 0.33844963556801577
+          }
+        },
+        "scatter_track_r8__scatter_group_axis_r4": {
+          "10": {
+            "query_macro": 0.021047775271682796,
+            "group_macro": 0.022481639234404705
+          },
+          "20": {
+            "query_macro": 0.03388866106213027,
+            "group_macro": 0.03525668596083339
+          },
+          "50": {
+            "query_macro": 0.05991798236620748,
+            "group_macro": 0.06004061016682699
+          }
+        },
+        "scatter_track_r8__blend_diagonal_track_weighted_a50": {
+          "10": {
+            "query_macro": 0.058632355956533475,
+            "group_macro": 0.05855504717561702
+          },
+          "20": {
+            "query_macro": 0.08205351650604692,
+            "group_macro": 0.0816317157865881
+          },
+          "50": {
+            "query_macro": 0.12507074020913972,
+            "group_macro": 0.12316674967140763
+          }
+        },
+        "scatter_track_axis_r4__scatter_group_r2": {
+          "10": {
+            "query_macro": 0.010354726266147104,
+            "group_macro": 0.010958753159989275
+          },
+          "20": {
+            "query_macro": 0.01978162805003117,
+            "group_macro": 0.01973166712569177
+          },
+          "50": {
+            "query_macro": 0.043493951199508184,
+            "group_macro": 0.04270257169838718
+          }
+        },
+        "scatter_track_axis_r4__scatter_group_r4": {
+          "10": {
+            "query_macro": 0.018751281525527512,
+            "group_macro": 0.018919984307340938
+          },
+          "20": {
+            "query_macro": 0.03199200328070676,
+            "group_macro": 0.031361641796151384
+          },
+          "50": {
+            "query_macro": 0.06375435718679362,
+            "group_macro": 0.0628247526426816
+          }
+        },
+        "scatter_track_axis_r4__scatter_group_r8": {
+          "10": {
+            "query_macro": 0.024789829813409093,
+            "group_macro": 0.02506530646842087
+          },
+          "20": {
+            "query_macro": 0.03970166085708678,
+            "group_macro": 0.03937546694791658
+          },
+          "50": {
+            "query_macro": 0.07297313922493073,
+            "group_macro": 0.07272663577068417
+          }
+        },
+        "scatter_track_axis_r4__scatter_group_axis_r4": {
+          "10": {
+            "query_macro": 0.23290957555874103,
+            "group_macro": 0.22886936097210056
+          },
+          "20": {
+            "query_macro": 0.2818587246257945,
+            "group_macro": 0.2777735281354829
+          },
+          "50": {
+            "query_macro": 0.36029526348166163,
+            "group_macro": 0.3576157833950204
+          }
+        },
+        "scatter_track_axis_r4__blend_diagonal_track_weighted_a50": {
+          "10": {
+            "query_macro": 0.07090424441255337,
+            "group_macro": 0.07156497932226383
+          },
+          "20": {
+            "query_macro": 0.10030244002460298,
+            "group_macro": 0.10233879421105364
+          },
+          "50": {
+            "query_macro": 0.15382407217551355,
+            "group_macro": 0.15554203940809913
+          }
+        },
+        "scatter_group_r2__scatter_group_r4": {
+          "10": {
+            "query_macro": 0.12491285626409873,
+            "group_macro": 0.1212718458435564
+          },
+          "20": {
+            "query_macro": 0.16943817920852836,
+            "group_macro": 0.16519720023827936
+          },
+          "50": {
+            "query_macro": 0.24563051055976584,
+            "group_macro": 0.23897028361414543
+          }
+        },
+        "scatter_group_r2__scatter_group_r8": {
+          "10": {
+            "query_macro": 0.04615542341603606,
+            "group_macro": 0.044496105015576846
+          },
+          "20": {
+            "query_macro": 0.07236005741234303,
+            "group_macro": 0.0693152805113347
+          },
+          "50": {
+            "query_macro": 0.1250276809513993,
+            "group_macro": 0.12007255386480922
+          }
+        },
+        "scatter_group_r2__scatter_group_axis_r4": {
+          "10": {
+            "query_macro": 0.011749026040598562,
+            "group_macro": 0.012126234092438114
+          },
+          "20": {
+            "query_macro": 0.021304080377281726,
+            "group_macro": 0.02151226327007537
+          },
+          "50": {
+            "query_macro": 0.04561000615132302,
+            "group_macro": 0.04540486928183407
+          }
+        },
+        "scatter_group_r2__blend_diagonal_track_weighted_a50": {
+          "10": {
+            "query_macro": 0.023846627024809608,
+            "group_macro": 0.02294490969167127
+          },
+          "20": {
+            "query_macro": 0.03852778347344922,
+            "group_macro": 0.03808321592052051
+          },
+          "50": {
+            "query_macro": 0.07293213040803491,
+            "group_macro": 0.07176994263674435
+          }
+        },
+        "scatter_group_r4__scatter_group_r8": {
+          "10": {
+            "query_macro": 0.17755792495386158,
+            "group_macro": 0.1742918845837286
+          },
+          "20": {
+            "query_macro": 0.2279167521017019,
+            "group_macro": 0.2240254481459668
+          },
+          "50": {
+            "query_macro": 0.30587041213861804,
+            "group_macro": 0.30105179828774914
+          }
+        },
+        "scatter_group_r4__scatter_group_axis_r4": {
+          "10": {
+            "query_macro": 0.022298544186999572,
+            "group_macro": 0.024502920162501395
+          },
+          "20": {
+            "query_macro": 0.03645683822021933,
+            "group_macro": 0.037526517731984115
+          },
+          "50": {
+            "query_macro": 0.06763584170596448,
+            "group_macro": 0.06777940224890691
+          }
+        },
+        "scatter_group_r4__blend_diagonal_track_weighted_a50": {
+          "10": {
+            "query_macro": 0.04682181669059008,
+            "group_macro": 0.0462444069763548
+          },
+          "20": {
+            "query_macro": 0.06995078941972481,
+            "group_macro": 0.06930619954055553
+          },
+          "50": {
+            "query_macro": 0.11557924953864651,
+            "group_macro": 0.11407600861212791
+          }
+        },
+        "scatter_group_r8__scatter_group_axis_r4": {
+          "10": {
+            "query_macro": 0.029280295263481186,
+            "group_macro": 0.03159224480219667
+          },
+          "20": {
+            "query_macro": 0.04547365183514765,
+            "group_macro": 0.046968061488221774
+          },
+          "50": {
+            "query_macro": 0.07747385687922609,
+            "group_macro": 0.07842911955662235
+          }
+        },
+        "scatter_group_r8__blend_diagonal_track_weighted_a50": {
+          "10": {
+            "query_macro": 0.07449251589092136,
+            "group_macro": 0.07573435344699368
+          },
+          "20": {
+            "query_macro": 0.10263994258765395,
+            "group_macro": 0.1039180425627698
+          },
+          "50": {
+            "query_macro": 0.1517838835349564,
+            "group_macro": 0.15253662497959025
+          }
+        },
+        "scatter_group_axis_r4__blend_diagonal_track_weighted_a50": {
+          "10": {
+            "query_macro": 0.08424236210785914,
+            "group_macro": 0.08821634155620642
+          },
+          "20": {
+            "query_macro": 0.11591654705761296,
+            "group_macro": 0.12015729044519696
+          },
+          "50": {
+            "query_macro": 0.1725897067869554,
+            "group_macro": 0.17760512549891597
+          }
+        }
+      },
+      "same_group_neighbor_fraction_query_macro": {
+        "bliss_static_unit": {
+          "10": 0.0,
+          "20": 0.0,
+          "50": 0.0
+        },
+        "bliss_train_standardized": {
+          "10": 0.0,
+          "20": 0.0,
+          "50": 0.0
+        },
+        "genre_centered_cosine": {
+          "10": 0.0,
+          "20": 0.0,
+          "50": 0.0
+        },
+        "mood_centered_cosine": {
+          "10": 0.0,
+          "20": 0.0,
+          "50": 0.0
+        },
+        "equal_head_cost": {
+          "10": 0.0,
+          "20": 0.0,
+          "50": 0.0
+        },
+        "diagonal_track_weighted": {
+          "10": 0.0,
+          "20": 0.0,
+          "50": 0.0
+        },
+        "diagonal_group_weighted": {
+          "10": 0.0,
+          "20": 0.0,
+          "50": 0.0
+        },
+        "mahalanobis_shrinkage": {
+          "10": 0.0,
+          "20": 0.0,
+          "50": 0.0
+        },
+        "scatter_track_r2": {
+          "10": 0.0,
+          "20": 0.0,
+          "50": 0.0
+        },
+        "scatter_track_r4": {
+          "10": 0.0,
+          "20": 0.0,
+          "50": 0.0
+        },
+        "scatter_track_r8": {
+          "10": 0.0,
+          "20": 0.0,
+          "50": 0.0
+        },
+        "scatter_track_axis_r4": {
+          "10": 0.0,
+          "20": 0.0,
+          "50": 0.0
+        },
+        "scatter_group_r2": {
+          "10": 0.0,
+          "20": 0.0,
+          "50": 0.0
+        },
+        "scatter_group_r4": {
+          "10": 0.0,
+          "20": 0.0,
+          "50": 0.0
+        },
+        "scatter_group_r8": {
+          "10": 0.0,
+          "20": 0.0,
+          "50": 0.0
+        },
+        "scatter_group_axis_r4": {
+          "10": 0.0,
+          "20": 0.0,
+          "50": 0.0
+        },
+        "blend_diagonal_track_weighted_a50": {
+          "10": 0.0,
+          "20": 0.0,
+          "50": 0.0
+        }
+      }
+    }
+  }
+}

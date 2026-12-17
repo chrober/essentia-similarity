@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="555" viewBox="0 0 1040 555" role="img" aria-labelledby="title">
+<title id="title">FLR-07 frozen holdout: teacher agreement and retention</title>
+<rect width="1040" height="555" fill="white"/>
+<g font-family="Arial, sans-serif" fill="#17283c">
+<text x="32" y="38" font-size="24" font-weight="bold">FLR-07: frozen holdout confirms both primary criteria</text>
+<text x="32" y="65" font-size="14">9,754 held-out tracks, 281 components; no refit or test-based selection.</text>
+<text x="32" y="104" font-size="16" font-weight="bold">Primary endpoint: cross-group group-macro Top20</text>
+<text x="32" y="146" font-size="15">Validation</text>
+<rect x="155" y="125" width="232.186" height="20" fill="#829ab6"/><text x="396.186" y="140" font-size="13">1.9349%</text>
+<rect x="155" y="153" width="251.592" height="20" fill="#188e83"/><text x="415.592" y="168" font-size="13">2.0966%</text>
+<text x="570" y="140" font-size="14">Bliss retention 71.69%</text><rect x="570" y="150" width="390" height="20" fill="#edf1f5"/><rect x="570" y="150" width="279.581" height="20" fill="#188e83"/><line x1="843" x2="843" y1="147" y2="173" stroke="#17283c" stroke-dasharray="3 2"/>
+<text x="32" y="236" font-size="15">Test</text>
+<rect x="155" y="215" width="225.174" height="20" fill="#829ab6"/><text x="389.174" y="230" font-size="13">1.8764%</text>
+<rect x="155" y="243" width="253.751" height="20" fill="#188e83"/><text x="417.751" y="258" font-size="13">2.1146%</text>
+<text x="570" y="230" font-size="14">Bliss retention 71.90%</text><rect x="570" y="240" width="390" height="20" fill="#edf1f5"/><rect x="570" y="240" width="280.416" height="20" fill="#188e83"/><line x1="843" x2="843" y1="237" y2="263" stroke="#17283c" stroke-dasharray="3 2"/>
+<text x="32" y="305" font-size="13">Grey: static Bliss; teal: frozen blend. Dashed line: 70% retention floor.</text>
+<text x="32" y="342" font-size="16" font-weight="bold">Test: other neighborhood depths (secondary)</text>
+<text x="32" y="373" font-size="14">K</text><text x="155" y="373" font-size="14">Static teacher overlap</text><text x="410" y="373" font-size="14">Blend teacher overlap</text><text x="680" y="373" font-size="14">Bliss retention</text>
+<text x="32" y="402" font-size="14">10</text><text x="155" y="402" font-size="14">1.1723%</text><text x="410" y="402" font-size="14">1.2772%</text><text x="680" y="402" font-size="14">69.9372%</text>
+<text x="32" y="432" font-size="14">20</text><text x="155" y="432" font-size="14">1.8764%</text><text x="410" y="432" font-size="14">2.1146%</text><text x="680" y="432" font-size="14">71.9014%</text>
+<text x="32" y="462" font-size="14">50</text><text x="155" y="462" font-size="14">3.5477%</text><text x="410" y="462" font-size="14">3.8213%</text><text x="680" y="462" font-size="14">74.5523%</text>
+<text x="32" y="519" font-size="13">Teacher agreement is a proxy; no human quality, deployed-mixer or external validation claim.</text>
+</g>
+</svg>

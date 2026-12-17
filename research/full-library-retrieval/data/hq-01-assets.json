@@ -1,0 +1,87 @@
+﻿{
+    "Schema":  "hq01-local-asset-inventory-v1",
+    "Files":  [
+                  {
+                      "Location":  "HistoricalResearch",
+                      "File":  "mtt-required-1019-clips.zip",
+                      "State":  "NotFound",
+                      "Bytes":  null
+                  },
+                  {
+                      "Location":  "HistoricalResearch",
+                      "File":  "mtt-all-exploratory-features.db",
+                      "State":  "NotFound",
+                      "Bytes":  null
+                  },
+                  {
+                      "Location":  "HistoricalResearch",
+                      "File":  "comparisons_final.csv",
+                      "State":  "NotFound",
+                      "Bytes":  null
+                  },
+                  {
+                      "Location":  "HistoricalResearch",
+                      "File":  "clip_info_final.csv",
+                      "State":  "NotFound",
+                      "Bytes":  null
+                  },
+                  {
+                      "Location":  "Fullscan",
+                      "File":  "mtt-required-1019-clips.zip",
+                      "State":  "NotFound",
+                      "Bytes":  null
+                  },
+                  {
+                      "Location":  "Fullscan",
+                      "File":  "mtt-all-exploratory-features.db",
+                      "State":  "NotFound",
+                      "Bytes":  null
+                  },
+                  {
+                      "Location":  "Fullscan",
+                      "File":  "comparisons_final.csv",
+                      "State":  "NotFound",
+                      "Bytes":  null
+                  },
+                  {
+                      "Location":  "Fullscan",
+                      "File":  "clip_info_final.csv",
+                      "State":  "NotFound",
+                      "Bytes":  null
+                  },
+                  {
+                      "Location":  "Downloads",
+                      "File":  "mtt-required-1019-clips.zip",
+                      "State":  "NotFound",
+                      "Bytes":  null
+                  },
+                  {
+                      "Location":  "Downloads",
+                      "File":  "mtt-all-exploratory-features.db",
+                      "State":  "NotFound",
+                      "Bytes":  null
+                  },
+                  {
+                      "Location":  "Downloads",
+                      "File":  "comparisons_final.csv",
+                      "State":  "NotFound",
+                      "Bytes":  null
+                  },
+                  {
+                      "Location":  "Downloads",
+                      "File":  "clip_info_final.csv",
+                      "State":  "NotFound",
+                      "Bytes":  null
+                  }
+              ],
+    "Cache":  {
+                  "Entries":  [
+
+                              ],
+                  "Count":  0,
+                  "State":  "Observed"
+              },
+    "AudioOpened":  false,
+    "DatabaseOpened":  false,
+    "CacheRestored":  false
+}

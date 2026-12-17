@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="948" height="419" viewBox="0 0 948 419" role="img" aria-labelledby="title description">
+<title id="title">Complete-ranking agreement</title><desc id="description">Mean per-query tie-aware Spearman; diagonal = 1 — 237 tracks · 10 seeds · 236 candidates per seed · exploratory, not human relevance</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-size:12px;fill:#253247}.title{font-size:23px;font-weight:700}.sub{fill:#526477;font-size:13px}.tick{font-size:11px}.value{font-size:12px;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="948" height="419" fill="#fff" />
+<text x="24" y="33" class="title">Complete-ranking agreement</text>
+<text x="24" y="54" class="sub">Mean per-query tie-aware Spearman; diagonal = 1</text>
+<text x="246.5" y="128" text-anchor="middle" class="tick">Bliss23</text>
+<text x="349.5" y="128" text-anchor="middle" class="tick">Genre cosine</text>
+<text x="452.5" y="128" text-anchor="middle" class="tick">Genre CC</text>
+<text x="555.5" y="128" text-anchor="middle" class="tick">Genre Jaccard</text>
+<text x="658.5" y="128" text-anchor="middle" class="tick">Mood cosine</text>
+<text x="761.5" y="128" text-anchor="middle" class="tick">Mood CC</text>
+<text x="864.5" y="128" text-anchor="middle" class="tick">Mood Jaccard</text>
+<text x="187" y="159" text-anchor="end">Bliss23</text>
+<rect x="195" y="140" width="102" height="28" fill="#bb4d2b" />
+<text x="246.5" y="159" text-anchor="middle" class="value" style="fill:#fff">1.000</text>
+<rect x="298" y="140" width="102" height="28" fill="#d89e8b" />
+<text x="349.5" y="159" text-anchor="middle" class="value" style="fill:#253247">0.530</text>
+<rect x="401" y="140" width="102" height="28" fill="#d89f8c" />
+<text x="452.5" y="159" text-anchor="middle" class="value" style="fill:#253247">0.527</text>
+<rect x="504" y="140" width="102" height="28" fill="#d89d8a" />
+<text x="555.5" y="159" text-anchor="middle" class="value" style="fill:#253247">0.536</text>
+<rect x="607" y="140" width="102" height="28" fill="#dca897" />
+<text x="658.5" y="159" text-anchor="middle" class="value" style="fill:#253247">0.472</text>
+<rect x="710" y="140" width="102" height="28" fill="#dba795" />
+<text x="761.5" y="159" text-anchor="middle" class="value" style="fill:#253247">0.480</text>
+<rect x="813" y="140" width="102" height="28" fill="#d9a18e" />
+<text x="864.5" y="159" text-anchor="middle" class="value" style="fill:#253247">0.516</text>
+<text x="187" y="188" text-anchor="end">Genre cosine</text>
+<rect x="195" y="169" width="102" height="28" fill="#d89e8b" />
+<text x="246.5" y="188" text-anchor="middle" class="value" style="fill:#253247">0.530</text>
+<rect x="298" y="169" width="102" height="28" fill="#bb4d2b" />
+<text x="349.5" y="188" text-anchor="middle" class="value" style="fill:#fff">1.000</text>
+<rect x="401" y="169" width="102" height="28" fill="#bb4e2c" />
+<text x="452.5" y="188" text-anchor="middle" class="value" style="fill:#fff">0.994</text>
+<rect x="504" y="169" width="102" height="28" fill="#bd5231" />
+<text x="555.5" y="188" text-anchor="middle" class="value" style="fill:#fff">0.970</text>
+<rect x="607" y="169" width="102" height="28" fill="#c66b4e" />
+<text x="658.5" y="188" text-anchor="middle" class="value" style="fill:#fff">0.826</text>
+<rect x="710" y="169" width="102" height="28" fill="#c87257" />
+<text x="761.5" y="188" text-anchor="middle" class="value" style="fill:#fff">0.785</text>
+<rect x="813" y="169" width="102" height="28" fill="#c36547" />
+<text x="864.5" y="188" text-anchor="middle" class="value" style="fill:#fff">0.864</text>
+<text x="187" y="217" text-anchor="end">Genre CC</text>
+<rect x="195" y="198" width="102" height="28" fill="#d89f8c" />
+<text x="246.5" y="217" text-anchor="middle" class="value" style="fill:#253247">0.527</text>
+<rect x="298" y="198" width="102" height="28" fill="#bb4e2c" />
+<text x="349.5" y="217" text-anchor="middle" class="value" style="fill:#fff">0.994</text>
+<rect x="401" y="198" width="102" height="28" fill="#bb4d2b" />
+<text x="452.5" y="217" text-anchor="middle" class="value" style="fill:#fff">1.000</text>
+<rect x="504" y="198" width="102" height="28" fill="#bd5332" />
+<text x="555.5" y="217" text-anchor="middle" class="value" style="fill:#fff">0.965</text>
+<rect x="607" y="198" width="102" height="28" fill="#c66b4e" />
+<text x="658.5" y="217" text-anchor="middle" class="value" style="fill:#fff">0.829</text>
+<rect x="710" y="198" width="102" height="28" fill="#c87055" />
+<text x="761.5" y="217" text-anchor="middle" class="value" style="fill:#fff">0.796</text>
+<rect x="813" y="198" width="102" height="28" fill="#c46548" />
+<text x="864.5" y="217" text-anchor="middle" class="value" style="fill:#fff">0.858</text>
+<text x="187" y="246" text-anchor="end">Genre Jaccard</text>
+<rect x="195" y="227" width="102" height="28" fill="#d89d8a" />
+<text x="246.5" y="246" text-anchor="middle" class="value" style="fill:#253247">0.536</text>
+<rect x="298" y="227" width="102" height="28" fill="#bd5231" />
+<text x="349.5" y="246" text-anchor="middle" class="value" style="fill:#fff">0.970</text>
+<rect x="401" y="227" width="102" height="28" fill="#bd5332" />
+<text x="452.5" y="246" text-anchor="middle" class="value" style="fill:#fff">0.965</text>
+<rect x="504" y="227" width="102" height="28" fill="#bb4d2b" />
+<text x="555.5" y="246" text-anchor="middle" class="value" style="fill:#fff">1.000</text>
+<rect x="607" y="227" width="102" height="28" fill="#c66c4f" />
+<text x="658.5" y="246" text-anchor="middle" class="value" style="fill:#fff">0.824</text>
+<rect x="710" y="227" width="102" height="28" fill="#c87256" />
+<text x="761.5" y="246" text-anchor="middle" class="value" style="fill:#fff">0.788</text>
+<rect x="813" y="227" width="102" height="28" fill="#c36446" />
+<text x="864.5" y="246" text-anchor="middle" class="value" style="fill:#fff">0.865</text>
+<text x="187" y="275" text-anchor="end">Mood cosine</text>
+<rect x="195" y="256" width="102" height="28" fill="#dca897" />
+<text x="246.5" y="275" text-anchor="middle" class="value" style="fill:#253247">0.472</text>
+<rect x="298" y="256" width="102" height="28" fill="#c66b4e" />
+<text x="349.5" y="275" text-anchor="middle" class="value" style="fill:#fff">0.826</text>
+<rect x="401" y="256" width="102" height="28" fill="#c66b4e" />
+<text x="452.5" y="275" text-anchor="middle" class="value" style="fill:#fff">0.829</text>
+<rect x="504" y="256" width="102" height="28" fill="#c66c4f" />
+<text x="555.5" y="275" text-anchor="middle" class="value" style="fill:#fff">0.824</text>
+<rect x="607" y="256" width="102" height="28" fill="#bb4d2b" />
+<text x="658.5" y="275" text-anchor="middle" class="value" style="fill:#fff">1.000</text>
+<rect x="710" y="256" width="102" height="28" fill="#bd5231" />
+<text x="761.5" y="275" text-anchor="middle" class="value" style="fill:#fff">0.972</text>
+<rect x="813" y="256" width="102" height="28" fill="#bf593a" />
+<text x="864.5" y="275" text-anchor="middle" class="value" style="fill:#fff">0.929</text>
+<text x="187" y="304" text-anchor="end">Mood CC</text>
+<rect x="195" y="285" width="102" height="28" fill="#dba795" />
+<text x="246.5" y="304" text-anchor="middle" class="value" style="fill:#253247">0.480</text>
+<rect x="298" y="285" width="102" height="28" fill="#c87257" />
+<text x="349.5" y="304" text-anchor="middle" class="value" style="fill:#fff">0.785</text>
+<rect x="401" y="285" width="102" height="28" fill="#c87055" />
+<text x="452.5" y="304" text-anchor="middle" class="value" style="fill:#fff">0.796</text>
+<rect x="504" y="285" width="102" height="28" fill="#c87256" />
+<text x="555.5" y="304" text-anchor="middle" class="value" style="fill:#fff">0.788</text>
+<rect x="607" y="285" width="102" height="28" fill="#bd5231" />
+<text x="658.5" y="304" text-anchor="middle" class="value" style="fill:#fff">0.972</text>
+<rect x="710" y="285" width="102" height="28" fill="#bb4d2b" />
+<text x="761.5" y="304" text-anchor="middle" class="value" style="fill:#fff">1.000</text>
+<rect x="813" y="285" width="102" height="28" fill="#c26244" />
+<text x="864.5" y="304" text-anchor="middle" class="value" style="fill:#fff">0.879</text>
+<text x="187" y="333" text-anchor="end">Mood Jaccard</text>
+<rect x="195" y="314" width="102" height="28" fill="#d9a18e" />
+<text x="246.5" y="333" text-anchor="middle" class="value" style="fill:#253247">0.516</text>
+<rect x="298" y="314" width="102" height="28" fill="#c36547" />
+<text x="349.5" y="333" text-anchor="middle" class="value" style="fill:#fff">0.864</text>
+<rect x="401" y="314" width="102" height="28" fill="#c46548" />
+<text x="452.5" y="333" text-anchor="middle" class="value" style="fill:#fff">0.858</text>
+<rect x="504" y="314" width="102" height="28" fill="#c36446" />
+<text x="555.5" y="333" text-anchor="middle" class="value" style="fill:#fff">0.865</text>
+<rect x="607" y="314" width="102" height="28" fill="#bf593a" />
+<text x="658.5" y="333" text-anchor="middle" class="value" style="fill:#fff">0.929</text>
+<rect x="710" y="314" width="102" height="28" fill="#c26244" />
+<text x="761.5" y="333" text-anchor="middle" class="value" style="fill:#fff">0.879</text>
+<rect x="813" y="314" width="102" height="28" fill="#bb4d2b" />
+<text x="864.5" y="333" text-anchor="middle" class="value" style="fill:#fff">1.000</text>
+<rect x="195" y="354" width="5.1" height="10" fill="#2a5b9d" />
+<rect x="200" y="354" width="5.1" height="10" fill="#3160a0" />
+<rect x="205" y="354" width="5.1" height="10" fill="#3866a3" />
+<rect x="210" y="354" width="5.1" height="10" fill="#3f6ba6" />
+<rect x="215" y="354" width="5.1" height="10" fill="#4671a9" />
+<rect x="220" y="354" width="5.1" height="10" fill="#4d76ac" />
+<rect x="225" y="354" width="5.1" height="10" fill="#547baf" />
+<rect x="230" y="354" width="5.1" height="10" fill="#5b81b2" />
+<rect x="235" y="354" width="5.1" height="10" fill="#6286b5" />
+<rect x="240" y="354" width="5.1" height="10" fill="#698cb8" />
+<rect x="245" y="354" width="5.1" height="10" fill="#7091bc" />
+<rect x="250" y="354" width="5.1" height="10" fill="#7796bf" />
+<rect x="255" y="354" width="5.1" height="10" fill="#7e9cc2" />
+<rect x="260" y="354" width="5.1" height="10" fill="#85a1c5" />
+<rect x="265" y="354" width="5.1" height="10" fill="#8ca6c8" />
+<rect x="270" y="354" width="5.1" height="10" fill="#93accb" />
+<rect x="275" y="354" width="5.1" height="10" fill="#9ab1ce" />
+<rect x="280" y="354" width="5.1" height="10" fill="#a1b7d1" />
+<rect x="285" y="354" width="5.1" height="10" fill="#a8bcd4" />
+<rect x="290" y="354" width="5.1" height="10" fill="#afc1d7" />
+<rect x="295" y="354" width="5.1" height="10" fill="#b6c7da" />
+<rect x="300" y="354" width="5.1" height="10" fill="#bdccdd" />
+<rect x="305" y="354" width="5.1" height="10" fill="#c4d2e0" />
+<rect x="310" y="354" width="5.1" height="10" fill="#cbd7e3" />
+<rect x="315" y="354" width="5.1" height="10" fill="#d2dce6" />
+<rect x="320" y="354" width="5.1" height="10" fill="#d9e2e9" />
+<rect x="325" y="354" width="5.1" height="10" fill="#e0e7ec" />
+<rect x="330" y="354" width="5.1" height="10" fill="#e7edef" />
+<rect x="335" y="354" width="5.1" height="10" fill="#eef2f2" />
+<rect x="340" y="354" width="5.1" height="10" fill="#f5f7f5" />
+<rect x="345" y="354" width="5.1" height="10" fill="#f8f7f4" />
+<rect x="350" y="354" width="5.1" height="10" fill="#f6f1ed" />
+<rect x="355" y="354" width="5.1" height="10" fill="#f4ebe6" />
+<rect x="360" y="354" width="5.1" height="10" fill="#f2e5df" />
+<rect x="365" y="354" width="5.1" height="10" fill="#f0e0d8" />
+<rect x="370" y="354" width="5.1" height="10" fill="#eddad1" />
+<rect x="375" y="354" width="5.1" height="10" fill="#ebd4ca" />
+<rect x="380" y="354" width="5.1" height="10" fill="#e9cec3" />
+<rect x="385" y="354" width="5.1" height="10" fill="#e7c8bc" />
+<rect x="390" y="354" width="5.1" height="10" fill="#e5c2b5" />
+<rect x="395" y="354" width="5.1" height="10" fill="#e3bcae" />
+<rect x="400" y="354" width="5.1" height="10" fill="#e1b7a7" />
+<rect x="405" y="354" width="5.1" height="10" fill="#dfb1a1" />
+<rect x="410" y="354" width="5.1" height="10" fill="#ddab9a" />
+<rect x="415" y="354" width="5.1" height="10" fill="#dba593" />
+<rect x="420" y="354" width="5.1" height="10" fill="#d89f8c" />
+<rect x="425" y="354" width="5.1" height="10" fill="#d69985" />
+<rect x="430" y="354" width="5.1" height="10" fill="#d4937e" />
+<rect x="435" y="354" width="5.1" height="10" fill="#d28e77" />
+<rect x="440" y="354" width="5.1" height="10" fill="#d08870" />
+<rect x="445" y="354" width="5.1" height="10" fill="#ce8269" />
+<rect x="450" y="354" width="5.1" height="10" fill="#cc7c62" />
+<rect x="455" y="354" width="5.1" height="10" fill="#ca765b" />
+<rect x="460" y="354" width="5.1" height="10" fill="#c87054" />
+<rect x="465" y="354" width="5.1" height="10" fill="#c66a4e" />
+<rect x="470" y="354" width="5.1" height="10" fill="#c36447" />
+<rect x="475" y="354" width="5.1" height="10" fill="#c15f40" />
+<rect x="480" y="354" width="5.1" height="10" fill="#bf5939" />
+<rect x="485" y="354" width="5.1" height="10" fill="#bd5332" />
+<rect x="490" y="354" width="5.1" height="10" fill="#bb4d2b" />
+<text x="195" y="378" class="tick">-1</text>
+<text x="495" y="378" class="tick" text-anchor="end">1</text>
+<text x="24" y="404" class="sub">237 tracks · 10 seeds · 236 candidates per seed · exploratory, not human relevance</text>
+</svg>

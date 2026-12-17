@@ -1,0 +1,1709 @@
+{
+  "schema": "lyrion-similarity-historical-source-inventory-v1",
+  "date": "2026-12-15",
+  "scope": "tracked PR16 and later research compare plus consolidated PR7, source index not exhaustive git history",
+  "pinned_trees": {
+    "historical_metric": "2204ec91d8d8a773872f266397b0656178b481ee",
+    "historical_research": "34213e0086ac97d455ef71c60fa756be709c7160",
+    "consolidated": "e7e64476d9d8be5708afd4b1b5fc9e1f1e678b5f"
+  },
+  "source_listing": {
+    "historical_paths": 240,
+    "consolidated_paths": 29
+  },
+  "historical_workflow_artifact_checks": [
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "run_id": 39619708040,
+      "checked_date": "2026-12-15",
+      "listed_artifacts": 0,
+      "status": "no_currently_listed_artifact_not_proof_of_no_local_copy"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "run_id": 39625087310,
+      "checked_date": "2026-12-15",
+      "listed_artifacts": 0,
+      "status": "no_currently_listed_artifact_not_proof_of_no_local_copy"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "run_id": 39579552118,
+      "checked_date": "2026-12-15",
+      "listed_artifacts": 0,
+      "status": "no_currently_listed_artifact_not_proof_of_no_local_copy"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "run_id": 40881326086,
+      "checked_date": "2026-12-15",
+      "listed_artifacts": 0,
+      "status": "no_currently_listed_artifact_not_proof_of_no_local_copy"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "run_id": 41058917003,
+      "checked_date": "2026-12-15",
+      "listed_artifacts": 0,
+      "status": "no_currently_listed_artifact_not_proof_of_no_local_copy"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "run_id": 41059898084,
+      "checked_date": "2026-12-15",
+      "listed_artifacts": 0,
+      "status": "no_currently_listed_artifact_not_proof_of_no_local_copy"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "run_id": 41060333623,
+      "checked_date": "2026-12-15",
+      "listed_artifacts": 0,
+      "status": "no_currently_listed_artifact_not_proof_of_no_local_copy"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "run_id": 41060669011,
+      "checked_date": "2026-12-15",
+      "listed_artifacts": 0,
+      "status": "no_currently_listed_artifact_not_proof_of_no_local_copy"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "run_id": 41062367997,
+      "checked_date": "2026-12-15",
+      "listed_artifacts": 0,
+      "status": "no_currently_listed_artifact_not_proof_of_no_local_copy"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "run_id": 41063403438,
+      "checked_date": "2026-12-15",
+      "listed_artifacts": 0,
+      "status": "no_currently_listed_artifact_not_proof_of_no_local_copy"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "run_id": 41073110130,
+      "checked_date": "2026-12-15",
+      "listed_artifacts": 0,
+      "status": "no_currently_listed_artifact_not_proof_of_no_local_copy"
+    }
+  ],
+  "sources": [
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": ".github/workflows/ci.yml",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": ".github/workflows/deam-benchmark.yml",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": ".github/workflows/deam-mtg-overlap-audit.yml",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": ".github/workflows/docs-english.yml",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": ".github/workflows/fma-genre-benchmark.yml",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": ".github/workflows/fma-genre-filtered-validation.yml",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": ".github/workflows/fma-metadata-audit.yml",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": ".github/workflows/fma-mtg-overlap-audit.yml",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": ".github/workflows/magnatagatune-all-exploratory.yml",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": ".github/workflows/magnatagatune-archive-preflight.yml",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": ".github/workflows/magnatagatune-development.yml",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": ".github/workflows/magnatagatune-metadata-audit.yml",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": ".github/workflows/magnatagatune-sparse-smoke.yml",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": ".github/workflows/mtg-jamendo-metadata-audit.yml",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": ".github/workflows/python-checks.yml",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": ".github/workflows/research-bliss-essentia-teacher-models.yml",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": ".github/workflows/research-bliss-personal-contracts.yml",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": ".github/workflows/research-deam-embedding-ab.yml",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": ".github/workflows/research-essentia-similarity-bootstrap.yml",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": ".github/workflows/research-fma-embedding-ab.yml",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": ".github/workflows/research-global-pair-fusion-mtt.yml",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": ".github/workflows/research-global-pair-fusion-synthetic.yml",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": ".github/workflows/research-lyrion-general-shadow-contract.yml",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": ".github/workflows/research-lyrion-rust-similarity-engine.yml",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": ".github/workflows/research-mtt-embedding-ab.yml",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": ".github/workflows/research-song-embedding-smoke.yml",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": ".github/workflows/research-strategy-docs-validation.yml",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": ".github/workflows/research-windows-embedding-binary.yml",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": ".github/workflows/research-wp1-e2-source-diagnostic.yml",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": ".github/workflows/research-wp1-e4-ccmsim-metadata.yml",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": ".github/workflows/research-wp1-e5-ccmsim-splits.yml",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": ".github/workflows/research-wp1-e6-ccmsim-source-access.yml",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": ".github/workflows/research-wp1-e7-ccmsim-published-baselines.yml",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": ".github/workflows/research-wp1-external-evidence-replay.yml",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/bliss-essentia-grouped-relationships-personal-evaluation-20261029.md",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/bliss-essentia-join-personal-contracts-20261029.md",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/bliss-essentia-local-study-verified-learner-20261029.md",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/bliss-essentia-lyrion-existing-metadata-source-20261029.md",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/bliss-essentia-teacher-models-train-only-learner-20261029.md",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/chat-handover.md",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/deam-similarity-benchmark.md",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/essentia-analyser-repository-extraction-20261030.md",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/essentia-similarity-cross-repository-migration-20261030.md",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/external-evidence-preflight-results-2026-10-21.md",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/feature-provider-architecture.md",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/fma-genre-benchmark-plan.md",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/fma-mtg-catalog-overlap-2026-10-21.md",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/fma-selected-audio-cache-2026-10-21.md",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/general-pairwise-similarity-research-20261029.md",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/github-actions-trigger-and-worker-audit-2026-10-21.md",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/handover-similarity-three-workstreams-20261029.md",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/lyrion-bliss-mood-genre-integration.md",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/lyrion-essentia-host-p1-native-shadow-20261031.md",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/lyrion-research-to-product-integration-decision-20261030.md",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/lyrion-rust-similarity-engine-shadow-first-slice-20261030.md",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/magnatagatune-paired-analysis-2026-10-21.md",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/magnatagatune-sparse-audio-benchmark-2026-10-21.md",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/powershell-script-conventions.md",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/similarity-audio-embedding-ab-results-2026-10-21.md",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/similarity-cross-dataset-evidence-2026-10-21.md",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/similarity-deam-embedding-ab-and-local-listening-2026-10-21.md",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/similarity-external-evidence-roadmap-2026-10-21.md",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/similarity-fixed-rank-fusion-research-2026-10-21.md",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/similarity-fma-embedding-ab-2026-10-21.md",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/similarity-general-personal-blending-architecture.md",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/similarity-listening-review-handover-2026-10-21.md",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/similarity-local-library-retest-plan-2026-10-21.md",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/similarity-local-listening-pilot12-evaluation-2026-10-28.md",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/similarity-lyrion-roadmap.md",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/similarity-metric-evaluation.md",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/similarity-representation-comparison-handover-2026-10-21.md",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/similarity-three-representation-approaches-handover-2026-10-21.md",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/similarity-three-workstreams-strategy-20261029.md",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/wp1-e1-verified-public-benchmark-evidence-20261030.md",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/wp1-e2-mtt-source-and-cache-diagnostics-20261030.md",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/wp1-e3-local12-real-human-pilot-results-20261030.md",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/wp1-e3-local12-stability-real-results-20261030.md",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/wp1-e3-sharp-mtt-paired-bounds-and-existing-pilot-20261030.md",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/wp1-e4-ccmsim-human-reference-preflight-20261030.md",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/wp1-e5-ccmsim-clip-disjoint-split-feasibility-20261030.md",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/wp1-e6-ccmsim-source-coverage-and-audio-rights-gate-20261030.md",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/wp1-e7-ccmsim-published-baselines-20261030.md",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/wp2-p3-fictional-grouped-metric-learning-20261030.md",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/wp2-p4-fictional-calibration-validation-20261030.md",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/wp3-blind-student-validation-pilot-20261030.md",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/wp3-consolidated-research-sqlite-20261029.md",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/wp3-independent-cohort-validation-plan-20261030.md",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/wp3-r6-native-240-essentia-protocol-20261030.md",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/wp3-r7-post-r6-robustness-and-retrieval-20261030.md",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/wp3-r7-real-results-and-next-quality-gate-20261030.md",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "docs/wp3-real-grouped-teacher-study-results-20261030.md",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "research/lyrion-similarity-engine/Cargo.toml",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "research/lyrion-similarity-engine/src/bin/shadow.rs",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "research/lyrion-similarity-engine/src/lib.rs",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "research/requirements-wp3-py315.txt",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "research/requirements-wp3-r2.txt",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "research/song_embedding.rs",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "research/wp1-e1-external-aggregate-lock-v1.json",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "research/wp3-moodtheme-student-candidate-v1.json",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "research/wp3-r6-full-teacher-evaluation-v1.json",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/analyze_wp3_snapshot_correlations.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/analyze_wp3_snapshot_correlations_windows.ps1",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/analyze_wp3_snapshot_stability.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/analyze_wp3_snapshot_stability_windows.ps1",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/apply_rust_v5_embedding_export.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/audit_bliss_essentia_join.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/audit_deam_mtg_overlap.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/audit_fma_metadata.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/audit_fma_mtg_overlap.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/audit_local_feature_readiness.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/audit_magnatagatune_archive.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/audit_magnatagatune_holdout.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/audit_magnatagatune_votes.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/audit_mtg_jamendo_models.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/audit_wp1_e3_paired_bounds.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/audit_wp1_e4_ccmsim_metadata.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/audit_wp1_e5_ccmsim_clip_splits.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/audit_wp1_e6_ccmsim_source_coverage.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/audit_wp1_external_aggregates.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/benchmark_deam.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/benchmark_fma_genre.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/benchmark_magnatagatune.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/bootstrap_essentia_similarity_repository.ps1",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/build_wp3_research_db.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/build_wp3_research_db_windows.ps1",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/check_docs_english.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/check_song_embedding_smoke.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/derive_lyrion_research_groups.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/evaluate_deam_embedding_ab.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/evaluate_fma_embedding_ab.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/evaluate_local_listening_pilot.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/evaluate_mtt_embedding_ab.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/evaluate_similarity.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/evaluate_wp3_r6_240.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/evaluate_wp3_r7_240.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/export_local_song_embeddings.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/fixed_rank_fusion.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/fma_selected_audio_cache.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/general_personal_blend_contract.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/global_pairwise_fusion.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/inspect_magnatagatune_metadata.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/mtt_local_archive.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/mtt_paired_evidence.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/mtt_parallel_workers.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/mtt_selected_clip_cache.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/prepare_bliss_learner_train_only.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/prepare_wp3_blinded_bliss_student_pilot.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/prepare_wp3_blinded_bliss_student_pilot_windows.ps1",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/prepare_wp3_independent_cohort.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/prepare_wp3_independent_cohort_windows.ps1",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/prepare_wp3_lyrion_group_sources_windows.ps1",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/probe_wp1_e2_mtt_member.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/probe_wp1_e2_mtt_source.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/propose_local_embedding_ab_pilot.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/propose_similarity_listening_pairs.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/queue_similarity_pairs_lyrion.ps1",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/replay_wp1_e7_ccmsim_published_baselines.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/research_bliss_essentia_teacher_models.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/research_bliss_only_teacher_geometry.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/research_feature_relationships.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/research_grouped_split.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/research_lyrion_general_shadow_contract.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/research_personal_synthetic_calibration.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/research_personal_synthetic_metric_learning.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/research_personal_triplet_protocol.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/run_grouped_bliss_essentia_research_windows.ps1",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/run_local_bliss_essentia_teacher_study.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/run_verified_bliss_learner.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/run_wp1_e3_local12_windows.ps1",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/run_wp3_r6_native_240_windows.ps1",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/run_wp3_r7_240_windows.ps1",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/summarize_mtt_benchmark.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/summarize_wp1_e3_pilot_stability.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/verify_wp3_copied_lyrion_sqlite.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "scripts/wp3_r6_native_240.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/create_wp3_launcher_ci_fixture.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/create_wp3_metadata_ci_fixture.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_analyze_wp3_snapshot_correlations.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_analyze_wp3_snapshot_stability.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_audit_bliss_essentia_join.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_audit_deam_mtg_overlap.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_audit_fma_metadata.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_audit_fma_mtg_overlap.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_audit_local_feature_readiness.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_audit_magnatagatune_archive.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_audit_magnatagatune_holdout.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_audit_magnatagatune_votes.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_audit_mtg_jamendo_models.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_audit_wp1_e3_paired_bounds.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_audit_wp1_e4_ccmsim_metadata.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_audit_wp1_e5_ccmsim_clip_splits.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_audit_wp1_e6_ccmsim_source_coverage.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_audit_wp1_external_aggregates.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_benchmark_deam.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_benchmark_fma_genre.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_benchmark_magnatagatune.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_build_wp3_research_db.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_check_docs_english.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_check_song_embedding_smoke.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_derive_lyrion_research_groups.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_evaluate_deam_embedding_ab.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_evaluate_fma_embedding_ab.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_evaluate_local_listening_pilot.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_evaluate_mtt_embedding_ab.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_evaluate_similarity.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_evaluate_wp3_r6_240.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_evaluate_wp3_r7_240.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_export_local_song_embeddings.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_fixed_rank_fusion.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_fma_selected_audio_cache.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_general_personal_blend_contract.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_global_pairwise_evaluator_integration.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_global_pairwise_fusion.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_inspect_magnatagatune_metadata.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_mtt_paired_evidence.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_mtt_parallel_workers.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_mtt_selected_clip_cache.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_prepare_bliss_learner_train_only.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_prepare_wp3_blinded_bliss_student_pilot.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_prepare_wp3_independent_cohort.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_probe_wp1_e2_mtt_member.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_probe_wp1_e2_mtt_source.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_propose_local_embedding_ab_pilot.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_propose_similarity_listening_pairs.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_queue_similarity_pairs_lyrion.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_replay_wp1_e7_ccmsim_published_baselines.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_research_bliss_essentia_teacher_models.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_research_bliss_only_teacher_geometry.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_research_feature_relationships.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_research_grouped_split.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_research_lyrion_general_shadow_contract.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_research_personal_synthetic_calibration.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_research_personal_synthetic_metric_learning.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_research_personal_triplet_protocol.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_run_local_bliss_essentia_teacher_study.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_run_verified_bliss_learner.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_summarize_mtt_benchmark.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_summarize_wp1_e3_pilot_stability.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_verify_wp3_copied_lyrion_sqlite.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/bliss-mood-poc",
+      "revision": "34213e0086ac97d455ef71c60fa756be709c7160",
+      "path": "tests/test_wp3_r6_native_240.py",
+      "availability": "listed_in_verified_pr_or_compare"
+    },
+    {
+      "repository": "chrober/essentia-similarity",
+      "revision": "e7e64476d9d8be5708afd4b1b5fc9e1f1e678b5f",
+      "path": ".github/workflows/research-archive.yml",
+      "availability": "listed_in_verified_pr"
+    },
+    {
+      "repository": "chrober/essentia-similarity",
+      "revision": "e7e64476d9d8be5708afd4b1b5fc9e1f1e678b5f",
+      "path": ".github/workflows/rust-ci.yml",
+      "availability": "listed_in_verified_pr"
+    },
+    {
+      "repository": "chrober/essentia-similarity",
+      "revision": "e7e64476d9d8be5708afd4b1b5fc9e1f1e678b5f",
+      "path": "docs/bliss-essentia-label-association.md",
+      "availability": "listed_in_verified_pr"
+    },
+    {
+      "repository": "chrober/essentia-similarity",
+      "revision": "e7e64476d9d8be5708afd4b1b5fc9e1f1e678b5f",
+      "path": "docs/component-evaluation.md",
+      "availability": "listed_in_verified_pr"
+    },
+    {
+      "repository": "chrober/essentia-similarity",
+      "revision": "e7e64476d9d8be5708afd4b1b5fc9e1f1e678b5f",
+      "path": "docs/composite-exact-retrieval.md",
+      "availability": "listed_in_verified_pr"
+    },
+    {
+      "repository": "chrober/essentia-similarity",
+      "revision": "e7e64476d9d8be5708afd4b1b5fc9e1f1e678b5f",
+      "path": "docs/consolidated-similarity-baseline.md",
+      "availability": "listed_in_verified_pr"
+    },
+    {
+      "repository": "chrober/essentia-similarity",
+      "revision": "e7e64476d9d8be5708afd4b1b5fc9e1f1e678b5f",
+      "path": "docs/general-personal-learning-roadmap.md",
+      "availability": "listed_in_verified_pr"
+    },
+    {
+      "repository": "chrober/essentia-similarity",
+      "revision": "e7e64476d9d8be5708afd4b1b5fc9e1f1e678b5f",
+      "path": "docs/independent-engine-benchmark-results-2026-12-11.md",
+      "availability": "listed_in_verified_pr"
+    },
+    {
+      "repository": "chrober/essentia-similarity",
+      "revision": "e7e64476d9d8be5708afd4b1b5fc9e1f1e678b5f",
+      "path": "docs/independent-engine-benchmark.md",
+      "availability": "listed_in_verified_pr"
+    },
+    {
+      "repository": "chrober/essentia-similarity",
+      "revision": "e7e64476d9d8be5708afd4b1b5fc9e1f1e678b5f",
+      "path": "docs/independent-exact-retrieval-research.md",
+      "availability": "listed_in_verified_pr"
+    },
+    {
+      "repository": "chrober/essentia-similarity",
+      "revision": "e7e64476d9d8be5708afd4b1b5fc9e1f1e678b5f",
+      "path": "docs/internal-metric-architecture.md",
+      "availability": "listed_in_verified_pr"
+    },
+    {
+      "repository": "chrober/essentia-similarity",
+      "revision": "e7e64476d9d8be5708afd4b1b5fc9e1f1e678b5f",
+      "path": "docs/profile-metric-baselines-and-passive-pilot.md",
+      "availability": "listed_in_verified_pr"
+    },
+    {
+      "repository": "chrober/essentia-similarity",
+      "revision": "e7e64476d9d8be5708afd4b1b5fc9e1f1e678b5f",
+      "path": "docs/quality-reference-asset-audit-2026-12-11.md",
+      "availability": "listed_in_verified_pr"
+    },
+    {
+      "repository": "chrober/essentia-similarity",
+      "revision": "e7e64476d9d8be5708afd4b1b5fc9e1f1e678b5f",
+      "path": "scripts/benchmark_independent_engines.py",
+      "availability": "listed_in_verified_pr"
+    },
+    {
+      "repository": "chrober/essentia-similarity",
+      "revision": "e7e64476d9d8be5708afd4b1b5fc9e1f1e678b5f",
+      "path": "scripts/bliss_essentia_covariance_cca.py",
+      "availability": "listed_in_verified_pr"
+    },
+    {
+      "repository": "chrober/essentia-similarity",
+      "revision": "e7e64476d9d8be5708afd4b1b5fc9e1f1e678b5f",
+      "path": "scripts/bliss_essentia_label_association.py",
+      "availability": "listed_in_verified_pr"
+    },
+    {
+      "repository": "chrober/essentia-similarity",
+      "revision": "e7e64476d9d8be5708afd4b1b5fc9e1f1e678b5f",
+      "path": "scripts/learn_two_head_triplets.py",
+      "availability": "listed_in_verified_pr"
+    },
+    {
+      "repository": "chrober/essentia-similarity",
+      "revision": "e7e64476d9d8be5708afd4b1b5fc9e1f1e678b5f",
+      "path": "scripts/replay_local_human_pilot.py",
+      "availability": "listed_in_verified_pr"
+    },
+    {
+      "repository": "chrober/essentia-similarity",
+      "revision": "e7e64476d9d8be5708afd4b1b5fc9e1f1e678b5f",
+      "path": "scripts/run_independent_engine_benchmark_windows.ps1",
+      "availability": "listed_in_verified_pr"
+    },
+    {
+      "repository": "chrober/essentia-similarity",
+      "revision": "e7e64476d9d8be5708afd4b1b5fc9e1f1e678b5f",
+      "path": "scripts/summarize_private_comparison.py",
+      "availability": "listed_in_verified_pr"
+    },
+    {
+      "repository": "chrober/essentia-similarity",
+      "revision": "e7e64476d9d8be5708afd4b1b5fc9e1f1e678b5f",
+      "path": "tests/test_analyser_schema.py",
+      "availability": "listed_in_verified_pr"
+    },
+    {
+      "repository": "chrober/essentia-similarity",
+      "revision": "e7e64476d9d8be5708afd4b1b5fc9e1f1e678b5f",
+      "path": "tests/test_benchmark_independent_engines.py",
+      "availability": "listed_in_verified_pr"
+    },
+    {
+      "repository": "chrober/essentia-similarity",
+      "revision": "e7e64476d9d8be5708afd4b1b5fc9e1f1e678b5f",
+      "path": "tests/test_bliss_essentia_covariance_cca.py",
+      "availability": "listed_in_verified_pr"
+    },
+    {
+      "repository": "chrober/essentia-similarity",
+      "revision": "e7e64476d9d8be5708afd4b1b5fc9e1f1e678b5f",
+      "path": "tests/test_bliss_essentia_label_association.py",
+      "availability": "listed_in_verified_pr"
+    },
+    {
+      "repository": "chrober/essentia-similarity",
+      "revision": "e7e64476d9d8be5708afd4b1b5fc9e1f1e678b5f",
+      "path": "tests/test_component_evaluation.py",
+      "availability": "listed_in_verified_pr"
+    },
+    {
+      "repository": "chrober/essentia-similarity",
+      "revision": "e7e64476d9d8be5708afd4b1b5fc9e1f1e678b5f",
+      "path": "tests/test_composite_retrieval.py",
+      "availability": "listed_in_verified_pr"
+    },
+    {
+      "repository": "chrober/essentia-similarity",
+      "revision": "e7e64476d9d8be5708afd4b1b5fc9e1f1e678b5f",
+      "path": "tests/test_learn_two_head_triplets.py",
+      "availability": "listed_in_verified_pr"
+    },
+    {
+      "repository": "chrober/essentia-similarity",
+      "revision": "e7e64476d9d8be5708afd4b1b5fc9e1f1e678b5f",
+      "path": "tests/test_replay_local_human_pilot.py",
+      "availability": "listed_in_verified_pr"
+    },
+    {
+      "repository": "chrober/essentia-similarity",
+      "revision": "e7e64476d9d8be5708afd4b1b5fc9e1f1e678b5f",
+      "path": "tests/test_summarize_private_comparison.py",
+      "availability": "listed_in_verified_pr"
+    }
+  ]
+}

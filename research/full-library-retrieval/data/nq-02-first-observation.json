@@ -1,0 +1,14 @@
+{
+  "audio_or_library_db_opened": false,
+  "matching_lyrion_processes": 1,
+  "mixers": [],
+  "preferences": {
+    "state": "not_discovered",
+    "values": {}
+  },
+  "remote_mutations_performed": false,
+  "schema": "nq02-bliss-process-inventory-v1",
+  "scope": "proc_and_allowlisted_preferences_only",
+  "status": "OBSERVED",
+  "unreadable_or_changed_processes": 1
+}

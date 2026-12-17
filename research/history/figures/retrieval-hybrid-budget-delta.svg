@@ -1,0 +1,377 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="948" height="796" viewBox="0 0 948 796" role="img" aria-labelledby="title description">
+<title id="title">Candidate budget — change relative to Bliss-only</title><desc id="description">Mean recovered Top-20 count difference on matched queries — 237 tracks · 10 seeds · 236 candidates per seed · exploratory, not human relevance</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-size:12px;fill:#253247}.title{font-size:23px;font-weight:700}.sub{fill:#526477;font-size:13px}.tick{font-size:11px}.value{font-size:12px;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="948" height="796" fill="#fff" />
+<text x="24" y="33" class="title">Candidate budget — change relative to Bliss-only</text>
+<text x="24" y="54" class="sub">Mean recovered Top-20 count difference on matched queries</text>
+<text x="246.5" y="128" text-anchor="middle" class="tick">Bliss23</text>
+<text x="349.5" y="128" text-anchor="middle" class="tick">Genre CC</text>
+<text x="452.5" y="128" text-anchor="middle" class="tick">Mood CC</text>
+<text x="555.5" y="128" text-anchor="middle" class="tick">G+M midrank</text>
+<text x="658.5" y="128" text-anchor="middle" class="tick">G+M minmax</text>
+<text x="761.5" y="128" text-anchor="middle" class="tick">B+G+M midrank</text>
+<text x="864.5" y="128" text-anchor="middle" class="tick">B+G+M minmax</text>
+<text x="187" y="159" text-anchor="end">D=20 · Bliss only</text>
+<rect x="195" y="140" width="102" height="28" fill="#f9faf7" />
+<text x="246.5" y="159" text-anchor="middle" class="value" style="fill:#253247">0.0</text>
+<rect x="298" y="140" width="102" height="28" fill="#f9faf7" />
+<text x="349.5" y="159" text-anchor="middle" class="value" style="fill:#253247">0.0</text>
+<rect x="401" y="140" width="102" height="28" fill="#f9faf7" />
+<text x="452.5" y="159" text-anchor="middle" class="value" style="fill:#253247">0.0</text>
+<rect x="504" y="140" width="102" height="28" fill="#f9faf7" />
+<text x="555.5" y="159" text-anchor="middle" class="value" style="fill:#253247">0.0</text>
+<rect x="607" y="140" width="102" height="28" fill="#f9faf7" />
+<text x="658.5" y="159" text-anchor="middle" class="value" style="fill:#253247">0.0</text>
+<rect x="710" y="140" width="102" height="28" fill="#f9faf7" />
+<text x="761.5" y="159" text-anchor="middle" class="value" style="fill:#253247">0.0</text>
+<rect x="813" y="140" width="102" height="28" fill="#f9faf7" />
+<text x="864.5" y="159" text-anchor="middle" class="value" style="fill:#253247">0.0</text>
+<text x="187" y="188" text-anchor="end">D=20 · Genre only</text>
+<rect x="195" y="169" width="102" height="28" fill="#597fb1" />
+<text x="246.5" y="188" text-anchor="middle" class="value" style="fill:#fff">-15.5</text>
+<rect x="298" y="169" width="102" height="28" fill="#c97459" />
+<text x="349.5" y="188" text-anchor="middle" class="value" style="fill:#fff">15.5</text>
+<rect x="401" y="169" width="102" height="28" fill="#eacfc4" />
+<text x="452.5" y="188" text-anchor="middle" class="value" style="fill:#253247">5.0</text>
+<rect x="504" y="169" width="102" height="28" fill="#ddad9c" />
+<text x="555.5" y="188" text-anchor="middle" class="value" style="fill:#253247">8.9</text>
+<rect x="607" y="169" width="102" height="28" fill="#deae9d" />
+<text x="658.5" y="188" text-anchor="middle" class="value" style="fill:#253247">8.8</text>
+<rect x="710" y="169" width="102" height="28" fill="#e2e9ed" />
+<text x="761.5" y="188" text-anchor="middle" class="value" style="fill:#253247">-2.2</text>
+<rect x="813" y="169" width="102" height="28" fill="#f1e4dc" />
+<text x="864.5" y="188" text-anchor="middle" class="value" style="fill:#253247">2.6</text>
+<text x="187" y="217" text-anchor="end">D=20 · Mood only</text>
+<rect x="195" y="198" width="102" height="28" fill="#597fb1" />
+<text x="246.5" y="217" text-anchor="middle" class="value" style="fill:#fff">-15.5</text>
+<rect x="298" y="198" width="102" height="28" fill="#eacfc4" />
+<text x="349.5" y="217" text-anchor="middle" class="value" style="fill:#253247">5.0</text>
+<rect x="401" y="198" width="102" height="28" fill="#c97459" />
+<text x="452.5" y="217" text-anchor="middle" class="value" style="fill:#fff">15.5</text>
+<rect x="504" y="198" width="102" height="28" fill="#dfb0a0" />
+<text x="555.5" y="217" text-anchor="middle" class="value" style="fill:#253247">8.5</text>
+<rect x="607" y="198" width="102" height="28" fill="#dcaa99" />
+<text x="658.5" y="217" text-anchor="middle" class="value" style="fill:#253247">9.2</text>
+<rect x="710" y="198" width="102" height="28" fill="#ecf0f1" />
+<text x="761.5" y="217" text-anchor="middle" class="value" style="fill:#253247">-1.3</text>
+<rect x="813" y="198" width="102" height="28" fill="#eeddd4" />
+<text x="864.5" y="217" text-anchor="middle" class="value" style="fill:#253247">3.4</text>
+<text x="187" y="246" text-anchor="end">D=20 · Essentia union</text>
+<rect x="195" y="227" width="102" height="28" fill="#577db0" />
+<text x="246.5" y="246" text-anchor="middle" class="value" style="fill:#fff">-15.7</text>
+<rect x="298" y="227" width="102" height="28" fill="#dba593" />
+<text x="349.5" y="246" text-anchor="middle" class="value" style="fill:#253247">9.8</text>
+<rect x="401" y="227" width="102" height="28" fill="#daa492" />
+<text x="452.5" y="246" text-anchor="middle" class="value" style="fill:#253247">9.9</text>
+<rect x="504" y="227" width="102" height="28" fill="#dba795" />
+<text x="555.5" y="246" text-anchor="middle" class="value" style="fill:#253247">9.6</text>
+<rect x="607" y="227" width="102" height="28" fill="#d9a18e" />
+<text x="658.5" y="246" text-anchor="middle" class="value" style="fill:#253247">10.3</text>
+<rect x="710" y="227" width="102" height="28" fill="#e5ebee" />
+<text x="761.5" y="246" text-anchor="middle" class="value" style="fill:#253247">-1.9</text>
+<rect x="813" y="227" width="102" height="28" fill="#eeddd4" />
+<text x="864.5" y="246" text-anchor="middle" class="value" style="fill:#253247">3.4</text>
+<text x="187" y="275" text-anchor="end">D=20 · Hybrid union</text>
+<rect x="195" y="256" width="102" height="28" fill="#a4b9d2" />
+<text x="246.5" y="275" text-anchor="middle" class="value" style="fill:#253247">-8.2</text>
+<rect x="298" y="256" width="102" height="28" fill="#e9cdc2" />
+<text x="349.5" y="275" text-anchor="middle" class="value" style="fill:#253247">5.2</text>
+<rect x="401" y="256" width="102" height="28" fill="#ead0c5" />
+<text x="452.5" y="275" text-anchor="middle" class="value" style="fill:#253247">4.9</text>
+<rect x="504" y="256" width="102" height="28" fill="#eacfc4" />
+<text x="555.5" y="275" text-anchor="middle" class="value" style="fill:#253247">5.0</text>
+<rect x="607" y="256" width="102" height="28" fill="#e8cabe" />
+<text x="658.5" y="275" text-anchor="middle" class="value" style="fill:#253247">5.6</text>
+<rect x="710" y="256" width="102" height="28" fill="#eff2f3" />
+<text x="761.5" y="275" text-anchor="middle" class="value" style="fill:#253247">-1.0</text>
+<rect x="813" y="256" width="102" height="28" fill="#f2e7e1" />
+<text x="864.5" y="275" text-anchor="middle" class="value" style="fill:#253247">2.2</text>
+<text x="187" y="304" text-anchor="end">D=50 · Bliss only</text>
+<rect x="195" y="285" width="102" height="28" fill="#f9faf7" />
+<text x="246.5" y="304" text-anchor="middle" class="value" style="fill:#253247">0.0</text>
+<rect x="298" y="285" width="102" height="28" fill="#f9faf7" />
+<text x="349.5" y="304" text-anchor="middle" class="value" style="fill:#253247">0.0</text>
+<rect x="401" y="285" width="102" height="28" fill="#f9faf7" />
+<text x="452.5" y="304" text-anchor="middle" class="value" style="fill:#253247">0.0</text>
+<rect x="504" y="285" width="102" height="28" fill="#f9faf7" />
+<text x="555.5" y="304" text-anchor="middle" class="value" style="fill:#253247">0.0</text>
+<rect x="607" y="285" width="102" height="28" fill="#f9faf7" />
+<text x="658.5" y="304" text-anchor="middle" class="value" style="fill:#253247">0.0</text>
+<rect x="710" y="285" width="102" height="28" fill="#f9faf7" />
+<text x="761.5" y="304" text-anchor="middle" class="value" style="fill:#253247">0.0</text>
+<rect x="813" y="285" width="102" height="28" fill="#f9faf7" />
+<text x="864.5" y="304" text-anchor="middle" class="value" style="fill:#253247">0.0</text>
+<text x="187" y="333" text-anchor="end">D=50 · Genre only</text>
+<rect x="195" y="314" width="102" height="28" fill="#96aecc" />
+<text x="246.5" y="333" text-anchor="middle" class="value" style="fill:#253247">-9.6</text>
+<rect x="298" y="314" width="102" height="28" fill="#d89f8c" />
+<text x="349.5" y="333" text-anchor="middle" class="value" style="fill:#253247">10.5</text>
+<rect x="401" y="314" width="102" height="28" fill="#e5c1b4" />
+<text x="452.5" y="333" text-anchor="middle" class="value" style="fill:#253247">6.6</text>
+<rect x="504" y="314" width="102" height="28" fill="#dca997" />
+<text x="555.5" y="333" text-anchor="middle" class="value" style="fill:#253247">9.4</text>
+<rect x="607" y="314" width="102" height="28" fill="#dba795" />
+<text x="658.5" y="333" text-anchor="middle" class="value" style="fill:#253247">9.6</text>
+<rect x="710" y="314" width="102" height="28" fill="#eef1f2" />
+<text x="761.5" y="333" text-anchor="middle" class="value" style="fill:#253247">-1.1</text>
+<rect x="813" y="314" width="102" height="28" fill="#edd9d0" />
+<text x="864.5" y="333" text-anchor="middle" class="value" style="fill:#253247">3.8</text>
+<text x="187" y="362" text-anchor="end">D=50 · Mood only</text>
+<rect x="195" y="343" width="102" height="28" fill="#95adcb" />
+<text x="246.5" y="362" text-anchor="middle" class="value" style="fill:#253247">-9.7</text>
+<rect x="298" y="343" width="102" height="28" fill="#e6c4b8" />
+<text x="349.5" y="362" text-anchor="middle" class="value" style="fill:#253247">6.2</text>
+<rect x="401" y="343" width="102" height="28" fill="#daa390" />
+<text x="452.5" y="362" text-anchor="middle" class="value" style="fill:#253247">10.1</text>
+<rect x="504" y="343" width="102" height="28" fill="#dcaa98" />
+<text x="555.5" y="362" text-anchor="middle" class="value" style="fill:#253247">9.3</text>
+<rect x="607" y="343" width="102" height="28" fill="#dca896" />
+<text x="658.5" y="362" text-anchor="middle" class="value" style="fill:#253247">9.5</text>
+<rect x="710" y="343" width="102" height="28" fill="#f1f4f3" />
+<text x="761.5" y="362" text-anchor="middle" class="value" style="fill:#253247">-0.8</text>
+<rect x="813" y="343" width="102" height="28" fill="#edd8cf" />
+<text x="864.5" y="362" text-anchor="middle" class="value" style="fill:#253247">3.9</text>
+<text x="187" y="391" text-anchor="end">D=50 · Essentia union</text>
+<rect x="195" y="372" width="102" height="28" fill="#94accb" />
+<text x="246.5" y="391" text-anchor="middle" class="value" style="fill:#253247">-9.8</text>
+<rect x="298" y="372" width="102" height="28" fill="#d89f8c" />
+<text x="349.5" y="391" text-anchor="middle" class="value" style="fill:#253247">10.5</text>
+<rect x="401" y="372" width="102" height="28" fill="#daa390" />
+<text x="452.5" y="391" text-anchor="middle" class="value" style="fill:#253247">10.1</text>
+<rect x="504" y="372" width="102" height="28" fill="#dcaa98" />
+<text x="555.5" y="391" text-anchor="middle" class="value" style="fill:#253247">9.3</text>
+<rect x="607" y="372" width="102" height="28" fill="#daa492" />
+<text x="658.5" y="391" text-anchor="middle" class="value" style="fill:#253247">9.9</text>
+<rect x="710" y="372" width="102" height="28" fill="#f1f4f3" />
+<text x="761.5" y="391" text-anchor="middle" class="value" style="fill:#253247">-0.8</text>
+<rect x="813" y="372" width="102" height="28" fill="#ecd7cd" />
+<text x="864.5" y="391" text-anchor="middle" class="value" style="fill:#253247">4.1</text>
+<text x="187" y="420" text-anchor="end">D=50 · Hybrid union</text>
+<rect x="195" y="401" width="102" height="28" fill="#f9faf7" />
+<text x="246.5" y="420" text-anchor="middle" class="value" style="fill:#253247">0.0</text>
+<rect x="298" y="401" width="102" height="28" fill="#daa492" />
+<text x="349.5" y="420" text-anchor="middle" class="value" style="fill:#253247">9.9</text>
+<rect x="401" y="401" width="102" height="28" fill="#ddac9b" />
+<text x="452.5" y="420" text-anchor="middle" class="value" style="fill:#253247">9.0</text>
+<rect x="504" y="401" width="102" height="28" fill="#dfb0a0" />
+<text x="555.5" y="420" text-anchor="middle" class="value" style="fill:#253247">8.5</text>
+<rect x="607" y="401" width="102" height="28" fill="#dcaa99" />
+<text x="658.5" y="420" text-anchor="middle" class="value" style="fill:#253247">9.2</text>
+<rect x="710" y="401" width="102" height="28" fill="#f8f7f4" />
+<text x="761.5" y="420" text-anchor="middle" class="value" style="fill:#253247">0.3</text>
+<rect x="813" y="401" width="102" height="28" fill="#edd9d0" />
+<text x="864.5" y="420" text-anchor="middle" class="value" style="fill:#253247">3.8</text>
+<text x="187" y="449" text-anchor="end">D=100 · Bliss only</text>
+<rect x="195" y="430" width="102" height="28" fill="#f9faf7" />
+<text x="246.5" y="449" text-anchor="middle" class="value" style="fill:#253247">0.0</text>
+<rect x="298" y="430" width="102" height="28" fill="#f9faf7" />
+<text x="349.5" y="449" text-anchor="middle" class="value" style="fill:#253247">0.0</text>
+<rect x="401" y="430" width="102" height="28" fill="#f9faf7" />
+<text x="452.5" y="449" text-anchor="middle" class="value" style="fill:#253247">0.0</text>
+<rect x="504" y="430" width="102" height="28" fill="#f9faf7" />
+<text x="555.5" y="449" text-anchor="middle" class="value" style="fill:#253247">0.0</text>
+<rect x="607" y="430" width="102" height="28" fill="#f9faf7" />
+<text x="658.5" y="449" text-anchor="middle" class="value" style="fill:#253247">0.0</text>
+<rect x="710" y="430" width="102" height="28" fill="#f9faf7" />
+<text x="761.5" y="449" text-anchor="middle" class="value" style="fill:#253247">0.0</text>
+<rect x="813" y="430" width="102" height="28" fill="#f9faf7" />
+<text x="864.5" y="449" text-anchor="middle" class="value" style="fill:#253247">0.0</text>
+<text x="187" y="478" text-anchor="end">D=100 · Genre only</text>
+<rect x="195" y="459" width="102" height="28" fill="#c5d2e1" />
+<text x="246.5" y="478" text-anchor="middle" class="value" style="fill:#253247">-5.0</text>
+<rect x="298" y="459" width="102" height="28" fill="#e8cabf" />
+<text x="349.5" y="478" text-anchor="middle" class="value" style="fill:#253247">5.5</text>
+<rect x="401" y="459" width="102" height="28" fill="#e9ccc1" />
+<text x="452.5" y="478" text-anchor="middle" class="value" style="fill:#253247">5.3</text>
+<rect x="504" y="459" width="102" height="28" fill="#ead0c5" />
+<text x="555.5" y="478" text-anchor="middle" class="value" style="fill:#253247">4.9</text>
+<rect x="607" y="459" width="102" height="28" fill="#e9cdc2" />
+<text x="658.5" y="478" text-anchor="middle" class="value" style="fill:#253247">5.2</text>
+<rect x="710" y="459" width="102" height="28" fill="#f8f9f7" />
+<text x="761.5" y="478" text-anchor="middle" class="value" style="fill:#253247">-0.1</text>
+<rect x="813" y="459" width="102" height="28" fill="#f6f0ec" />
+<text x="864.5" y="478" text-anchor="middle" class="value" style="fill:#253247">1.1</text>
+<text x="187" y="507" text-anchor="end">D=100 · Mood only</text>
+<rect x="195" y="488" width="102" height="28" fill="#c5d2e1" />
+<text x="246.5" y="507" text-anchor="middle" class="value" style="fill:#253247">-5.0</text>
+<rect x="298" y="488" width="102" height="28" fill="#ead1c7" />
+<text x="349.5" y="507" text-anchor="middle" class="value" style="fill:#253247">4.7</text>
+<rect x="401" y="488" width="102" height="28" fill="#e6c4b8" />
+<text x="452.5" y="507" text-anchor="middle" class="value" style="fill:#253247">6.2</text>
+<rect x="504" y="488" width="102" height="28" fill="#ead0c5" />
+<text x="555.5" y="507" text-anchor="middle" class="value" style="fill:#253247">4.9</text>
+<rect x="607" y="488" width="102" height="28" fill="#e9cdc2" />
+<text x="658.5" y="507" text-anchor="middle" class="value" style="fill:#253247">5.2</text>
+<rect x="710" y="488" width="102" height="28" fill="#f7f8f6" />
+<text x="761.5" y="507" text-anchor="middle" class="value" style="fill:#253247">-0.2</text>
+<rect x="813" y="488" width="102" height="28" fill="#f6f2ee" />
+<text x="864.5" y="507" text-anchor="middle" class="value" style="fill:#253247">0.9</text>
+<text x="187" y="536" text-anchor="end">D=100 · Essentia union</text>
+<rect x="195" y="517" width="102" height="28" fill="#c3d1e0" />
+<text x="246.5" y="536" text-anchor="middle" class="value" style="fill:#253247">-5.2</text>
+<rect x="298" y="517" width="102" height="28" fill="#e8cabf" />
+<text x="349.5" y="536" text-anchor="middle" class="value" style="fill:#253247">5.5</text>
+<rect x="401" y="517" width="102" height="28" fill="#e6c4b8" />
+<text x="452.5" y="536" text-anchor="middle" class="value" style="fill:#253247">6.2</text>
+<rect x="504" y="517" width="102" height="28" fill="#ead0c5" />
+<text x="555.5" y="536" text-anchor="middle" class="value" style="fill:#253247">4.9</text>
+<rect x="607" y="517" width="102" height="28" fill="#e9cdc2" />
+<text x="658.5" y="536" text-anchor="middle" class="value" style="fill:#253247">5.2</text>
+<rect x="710" y="517" width="102" height="28" fill="#f9faf7" />
+<text x="761.5" y="536" text-anchor="middle" class="value" style="fill:#253247">0.0</text>
+<rect x="813" y="517" width="102" height="28" fill="#f6f0ec" />
+<text x="864.5" y="536" text-anchor="middle" class="value" style="fill:#253247">1.1</text>
+<text x="187" y="565" text-anchor="end">D=100 · Hybrid union</text>
+<rect x="195" y="546" width="102" height="28" fill="#f9faf7" />
+<text x="246.5" y="565" text-anchor="middle" class="value" style="fill:#253247">0.0</text>
+<rect x="298" y="546" width="102" height="28" fill="#e8cabf" />
+<text x="349.5" y="565" text-anchor="middle" class="value" style="fill:#253247">5.5</text>
+<rect x="401" y="546" width="102" height="28" fill="#e6c4b8" />
+<text x="452.5" y="565" text-anchor="middle" class="value" style="fill:#253247">6.2</text>
+<rect x="504" y="546" width="102" height="28" fill="#ead0c5" />
+<text x="555.5" y="565" text-anchor="middle" class="value" style="fill:#253247">4.9</text>
+<rect x="607" y="546" width="102" height="28" fill="#e9cdc2" />
+<text x="658.5" y="565" text-anchor="middle" class="value" style="fill:#253247">5.2</text>
+<rect x="710" y="546" width="102" height="28" fill="#f9faf7" />
+<text x="761.5" y="565" text-anchor="middle" class="value" style="fill:#253247">0.0</text>
+<rect x="813" y="546" width="102" height="28" fill="#f6f0ec" />
+<text x="864.5" y="565" text-anchor="middle" class="value" style="fill:#253247">1.1</text>
+<text x="187" y="594" text-anchor="end">D=200 · Bliss only</text>
+<rect x="195" y="575" width="102" height="28" fill="#f9faf7" />
+<text x="246.5" y="594" text-anchor="middle" class="value" style="fill:#253247">0.0</text>
+<rect x="298" y="575" width="102" height="28" fill="#f9faf7" />
+<text x="349.5" y="594" text-anchor="middle" class="value" style="fill:#253247">0.0</text>
+<rect x="401" y="575" width="102" height="28" fill="#f9faf7" />
+<text x="452.5" y="594" text-anchor="middle" class="value" style="fill:#253247">0.0</text>
+<rect x="504" y="575" width="102" height="28" fill="#f9faf7" />
+<text x="555.5" y="594" text-anchor="middle" class="value" style="fill:#253247">0.0</text>
+<rect x="607" y="575" width="102" height="28" fill="#f9faf7" />
+<text x="658.5" y="594" text-anchor="middle" class="value" style="fill:#253247">0.0</text>
+<rect x="710" y="575" width="102" height="28" fill="#f9faf7" />
+<text x="761.5" y="594" text-anchor="middle" class="value" style="fill:#253247">0.0</text>
+<rect x="813" y="575" width="102" height="28" fill="#f9faf7" />
+<text x="864.5" y="594" text-anchor="middle" class="value" style="fill:#253247">0.0</text>
+<text x="187" y="623" text-anchor="end">D=200 · Genre only</text>
+<rect x="195" y="604" width="102" height="28" fill="#f4f6f5" />
+<text x="246.5" y="623" text-anchor="middle" class="value" style="fill:#253247">-0.5</text>
+<rect x="298" y="604" width="102" height="28" fill="#f8f8f5" />
+<text x="349.5" y="623" text-anchor="middle" class="value" style="fill:#253247">0.2</text>
+<rect x="401" y="604" width="102" height="28" fill="#f8f7f4" />
+<text x="452.5" y="623" text-anchor="middle" class="value" style="fill:#253247">0.3</text>
+<rect x="504" y="604" width="102" height="28" fill="#f8f8f5" />
+<text x="555.5" y="623" text-anchor="middle" class="value" style="fill:#253247">0.2</text>
+<rect x="607" y="604" width="102" height="28" fill="#f8f7f4" />
+<text x="658.5" y="623" text-anchor="middle" class="value" style="fill:#253247">0.3</text>
+<rect x="710" y="604" width="102" height="28" fill="#f9faf7" />
+<text x="761.5" y="623" text-anchor="middle" class="value" style="fill:#253247">0.0</text>
+<rect x="813" y="604" width="102" height="28" fill="#f9faf7" />
+<text x="864.5" y="623" text-anchor="middle" class="value" style="fill:#253247">0.0</text>
+<text x="187" y="652" text-anchor="end">D=200 · Mood only</text>
+<rect x="195" y="633" width="102" height="28" fill="#f4f6f5" />
+<text x="246.5" y="652" text-anchor="middle" class="value" style="fill:#253247">-0.5</text>
+<rect x="298" y="633" width="102" height="28" fill="#f8f8f5" />
+<text x="349.5" y="652" text-anchor="middle" class="value" style="fill:#253247">0.2</text>
+<rect x="401" y="633" width="102" height="28" fill="#f8f7f3" />
+<text x="452.5" y="652" text-anchor="middle" class="value" style="fill:#253247">0.4</text>
+<rect x="504" y="633" width="102" height="28" fill="#f8f8f5" />
+<text x="555.5" y="652" text-anchor="middle" class="value" style="fill:#253247">0.2</text>
+<rect x="607" y="633" width="102" height="28" fill="#f8f7f4" />
+<text x="658.5" y="652" text-anchor="middle" class="value" style="fill:#253247">0.3</text>
+<rect x="710" y="633" width="102" height="28" fill="#f9faf7" />
+<text x="761.5" y="652" text-anchor="middle" class="value" style="fill:#253247">0.0</text>
+<rect x="813" y="633" width="102" height="28" fill="#f9faf7" />
+<text x="864.5" y="652" text-anchor="middle" class="value" style="fill:#253247">0.0</text>
+<text x="187" y="681" text-anchor="end">D=200 · Essentia union</text>
+<rect x="195" y="662" width="102" height="28" fill="#f3f5f4" />
+<text x="246.5" y="681" text-anchor="middle" class="value" style="fill:#253247">-0.6</text>
+<rect x="298" y="662" width="102" height="28" fill="#f8f8f5" />
+<text x="349.5" y="681" text-anchor="middle" class="value" style="fill:#253247">0.2</text>
+<rect x="401" y="662" width="102" height="28" fill="#f8f7f3" />
+<text x="452.5" y="681" text-anchor="middle" class="value" style="fill:#253247">0.4</text>
+<rect x="504" y="662" width="102" height="28" fill="#f8f8f5" />
+<text x="555.5" y="681" text-anchor="middle" class="value" style="fill:#253247">0.2</text>
+<rect x="607" y="662" width="102" height="28" fill="#f8f7f4" />
+<text x="658.5" y="681" text-anchor="middle" class="value" style="fill:#253247">0.3</text>
+<rect x="710" y="662" width="102" height="28" fill="#f9faf7" />
+<text x="761.5" y="681" text-anchor="middle" class="value" style="fill:#253247">0.0</text>
+<rect x="813" y="662" width="102" height="28" fill="#f9faf7" />
+<text x="864.5" y="681" text-anchor="middle" class="value" style="fill:#253247">0.0</text>
+<text x="187" y="710" text-anchor="end">D=200 · Hybrid union</text>
+<rect x="195" y="691" width="102" height="28" fill="#f9faf7" />
+<text x="246.5" y="710" text-anchor="middle" class="value" style="fill:#253247">0.0</text>
+<rect x="298" y="691" width="102" height="28" fill="#f8f8f5" />
+<text x="349.5" y="710" text-anchor="middle" class="value" style="fill:#253247">0.2</text>
+<rect x="401" y="691" width="102" height="28" fill="#f8f7f3" />
+<text x="452.5" y="710" text-anchor="middle" class="value" style="fill:#253247">0.4</text>
+<rect x="504" y="691" width="102" height="28" fill="#f8f8f5" />
+<text x="555.5" y="710" text-anchor="middle" class="value" style="fill:#253247">0.2</text>
+<rect x="607" y="691" width="102" height="28" fill="#f8f7f4" />
+<text x="658.5" y="710" text-anchor="middle" class="value" style="fill:#253247">0.3</text>
+<rect x="710" y="691" width="102" height="28" fill="#f9faf7" />
+<text x="761.5" y="710" text-anchor="middle" class="value" style="fill:#253247">0.0</text>
+<rect x="813" y="691" width="102" height="28" fill="#f9faf7" />
+<text x="864.5" y="710" text-anchor="middle" class="value" style="fill:#253247">0.0</text>
+<rect x="195" y="731" width="5.1" height="10" fill="#2a5b9d" />
+<rect x="200" y="731" width="5.1" height="10" fill="#3160a0" />
+<rect x="205" y="731" width="5.1" height="10" fill="#3866a3" />
+<rect x="210" y="731" width="5.1" height="10" fill="#3f6ba6" />
+<rect x="215" y="731" width="5.1" height="10" fill="#4671a9" />
+<rect x="220" y="731" width="5.1" height="10" fill="#4d76ac" />
+<rect x="225" y="731" width="5.1" height="10" fill="#547baf" />
+<rect x="230" y="731" width="5.1" height="10" fill="#5b81b2" />
+<rect x="235" y="731" width="5.1" height="10" fill="#6286b5" />
+<rect x="240" y="731" width="5.1" height="10" fill="#698cb8" />
+<rect x="245" y="731" width="5.1" height="10" fill="#7091bc" />
+<rect x="250" y="731" width="5.1" height="10" fill="#7796bf" />
+<rect x="255" y="731" width="5.1" height="10" fill="#7e9cc2" />
+<rect x="260" y="731" width="5.1" height="10" fill="#85a1c5" />
+<rect x="265" y="731" width="5.1" height="10" fill="#8ca6c8" />
+<rect x="270" y="731" width="5.1" height="10" fill="#93accb" />
+<rect x="275" y="731" width="5.1" height="10" fill="#9ab1ce" />
+<rect x="280" y="731" width="5.1" height="10" fill="#a1b7d1" />
+<rect x="285" y="731" width="5.1" height="10" fill="#a8bcd4" />
+<rect x="290" y="731" width="5.1" height="10" fill="#afc1d7" />
+<rect x="295" y="731" width="5.1" height="10" fill="#b6c7da" />
+<rect x="300" y="731" width="5.1" height="10" fill="#bdccdd" />
+<rect x="305" y="731" width="5.1" height="10" fill="#c4d2e0" />
+<rect x="310" y="731" width="5.1" height="10" fill="#cbd7e3" />
+<rect x="315" y="731" width="5.1" height="10" fill="#d2dce6" />
+<rect x="320" y="731" width="5.1" height="10" fill="#d9e2e9" />
+<rect x="325" y="731" width="5.1" height="10" fill="#e0e7ec" />
+<rect x="330" y="731" width="5.1" height="10" fill="#e7edef" />
+<rect x="335" y="731" width="5.1" height="10" fill="#eef2f2" />
+<rect x="340" y="731" width="5.1" height="10" fill="#f5f7f5" />
+<rect x="345" y="731" width="5.1" height="10" fill="#f8f7f4" />
+<rect x="350" y="731" width="5.1" height="10" fill="#f6f1ed" />
+<rect x="355" y="731" width="5.1" height="10" fill="#f4ebe6" />
+<rect x="360" y="731" width="5.1" height="10" fill="#f2e5df" />
+<rect x="365" y="731" width="5.1" height="10" fill="#f0e0d8" />
+<rect x="370" y="731" width="5.1" height="10" fill="#eddad1" />
+<rect x="375" y="731" width="5.1" height="10" fill="#ebd4ca" />
+<rect x="380" y="731" width="5.1" height="10" fill="#e9cec3" />
+<rect x="385" y="731" width="5.1" height="10" fill="#e7c8bc" />
+<rect x="390" y="731" width="5.1" height="10" fill="#e5c2b5" />
+<rect x="395" y="731" width="5.1" height="10" fill="#e3bcae" />
+<rect x="400" y="731" width="5.1" height="10" fill="#e1b7a7" />
+<rect x="405" y="731" width="5.1" height="10" fill="#dfb1a1" />
+<rect x="410" y="731" width="5.1" height="10" fill="#ddab9a" />
+<rect x="415" y="731" width="5.1" height="10" fill="#dba593" />
+<rect x="420" y="731" width="5.1" height="10" fill="#d89f8c" />
+<rect x="425" y="731" width="5.1" height="10" fill="#d69985" />
+<rect x="430" y="731" width="5.1" height="10" fill="#d4937e" />
+<rect x="435" y="731" width="5.1" height="10" fill="#d28e77" />
+<rect x="440" y="731" width="5.1" height="10" fill="#d08870" />
+<rect x="445" y="731" width="5.1" height="10" fill="#ce8269" />
+<rect x="450" y="731" width="5.1" height="10" fill="#cc7c62" />
+<rect x="455" y="731" width="5.1" height="10" fill="#ca765b" />
+<rect x="460" y="731" width="5.1" height="10" fill="#c87054" />
+<rect x="465" y="731" width="5.1" height="10" fill="#c66a4e" />
+<rect x="470" y="731" width="5.1" height="10" fill="#c36447" />
+<rect x="475" y="731" width="5.1" height="10" fill="#c15f40" />
+<rect x="480" y="731" width="5.1" height="10" fill="#bf5939" />
+<rect x="485" y="731" width="5.1" height="10" fill="#bd5332" />
+<rect x="490" y="731" width="5.1" height="10" fill="#bb4d2b" />
+<text x="195" y="755" class="tick">-20</text>
+<text x="495" y="755" class="tick" text-anchor="end">20</text>
+<text x="24" y="781" class="sub">237 tracks · 10 seeds · 236 candidates per seed · exploratory, not human relevance</text>
+</svg>

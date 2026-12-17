@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="918" viewBox="0 0 860 918" role="img" aria-labelledby="title description">
+<title id="title">Bliss feature association ranking</title><desc id="description">Mean absolute marginal Pearson r; combined order weighted by label count. Aggregate library evidence • 65,028 matched tracks • 2026-12-15</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#253247;font-size:12px}.title{font-size:23px;font-weight:700}.sub{fill:#526477;font-size:13px}.tick{font-size:10px}.value{font-size:11px;font-variant-numeric:tabular-nums}.section{font-size:15px;font-weight:700}</style>
+<rect x="0" y="0" width="860" height="918" fill="#ffffff" />
+<text x="24" y="33" class="title">Bliss feature association ranking</text>
+<text x="24" y="54" class="sub">Mean absolute marginal Pearson r; combined order weighted by label count</text>
+<rect x="190" y="68" width="11" height="11" fill="#38619c" />
+<text x="206" y="78" class="tick">Genre</text>
+<rect x="325" y="68" width="11" height="11" fill="#087e84" />
+<text x="341" y="78" class="tick">Moodtheme</text>
+<line x1="190" y1="94" x2="190" y2="870" stroke="#8795a5" />
+<text x="190" y="885" text-anchor="middle" class="tick">0</text>
+<line x1="341.25" y1="94" x2="341.25" y2="870" stroke="#e6eaf0" />
+<text x="341.25" y="885" text-anchor="middle" class="tick">0.113</text>
+<line x1="492.5" y1="94" x2="492.5" y2="870" stroke="#e6eaf0" />
+<text x="492.5" y="885" text-anchor="middle" class="tick">0.225</text>
+<line x1="643.75" y1="94" x2="643.75" y2="870" stroke="#e6eaf0" />
+<text x="643.75" y="885" text-anchor="middle" class="tick">0.338</text>
+<line x1="795" y1="94" x2="795" y2="870" stroke="#e6eaf0" />
+<text x="795" y="885" text-anchor="middle" class="tick">0.45</text>
+<text x="182" y="114.46" text-anchor="end">Chroma11</text>
+<rect x="190" y="98" width="320.0768" height="10" fill="#38619c" />
+<text x="514.0768" y="107" class="value" text-anchor="start">0.238</text>
+<rect x="190" y="111" width="511.9428" height="10" fill="#087e84" />
+<text x="705.9428" y="120" class="value" text-anchor="start">0.381</text>
+<text x="182" y="147.46" text-anchor="end">Chroma12</text>
+<rect x="190" y="131" width="319.271" height="10" fill="#38619c" />
+<text x="513.271" y="140" class="value" text-anchor="start">0.237</text>
+<rect x="190" y="144" width="510.3511" height="10" fill="#087e84" />
+<text x="704.3511" y="153" class="value" text-anchor="start">0.38</text>
+<text x="182" y="180.46" text-anchor="end">MeanSpectralFlatness</text>
+<rect x="190" y="164" width="323.3496" height="10" fill="#38619c" />
+<text x="517.3496" y="173" class="value" text-anchor="start">0.241</text>
+<rect x="190" y="177" width="482.0134" height="10" fill="#087e84" />
+<text x="676.0134" y="186" class="value" text-anchor="start">0.359</text>
+<text x="182" y="213.46" text-anchor="end">Chroma6</text>
+<rect x="190" y="197" width="310.9636" height="10" fill="#38619c" />
+<text x="504.9636" y="206" class="value" text-anchor="start">0.231</text>
+<rect x="190" y="210" width="498.5869" height="10" fill="#087e84" />
+<text x="692.5869" y="219" class="value" text-anchor="start">0.371</text>
+<text x="182" y="246.46" text-anchor="end">MeanSpectralRolloff</text>
+<rect x="190" y="230" width="308.9074" height="10" fill="#38619c" />
+<text x="502.9074" y="239" class="value" text-anchor="start">0.23</text>
+<rect x="190" y="243" width="479.413" height="10" fill="#087e84" />
+<text x="673.413" y="252" class="value" text-anchor="start">0.357</text>
+<text x="182" y="279.46" text-anchor="end">MeanSpectralCentroid</text>
+<rect x="190" y="263" width="308.5797" height="10" fill="#38619c" />
+<text x="502.5797" y="272" class="value" text-anchor="start">0.23</text>
+<rect x="190" y="276" width="473.9121" height="10" fill="#087e84" />
+<text x="667.9121" y="285" class="value" text-anchor="start">0.352</text>
+<text x="182" y="312.46" text-anchor="end">Chroma13</text>
+<rect x="190" y="296" width="295.9122" height="10" fill="#38619c" />
+<text x="489.9122" y="305" class="value" text-anchor="start">0.22</text>
+<rect x="190" y="309" width="445.4263" height="10" fill="#087e84" />
+<text x="639.4263" y="318" class="value" text-anchor="start">0.331</text>
+<text x="182" y="345.46" text-anchor="end">Zcr</text>
+<rect x="190" y="329" width="277.3027" height="10" fill="#38619c" />
+<text x="471.3027" y="338" class="value" text-anchor="start">0.206</text>
+<rect x="190" y="342" width="432.4865" height="10" fill="#087e84" />
+<text x="626.4865" y="351" class="value" text-anchor="start">0.322</text>
+<text x="182" y="378.46" text-anchor="end">Chroma9</text>
+<rect x="190" y="362" width="235.9075" height="10" fill="#38619c" />
+<text x="429.9075" y="371" class="value" text-anchor="start">0.175</text>
+<rect x="190" y="375" width="400.9489" height="10" fill="#087e84" />
+<text x="594.9489" y="384" class="value" text-anchor="start">0.298</text>
+<text x="182" y="411.46" text-anchor="end">Chroma7</text>
+<rect x="190" y="395" width="205.3937" height="10" fill="#38619c" />
+<text x="399.3937" y="404" class="value" text-anchor="start">0.153</text>
+<rect x="190" y="408" width="356.9504" height="10" fill="#087e84" />
+<text x="550.9504" y="417" class="value" text-anchor="start">0.266</text>
+<text x="182" y="444.46" text-anchor="end">Chroma10</text>
+<rect x="190" y="428" width="210.9311" height="10" fill="#38619c" />
+<text x="404.9311" y="437" class="value" text-anchor="start">0.157</text>
+<rect x="190" y="441" width="347.4798" height="10" fill="#087e84" />
+<text x="541.4798" y="450" class="value" text-anchor="start">0.258</text>
+<text x="182" y="477.46" text-anchor="end">MeanLoudness</text>
+<rect x="190" y="461" width="230.5958" height="10" fill="#38619c" />
+<text x="424.5958" y="470" class="value" text-anchor="start">0.172</text>
+<rect x="190" y="474" width="314.4896" height="10" fill="#087e84" />
+<text x="508.4896" y="483" class="value" text-anchor="start">0.234</text>
+<text x="182" y="510.46" text-anchor="end">Chroma2</text>
+<rect x="190" y="494" width="206.2238" height="10" fill="#38619c" />
+<text x="400.2238" y="503" class="value" text-anchor="start">0.153</text>
+<rect x="190" y="507" width="342.474" height="10" fill="#087e84" />
+<text x="536.474" y="516" class="value" text-anchor="start">0.255</text>
+<text x="182" y="543.46" text-anchor="end">Chroma5</text>
+<rect x="190" y="527" width="173.9558" height="10" fill="#38619c" />
+<text x="367.9558" y="536" class="value" text-anchor="start">0.129</text>
+<rect x="190" y="540" width="271.466" height="10" fill="#087e84" />
+<text x="465.466" y="549" class="value" text-anchor="start">0.202</text>
+<text x="182" y="576.46" text-anchor="end">Chroma8</text>
+<rect x="190" y="560" width="167.3827" height="10" fill="#38619c" />
+<text x="361.3827" y="569" class="value" text-anchor="start">0.124</text>
+<rect x="190" y="573" width="262.2274" height="10" fill="#087e84" />
+<text x="456.2274" y="582" class="value" text-anchor="start">0.195</text>
+<text x="182" y="609.46" text-anchor="end">Chroma1</text>
+<rect x="190" y="593" width="189.3386" height="10" fill="#38619c" />
+<text x="383.3386" y="602" class="value" text-anchor="start">0.141</text>
+<rect x="190" y="606" width="203.7842" height="10" fill="#087e84" />
+<text x="397.7842" y="615" class="value" text-anchor="start">0.152</text>
+<text x="182" y="642.46" text-anchor="end">StdDevSpectralCentroid</text>
+<rect x="190" y="626" width="170.6545" height="10" fill="#38619c" />
+<text x="364.6545" y="635" class="value" text-anchor="start">0.127</text>
+<rect x="190" y="639" width="199.1381" height="10" fill="#087e84" />
+<text x="393.1381" y="648" class="value" text-anchor="start">0.148</text>
+<text x="182" y="675.46" text-anchor="end">StdDevLoudness</text>
+<rect x="190" y="659" width="150.0959" height="10" fill="#38619c" />
+<text x="344.0959" y="668" class="value" text-anchor="start">0.112</text>
+<rect x="190" y="672" width="216.779" height="10" fill="#087e84" />
+<text x="410.779" y="681" class="value" text-anchor="start">0.161</text>
+<text x="182" y="708.46" text-anchor="end">StdDevSpectralRolloff</text>
+<rect x="190" y="692" width="155.6688" height="10" fill="#38619c" />
+<text x="349.6688" y="701" class="value" text-anchor="start">0.116</text>
+<rect x="190" y="705" width="179.0732" height="10" fill="#087e84" />
+<text x="373.0732" y="714" class="value" text-anchor="start">0.133</text>
+<text x="182" y="741.46" text-anchor="end">Chroma4</text>
+<rect x="190" y="725" width="147.3965" height="10" fill="#38619c" />
+<text x="341.3965" y="734" class="value" text-anchor="start">0.11</text>
+<rect x="190" y="738" width="180.0685" height="10" fill="#087e84" />
+<text x="374.0685" y="747" class="value" text-anchor="start">0.134</text>
+<text x="182" y="774.46" text-anchor="end">Chroma3</text>
+<rect x="190" y="758" width="124.2314" height="10" fill="#38619c" />
+<text x="318.2314" y="767" class="value" text-anchor="start">0.092</text>
+<rect x="190" y="771" width="193.7397" height="10" fill="#087e84" />
+<text x="387.7397" y="780" class="value" text-anchor="start">0.144</text>
+<text x="182" y="807.46" text-anchor="end">StdDevSpectralFlatness</text>
+<rect x="190" y="791" width="130.0042" height="10" fill="#38619c" />
+<text x="324.0042" y="800" class="value" text-anchor="start">0.097</text>
+<rect x="190" y="804" width="142.0868" height="10" fill="#087e84" />
+<text x="336.0868" y="813" class="value" text-anchor="start">0.106</text>
+<text x="182" y="840.46" text-anchor="end">Tempo</text>
+<rect x="190" y="824" width="24.4982" height="10" fill="#38619c" />
+<text x="218.4982" y="833" class="value" text-anchor="start">0.018</text>
+<rect x="190" y="837" width="42.7357" height="10" fill="#087e84" />
+<text x="236.7357" y="846" class="value" text-anchor="start">0.032</text>
+<text x="24" y="903" class="sub">Aggregate library evidence • 65,028 matched tracks • 2026-12-15</text>
+</svg>

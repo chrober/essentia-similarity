@@ -1,0 +1,307 @@
+{
+  "schema": "essentia-guidance-projection-ab-v1",
+  "status": "PASS",
+  "source_sha256": "8ea929a2c243e8a2df2d720d73e2fa06aff9e68b24ee9348c6849a8652e877d2",
+  "projection_sha256": "f2a7a0c8c07149ae9e7a041a98ed672e508a90cdb12d95cd6a6ab926da02f98b",
+  "source_bytes": 301387776,
+  "projection_bytes": 95600640,
+  "native_executable_sha256": "b692f5ea7393d63146cb519aaf77748b0ac467cdb1358f925d618dbd9717fc00",
+  "same_cohort_and_reference": true,
+  "retained_original_artifact_verified": true,
+  "native_signal_confidence_bitwise_equal": true,
+  "independent_geometry_and_confidence_match": true,
+  "source_databases_unchanged": true,
+  "remote_snapshots_and_executable_unchanged": true,
+  "original_retransferred": false,
+  "remote_snapshots_retained": true,
+  "remote_reap_independently_verified": false,
+  "actual_host_parity_verified": false,
+  "native_only_phase_times": false,
+  "host_deadlines_exercised": false,
+  "timing_transport": "ssh_phase_roundtrip",
+  "cache_policy": "warm_or_unspecified_no_eviction",
+  "projection_staging_ms": 10420.657,
+  "preflight": [
+    " 17:37:51 up 20 days, 21:19,  2 users,  load average: 0.00, 0.01, 0.00",
+    "temp=60.8'C",
+    "throttled=0xe0000"
+  ],
+  "postflight": [
+    " 17:38:49 up 20 days, 21:20,  2 users,  load average: 0.82, 0.22, 0.07",
+    "temp=64.2'C",
+    "throttled=0xe0000"
+  ],
+  "repeats_per_variant_group": 3,
+  "candidate_head_coverage": {
+    "2": 400,
+    "0": 1
+  },
+  "groups": [
+    {
+      "anchors": 1,
+      "candidates": 401,
+      "batches": [
+        200,
+        200,
+        1
+      ],
+      "emitted_signals": {
+        "essentia_genre": 400,
+        "essentia_mood": 400
+      },
+      "pair_order": [
+        [
+          "original",
+          "projection"
+        ],
+        [
+          "projection",
+          "original"
+        ],
+        [
+          "original",
+          "projection"
+        ]
+      ],
+      "variants": {
+        "original": {
+          "samples": [
+            {
+              "describe_ms": 257.703,
+              "prepare_ms": 2535.672,
+              "score_batch_ms": [
+                59.63,
+                50.069,
+                3.763
+              ],
+              "close_ms": 3.138,
+              "reap_ms": 9.945,
+              "session_ms": 2933.29
+            },
+            {
+              "describe_ms": 263.259,
+              "prepare_ms": 2535.336,
+              "score_batch_ms": [
+                57.957,
+                48.752,
+                3.869
+              ],
+              "close_ms": 4.418,
+              "reap_ms": 6.217,
+              "session_ms": 2928.704
+            },
+            {
+              "describe_ms": 266.077,
+              "prepare_ms": 2539.042,
+              "score_batch_ms": [
+                59.068,
+                56.448,
+                4.457
+              ],
+              "close_ms": 3.947,
+              "reap_ms": 7.269,
+              "session_ms": 2944.656
+            }
+          ],
+          "median_ms": {
+            "describe_ms": 263.259,
+            "prepare_ms": 2535.672,
+            "close_ms": 3.947,
+            "reap_ms": 7.269,
+            "session_ms": 2933.29,
+            "score_batch_ms": [
+              59.068,
+              50.069,
+              3.869
+            ]
+          }
+        },
+        "projection": {
+          "samples": [
+            {
+              "describe_ms": 253.496,
+              "prepare_ms": 811.102,
+              "score_batch_ms": [
+                61.508,
+                52.467,
+                5.936
+              ],
+              "close_ms": 4.39,
+              "reap_ms": 5.89,
+              "session_ms": 1202.136
+            },
+            {
+              "describe_ms": 246.542,
+              "prepare_ms": 810.009,
+              "score_batch_ms": [
+                60.179,
+                48.371,
+                5.243
+              ],
+              "close_ms": 3.493,
+              "reap_ms": 9.739,
+              "session_ms": 1191.278
+            },
+            {
+              "describe_ms": 258.944,
+              "prepare_ms": 810.859,
+              "score_batch_ms": [
+                110.995,
+                57.075,
+                5.573
+              ],
+              "close_ms": 4.182,
+              "reap_ms": 7.088,
+              "session_ms": 1266.593
+            }
+          ],
+          "median_ms": {
+            "describe_ms": 253.496,
+            "prepare_ms": 810.859,
+            "close_ms": 4.182,
+            "reap_ms": 7.088,
+            "session_ms": 1202.136,
+            "score_batch_ms": [
+              61.508,
+              52.467,
+              5.573
+            ]
+          }
+        }
+      }
+    },
+    {
+      "anchors": 32,
+      "candidates": 401,
+      "batches": [
+        200,
+        200,
+        1
+      ],
+      "emitted_signals": {
+        "essentia_genre": 400,
+        "essentia_mood": 400
+      },
+      "pair_order": [
+        [
+          "projection",
+          "original"
+        ],
+        [
+          "original",
+          "projection"
+        ],
+        [
+          "projection",
+          "original"
+        ]
+      ],
+      "variants": {
+        "original": {
+          "samples": [
+            {
+              "describe_ms": 264.376,
+              "prepare_ms": 2538.73,
+              "score_batch_ms": [
+                103.52,
+                94.123,
+                11.029
+              ],
+              "close_ms": 2.973,
+              "reap_ms": 5.179,
+              "session_ms": 3028.244
+            },
+            {
+              "describe_ms": 277.113,
+              "prepare_ms": 2608.398,
+              "score_batch_ms": [
+                118.529,
+                97.06,
+                12.367
+              ],
+              "close_ms": 4.173,
+              "reap_ms": 4.735,
+              "session_ms": 3130.956
+            },
+            {
+              "describe_ms": 256.25,
+              "prepare_ms": 2548.414,
+              "score_batch_ms": [
+                101.832,
+                89.29,
+                9.783
+              ],
+              "close_ms": 3.991,
+              "reap_ms": 4.63,
+              "session_ms": 3022.041
+            }
+          ],
+          "median_ms": {
+            "describe_ms": 264.376,
+            "prepare_ms": 2548.414,
+            "close_ms": 3.991,
+            "reap_ms": 4.735,
+            "session_ms": 3028.244,
+            "score_batch_ms": [
+              103.52,
+              94.123,
+              11.029
+            ]
+          }
+        },
+        "projection": {
+          "samples": [
+            {
+              "describe_ms": 251.41,
+              "prepare_ms": 815.996,
+              "score_batch_ms": [
+                108.598,
+                93.361,
+                14.271
+              ],
+              "close_ms": 3.826,
+              "reap_ms": 3.885,
+              "session_ms": 1299.872
+            },
+            {
+              "describe_ms": 511.217,
+              "prepare_ms": 814.676,
+              "score_batch_ms": [
+                111.196,
+                92.525,
+                10.301
+              ],
+              "close_ms": 4.079,
+              "reap_ms": 5.13,
+              "session_ms": 1556.362
+            },
+            {
+              "describe_ms": 266.695,
+              "prepare_ms": 812.66,
+              "score_batch_ms": [
+                109.826,
+                94.605,
+                11.927
+              ],
+              "close_ms": 4.682,
+              "reap_ms": 5.104,
+              "session_ms": 1313.639
+            }
+          ],
+          "median_ms": {
+            "describe_ms": 266.695,
+            "prepare_ms": 814.676,
+            "close_ms": 4.079,
+            "reap_ms": 5.104,
+            "session_ms": 1313.639,
+            "score_batch_ms": [
+              109.826,
+              93.361,
+              11.927
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

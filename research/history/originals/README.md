@@ -1,0 +1,3 @@
+# Preserved historical source documents
+
+Exact original tracked source documents and protocol files fetched from `chrober/bliss-mood-poc` at `34213e0086ac97d455ef71c60fa756be709c7160`. The [manifest](manifest.json) records original blob identities and any reference-only files. No raw private study inputs are copied. The original source documents' relative links work at the original pinned revision; use [SOURCES.md](../SOURCES.md). Historical pending tasks remain historical, not current instructions. Reference-only documents and all original scripts/tests are accessible from the pinned source tree. No reconstruction of missing original aggregate reports.

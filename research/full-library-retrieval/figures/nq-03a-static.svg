@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="590" viewBox="0 0 1040 590" role="img" aria-labelledby="title">
+<title id="title">NQ-03A configured static sensitivity</title>
+<rect width="1040" height="590" fill="white"/>
+<g font-family="Arial, sans-serif" fill="#17283c">
+<text x="30" y="37" font-size="24" font-weight="bold">NQ-03A: configured static metric sensitivity</text>
+<text x="30" y="64" font-size="14">Exploratory validation; no adaptive simulation, native execution or test access.</text>
+<text x="30" y="103" font-size="15" font-weight="bold">Method</text><text x="230" y="103" font-size="15" font-weight="bold">Teacher %</text><text x="345" y="103" font-size="15" font-weight="bold">Configured retention</text><text x="550" y="103" font-size="15" font-weight="bold">Calibration mean squared distance share</text>
+<text x="30" y="146" font-size="15">Configured static</text><text x="230" y="146" font-size="15">1.369</text><text x="345" y="146" font-size="15">100.00%</text>
+<rect x="550.00000" y="125" width="350.70635" height="32" fill="#4176a9"/>
+<text x="725.353" y="146" font-size="12" fill="white" text-anchor="middle">77.9%</text>
+<rect x="900.70635" y="125" width="29.40919" height="32" fill="#188e83"/>
+<rect x="930.11554" y="125" width="0.66870" height="32" fill="#b58b50"/>
+<rect x="930.78424" y="125" width="69.21576" height="32" fill="#8065b0"/>
+<text x="965.392" y="146" font-size="12" fill="white" text-anchor="middle">15.4%</text>
+<text x="30" y="206" font-size="15">10% frozen</text><text x="230" y="206" font-size="15">1.504</text><text x="345" y="206" font-size="15">83.75%</text>
+<rect x="550.00000" y="185" width="317.71930" height="32" fill="#4176a9"/>
+<text x="708.860" y="206" font-size="12" fill="white" text-anchor="middle">70.6%</text>
+<rect x="867.71930" y="185" width="41.04715" height="32" fill="#188e83"/>
+<rect x="908.76645" y="185" width="3.96671" height="32" fill="#b58b50"/>
+<rect x="912.73316" y="185" width="87.26684" height="32" fill="#8065b0"/>
+<text x="956.367" y="206" font-size="12" fill="white" text-anchor="middle">19.4%</text>
+<text x="30" y="266" font-size="15">25% frozen</text><text x="230" y="266" font-size="15">1.638</text><text x="345" y="266" font-size="15">70.81%</text>
+<rect x="550.00000" y="245" width="268.23873" height="32" fill="#4176a9"/>
+<text x="684.119" y="266" font-size="12" fill="white" text-anchor="middle">59.6%</text>
+<rect x="818.23873" y="245" width="58.50408" height="32" fill="#188e83"/>
+<text x="847.491" y="266" font-size="12" fill="white" text-anchor="middle">13.0%</text>
+<rect x="876.74282" y="245" width="8.91373" height="32" fill="#b58b50"/>
+<rect x="885.65655" y="245" width="114.34345" height="32" fill="#8065b0"/>
+<text x="942.828" y="266" font-size="12" fill="white" text-anchor="middle">25.4%</text>
+<text x="30" y="326" font-size="15">50% frozen</text><text x="230" y="326" font-size="15">1.789</text><text x="345" y="326" font-size="15">56.40%</text>
+<rect x="550.00000" y="305" width="185.77111" height="32" fill="#4176a9"/>
+<text x="642.886" y="326" font-size="12" fill="white" text-anchor="middle">41.3%</text>
+<rect x="735.77111" y="305" width="87.59898" height="32" fill="#188e83"/>
+<text x="779.571" y="326" font-size="12" fill="white" text-anchor="middle">19.5%</text>
+<rect x="823.37009" y="305" width="17.15876" height="32" fill="#b58b50"/>
+<rect x="840.52885" y="305" width="159.47115" height="32" fill="#8065b0"/>
+<text x="920.264" y="326" font-size="12" fill="white" text-anchor="middle">35.4%</text>
+<text x="30" y="386" font-size="15">Unit Bliss</text><text x="230" y="386" font-size="15">1.935</text><text x="345" y="386" font-size="15">33.27%</text>
+<rect x="550.00000" y="365" width="39.53843" height="32" fill="#4176a9"/>
+<rect x="589.53843" y="365" width="129.51465" height="32" fill="#188e83"/>
+<text x="654.296" y="386" font-size="12" fill="white" text-anchor="middle">28.8%</text>
+<rect x="719.05309" y="365" width="16.96247" height="32" fill="#b58b50"/>
+<rect x="736.01555" y="365" width="263.98445" height="32" fill="#8065b0"/>
+<text x="868.008" y="386" font-size="12" fill="white" text-anchor="middle">58.7%</text>
+<text x="30" y="446" font-size="15">Frozen FLR-06</text><text x="230" y="446" font-size="15">2.097</text><text x="345" y="446" font-size="15">24.59%</text>
+<rect x="550.00000" y="425" width="20.83586" height="32" fill="#4176a9"/>
+<rect x="570.83586" y="425" width="145.78877" height="32" fill="#188e83"/>
+<text x="643.730" y="446" font-size="12" fill="white" text-anchor="middle">32.4%</text>
+<rect x="716.62463" y="425" width="33.64883" height="32" fill="#b58b50"/>
+<rect x="750.27345" y="425" width="249.72655" height="32" fill="#8065b0"/>
+<text x="875.137" y="446" font-size="12" fill="white" text-anchor="middle">55.5%</text>
+<rect x="550" y="497" width="12" height="12" fill="#4176a9"/><text x="567" y="508" font-size="13">tempo</text>
+<rect x="662" y="497" width="12" height="12" fill="#188e83"/><text x="679" y="508" font-size="13">timbre</text>
+<rect x="774" y="497" width="12" height="12" fill="#b58b50"/><text x="791" y="508" font-size="13">loudness</text>
+<rect x="886" y="497" width="12" height="12" fill="#8065b0"/><text x="903" y="508" font-size="13">chroma</text>
+<text x="30" y="544" font-size="13">Top20 cross-group group macro; 9,754 validation queries; 6,503 calibration tracks.</text>
+<text x="30" y="565" font-size="13">Distance shares are global pair averages, not local or adaptive behavior. Teacher overlap is a proxy.</text>
+</g>
+</svg>

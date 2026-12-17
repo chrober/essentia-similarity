@@ -1,0 +1,160 @@
+{
+  "schema": "essentia-real-sidecar-phase-timing-v1",
+  "status": "PASS",
+  "generation_bytes": 301387776,
+  "generation_sha256": "8ea929a2c243e8a2df2d720d73e2fa06aff9e68b24ee9348c6849a8652e877d2",
+  "native_executable_sha256": "b692f5ea7393d63146cb519aaf77748b0ac467cdb1358f925d618dbd9717fc00",
+  "machine": "aarch64",
+  "timing_transport": "ssh_phase_roundtrip",
+  "native_only_phase_times": false,
+  "remote_staging_ms": 16302.306,
+  "remote_sha2_cpu_flag": false,
+  "remote_snapshot_retained": true,
+  "remote_snapshot_and_executable_unchanged": true,
+  "remote_bliss_database_transferred": false,
+  "remote_reap_independently_verified": false,
+  "cache_policy": "warm_or_unspecified_no_eviction",
+  "repeats_per_group": 3,
+  "copy_and_digest_ms": 846.144,
+  "cohort_reference_ms": 1700.165,
+  "candidate_head_coverage": {
+    "2": 400,
+    "0": 1
+  },
+  "independent_geometry_and_confidence_match": true,
+  "repeat_invariance": true,
+  "source_databases_unchanged": true,
+  "audio_bytes_verified": false,
+  "catalog_generation_verified": false,
+  "actual_lms_track_objects": false,
+  "host_deadlines_exercised": false,
+  "quality_validation": false,
+  "groups": [
+    {
+      "anchors": 1,
+      "candidates": 401,
+      "batches": [
+        200,
+        200,
+        1
+      ],
+      "emitted_signals": {
+        "essentia_genre": 400,
+        "essentia_mood": 400
+      },
+      "samples": [
+        {
+          "describe_ms": 242.338,
+          "prepare_ms": 2557.742,
+          "score_batch_ms": [
+            68.327,
+            50.489,
+            5.994
+          ],
+          "close_ms": 3.568,
+          "reap_ms": 5.171,
+          "session_ms": 2942.228
+        },
+        {
+          "describe_ms": 326.041,
+          "prepare_ms": 2537.114,
+          "score_batch_ms": [
+            61.779,
+            52.372,
+            3.897
+          ],
+          "close_ms": 5.575,
+          "reap_ms": 5.042,
+          "session_ms": 2999.695
+        },
+        {
+          "describe_ms": 253.637,
+          "prepare_ms": 2586.429,
+          "score_batch_ms": [
+            61.424,
+            50.277,
+            4.395
+          ],
+          "close_ms": 4.345,
+          "reap_ms": 5.068,
+          "session_ms": 2974.261
+        }
+      ],
+      "median_ms": {
+        "describe_ms": 253.637,
+        "prepare_ms": 2557.742,
+        "close_ms": 4.345,
+        "reap_ms": 5.068,
+        "session_ms": 2974.261
+      },
+      "median_score_batch_ms": [
+        61.779,
+        50.489,
+        4.395
+      ]
+    },
+    {
+      "anchors": 32,
+      "candidates": 401,
+      "batches": [
+        200,
+        200,
+        1
+      ],
+      "emitted_signals": {
+        "essentia_genre": 400,
+        "essentia_mood": 400
+      },
+      "samples": [
+        {
+          "describe_ms": 247.634,
+          "prepare_ms": 2633.897,
+          "score_batch_ms": [
+            114.248,
+            196.225,
+            11.568
+          ],
+          "close_ms": 3.976,
+          "reap_ms": 4.896,
+          "session_ms": 3220.6
+        },
+        {
+          "describe_ms": 452.857,
+          "prepare_ms": 2566.318,
+          "score_batch_ms": [
+            107.648,
+            117.689,
+            16.226
+          ],
+          "close_ms": 10.119,
+          "reap_ms": 4.722,
+          "session_ms": 3283.589
+        },
+        {
+          "describe_ms": 445.335,
+          "prepare_ms": 2559.032,
+          "score_batch_ms": [
+            99.921,
+            93.701,
+            11.961
+          ],
+          "close_ms": 3.773,
+          "reap_ms": 4.995,
+          "session_ms": 3227.057
+        }
+      ],
+      "median_ms": {
+        "describe_ms": 445.335,
+        "prepare_ms": 2566.318,
+        "close_ms": 3.976,
+        "reap_ms": 4.896,
+        "session_ms": 3227.057
+      },
+      "median_score_batch_ms": [
+        107.648,
+        117.689,
+        11.961
+      ]
+    }
+  ]
+}

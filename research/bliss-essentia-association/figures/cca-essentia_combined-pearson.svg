@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="490" viewBox="0 0 850 490" role="img" aria-labelledby="title description">
+<title id="title">Combined CCA — In-sample canonical-variate Pearson</title><desc id="description">Fixed ridge arms, all 23 axes; no held-out evaluation. Aggregate library evidence • 65,028 matched tracks • 2026-12-15</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#253247;font-size:12px}.title{font-size:23px;font-weight:700}.sub{fill:#526477;font-size:13px}.tick{font-size:10px}.value{font-size:11px;font-variant-numeric:tabular-nums}.section{font-size:15px;font-weight:700}</style>
+<rect x="0" y="0" width="850" height="490" fill="#ffffff" />
+<text x="24" y="33" class="title">Combined CCA — In-sample canonical-variate Pearson</text>
+<text x="24" y="54" class="sub">Fixed ridge arms, all 23 axes; no held-out evaluation</text>
+<line x1="65" y1="420" x2="824" y2="420" stroke="#d3dae2" />
+<text x="57" y="424" class="tick" text-anchor="end">0</text>
+<line x1="65" y1="354" x2="824" y2="354" stroke="#d3dae2" />
+<text x="57" y="358" class="tick" text-anchor="end">0.2</text>
+<line x1="65" y1="288" x2="824" y2="288" stroke="#d3dae2" />
+<text x="57" y="292" class="tick" text-anchor="end">0.4</text>
+<line x1="65" y1="222" x2="824" y2="222" stroke="#d3dae2" />
+<text x="57" y="226" class="tick" text-anchor="end">0.6</text>
+<line x1="65" y1="156" x2="824" y2="156" stroke="#d3dae2" />
+<text x="57" y="160" class="tick" text-anchor="end">0.8</text>
+<line x1="65" y1="90" x2="824" y2="90" stroke="#d3dae2" />
+<text x="57" y="94" class="tick" text-anchor="end">1</text>
+<line x1="65" y1="90" x2="65" y2="420" stroke="#8997a5" />
+<line x1="65" y1="420" x2="824" y2="420" stroke="#8997a5" />
+<text x="65" y="438" class="tick" text-anchor="middle">1</text>
+<text x="134" y="438" class="tick" text-anchor="middle">3</text>
+<text x="203" y="438" class="tick" text-anchor="middle">5</text>
+<text x="272" y="438" class="tick" text-anchor="middle">7</text>
+<text x="341" y="438" class="tick" text-anchor="middle">9</text>
+<text x="410" y="438" class="tick" text-anchor="middle">11</text>
+<text x="479" y="438" class="tick" text-anchor="middle">13</text>
+<text x="548" y="438" class="tick" text-anchor="middle">15</text>
+<text x="617" y="438" class="tick" text-anchor="middle">17</text>
+<text x="686" y="438" class="tick" text-anchor="middle">19</text>
+<text x="755" y="438" class="tick" text-anchor="middle">21</text>
+<text x="824" y="438" class="tick" text-anchor="middle">23</text>
+<text x="444.5" y="457" text-anchor="middle" class="sub">Component</text>
+<text x="65" y="80" class="tick">Pearson r</text>
+<path d="M65 106.7426 L99.5 158.1568 L134 170.7704 L168.5 191.1917 L203 214.2052 L237.5 236.2148 L272 254.4942 L306.5 265.1943 L341 274.8444 L375.5 286.9472 L410 295.2379 L444.5 313.6835 L479 316.2285 L513.5 325.5854 L548 330.8376 L582.5 334.4834 L617 339.7146 L651.5 350.6222 L686 353.4624 L720.5 358.3383 L755 369.3318 L789.5 378.0103 L824 395.4458 " fill="none" stroke="#38619c" stroke-width="2.2" />
+<circle cx="65" cy="106.7426" r="2.4" fill="#38619c"/>
+<circle cx="99.5" cy="158.1568" r="2.4" fill="#38619c"/>
+<circle cx="134" cy="170.7704" r="2.4" fill="#38619c"/>
+<circle cx="168.5" cy="191.1917" r="2.4" fill="#38619c"/>
+<circle cx="203" cy="214.2052" r="2.4" fill="#38619c"/>
+<circle cx="237.5" cy="236.2148" r="2.4" fill="#38619c"/>
+<circle cx="272" cy="254.4942" r="2.4" fill="#38619c"/>
+<circle cx="306.5" cy="265.1943" r="2.4" fill="#38619c"/>
+<circle cx="341" cy="274.8444" r="2.4" fill="#38619c"/>
+<circle cx="375.5" cy="286.9472" r="2.4" fill="#38619c"/>
+<circle cx="410" cy="295.2379" r="2.4" fill="#38619c"/>
+<circle cx="444.5" cy="313.6835" r="2.4" fill="#38619c"/>
+<circle cx="479" cy="316.2285" r="2.4" fill="#38619c"/>
+<circle cx="513.5" cy="325.5854" r="2.4" fill="#38619c"/>
+<circle cx="548" cy="330.8376" r="2.4" fill="#38619c"/>
+<circle cx="582.5" cy="334.4834" r="2.4" fill="#38619c"/>
+<circle cx="617" cy="339.7146" r="2.4" fill="#38619c"/>
+<circle cx="651.5" cy="350.6222" r="2.4" fill="#38619c"/>
+<circle cx="686" cy="353.4624" r="2.4" fill="#38619c"/>
+<circle cx="720.5" cy="358.3383" r="2.4" fill="#38619c"/>
+<circle cx="755" cy="369.3318" r="2.4" fill="#38619c"/>
+<circle cx="789.5" cy="378.0103" r="2.4" fill="#38619c"/>
+<circle cx="824" cy="395.4458" r="2.4" fill="#38619c"/>
+<line x1="65" y1="69" x2="84" y2="69" stroke="#38619c" stroke-width="3"/>
+<text x="89" y="73" class="tick">λ = 0.01</text>
+<path d="M65 110.5913 L99.5 169.6578 L134 186.1545 L168.5 205.0038 L203 244.7233 L237.5 257.7307 L272 277.9881 L306.5 289.2382 L341 275.7796 L375.5 319.1783 L410 328.3591 L444.5 335.378 L479 336.811 L513.5 336.9451 L548 347.2765 L582.5 346.7856 L617 335.4206 L651.5 363.066 L686 358.9389 L720.5 365.1287 L755 372.8995 L789.5 380.9127 L824 397.2991 " fill="none" stroke="#087e84" stroke-width="2.2" />
+<circle cx="65" cy="110.5913" r="2.4" fill="#087e84"/>
+<circle cx="99.5" cy="169.6578" r="2.4" fill="#087e84"/>
+<circle cx="134" cy="186.1545" r="2.4" fill="#087e84"/>
+<circle cx="168.5" cy="205.0038" r="2.4" fill="#087e84"/>
+<circle cx="203" cy="244.7233" r="2.4" fill="#087e84"/>
+<circle cx="237.5" cy="257.7307" r="2.4" fill="#087e84"/>
+<circle cx="272" cy="277.9881" r="2.4" fill="#087e84"/>
+<circle cx="306.5" cy="289.2382" r="2.4" fill="#087e84"/>
+<circle cx="341" cy="275.7796" r="2.4" fill="#087e84"/>
+<circle cx="375.5" cy="319.1783" r="2.4" fill="#087e84"/>
+<circle cx="410" cy="328.3591" r="2.4" fill="#087e84"/>
+<circle cx="444.5" cy="335.378" r="2.4" fill="#087e84"/>
+<circle cx="479" cy="336.811" r="2.4" fill="#087e84"/>
+<circle cx="513.5" cy="336.9451" r="2.4" fill="#087e84"/>
+<circle cx="548" cy="347.2765" r="2.4" fill="#087e84"/>
+<circle cx="582.5" cy="346.7856" r="2.4" fill="#087e84"/>
+<circle cx="617" cy="335.4206" r="2.4" fill="#087e84"/>
+<circle cx="651.5" cy="363.066" r="2.4" fill="#087e84"/>
+<circle cx="686" cy="358.9389" r="2.4" fill="#087e84"/>
+<circle cx="720.5" cy="365.1287" r="2.4" fill="#087e84"/>
+<circle cx="755" cy="372.8995" r="2.4" fill="#087e84"/>
+<circle cx="789.5" cy="380.9127" r="2.4" fill="#087e84"/>
+<circle cx="824" cy="397.2991" r="2.4" fill="#087e84"/>
+<line x1="318" y1="69" x2="337" y2="69" stroke="#087e84" stroke-width="3"/>
+<text x="342" y="73" class="tick">λ = 0.1</text>
+<path d="M65 120.2428 L99.5 201.3749 L134 215.4487 L168.5 221.6666 L203 293.6519 L237.5 292.1155 L272 305.7885 L306.5 324.1127 L341 347.9517 L375.5 355.6091 L410 333.3095 L444.5 327.8598 L479 342.4157 L513.5 373.909 L548 356.9095 L582.5 362.0693 L617 359.5628 L651.5 364.3732 L686 387.8412 L720.5 386.8178 L755 381.2613 L789.5 378.9319 L824 402.3897 " fill="none" stroke="#bd623d" stroke-width="2.2" />
+<circle cx="65" cy="120.2428" r="2.4" fill="#bd623d"/>
+<circle cx="99.5" cy="201.3749" r="2.4" fill="#bd623d"/>
+<circle cx="134" cy="215.4487" r="2.4" fill="#bd623d"/>
+<circle cx="168.5" cy="221.6666" r="2.4" fill="#bd623d"/>
+<circle cx="203" cy="293.6519" r="2.4" fill="#bd623d"/>
+<circle cx="237.5" cy="292.1155" r="2.4" fill="#bd623d"/>
+<circle cx="272" cy="305.7885" r="2.4" fill="#bd623d"/>
+<circle cx="306.5" cy="324.1127" r="2.4" fill="#bd623d"/>
+<circle cx="341" cy="347.9517" r="2.4" fill="#bd623d"/>
+<circle cx="375.5" cy="355.6091" r="2.4" fill="#bd623d"/>
+<circle cx="410" cy="333.3095" r="2.4" fill="#bd623d"/>
+<circle cx="444.5" cy="327.8598" r="2.4" fill="#bd623d"/>
+<circle cx="479" cy="342.4157" r="2.4" fill="#bd623d"/>
+<circle cx="513.5" cy="373.909" r="2.4" fill="#bd623d"/>
+<circle cx="548" cy="356.9095" r="2.4" fill="#bd623d"/>
+<circle cx="582.5" cy="362.0693" r="2.4" fill="#bd623d"/>
+<circle cx="617" cy="359.5628" r="2.4" fill="#bd623d"/>
+<circle cx="651.5" cy="364.3732" r="2.4" fill="#bd623d"/>
+<circle cx="686" cy="387.8412" r="2.4" fill="#bd623d"/>
+<circle cx="720.5" cy="386.8178" r="2.4" fill="#bd623d"/>
+<circle cx="755" cy="381.2613" r="2.4" fill="#bd623d"/>
+<circle cx="789.5" cy="378.9319" r="2.4" fill="#bd623d"/>
+<circle cx="824" cy="402.3897" r="2.4" fill="#bd623d"/>
+<line x1="571" y1="69" x2="590" y2="69" stroke="#bd623d" stroke-width="3"/>
+<text x="595" y="73" class="tick">λ = 1</text>
+<text x="24" y="475" class="sub">Aggregate library evidence • 65,028 matched tracks • 2026-12-15</text>
+</svg>

@@ -1,0 +1,38 @@
+{
+  "schema": "nq01-native-profile-ci-evidence-v1",
+  "status": "PASS",
+  "source_revision": "974a6576bc52985cc4a4083881f371a6585ef58d",
+  "mixer_revision": "5f2430aae765521f71cb6cae47c90c7d3eff1fcc",
+  "profile_git_blob": "fb7db0d7661c1ddbe2d0f6fee2f5aceed8d09946",
+  "kiddo_version": "5.3.0",
+  "rust_version": "1.97.1",
+  "run_id": 49866089482,
+  "scaled_error_tolerance": 0.00002,
+  "scope": "synthetic_native_db_and_tree_only",
+  "jobs": [
+    {
+      "job_id": 153663581075,
+      "platform": "qualify (windows-2022)",
+      "conclusion": "success",
+      "log_lines": [
+        "2026-12-16T18:01:55.0908258Z test flr_profile_qualification::frozen_profile_native_parity ... NATIVE_PROFILE default eligible=497 strict_top_k=125 ambiguous_top_k=91 distances=5760 max_ideal_abs=2.785942456e-6 max_rounded_abs=2.785942456e-6 max_ideal_scaled=3.183928656e-7",
+        "2026-12-16T18:01:55.3092835Z NATIVE_PROFILE raw eligible=497 strict_top_k=138 ambiguous_top_k=78 distances=5760 max_ideal_abs=5.309165427e-6 max_rounded_abs=4.950133597e-6 max_ideal_scaled=3.866600905e-7",
+        "2026-12-16T18:01:55.5436943Z NATIVE_PROFILE max_normalized eligible=497 strict_top_k=138 ambiguous_top_k=78 distances=5760 max_ideal_abs=1.369892847e-6 max_rounded_abs=1.268477834e-6 max_ideal_scaled=3.197481605e-7",
+        "2026-12-16T18:01:55.7630879Z NATIVE_PROFILE restored_default eligible=497 strict_top_k=125 ambiguous_top_k=91 distances=5760 max_ideal_abs=2.785942456e-6 max_rounded_abs=2.785942456e-6 max_ideal_scaled=3.183928656e-7",
+        "2026-12-16T18:01:55.7631742Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 18 filtered out; finished in 0.91s"
+      ]
+    },
+    {
+      "job_id": 153663581521,
+      "platform": "qualify (ubuntu-24.04)",
+      "conclusion": "success",
+      "log_lines": [
+        "2026-12-16T18:00:57.2739969Z test flr_profile_qualification::frozen_profile_native_parity ... NATIVE_PROFILE default eligible=497 strict_top_k=125 ambiguous_top_k=91 distances=5760 max_ideal_abs=2.785942456e-6 max_rounded_abs=2.785942456e-6 max_ideal_scaled=3.183928656e-7",
+        "2026-12-16T18:00:57.3751053Z NATIVE_PROFILE raw eligible=497 strict_top_k=138 ambiguous_top_k=78 distances=5760 max_ideal_abs=5.309165427e-6 max_rounded_abs=4.950133597e-6 max_ideal_scaled=3.866600905e-7",
+        "2026-12-16T18:00:57.4761689Z NATIVE_PROFILE max_normalized eligible=497 strict_top_k=138 ambiguous_top_k=78 distances=5760 max_ideal_abs=1.369892847e-6 max_rounded_abs=1.268477834e-6 max_ideal_scaled=3.197481605e-7",
+        "2026-12-16T18:00:57.5774498Z NATIVE_PROFILE restored_default eligible=497 strict_top_k=125 ambiguous_top_k=91 distances=5760 max_ideal_abs=2.785942456e-6 max_rounded_abs=2.785942456e-6 max_ideal_scaled=3.183928656e-7",
+        "2026-12-16T18:00:57.5776236Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 18 filtered out; finished in 0.42s"
+      ]
+    }
+  ]
+}

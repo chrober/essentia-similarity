@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="444" viewBox="0 0 900 444" role="img" aria-labelledby="title description">
+<title id="title">Full 12 — Mood/energy</title><desc id="description">Full-scope estimate and range after deleting one pair — One listener · selected pairs · exploratory, no independent validation</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-size:12px;fill:#253247}.title{font-size:23px;font-weight:700}.sub{fill:#526477;font-size:13px}.tick{font-size:11px}.value{font-size:12px;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="900" height="444" fill="#fff" />
+<text x="24" y="33" class="title">Full 12 — Mood/energy</text>
+<text x="24" y="54" class="sub">Full-scope estimate and range after deleting one pair</text>
+<text x="245" y="76" class="tick">Point = full-scope rho; line = deletion extrema, NOT a confidence interval</text>
+<line x1="245" y1="98" x2="245" y2="395" stroke="#e4e9ef" />
+<text x="245" y="412" class="tick" text-anchor="middle">-1</text>
+<line x1="349.6" y1="98" x2="349.6" y2="395" stroke="#e4e9ef" />
+<text x="349.6" y="412" class="tick" text-anchor="middle">-0.6</text>
+<line x1="454.2" y1="98" x2="454.2" y2="395" stroke="#e4e9ef" />
+<text x="454.2" y="412" class="tick" text-anchor="middle">-0.2</text>
+<line x1="558.8" y1="98" x2="558.8" y2="395" stroke="#e4e9ef" />
+<text x="558.8" y="412" class="tick" text-anchor="middle">0.2</text>
+<line x1="663.4" y1="98" x2="663.4" y2="395" stroke="#e4e9ef" />
+<text x="663.4" y="412" class="tick" text-anchor="middle">0.6</text>
+<line x1="768" y1="98" x2="768" y2="395" stroke="#e4e9ef" />
+<text x="768" y="412" class="tick" text-anchor="middle">1</text>
+<text x="235" y="116" text-anchor="end">Bliss23</text>
+<line x1="571.731" y1="112" x2="644.878" y2="112" stroke="#426a9a" stroke-width="2.5"/>
+<line x1="571.731" y1="108" x2="571.731" y2="116" stroke="#426a9a" />
+<line x1="644.878" y1="108" x2="644.878" y2="116" stroke="#426a9a" />
+<circle cx="619.572" cy="112" r="4.5" fill="#426a9a"/>
+<text x="777" y="116" class="value">0.432</text>
+<text x="235" y="144" text-anchor="end">Genre cosine</text>
+<line x1="482.814" y1="140" x2="551.266" y2="140" stroke="#087f8c" stroke-width="2.5"/>
+<line x1="482.814" y1="136" x2="482.814" y2="144" stroke="#087f8c" />
+<line x1="551.266" y1="136" x2="551.266" y2="144" stroke="#087f8c" />
+<circle cx="508.433" cy="140" r="4.5" fill="#087f8c"/>
+<text x="777" y="144" class="value">0.007</text>
+<text x="235" y="172" text-anchor="end">Genre CC</text>
+<line x1="471.966" y1="168" x2="546.15" y2="168" stroke="#087f8c" stroke-width="2.5"/>
+<line x1="471.966" y1="164" x2="471.966" y2="172" stroke="#087f8c" />
+<line x1="546.15" y1="164" x2="546.15" y2="172" stroke="#087f8c" />
+<circle cx="506.5" cy="168" r="4.5" fill="#087f8c"/>
+<text x="777" y="172" class="value">0.000</text>
+<text x="235" y="200" text-anchor="end">Mood cosine</text>
+<line x1="540.16" y1="196" x2="608.725" y2="196" stroke="#087f8c" stroke-width="2.5"/>
+<line x1="540.16" y1="192" x2="540.16" y2="200" stroke="#087f8c" />
+<line x1="608.725" y1="192" x2="608.725" y2="200" stroke="#087f8c" />
+<circle cx="564.486" cy="196" r="4.5" fill="#087f8c"/>
+<text x="777" y="200" class="value">0.222</text>
+<text x="235" y="228" text-anchor="end">Mood CC</text>
+<line x1="541.034" y1="224" x2="621.192" y2="224" stroke="#087f8c" stroke-width="2.5"/>
+<line x1="541.034" y1="220" x2="541.034" y2="228" stroke="#087f8c" />
+<line x1="621.192" y1="220" x2="621.192" y2="228" stroke="#087f8c" />
+<circle cx="576.083" cy="224" r="4.5" fill="#087f8c"/>
+<text x="777" y="228" class="value">0.266</text>
+<text x="235" y="256" text-anchor="end">Embedding1280</text>
+<line x1="593.475" y1="252" x2="691.005" y2="252" stroke="#087f8c" stroke-width="2.5"/>
+<line x1="593.475" y1="248" x2="593.475" y2="256" stroke="#087f8c" />
+<line x1="691.005" y1="248" x2="691.005" y2="256" stroke="#087f8c" />
+<circle cx="636.001" cy="252" r="4.5" fill="#087f8c"/>
+<text x="777" y="256" class="value">0.495</text>
+<text x="235" y="284" text-anchor="end">Genre+Mood</text>
+<line x1="523.127" y1="280" x2="614.959" y2="280" stroke="#087f8c" stroke-width="2.5"/>
+<line x1="523.127" y1="276" x2="523.127" y2="284" stroke="#087f8c" />
+<line x1="614.959" y1="276" x2="614.959" y2="284" stroke="#087f8c" />
+<circle cx="571.251" cy="280" r="4.5" fill="#087f8c"/>
+<text x="777" y="284" class="value">0.248</text>
+<text x="235" y="312" text-anchor="end">Genre+Embedding</text>
+<line x1="541.034" y1="308" x2="643.632" y2="308" stroke="#087f8c" stroke-width="2.5"/>
+<line x1="541.034" y1="304" x2="541.034" y2="312" stroke="#087f8c" />
+<line x1="643.632" y1="304" x2="643.632" y2="312" stroke="#087f8c" />
+<circle cx="596.378" cy="308" r="4.5" fill="#087f8c"/>
+<text x="777" y="312" class="value">0.344</text>
+<text x="235" y="340" text-anchor="end">Mood+Embedding</text>
+<line x1="596.033" y1="336" x2="692.251" y2="336" stroke="#087f8c" stroke-width="2.5"/>
+<line x1="596.033" y1="332" x2="596.033" y2="340" stroke="#087f8c" />
+<line x1="692.251" y1="332" x2="692.251" y2="340" stroke="#087f8c" />
+<circle cx="637.934" cy="336" r="4.5" fill="#087f8c"/>
+<text x="777" y="340" class="value">0.503</text>
+<text x="235" y="368" text-anchor="end">G+M+Embedding</text>
+<line x1="552.545" y1="364" x2="653.605" y2="364" stroke="#087f8c" stroke-width="2.5"/>
+<line x1="552.545" y1="360" x2="552.545" y2="368" stroke="#087f8c" />
+<line x1="653.605" y1="360" x2="653.605" y2="368" stroke="#087f8c" />
+<circle cx="605.075" cy="364" r="4.5" fill="#087f8c"/>
+<text x="777" y="368" class="value">0.377</text>
+<text x="24" y="429" class="sub">One listener · selected pairs · exploratory, no independent validation</text>
+</svg>

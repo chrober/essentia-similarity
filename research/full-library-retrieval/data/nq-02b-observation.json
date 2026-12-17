@@ -1,0 +1,20 @@
+{
+  "audio_or_library_db_opened": false,
+  "matching_lyrion_processes": 0,
+  "mixers": [],
+  "preferences": {
+    "discovery_method": "unresolved",
+    "matrix_file_candidates": {
+      "learned_matrix": false,
+      "legacy_lab_matrix": false
+    },
+    "server_prefs_present": false,
+    "state": "not_discovered",
+    "values": {}
+  },
+  "remote_mutations_performed": false,
+  "schema": "nq02-bliss-process-inventory-v2",
+  "scope": "proc_and_allowlisted_preferences_only",
+  "status": "OBSERVED",
+  "unreadable_or_changed_processes": 1
+}

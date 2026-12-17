@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="517" viewBox="0 0 920 517" role="img" aria-labelledby="title description">
+<title id="title">Full-library baseline — phase timing</title><desc id="description">Phase medians shown separately; they are not an additive session median — Engineering measurements · not musical quality or actual host deadline qualification</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-size:12px;fill:#253247}.title{font-size:23px;font-weight:700}.sub{fill:#526477;font-size:13px}.tick{font-size:11px}.value{font-size:12px;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="920" height="517" fill="#fff" />
+<text x="24" y="33" class="title">Full-library baseline — phase timing</text>
+<text x="24" y="54" class="sub">Phase medians shown separately; they are not an additive session median</text>
+<rect x="210" y="70" width="12" height="12" fill="#426a9a" />
+<text x="227" y="80" class="tick">1 anchor</text>
+<rect x="380" y="70" width="12" height="12" fill="#087f8c" />
+<text x="397" y="80" class="tick">32 anchors</text>
+<line x1="210" y1="100" x2="210" y2="468" stroke="#d4dce4" />
+<text x="210" y="485" class="tick" text-anchor="middle">0 ms</text>
+<line x1="334" y1="100" x2="334" y2="468" stroke="#d4dce4" />
+<text x="334" y="485" class="tick" text-anchor="middle">700 ms</text>
+<line x1="458" y1="100" x2="458" y2="468" stroke="#d4dce4" />
+<text x="458" y="485" class="tick" text-anchor="middle">1400 ms</text>
+<line x1="582" y1="100" x2="582" y2="468" stroke="#d4dce4" />
+<text x="582" y="485" class="tick" text-anchor="middle">2100 ms</text>
+<line x1="706" y1="100" x2="706" y2="468" stroke="#d4dce4" />
+<text x="706" y="485" class="tick" text-anchor="middle">2800 ms</text>
+<line x1="830" y1="100" x2="830" y2="468" stroke="#d4dce4" />
+<text x="830" y="485" class="tick" text-anchor="middle">3500 ms</text>
+<text x="202" y="124.2" text-anchor="end">describe_ms</text>
+<rect x="210" y="105" width="44.93" height="12" fill="#426a9a" />
+<text x="259.93" y="115" class="value">253.6 ms</text>
+<rect x="210" y="122" width="78.888" height="12" fill="#087f8c" />
+<text x="293.888" y="132" class="value">445.3 ms</text>
+<text x="202" y="168.2" text-anchor="end">prepare_ms</text>
+<rect x="210" y="149" width="453.086" height="12" fill="#426a9a" />
+<text x="668.086" y="159" class="value">2557.7 ms</text>
+<rect x="210" y="166" width="454.605" height="12" fill="#087f8c" />
+<text x="669.605" y="176" class="value">2566.3 ms</text>
+<text x="202" y="212.2" text-anchor="end">close_ms</text>
+<rect x="210" y="193" width="0.77" height="12" fill="#426a9a" />
+<text x="215.77" y="203" class="value">4.3 ms</text>
+<rect x="210" y="210" width="0.704" height="12" fill="#087f8c" />
+<text x="215.704" y="220" class="value">4.0 ms</text>
+<text x="202" y="256.2" text-anchor="end">reap_ms</text>
+<rect x="210" y="237" width="0.898" height="12" fill="#426a9a" />
+<text x="215.898" y="247" class="value">5.1 ms</text>
+<rect x="210" y="254" width="0.867" height="12" fill="#087f8c" />
+<text x="215.867" y="264" class="value">4.9 ms</text>
+<text x="202" y="300.2" text-anchor="end">session_ms</text>
+<rect x="210" y="281" width="526.869" height="12" fill="#426a9a" />
+<text x="741.869" y="291" class="value">2974.3 ms</text>
+<rect x="210" y="298" width="571.65" height="12" fill="#087f8c" />
+<text x="786.65" y="308" class="value">3227.1 ms</text>
+<text x="202" y="344.2" text-anchor="end">Score batch 1</text>
+<rect x="210" y="325" width="10.944" height="12" fill="#426a9a" />
+<text x="225.944" y="335" class="value">61.8 ms</text>
+<rect x="210" y="342" width="19.069" height="12" fill="#087f8c" />
+<text x="234.069" y="352" class="value">107.6 ms</text>
+<text x="202" y="388.2" text-anchor="end">Score batch 2</text>
+<rect x="210" y="369" width="8.944" height="12" fill="#426a9a" />
+<text x="223.944" y="379" class="value">50.5 ms</text>
+<rect x="210" y="386" width="20.848" height="12" fill="#087f8c" />
+<text x="235.848" y="396" class="value">117.7 ms</text>
+<text x="202" y="432.2" text-anchor="end">Score batch 3</text>
+<rect x="210" y="413" width="0.779" height="12" fill="#426a9a" />
+<text x="215.779" y="423" class="value">4.4 ms</text>
+<rect x="210" y="430" width="2.119" height="12" fill="#087f8c" />
+<text x="217.119" y="440" class="value">12.0 ms</text>
+<text x="24" y="502" class="sub">Engineering measurements · not musical quality or actual host deadline qualification</text>
+</svg>

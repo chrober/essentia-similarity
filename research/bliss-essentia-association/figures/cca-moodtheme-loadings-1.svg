@@ -1,0 +1,303 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1127" viewBox="0 0 1120 1127" role="img" aria-labelledby="title description">
+<title id="title">Moodtheme CCA — structure loadings (λ = 1)</title><desc id="description">Top eight stored loadings per side; first five components; not projection weights. Aggregate library evidence • 65,028 matched tracks • 2026-12-15</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#253247;font-size:12px}.title{font-size:23px;font-weight:700}.sub{fill:#526477;font-size:13px}.tick{font-size:10px}.value{font-size:11px;font-variant-numeric:tabular-nums}.section{font-size:15px;font-weight:700}</style>
+<rect x="0" y="0" width="1120" height="1127" fill="#ffffff" />
+<text x="24" y="33" class="title">Moodtheme CCA — structure loadings (λ = 1)</text>
+<text x="24" y="54" class="sub">Top eight stored loadings per side; first five components; not projection weights</text>
+<text x="25" y="94" class="section">Component 1   •   Pearson r = 0.8841   •   regularized s = 0.7984</text>
+<text x="25" y="113" class="sub">Bliss — top stored loadings</text>
+<line x1="373" y1="122" x2="373" y2="256" stroke="#8a98a6" />
+<text x="209" y="136" class="tick" text-anchor="end">Chroma11</text>
+<rect x="373" y="126" width="147.49" height="10" fill="#bd623d" />
+<text x="524.49" y="135" class="value" text-anchor="start">0.933</text>
+<text x="209" y="152" class="tick" text-anchor="end">Chroma12</text>
+<rect x="373" y="142" width="144.7815" height="10" fill="#bd623d" />
+<text x="521.7815" y="151" class="value" text-anchor="start">0.916</text>
+<text x="209" y="168" class="tick" text-anchor="end">Chroma6</text>
+<rect x="373" y="158" width="141.3168" height="10" fill="#bd623d" />
+<text x="518.3168" y="167" class="value" text-anchor="start">0.894</text>
+<text x="209" y="184" class="tick" text-anchor="end">MeanSpectralFlatness</text>
+<rect x="373" y="174" width="137.4694" height="10" fill="#bd623d" />
+<text x="514.4694" y="183" class="value" text-anchor="start">0.87</text>
+<text x="209" y="200" class="tick" text-anchor="end">MeanSpectralCentroid</text>
+<rect x="373" y="190" width="135.2544" height="10" fill="#bd623d" />
+<text x="512.2544" y="199" class="value" text-anchor="start">0.856</text>
+<text x="209" y="216" class="tick" text-anchor="end">MeanSpectralRolloff</text>
+<rect x="373" y="206" width="133.4363" height="10" fill="#bd623d" />
+<text x="510.4363" y="215" class="value" text-anchor="start">0.845</text>
+<text x="209" y="232" class="tick" text-anchor="end">Chroma13</text>
+<rect x="373" y="222" width="132.5374" height="10" fill="#bd623d" />
+<text x="509.5374" y="231" class="value" text-anchor="start">0.839</text>
+<text x="209" y="248" class="tick" text-anchor="end">Zcr</text>
+<rect x="373" y="238" width="125.6716" height="10" fill="#bd623d" />
+<text x="502.6716" y="247" class="value" text-anchor="start">0.795</text>
+<text x="215" y="266" class="tick" text-anchor="middle">−1</text>
+<text x="373" y="266" class="tick" text-anchor="middle">0</text>
+<text x="531" y="266" class="tick" text-anchor="middle">+1</text>
+<text x="575" y="113" class="sub">Essentia — top stored loadings</text>
+<line x1="923" y1="122" x2="923" y2="256" stroke="#8a98a6" />
+<text x="759" y="136" class="tick" text-anchor="end">romantic</text>
+<rect x="778.9168" y="126" width="144.0832" height="10" fill="#38619c" />
+<text x="774.9168" y="135" class="value" text-anchor="end">-0.912</text>
+<text x="759" y="152" class="tick" text-anchor="end">nature</text>
+<rect x="779.9823" y="142" width="143.0177" height="10" fill="#38619c" />
+<text x="775.9823" y="151" class="value" text-anchor="end">-0.905</text>
+<text x="759" y="168" class="tick" text-anchor="end">soft</text>
+<rect x="783.2195" y="158" width="139.7805" height="10" fill="#38619c" />
+<text x="779.2195" y="167" class="value" text-anchor="end">-0.885</text>
+<text x="759" y="184" class="tick" text-anchor="end">relaxing</text>
+<rect x="784.6755" y="174" width="138.3245" height="10" fill="#38619c" />
+<text x="780.6755" y="183" class="value" text-anchor="end">-0.875</text>
+<text x="759" y="200" class="tick" text-anchor="end">holiday</text>
+<rect x="793.8824" y="190" width="129.1176" height="10" fill="#38619c" />
+<text x="789.8824" y="199" class="value" text-anchor="end">-0.817</text>
+<text x="759" y="216" class="tick" text-anchor="end">calm</text>
+<rect x="796.188" y="206" width="126.812" height="10" fill="#38619c" />
+<text x="792.188" y="215" class="value" text-anchor="end">-0.803</text>
+<text x="759" y="232" class="tick" text-anchor="end">melancholic</text>
+<rect x="797.3017" y="222" width="125.6983" height="10" fill="#38619c" />
+<text x="793.3017" y="231" class="value" text-anchor="end">-0.796</text>
+<text x="759" y="248" class="tick" text-anchor="end">meditative</text>
+<rect x="801.3332" y="238" width="121.6668" height="10" fill="#38619c" />
+<text x="797.3332" y="247" class="value" text-anchor="end">-0.77</text>
+<text x="765" y="266" class="tick" text-anchor="middle">−1</text>
+<text x="923" y="266" class="tick" text-anchor="middle">0</text>
+<text x="1081" y="266" class="tick" text-anchor="middle">+1</text>
+<text x="25" y="294" class="section">Component 2   •   Pearson r = 0.6122   •   regularized s = 0.4373</text>
+<text x="25" y="313" class="sub">Bliss — top stored loadings</text>
+<line x1="373" y1="322" x2="373" y2="456" stroke="#8a98a6" />
+<text x="209" y="336" class="tick" text-anchor="end">Chroma1</text>
+<rect x="373" y="326" width="125.8573" height="10" fill="#bd623d" />
+<text x="502.8573" y="335" class="value" text-anchor="start">0.797</text>
+<text x="209" y="352" class="tick" text-anchor="end">Chroma5</text>
+<rect x="265.4481" y="342" width="107.5519" height="10" fill="#38619c" />
+<text x="261.4481" y="351" class="value" text-anchor="end">-0.681</text>
+<text x="209" y="368" class="tick" text-anchor="end">StdDevSpectralCentroid</text>
+<rect x="373" y="358" width="80.7128" height="10" fill="#bd623d" />
+<text x="457.7128" y="367" class="value" text-anchor="start">0.511</text>
+<text x="209" y="384" class="tick" text-anchor="end">StdDevSpectralRolloff</text>
+<rect x="373" y="374" width="77.0122" height="10" fill="#bd623d" />
+<text x="454.0122" y="383" class="value" text-anchor="start">0.487</text>
+<text x="209" y="400" class="tick" text-anchor="end">Chroma9</text>
+<rect x="373" y="390" width="75.7098" height="10" fill="#bd623d" />
+<text x="452.7098" y="399" class="value" text-anchor="start">0.479</text>
+<text x="209" y="416" class="tick" text-anchor="end">Chroma8</text>
+<rect x="305.7359" y="406" width="67.2641" height="10" fill="#38619c" />
+<text x="301.7359" y="415" class="value" text-anchor="end">-0.426</text>
+<text x="209" y="432" class="tick" text-anchor="end">Chroma4</text>
+<rect x="308.5331" y="422" width="64.4669" height="10" fill="#38619c" />
+<text x="304.5331" y="431" class="value" text-anchor="end">-0.408</text>
+<text x="209" y="448" class="tick" text-anchor="end">Chroma10</text>
+<rect x="373" y="438" width="64.2097" height="10" fill="#bd623d" />
+<text x="441.2097" y="447" class="value" text-anchor="start">0.406</text>
+<text x="215" y="466" class="tick" text-anchor="middle">−1</text>
+<text x="373" y="466" class="tick" text-anchor="middle">0</text>
+<text x="531" y="466" class="tick" text-anchor="middle">+1</text>
+<text x="575" y="313" class="sub">Essentia — top stored loadings</text>
+<line x1="923" y1="322" x2="923" y2="456" stroke="#8a98a6" />
+<text x="759" y="336" class="tick" text-anchor="end">cool</text>
+<rect x="923" y="326" width="84.3048" height="10" fill="#bd623d" />
+<text x="1011.3048" y="335" class="value" text-anchor="start">0.534</text>
+<text x="759" y="352" class="tick" text-anchor="end">funny</text>
+<rect x="923" y="342" width="83.4836" height="10" fill="#bd623d" />
+<text x="1010.4836" y="351" class="value" text-anchor="start">0.528</text>
+<text x="759" y="368" class="tick" text-anchor="end">sexy</text>
+<rect x="923" y="358" width="82.1823" height="10" fill="#bd623d" />
+<text x="1009.1823" y="367" class="value" text-anchor="start">0.52</text>
+<text x="759" y="384" class="tick" text-anchor="end">groovy</text>
+<rect x="923" y="374" width="81.8352" height="10" fill="#bd623d" />
+<text x="1008.8352" y="383" class="value" text-anchor="start">0.518</text>
+<text x="759" y="400" class="tick" text-anchor="end">deep</text>
+<rect x="923" y="390" width="76.1181" height="10" fill="#bd623d" />
+<text x="1003.1181" y="399" class="value" text-anchor="start">0.482</text>
+<text x="759" y="416" class="tick" text-anchor="end">summer</text>
+<rect x="923" y="406" width="75.1062" height="10" fill="#bd623d" />
+<text x="1002.1062" y="415" class="value" text-anchor="start">0.475</text>
+<text x="759" y="432" class="tick" text-anchor="end">epic</text>
+<rect x="848.7038" y="422" width="74.2962" height="10" fill="#38619c" />
+<text x="844.7038" y="431" class="value" text-anchor="end">-0.47</text>
+<text x="759" y="448" class="tick" text-anchor="end">party</text>
+<rect x="923" y="438" width="72.9251" height="10" fill="#bd623d" />
+<text x="999.9251" y="447" class="value" text-anchor="start">0.462</text>
+<text x="765" y="466" class="tick" text-anchor="middle">−1</text>
+<text x="923" y="466" class="tick" text-anchor="middle">0</text>
+<text x="1081" y="466" class="tick" text-anchor="middle">+1</text>
+<text x="25" y="494" class="section">Component 3   •   Pearson r = 0.5039   •   regularized s = 0.3583</text>
+<text x="25" y="513" class="sub">Bliss — top stored loadings</text>
+<line x1="373" y1="522" x2="373" y2="656" stroke="#8a98a6" />
+<text x="209" y="536" class="tick" text-anchor="end">StdDevSpectralCentroid</text>
+<rect x="373" y="526" width="105.7686" height="10" fill="#bd623d" />
+<text x="482.7686" y="535" class="value" text-anchor="start">0.669</text>
+<text x="209" y="552" class="tick" text-anchor="end">StdDevSpectralRolloff</text>
+<rect x="373" y="542" width="104.5155" height="10" fill="#bd623d" />
+<text x="481.5155" y="551" class="value" text-anchor="start">0.661</text>
+<text x="209" y="568" class="tick" text-anchor="end">StdDevSpectralFlatness</text>
+<rect x="373" y="558" width="101.3911" height="10" fill="#bd623d" />
+<text x="478.3911" y="567" class="value" text-anchor="start">0.642</text>
+<text x="209" y="584" class="tick" text-anchor="end">StdDevLoudness</text>
+<rect x="373" y="574" width="83.3878" height="10" fill="#bd623d" />
+<text x="460.3878" y="583" class="value" text-anchor="start">0.528</text>
+<text x="209" y="600" class="tick" text-anchor="end">MeanLoudness</text>
+<rect x="373" y="590" width="69.8907" height="10" fill="#bd623d" />
+<text x="446.8907" y="599" class="value" text-anchor="start">0.442</text>
+<text x="209" y="616" class="tick" text-anchor="end">Chroma7</text>
+<rect x="373" y="606" width="50.7096" height="10" fill="#bd623d" />
+<text x="427.7096" y="615" class="value" text-anchor="start">0.321</text>
+<text x="209" y="632" class="tick" text-anchor="end">Chroma3</text>
+<rect x="323.6796" y="622" width="49.3204" height="10" fill="#38619c" />
+<text x="319.6796" y="631" class="value" text-anchor="end">-0.312</text>
+<text x="209" y="648" class="tick" text-anchor="end">Chroma9</text>
+<rect x="332.1488" y="638" width="40.8512" height="10" fill="#38619c" />
+<text x="328.1488" y="647" class="value" text-anchor="end">-0.259</text>
+<text x="215" y="666" class="tick" text-anchor="middle">−1</text>
+<text x="373" y="666" class="tick" text-anchor="middle">0</text>
+<text x="531" y="666" class="tick" text-anchor="middle">+1</text>
+<text x="575" y="513" class="sub">Essentia — top stored loadings</text>
+<line x1="923" y1="522" x2="923" y2="656" stroke="#8a98a6" />
+<text x="759" y="536" class="tick" text-anchor="end">love</text>
+<rect x="923" y="526" width="115.6681" height="10" fill="#bd623d" />
+<text x="1042.6681" y="535" class="value" text-anchor="start">0.732</text>
+<text x="759" y="552" class="tick" text-anchor="end">upbeat</text>
+<rect x="923" y="542" width="98.3059" height="10" fill="#bd623d" />
+<text x="1025.3059" y="551" class="value" text-anchor="start">0.622</text>
+<text x="759" y="568" class="tick" text-anchor="end">happy</text>
+<rect x="923" y="558" width="96.7444" height="10" fill="#bd623d" />
+<text x="1023.7444" y="567" class="value" text-anchor="start">0.612</text>
+<text x="759" y="584" class="tick" text-anchor="end">ballad</text>
+<rect x="923" y="574" width="93.2931" height="10" fill="#bd623d" />
+<text x="1020.2931" y="583" class="value" text-anchor="start">0.59</text>
+<text x="759" y="600" class="tick" text-anchor="end">commercial</text>
+<rect x="923" y="590" width="92.4586" height="10" fill="#bd623d" />
+<text x="1019.4586" y="599" class="value" text-anchor="start">0.585</text>
+<text x="759" y="616" class="tick" text-anchor="end">positive</text>
+<rect x="923" y="606" width="92.2076" height="10" fill="#bd623d" />
+<text x="1019.2076" y="615" class="value" text-anchor="start">0.584</text>
+<text x="759" y="632" class="tick" text-anchor="end">uplifting</text>
+<rect x="923" y="622" width="92.113" height="10" fill="#bd623d" />
+<text x="1019.113" y="631" class="value" text-anchor="start">0.583</text>
+<text x="759" y="648" class="tick" text-anchor="end">hopeful</text>
+<rect x="923" y="638" width="91.5203" height="10" fill="#bd623d" />
+<text x="1018.5203" y="647" class="value" text-anchor="start">0.579</text>
+<text x="765" y="666" class="tick" text-anchor="middle">−1</text>
+<text x="923" y="666" class="tick" text-anchor="middle">0</text>
+<text x="1081" y="666" class="tick" text-anchor="middle">+1</text>
+<text x="25" y="694" class="section">Component 4   •   Pearson r = 0.5374   •   regularized s = 0.3216</text>
+<text x="25" y="713" class="sub">Bliss — top stored loadings</text>
+<line x1="373" y1="722" x2="373" y2="856" stroke="#8a98a6" />
+<text x="209" y="736" class="tick" text-anchor="end">StdDevLoudness</text>
+<rect x="373" y="726" width="83.0043" height="10" fill="#bd623d" />
+<text x="460.0043" y="735" class="value" text-anchor="start">0.525</text>
+<text x="209" y="752" class="tick" text-anchor="end">Zcr</text>
+<rect x="290.292" y="742" width="82.708" height="10" fill="#38619c" />
+<text x="286.292" y="751" class="value" text-anchor="end">-0.523</text>
+<text x="209" y="768" class="tick" text-anchor="end">MeanSpectralRolloff</text>
+<rect x="296.9738" y="758" width="76.0262" height="10" fill="#38619c" />
+<text x="292.9738" y="767" class="value" text-anchor="end">-0.481</text>
+<text x="209" y="784" class="tick" text-anchor="end">MeanLoudness</text>
+<rect x="373" y="774" width="66.5916" height="10" fill="#bd623d" />
+<text x="443.5916" y="783" class="value" text-anchor="start">0.421</text>
+<text x="209" y="800" class="tick" text-anchor="end">MeanSpectralCentroid</text>
+<rect x="307.458" y="790" width="65.542" height="10" fill="#38619c" />
+<text x="303.458" y="799" class="value" text-anchor="end">-0.415</text>
+<text x="209" y="816" class="tick" text-anchor="end">Chroma1</text>
+<rect x="373" y="806" width="49.3743" height="10" fill="#bd623d" />
+<text x="426.3743" y="815" class="value" text-anchor="start">0.312</text>
+<text x="209" y="832" class="tick" text-anchor="end">Chroma9</text>
+<rect x="373" y="822" width="49.1887" height="10" fill="#bd623d" />
+<text x="426.1887" y="831" class="value" text-anchor="start">0.311</text>
+<text x="209" y="848" class="tick" text-anchor="end">MeanSpectralFlatness</text>
+<rect x="324.0166" y="838" width="48.9834" height="10" fill="#38619c" />
+<text x="320.0166" y="847" class="value" text-anchor="end">-0.31</text>
+<text x="215" y="866" class="tick" text-anchor="middle">−1</text>
+<text x="373" y="866" class="tick" text-anchor="middle">0</text>
+<text x="531" y="866" class="tick" text-anchor="middle">+1</text>
+<text x="575" y="713" class="sub">Essentia — top stored loadings</text>
+<line x1="923" y1="722" x2="923" y2="856" stroke="#8a98a6" />
+<text x="759" y="736" class="tick" text-anchor="end">cool</text>
+<rect x="923" y="726" width="107.9674" height="10" fill="#bd623d" />
+<text x="1034.9674" y="735" class="value" text-anchor="start">0.683</text>
+<text x="759" y="752" class="tick" text-anchor="end">advertising</text>
+<rect x="923" y="742" width="103.6969" height="10" fill="#bd623d" />
+<text x="1030.6969" y="751" class="value" text-anchor="start">0.656</text>
+<text x="759" y="768" class="tick" text-anchor="end">sexy</text>
+<rect x="923" y="758" width="85.4147" height="10" fill="#bd623d" />
+<text x="1012.4147" y="767" class="value" text-anchor="start">0.541</text>
+<text x="759" y="784" class="tick" text-anchor="end">groovy</text>
+<rect x="923" y="774" width="78.3108" height="10" fill="#bd623d" />
+<text x="1005.3108" y="783" class="value" text-anchor="start">0.496</text>
+<text x="759" y="800" class="tick" text-anchor="end">background</text>
+<rect x="923" y="790" width="74.2806" height="10" fill="#bd623d" />
+<text x="1001.2806" y="799" class="value" text-anchor="start">0.47</text>
+<text x="759" y="816" class="tick" text-anchor="end">sport</text>
+<rect x="923" y="806" width="65.0838" height="10" fill="#bd623d" />
+<text x="992.0838" y="815" class="value" text-anchor="start">0.412</text>
+<text x="759" y="832" class="tick" text-anchor="end">deep</text>
+<rect x="923" y="822" width="62.8253" height="10" fill="#bd623d" />
+<text x="989.8253" y="831" class="value" text-anchor="start">0.398</text>
+<text x="759" y="848" class="tick" text-anchor="end">uplifting</text>
+<rect x="923" y="838" width="62.166" height="10" fill="#bd623d" />
+<text x="989.166" y="847" class="value" text-anchor="start">0.393</text>
+<text x="765" y="866" class="tick" text-anchor="middle">−1</text>
+<text x="923" y="866" class="tick" text-anchor="middle">0</text>
+<text x="1081" y="866" class="tick" text-anchor="middle">+1</text>
+<text x="25" y="894" class="section">Component 5   •   Pearson r = 0.3275   •   regularized s = 0.1841</text>
+<text x="25" y="913" class="sub">Bliss — top stored loadings</text>
+<line x1="373" y1="922" x2="373" y2="1056" stroke="#8a98a6" />
+<text x="209" y="936" class="tick" text-anchor="end">StdDevSpectralFlatness</text>
+<rect x="373" y="926" width="86.7231" height="10" fill="#bd623d" />
+<text x="463.7231" y="935" class="value" text-anchor="start">0.549</text>
+<text x="209" y="952" class="tick" text-anchor="end">StdDevSpectralCentroid</text>
+<rect x="373" y="942" width="82.6759" height="10" fill="#bd623d" />
+<text x="459.6759" y="951" class="value" text-anchor="start">0.523</text>
+<text x="209" y="968" class="tick" text-anchor="end">StdDevSpectralRolloff</text>
+<rect x="373" y="958" width="76.7147" height="10" fill="#bd623d" />
+<text x="453.7147" y="967" class="value" text-anchor="start">0.486</text>
+<text x="209" y="984" class="tick" text-anchor="end">Chroma1</text>
+<rect x="308.5172" y="974" width="64.4828" height="10" fill="#38619c" />
+<text x="304.5172" y="983" class="value" text-anchor="end">-0.408</text>
+<text x="209" y="1000" class="tick" text-anchor="end">Chroma3</text>
+<rect x="373" y="990" width="60.9439" height="10" fill="#bd623d" />
+<text x="437.9439" y="999" class="value" text-anchor="start">0.386</text>
+<text x="209" y="1016" class="tick" text-anchor="end">Chroma2</text>
+<rect x="373" y="1006" width="50.0857" height="10" fill="#bd623d" />
+<text x="427.0857" y="1015" class="value" text-anchor="start">0.317</text>
+<text x="209" y="1032" class="tick" text-anchor="end">Chroma13</text>
+<rect x="373" y="1022" width="47.0588" height="10" fill="#bd623d" />
+<text x="424.0588" y="1031" class="value" text-anchor="start">0.298</text>
+<text x="209" y="1048" class="tick" text-anchor="end">Chroma8</text>
+<rect x="373" y="1038" width="46.4301" height="10" fill="#bd623d" />
+<text x="423.4301" y="1047" class="value" text-anchor="start">0.294</text>
+<text x="215" y="1066" class="tick" text-anchor="middle">−1</text>
+<text x="373" y="1066" class="tick" text-anchor="middle">0</text>
+<text x="531" y="1066" class="tick" text-anchor="middle">+1</text>
+<text x="575" y="913" class="sub">Essentia — top stored loadings</text>
+<line x1="923" y1="922" x2="923" y2="1056" stroke="#8a98a6" />
+<text x="759" y="936" class="tick" text-anchor="end">game</text>
+<rect x="923" y="926" width="94.9804" height="10" fill="#bd623d" />
+<text x="1021.9804" y="935" class="value" text-anchor="start">0.601</text>
+<text x="759" y="952" class="tick" text-anchor="end">dream</text>
+<rect x="923" y="942" width="84.86" height="10" fill="#bd623d" />
+<text x="1011.86" y="951" class="value" text-anchor="start">0.537</text>
+<text x="759" y="968" class="tick" text-anchor="end">sexy</text>
+<rect x="923" y="958" width="80.6349" height="10" fill="#bd623d" />
+<text x="1007.6349" y="967" class="value" text-anchor="start">0.51</text>
+<text x="759" y="984" class="tick" text-anchor="end">slow</text>
+<rect x="923" y="974" width="78.0667" height="10" fill="#bd623d" />
+<text x="1005.0667" y="983" class="value" text-anchor="start">0.494</text>
+<text x="759" y="1000" class="tick" text-anchor="end">party</text>
+<rect x="923" y="990" width="77.4892" height="10" fill="#bd623d" />
+<text x="1004.4892" y="999" class="value" text-anchor="start">0.49</text>
+<text x="759" y="1016" class="tick" text-anchor="end">retro</text>
+<rect x="923" y="1006" width="74.6357" height="10" fill="#bd623d" />
+<text x="1001.6357" y="1015" class="value" text-anchor="start">0.472</text>
+<text x="759" y="1032" class="tick" text-anchor="end">dramatic</text>
+<rect x="923" y="1022" width="71.2725" height="10" fill="#bd623d" />
+<text x="998.2725" y="1031" class="value" text-anchor="start">0.451</text>
+<text x="759" y="1048" class="tick" text-anchor="end">travel</text>
+<rect x="923" y="1038" width="66.2315" height="10" fill="#bd623d" />
+<text x="993.2315" y="1047" class="value" text-anchor="start">0.419</text>
+<text x="765" y="1066" class="tick" text-anchor="middle">−1</text>
+<text x="923" y="1066" class="tick" text-anchor="middle">0</text>
+<text x="1081" y="1066" class="tick" text-anchor="middle">+1</text>
+<text x="24" y="1112" class="sub">Aggregate library evidence • 65,028 matched tracks • 2026-12-15</text>
+</svg>

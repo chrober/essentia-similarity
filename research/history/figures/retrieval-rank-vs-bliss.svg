@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="332" viewBox="0 0 900 332" role="img" aria-labelledby="title description">
+<title id="title">Agreement with static Bliss</title><desc id="description">Mean and observed query range of complete-ranking Spearman — 237 tracks · 10 seeds · 236 candidates per seed · exploratory, not human relevance</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-size:12px;fill:#253247}.title{font-size:23px;font-weight:700}.sub{fill:#526477;font-size:13px}.tick{font-size:11px}.value{font-size:12px;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="900" height="332" fill="#fff" />
+<text x="24" y="33" class="title">Agreement with static Bliss</text>
+<text x="24" y="54" class="sub">Mean and observed query range of complete-ranking Spearman</text>
+<text x="245" y="76" class="tick">Point = estimate; line = observed min–max</text>
+<line x1="245" y1="98" x2="245" y2="283" stroke="#e4e9ef" />
+<text x="245" y="300" class="tick" text-anchor="middle">-1</text>
+<line x1="349.6" y1="98" x2="349.6" y2="283" stroke="#e4e9ef" />
+<text x="349.6" y="300" class="tick" text-anchor="middle">-0.6</text>
+<line x1="454.2" y1="98" x2="454.2" y2="283" stroke="#e4e9ef" />
+<text x="454.2" y="300" class="tick" text-anchor="middle">-0.2</text>
+<line x1="558.8" y1="98" x2="558.8" y2="283" stroke="#e4e9ef" />
+<text x="558.8" y="300" class="tick" text-anchor="middle">0.2</text>
+<line x1="663.4" y1="98" x2="663.4" y2="283" stroke="#e4e9ef" />
+<text x="663.4" y="300" class="tick" text-anchor="middle">0.6</text>
+<line x1="768" y1="98" x2="768" y2="283" stroke="#e4e9ef" />
+<text x="768" y="300" class="tick" text-anchor="middle">1</text>
+<text x="235" y="116" text-anchor="end">Genre cosine</text>
+<line x1="582.782" y1="112" x2="718.226" y2="112" stroke="#426a9a" stroke-width="2.5"/>
+<line x1="582.782" y1="108" x2="582.782" y2="116" stroke="#426a9a" />
+<line x1="718.226" y1="108" x2="718.226" y2="116" stroke="#426a9a" />
+<circle cx="644.965" cy="112" r="4.5" fill="#426a9a"/>
+<text x="777" y="116" class="value">0.530</text>
+<text x="235" y="144" text-anchor="end">Genre CC</text>
+<line x1="584.174" y1="140" x2="720.793" y2="140" stroke="#426a9a" stroke-width="2.5"/>
+<line x1="584.174" y1="136" x2="584.174" y2="144" stroke="#426a9a" />
+<line x1="720.793" y1="136" x2="720.793" y2="144" stroke="#426a9a" />
+<circle cx="644.261" cy="140" r="4.5" fill="#426a9a"/>
+<text x="777" y="144" class="value">0.527</text>
+<text x="235" y="172" text-anchor="end">Genre Jaccard</text>
+<line x1="589.301" y1="168" x2="716.556" y2="168" stroke="#426a9a" stroke-width="2.5"/>
+<line x1="589.301" y1="164" x2="589.301" y2="172" stroke="#426a9a" />
+<line x1="716.556" y1="164" x2="716.556" y2="172" stroke="#426a9a" />
+<circle cx="646.583" cy="168" r="4.5" fill="#426a9a"/>
+<text x="777" y="172" class="value">0.536</text>
+<text x="235" y="200" text-anchor="end">Mood cosine</text>
+<line x1="521.27" y1="196" x2="715.603" y2="196" stroke="#426a9a" stroke-width="2.5"/>
+<line x1="521.27" y1="192" x2="521.27" y2="200" stroke="#426a9a" />
+<line x1="715.603" y1="192" x2="715.603" y2="200" stroke="#426a9a" />
+<circle cx="629.987" cy="196" r="4.5" fill="#426a9a"/>
+<text x="777" y="200" class="value">0.472</text>
+<text x="235" y="228" text-anchor="end">Mood CC</text>
+<line x1="459.785" y1="224" x2="717.277" y2="224" stroke="#426a9a" stroke-width="2.5"/>
+<line x1="459.785" y1="220" x2="459.785" y2="228" stroke="#426a9a" />
+<line x1="717.277" y1="220" x2="717.277" y2="228" stroke="#426a9a" />
+<circle cx="632.101" cy="224" r="4.5" fill="#426a9a"/>
+<text x="777" y="228" class="value">0.480</text>
+<text x="235" y="256" text-anchor="end">Mood Jaccard</text>
+<line x1="584.152" y1="252" x2="719.77" y2="252" stroke="#426a9a" stroke-width="2.5"/>
+<line x1="584.152" y1="248" x2="584.152" y2="256" stroke="#426a9a" />
+<line x1="719.77" y1="248" x2="719.77" y2="256" stroke="#426a9a" />
+<circle cx="641.423" cy="252" r="4.5" fill="#426a9a"/>
+<text x="777" y="256" class="value">0.516</text>
+<text x="24" y="317" class="sub">237 tracks · 10 seeds · 236 candidates per seed · exploratory, not human relevance</text>
+</svg>

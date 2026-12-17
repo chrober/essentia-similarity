@@ -1,0 +1,88 @@
+{
+  "schema": "historical-documented-table-figures-v1",
+  "sources": [
+    {
+      "name": "wp1-e1-verified-public-benchmark-evidence-20261030.md",
+      "path": "originals/bliss-mood-poc/docs/wp1-e1-verified-public-benchmark-evidence-20261030.md",
+      "git_blob_sha": "df2cd8cd6a1bb323df86011735abf7ae74084181"
+    },
+    {
+      "name": "wp1-e7-ccmsim-published-baselines-20261030.md",
+      "path": "originals/bliss-mood-poc/docs/wp1-e7-ccmsim-published-baselines-20261030.md",
+      "git_blob_sha": "2bfd00ea2dab2fd2eee689303a7a54acd7b9b3ac"
+    },
+    {
+      "name": "wp2-p3-fictional-grouped-metric-learning-20261030.md",
+      "path": "originals/bliss-mood-poc/docs/wp2-p3-fictional-grouped-metric-learning-20261030.md",
+      "git_blob_sha": "e71334cc893f206f475ab95691a33683cb6b0710"
+    },
+    {
+      "name": "wp2-p4-fictional-calibration-validation-20261030.md",
+      "path": "originals/bliss-mood-poc/docs/wp2-p4-fictional-calibration-validation-20261030.md",
+      "git_blob_sha": "f4e4cfb3ca560d6556222527a18b601e8d4c4dff"
+    },
+    {
+      "name": "wp3-100-table-excerpt.md",
+      "path": "wp3-100-table-excerpt.md",
+      "git_blob_sha": "672b259ae814e4b0813bd625fe4f88f3bd28e4a5",
+      "original_document_git_blob": "b8f07a495e131fdce2f6d7bc42c0c74a28194693"
+    }
+  ],
+  "figures": [
+    {
+      "file": "mtt-majority.svg",
+      "title": "MTT — majority agreement and coverage",
+      "source": "originals/bliss-mood-poc/docs/wp1-e1-verified-public-benchmark-evidence-20261030.md"
+    },
+    {
+      "file": "fma-validation.svg",
+      "title": "FMA — screened genre retrieval",
+      "source": "originals/bliss-mood-poc/docs/wp1-e1-verified-public-benchmark-evidence-20261030.md"
+    },
+    {
+      "file": "deam-va.svg",
+      "title": "DEAM — mood and valence/arousal agreement",
+      "source": "originals/bliss-mood-poc/docs/wp1-e1-verified-public-benchmark-evidence-20261030.md"
+    },
+    {
+      "file": "ccmsim-published-models.svg",
+      "title": "CCMSim — third-party published model excerpt",
+      "source": "originals/bliss-mood-poc/docs/wp1-e7-ccmsim-published-baselines-20261030.md"
+    },
+    {
+      "file": "ccmsim-strata.svg",
+      "title": "CCMSim — published within/cross-source excerpt",
+      "source": "originals/bliss-mood-poc/docs/wp1-e7-ccmsim-published-baselines-20261030.md"
+    },
+    {
+      "file": "wp3-100-associations.svg",
+      "title": "WP3 — selected training associations and holdout",
+      "source": "wp3-100-table-excerpt.md"
+    },
+    {
+      "file": "wp3-100-mae.svg",
+      "title": "WP3 — held-out teacher output prediction",
+      "source": "wp3-100-table-excerpt.md"
+    },
+    {
+      "file": "wp3-100-geometry.svg",
+      "title": "WP3 — held-out teacher distance agreement",
+      "source": "wp3-100-table-excerpt.md"
+    },
+    {
+      "file": "wp2-p3-learning.svg",
+      "title": "WP2-P3 — fictional learning curves",
+      "source": "originals/bliss-mood-poc/docs/wp2-p3-fictional-grouped-metric-learning-20261030.md"
+    },
+    {
+      "file": "wp2-p4-blend.svg",
+      "title": "WP2-P4 — fictional calibrated blend",
+      "source": "originals/bliss-mood-poc/docs/wp2-p4-fictional-calibration-validation-20261030.md"
+    },
+    {
+      "file": "wp2-p4-brier.svg",
+      "title": "WP2-P4 — fictional sealed-test Brier scores",
+      "source": "originals/bliss-mood-poc/docs/wp2-p4-fictional-calibration-validation-20261030.md"
+    }
+  ]
+}

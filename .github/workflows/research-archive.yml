@@ -1,0 +1,70 @@
+name: Reproducible research archive
+
+on:
+  pull_request:
+    paths:
+      - 'research/bliss-essentia-association/**'
+      - 'research/history/**'
+      - 'research/full-library-retrieval/**'
+      - '.github/workflows/research-archive.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'research/bliss-essentia-association/**'
+      - 'research/history/**'
+      - 'research/full-library-retrieval/**'
+      - '.github/workflows/research-archive.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: research-archive-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check checksums and exact regeneration
+        working-directory: research/bliss-essentia-association
+        run: node generate_figures.mjs --check
+      - name: Independent archive and SVG structure checks
+        working-directory: research/bliss-essentia-association
+        run: python verify_archive.py
+
+      - name: Verify recovered historical evidence and original source blobs
+        run: python research/history/verify_history.py
+
+      - name: Check exact historical figure regeneration
+        run: node research/history/generate_history_figures.mjs --check
+
+      - name: Check exact documented-table figure regeneration
+        run: node research/history/generate_table_figures.mjs --check
+
+      - name: Verify FLR-01 original and regenerate figure exactly
+        run: node research/full-library-retrieval/generate_figures.mjs --check
+
+      - name: Verify native qualification evidence
+        run: python research/full-library-retrieval/verify_native_evidence.py
+      - name: Test read-only inventory on synthetic proc fixtures
+        if: runner.os == 'Linux'
+        run: python research/full-library-retrieval/native/test_inventory.py
+
+      - name: Test read-only Lyrion preference query contract
+        run: python research/full-library-retrieval/native/test_lyrion_preferences.py

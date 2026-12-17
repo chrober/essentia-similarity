@@ -1,0 +1,394 @@
+{
+  "schema": "wp3-flr03-validation-baselines-v1",
+  "status": "PASS",
+  "split_report_sha256": "5691b532d14de7d390486379f26d17cca36ba498d3541e7c16c7b9a2728a9fb3",
+  "private_manifest_sha256": "2084e40d468b90a1b9640eda148b3228d8d1a9c6dc6a823742db7cd631d70d89",
+  "snapshot_digests": {
+    "bliss": "6f32cbbe70ad26b9b35be733e1f6848e692253d4a8c28eb715e1ee2a5c424796",
+    "essentia": "8ea929a2c243e8a2df2d720d73e2fa06aff9e68b24ee9348c6849a8652e877d2",
+    "identity": "4011e206a9ff69ffc700e81de6e8d22cac8670274c4d55ccba15e78d096cdf04",
+    "library": "2603e47dc3947b3551d963be24d04e51ddfe5cbd2847b2fda105a88a5f984b5a"
+  },
+  "model_pins": {
+    "genre": "ab1f5ebacae1ade6a5c89f38c766df05d97610ed54f36d2199b7b482c5601bf4",
+    "moodtheme": "aafa5af7fd4bb04375a9583c268c6fccc3c4c9722484b97b31bd2e422e11be16"
+  },
+  "training_tracks_for_standardization": 39016,
+  "calibration_feature_rows_read": 0,
+  "test_feature_rows_read": 0,
+  "methods": [
+    "bliss_static_unit",
+    "bliss_train_standardized",
+    "genre_centered_cosine",
+    "mood_centered_cosine",
+    "equal_head_cost"
+  ],
+  "top_k": [
+    10,
+    20,
+    50
+  ],
+  "standardization_ddof": 0,
+  "source_bytes_unchanged": true,
+  "teacher_model_fitted": false,
+  "production_metric_selected": false,
+  "human_quality_evaluated": false,
+  "numpy_version": "2.5.4",
+  "elapsed_seconds": 33.37,
+  "validation_tracks": 9754,
+  "genre_geometry_valid": 9754,
+  "mood_geometry_valid": 9754,
+  "common_geometry_valid": 9754,
+  "scopes": {
+    "all_other_tracks": {
+      "queries": 9754,
+      "requested_queries": 9754,
+      "query_groups": 280,
+      "requested_groups": 280,
+      "overlap": {
+        "bliss_static_unit__bliss_train_standardized": {
+          "10": {
+            "query_macro": 0.4606622923928689,
+            "group_macro": 0.4516299217184196
+          },
+          "20": {
+            "query_macro": 0.4833196637276998,
+            "group_macro": 0.4749174574628436
+          },
+          "50": {
+            "query_macro": 0.5181176953044857,
+            "group_macro": 0.51034472499631
+          }
+        },
+        "bliss_static_unit__genre_centered_cosine": {
+          "10": {
+            "query_macro": 0.044361287676851976,
+            "group_macro": 0.041934637498076535
+          },
+          "20": {
+            "query_macro": 0.04579659626820013,
+            "group_macro": 0.04220627892089854
+          },
+          "50": {
+            "query_macro": 0.054859544802132204,
+            "group_macro": 0.04962130782453419
+          }
+        },
+        "bliss_static_unit__mood_centered_cosine": {
+          "10": {
+            "query_macro": 0.04192126307156164,
+            "group_macro": 0.038765386983514956
+          },
+          "20": {
+            "query_macro": 0.04400246052901632,
+            "group_macro": 0.039194684563654957
+          },
+          "50": {
+            "query_macro": 0.05355136354316201,
+            "group_macro": 0.04736528151009179
+          }
+        },
+        "bliss_static_unit__equal_head_cost": {
+          "10": {
+            "query_macro": 0.051804387943409795,
+            "group_macro": 0.04890369707288423
+          },
+          "20": {
+            "query_macro": 0.0514609391019097,
+            "group_macro": 0.04667147067671746
+          },
+          "50": {
+            "query_macro": 0.05986672134508791,
+            "group_macro": 0.053643388214522844
+          }
+        },
+        "bliss_train_standardized__genre_centered_cosine": {
+          "10": {
+            "query_macro": 0.04997949559155403,
+            "group_macro": 0.04988425796397322
+          },
+          "20": {
+            "query_macro": 0.050702275989340406,
+            "group_macro": 0.047975312781685646
+          },
+          "50": {
+            "query_macro": 0.058620053311460786,
+            "group_macro": 0.05394318262157242
+          }
+        },
+        "bliss_train_standardized__mood_centered_cosine": {
+          "10": {
+            "query_macro": 0.046914086528605035,
+            "group_macro": 0.044500241730157895
+          },
+          "20": {
+            "query_macro": 0.04799569407422859,
+            "group_macro": 0.043912807551742206
+          },
+          "50": {
+            "query_macro": 0.05686282550748349,
+            "group_macro": 0.05099588642351176
+          }
+        },
+        "bliss_train_standardized__equal_head_cost": {
+          "10": {
+            "query_macro": 0.058160754562233415,
+            "group_macro": 0.05625481630565704
+          },
+          "20": {
+            "query_macro": 0.05736620873487957,
+            "group_macro": 0.05304127985965309
+          },
+          "50": {
+            "query_macro": 0.06427106827967803,
+            "group_macro": 0.05845871722133355
+          }
+        },
+        "genre_centered_cosine__mood_centered_cosine": {
+          "10": {
+            "query_macro": 0.18643633381176514,
+            "group_macro": 0.1775710953382992
+          },
+          "20": {
+            "query_macro": 0.2022144761123619,
+            "group_macro": 0.193047976017265
+          },
+          "50": {
+            "query_macro": 0.2355443920442835,
+            "group_macro": 0.22359657564590837
+          }
+        },
+        "genre_centered_cosine__equal_head_cost": {
+          "10": {
+            "query_macro": 0.4144248513430387,
+            "group_macro": 0.4028240986646166
+          },
+          "20": {
+            "query_macro": 0.43858929669879265,
+            "group_macro": 0.42454666807834907
+          },
+          "50": {
+            "query_macro": 0.4799220832478986,
+            "group_macro": 0.4667037166991588
+          }
+        },
+        "mood_centered_cosine__equal_head_cost": {
+          "10": {
+            "query_macro": 0.4953454992823472,
+            "group_macro": 0.4883370472520457
+          },
+          "20": {
+            "query_macro": 0.5203506253844562,
+            "group_macro": 0.5131601045009425
+          },
+          "50": {
+            "query_macro": 0.5625179413573916,
+            "group_macro": 0.553645877725191
+          }
+        }
+      },
+      "same_group_neighbor_fraction_query_macro": {
+        "bliss_static_unit": {
+          "10": 0.15269632971088432,
+          "20": 0.12501537830633122,
+          "50": 0.09515685872462178
+        },
+        "bliss_train_standardized": {
+          "10": 0.17202173467294993,
+          "20": 0.14064486364567838,
+          "50": 0.10584785728931234
+        },
+        "genre_centered_cosine": {
+          "10": 0.3181464014763083,
+          "20": 0.25886303055156945,
+          "50": 0.192784498667206
+        },
+        "mood_centered_cosine": {
+          "10": 0.28986057002254845,
+          "20": 0.23579557104777396,
+          "50": 0.17633791265121262
+        },
+        "equal_head_cost": {
+          "10": 0.3589194176747925,
+          "20": 0.28713860980110906,
+          "50": 0.20899938486773983
+        }
+      }
+    },
+    "other_identity_groups": {
+      "queries": 9754,
+      "requested_queries": 9754,
+      "query_groups": 280,
+      "requested_groups": 280,
+      "overlap": {
+        "bliss_static_unit__bliss_train_standardized": {
+          "10": {
+            "query_macro": 0.4412343653885658,
+            "group_macro": 0.4355261071483481
+          },
+          "20": {
+            "query_macro": 0.47006356366618635,
+            "group_macro": 0.4646058945367374
+          },
+          "50": {
+            "query_macro": 0.5097006356366554,
+            "group_macro": 0.504923284764359
+          }
+        },
+        "bliss_static_unit__genre_centered_cosine": {
+          "10": {
+            "query_macro": 0.012579454582735116,
+            "group_macro": 0.01173920794810318
+          },
+          "20": {
+            "query_macro": 0.019853393479598667,
+            "group_macro": 0.017912057297883185
+          },
+          "50": {
+            "query_macro": 0.03555259380766893,
+            "group_macro": 0.03277457107844327
+          }
+        },
+        "bliss_static_unit__mood_centered_cosine": {
+          "10": {
+            "query_macro": 0.012476932540496035,
+            "group_macro": 0.010901303600799656
+          },
+          "20": {
+            "query_macro": 0.019407422595858568,
+            "group_macro": 0.01671033415346695
+          },
+          "50": {
+            "query_macro": 0.03475292187820415,
+            "group_macro": 0.03170217170106625
+          }
+        },
+        "bliss_static_unit__equal_head_cost": {
+          "10": {
+            "query_macro": 0.014404346934590695,
+            "group_macro": 0.012943502253525316
+          },
+          "20": {
+            "query_macro": 0.022175517736313988,
+            "group_macro": 0.019348854301489492
+          },
+          "50": {
+            "query_macro": 0.03858929669879039,
+            "group_macro": 0.03524631021068414
+          }
+        },
+        "bliss_train_standardized__genre_centered_cosine": {
+          "10": {
+            "query_macro": 0.012589706786959025,
+            "group_macro": 0.01218728017100972
+          },
+          "20": {
+            "query_macro": 0.019935411113389846,
+            "group_macro": 0.01830916047134597
+          },
+          "50": {
+            "query_macro": 0.03569817510764855,
+            "group_macro": 0.033751631294544504
+          }
+        },
+        "bliss_train_standardized__mood_centered_cosine": {
+          "10": {
+            "query_macro": 0.012466680336272124,
+            "group_macro": 0.011300252999560762
+          },
+          "20": {
+            "query_macro": 0.019556079557105213,
+            "group_macro": 0.017179026176633715
+          },
+          "50": {
+            "query_macro": 0.0351322534344889,
+            "group_macro": 0.0326549461490375
+          }
+        },
+        "bliss_train_standardized__equal_head_cost": {
+          "10": {
+            "query_macro": 0.014445355751486307,
+            "group_macro": 0.013392974463880152
+          },
+          "20": {
+            "query_macro": 0.02242669673979972,
+            "group_macro": 0.020276312965135667
+          },
+          "50": {
+            "query_macro": 0.03913471396350254,
+            "group_macro": 0.036607621296975666
+          }
+        },
+        "genre_centered_cosine__mood_centered_cosine": {
+          "10": {
+            "query_macro": 0.11918187410293407,
+            "group_macro": 0.11338954974148104
+          },
+          "20": {
+            "query_macro": 0.15115849907729775,
+            "group_macro": 0.1453956618431789
+          },
+          "50": {
+            "query_macro": 0.19937051466064937,
+            "group_macro": 0.1956001015204438
+          }
+        },
+        "genre_centered_cosine__equal_head_cost": {
+          "10": {
+            "query_macro": 0.34658601599343597,
+            "group_macro": 0.33556785563360675
+          },
+          "20": {
+            "query_macro": 0.3896452737338517,
+            "group_macro": 0.3790213433330001
+          },
+          "50": {
+            "query_macro": 0.45062948533934977,
+            "group_macro": 0.44375151731117235
+          }
+        },
+        "mood_centered_cosine__equal_head_cost": {
+          "10": {
+            "query_macro": 0.4403014148041851,
+            "group_macro": 0.4385002370213375
+          },
+          "20": {
+            "query_macro": 0.4814588886610591,
+            "group_macro": 0.47878233840864437
+          },
+          "50": {
+            "query_macro": 0.5368361697764996,
+            "group_macro": 0.5354593464635871
+          }
+        }
+      },
+      "same_group_neighbor_fraction_query_macro": {
+        "bliss_static_unit": {
+          "10": 0.0,
+          "20": 0.0,
+          "50": 0.0
+        },
+        "bliss_train_standardized": {
+          "10": 0.0,
+          "20": 0.0,
+          "50": 0.0
+        },
+        "genre_centered_cosine": {
+          "10": 0.0,
+          "20": 0.0,
+          "50": 0.0
+        },
+        "mood_centered_cosine": {
+          "10": 0.0,
+          "20": 0.0,
+          "50": 0.0
+        },
+        "equal_head_cost": {
+          "10": 0.0,
+          "20": 0.0,
+          "50": 0.0
+        }
+      }
+    }
+  }
+}

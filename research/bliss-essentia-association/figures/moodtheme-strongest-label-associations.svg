@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="1335" viewBox="0 0 860 1335" role="img" aria-labelledby="title description">
+<title id="title">Moodtheme — strongest Bliss association per label</title><desc id="description">Signed marginal Pearson r; all labels, ranked by absolute magnitude. Aggregate library evidence • 65,028 matched tracks • 2026-12-15</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#253247;font-size:12px}.title{font-size:23px;font-weight:700}.sub{fill:#526477;font-size:13px}.tick{font-size:10px}.value{font-size:11px;font-variant-numeric:tabular-nums}.section{font-size:15px;font-weight:700}</style>
+<rect x="0" y="0" width="860" height="1335" fill="#ffffff" />
+<text x="24" y="33" class="title">Moodtheme — strongest Bliss association per label</text>
+<text x="24" y="54" class="sub">Signed marginal Pearson r; all labels, ranked by absolute magnitude</text>
+<rect x="253" y="68" width="11" height="11" fill="#38619c" />
+<text x="269" y="78" class="tick">Pearson r</text>
+<line x1="253" y1="94" x2="253" y2="1287" stroke="#e6eaf0" />
+<text x="253" y="1302" text-anchor="middle" class="tick">-1</text>
+<line x1="388.5" y1="94" x2="388.5" y2="1287" stroke="#e6eaf0" />
+<text x="388.5" y="1302" text-anchor="middle" class="tick">-0.5</text>
+<line x1="524" y1="94" x2="524" y2="1287" stroke="#8795a5" />
+<text x="524" y="1302" text-anchor="middle" class="tick">0</text>
+<line x1="659.5" y1="94" x2="659.5" y2="1287" stroke="#e6eaf0" />
+<text x="659.5" y="1302" text-anchor="middle" class="tick">0.5</text>
+<line x1="795" y1="94" x2="795" y2="1287" stroke="#e6eaf0" />
+<text x="795" y="1302" text-anchor="middle" class="tick">1</text>
+<text x="245" y="107.02" text-anchor="end">romantic / Chroma11</text>
+<rect x="324.3615" y="98" width="199.6385" height="10" fill="#38619c" />
+<text x="320.3615" y="107" class="value" text-anchor="end">-0.737</text>
+<text x="245" y="128.02" text-anchor="end">soft / Chroma11</text>
+<rect x="326.5403" y="119" width="197.4597" height="10" fill="#38619c" />
+<text x="322.5403" y="128" class="value" text-anchor="end">-0.729</text>
+<text x="245" y="149.02" text-anchor="end">relaxing / Chroma11</text>
+<rect x="327.2354" y="140" width="196.7646" height="10" fill="#38619c" />
+<text x="323.2354" y="149" class="value" text-anchor="end">-0.726</text>
+<text x="245" y="170.02" text-anchor="end">nature / Chroma11</text>
+<rect x="327.5666" y="161" width="196.4334" height="10" fill="#38619c" />
+<text x="323.5666" y="170" class="value" text-anchor="end">-0.725</text>
+<text x="245" y="191.02" text-anchor="end">calm / Chroma11</text>
+<rect x="345.3689" y="182" width="178.6311" height="10" fill="#38619c" />
+<text x="341.3689" y="191" class="value" text-anchor="end">-0.659</text>
+<text x="245" y="212.02" text-anchor="end">holiday / Chroma6</text>
+<rect x="345.8177" y="203" width="178.1823" height="10" fill="#38619c" />
+<text x="341.8177" y="212" class="value" text-anchor="end">-0.657</text>
+<text x="245" y="233.02" text-anchor="end">melancholic / Chroma11</text>
+<rect x="348.6859" y="224" width="175.3141" height="10" fill="#38619c" />
+<text x="344.6859" y="233" class="value" text-anchor="end">-0.647</text>
+<text x="245" y="254.02" text-anchor="end">meditative / Chroma6</text>
+<rect x="352.3517" y="245" width="171.6483" height="10" fill="#38619c" />
+<text x="348.3517" y="254" class="value" text-anchor="end">-0.633</text>
+<text x="245" y="275.02" text-anchor="end">heavy / Chroma12</text>
+<rect x="524" y="266" width="169.6205" height="10" fill="#38619c" />
+<text x="697.6205" y="275" class="value" text-anchor="start">0.626</text>
+<text x="245" y="296.02" text-anchor="end">drama / MeanSpectralFlatness</text>
+<rect x="356.0117" y="287" width="167.9883" height="10" fill="#38619c" />
+<text x="352.0117" y="296" class="value" text-anchor="end">-0.62</text>
+<text x="245" y="317.02" text-anchor="end">emotional / Chroma11</text>
+<rect x="356.6352" y="308" width="167.3648" height="10" fill="#38619c" />
+<text x="352.6352" y="317" class="value" text-anchor="end">-0.618</text>
+<text x="245" y="338.02" text-anchor="end">powerful / Chroma12</text>
+<rect x="524" y="329" width="165.798" height="10" fill="#38619c" />
+<text x="693.798" y="338" class="value" text-anchor="start">0.612</text>
+<text x="245" y="359.02" text-anchor="end">children / Chroma11</text>
+<rect x="361.4653" y="350" width="162.5347" height="10" fill="#38619c" />
+<text x="357.4653" y="359" class="value" text-anchor="end">-0.6</text>
+<text x="245" y="380.02" text-anchor="end">christmas / Chroma6</text>
+<rect x="363.6742" y="371" width="160.3258" height="10" fill="#38619c" />
+<text x="359.6742" y="380" class="value" text-anchor="end">-0.592</text>
+<text x="245" y="401.02" text-anchor="end">sad / Chroma11</text>
+<rect x="366.5831" y="392" width="157.4169" height="10" fill="#38619c" />
+<text x="362.5831" y="401" class="value" text-anchor="end">-0.581</text>
+<text x="245" y="422.02" text-anchor="end">background / MeanSpectralRolloff</text>
+<rect x="367.4591" y="413" width="156.5409" height="10" fill="#38619c" />
+<text x="363.4591" y="422" class="value" text-anchor="end">-0.578</text>
+<text x="245" y="443.02" text-anchor="end">documentary / MeanSpectralFlatness</text>
+<rect x="369.7518" y="434" width="154.2482" height="10" fill="#38619c" />
+<text x="365.7518" y="443" class="value" text-anchor="end">-0.569</text>
+<text x="245" y="464.02" text-anchor="end">fast / Chroma11</text>
+<rect x="524" y="455" width="152.5644" height="10" fill="#38619c" />
+<text x="680.5644" y="464" class="value" text-anchor="start">0.563</text>
+<text x="245" y="485.02" text-anchor="end">inspiring / Chroma9</text>
+<rect x="373.3498" y="476" width="150.6502" height="10" fill="#38619c" />
+<text x="369.3498" y="485" class="value" text-anchor="end">-0.556</text>
+<text x="245" y="506.02" text-anchor="end">hopeful / Chroma11</text>
+<rect x="375.4257" y="497" width="148.5743" height="10" fill="#38619c" />
+<text x="371.4257" y="506" class="value" text-anchor="end">-0.548</text>
+<text x="245" y="527.02" text-anchor="end">ballad / Chroma12</text>
+<rect x="378.8081" y="518" width="145.1919" height="10" fill="#38619c" />
+<text x="374.8081" y="527" class="value" text-anchor="end">-0.536</text>
+<text x="245" y="548.02" text-anchor="end">dream / MeanSpectralFlatness</text>
+<rect x="385.0185" y="539" width="138.9815" height="10" fill="#38619c" />
+<text x="381.0185" y="548" class="value" text-anchor="end">-0.513</text>
+<text x="245" y="569.02" text-anchor="end">energetic / Chroma11</text>
+<rect x="524" y="560" width="137.0334" height="10" fill="#38619c" />
+<text x="665.0334" y="569" class="value" text-anchor="start">0.506</text>
+<text x="245" y="590.02" text-anchor="end">film / MeanSpectralFlatness</text>
+<rect x="387.1743" y="581" width="136.8257" height="10" fill="#38619c" />
+<text x="383.1743" y="590" class="value" text-anchor="end">-0.505</text>
+<text x="245" y="611.02" text-anchor="end">epic / Chroma12</text>
+<rect x="524" y="602" width="121.7866" height="10" fill="#38619c" />
+<text x="649.7866" y="611" class="value" text-anchor="start">0.449</text>
+<text x="245" y="632.02" text-anchor="end">movie / MeanSpectralFlatness</text>
+<rect x="403.7043" y="623" width="120.2957" height="10" fill="#38619c" />
+<text x="399.7043" y="632" class="value" text-anchor="end">-0.444</text>
+<text x="245" y="653.02" text-anchor="end">love / Chroma7</text>
+<rect x="524" y="644" width="114.427" height="10" fill="#38619c" />
+<text x="642.427" y="653" class="value" text-anchor="start">0.422</text>
+<text x="245" y="674.02" text-anchor="end">melodic / MeanSpectralFlatness</text>
+<rect x="524" y="665" width="110.1792" height="10" fill="#38619c" />
+<text x="638.1792" y="674" class="value" text-anchor="start">0.407</text>
+<text x="245" y="695.02" text-anchor="end">travel / Chroma12</text>
+<rect x="418.2045" y="686" width="105.7955" height="10" fill="#38619c" />
+<text x="414.2045" y="695" class="value" text-anchor="end">-0.39</text>
+<text x="245" y="716.02" text-anchor="end">action / Chroma6</text>
+<rect x="524" y="707" width="105.0996" height="10" fill="#38619c" />
+<text x="633.0996" y="716" class="value" text-anchor="start">0.388</text>
+<text x="245" y="737.02" text-anchor="end">dark / Chroma6</text>
+<rect x="524" y="728" width="102.1432" height="10" fill="#38619c" />
+<text x="630.1432" y="737" class="value" text-anchor="start">0.377</text>
+<text x="245" y="758.02" text-anchor="end">sport / Chroma6</text>
+<rect x="524" y="749" width="101.7982" height="10" fill="#38619c" />
+<text x="629.7982" y="758" class="value" text-anchor="start">0.376</text>
+<text x="245" y="779.02" text-anchor="end">advertising / MeanSpectralRolloff</text>
+<rect x="423.4349" y="770" width="100.5651" height="10" fill="#38619c" />
+<text x="419.4349" y="779" class="value" text-anchor="end">-0.371</text>
+<text x="245" y="800.02" text-anchor="end">soundscape / MeanSpectralFlatness</text>
+<rect x="426.2085" y="791" width="97.7915" height="10" fill="#38619c" />
+<text x="422.2085" y="800" class="value" text-anchor="end">-0.361</text>
+<text x="245" y="821.02" text-anchor="end">cool / Chroma1</text>
+<rect x="524" y="812" width="96.7361" height="10" fill="#38619c" />
+<text x="624.7361" y="821" class="value" text-anchor="start">0.357</text>
+<text x="245" y="842.02" text-anchor="end">slow / Chroma12</text>
+<rect x="429.2594" y="833" width="94.7406" height="10" fill="#38619c" />
+<text x="425.2594" y="842" class="value" text-anchor="end">-0.35</text>
+<text x="245" y="863.02" text-anchor="end">motivational / Chroma9</text>
+<rect x="429.9121" y="854" width="94.0879" height="10" fill="#38619c" />
+<text x="425.9121" y="863" class="value" text-anchor="end">-0.347</text>
+<text x="245" y="884.02" text-anchor="end">corporate / Chroma12</text>
+<rect x="430.6672" y="875" width="93.3328" height="10" fill="#38619c" />
+<text x="426.6672" y="884" class="value" text-anchor="end">-0.344</text>
+<text x="245" y="905.02" text-anchor="end">funny / StdDevSpectralRolloff</text>
+<rect x="524" y="896" width="87.5716" height="10" fill="#38619c" />
+<text x="615.5716" y="905" class="value" text-anchor="start">0.323</text>
+<text x="245" y="926.02" text-anchor="end">party / StdDevSpectralRolloff</text>
+<rect x="524" y="917" width="84.6477" height="10" fill="#38619c" />
+<text x="612.6477" y="926" class="value" text-anchor="start">0.312</text>
+<text x="245" y="947.02" text-anchor="end">summer / StdDevSpectralCentroid</text>
+<rect x="524" y="938" width="80.9265" height="10" fill="#38619c" />
+<text x="608.9265" y="947" class="value" text-anchor="start">0.299</text>
+<text x="245" y="968.02" text-anchor="end">groovy / StdDevSpectralRolloff</text>
+<rect x="524" y="959" width="80.5208" height="10" fill="#38619c" />
+<text x="608.5208" y="968" class="value" text-anchor="start">0.297</text>
+<text x="245" y="989.02" text-anchor="end">dramatic / MeanSpectralCentroid</text>
+<rect x="444.273" y="980" width="79.727" height="10" fill="#38619c" />
+<text x="440.273" y="989" class="value" text-anchor="end">-0.294</text>
+<text x="245" y="1010.02" text-anchor="end">sexy / StdDevSpectralCentroid</text>
+<rect x="524" y="1001" width="79.449" height="10" fill="#38619c" />
+<text x="607.449" y="1010" class="value" text-anchor="start">0.293</text>
+<text x="245" y="1031.02" text-anchor="end">happy / Chroma12</text>
+<rect x="447.8861" y="1022" width="76.1139" height="10" fill="#38619c" />
+<text x="443.8861" y="1031" class="value" text-anchor="end">-0.281</text>
+<text x="245" y="1052.02" text-anchor="end">deep / StdDevSpectralCentroid</text>
+<rect x="524" y="1043" width="71.4868" height="10" fill="#38619c" />
+<text x="599.4868" y="1052" class="value" text-anchor="start">0.264</text>
+<text x="245" y="1073.02" text-anchor="end">positive / Chroma12</text>
+<rect x="453.6913" y="1064" width="70.3087" height="10" fill="#38619c" />
+<text x="449.6913" y="1073" class="value" text-anchor="end">-0.259</text>
+<text x="245" y="1094.02" text-anchor="end">uplifting / MeanSpectralRolloff</text>
+<rect x="454.9231" y="1085" width="69.0769" height="10" fill="#38619c" />
+<text x="450.9231" y="1094" class="value" text-anchor="end">-0.255</text>
+<text x="245" y="1115.02" text-anchor="end">space / Chroma12</text>
+<rect x="524" y="1106" width="67.232" height="10" fill="#38619c" />
+<text x="595.232" y="1115" class="value" text-anchor="start">0.248</text>
+<text x="245" y="1136.02" text-anchor="end">fun / StdDevSpectralRolloff</text>
+<rect x="524" y="1127" width="67.0746" height="10" fill="#38619c" />
+<text x="595.0746" y="1136" class="value" text-anchor="start">0.248</text>
+<text x="245" y="1157.02" text-anchor="end">game / MeanLoudness</text>
+<rect x="457.9952" y="1148" width="66.0048" height="10" fill="#38619c" />
+<text x="453.9952" y="1157" class="value" text-anchor="end">-0.244</text>
+<text x="245" y="1178.02" text-anchor="end">upbeat / StdDevSpectralRolloff</text>
+<rect x="524" y="1169" width="64.4132" height="10" fill="#38619c" />
+<text x="592.4132" y="1178" class="value" text-anchor="start">0.238</text>
+<text x="245" y="1199.02" text-anchor="end">adventure / MeanSpectralRolloff</text>
+<rect x="461.1578" y="1190" width="62.8422" height="10" fill="#38619c" />
+<text x="457.1578" y="1199" class="value" text-anchor="end">-0.232</text>
+<text x="245" y="1220.02" text-anchor="end">commercial / MeanSpectralRolloff</text>
+<rect x="463.0196" y="1211" width="60.9804" height="10" fill="#38619c" />
+<text x="459.0196" y="1220" class="value" text-anchor="end">-0.225</text>
+<text x="245" y="1241.02" text-anchor="end">retro / Chroma9</text>
+<rect x="524" y="1232" width="58.9578" height="10" fill="#38619c" />
+<text x="586.9578" y="1241" class="value" text-anchor="start">0.218</text>
+<text x="245" y="1262.02" text-anchor="end">trailer / MeanSpectralCentroid</text>
+<rect x="475.5438" y="1253" width="48.4562" height="10" fill="#38619c" />
+<text x="471.5438" y="1262" class="value" text-anchor="end">-0.179</text>
+<text x="24" y="1320" class="sub">Aggregate library evidence • 65,028 matched tracks • 2026-12-15</text>
+</svg>

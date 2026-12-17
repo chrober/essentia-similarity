@@ -6,11 +6,17 @@ on:
     branches: [main]
     paths-ignore:
       - 'docs/**'
+      - 'research/bliss-essentia-association/**'
+      - 'research/history/**'
+      - '.github/workflows/research-archive.yml'
       - '**/*.md'
       - '*.md'
   pull_request:
     paths-ignore:
       - 'docs/**'
+      - 'research/bliss-essentia-association/**'
+      - 'research/history/**'
+      - '.github/workflows/research-archive.yml'
       - '**/*.md'
       - '*.md'
   workflow_dispatch:
@@ -40,6 +46,81 @@ jobs:
         run: |
           set -euo pipefail
           cargo test --workspace --all-targets
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test aggregate-only research summarizer
+        run: python -m unittest discover -s tests -p test_summarize_private_comparison.py
+      - name: Test real-library benchmark with synthetic snapshots and native executable
+        run: |
+          cargo build -p essentia-similarity-shadow --bin essentia-exact-retrieval
+          python -m unittest discover -s tests -p test_benchmark_independent_engines.py
+      - uses: actions/checkout@v4
+        with:
+          repository: chrober/essentia-analyser
+          ref: e53a2f75cae158c6f7efe657a507381d5901e44f
+          path: pinned-analyser
+          persist-credentials: false
+      - name: Test current analyser DDL with actual retrieval executable
+        env:
+          ESSENTIA_ANALYSER_SOURCE: pinned-analyser
+          ESSENTIA_RETRIEVAL_BIN: target/debug/essentia-exact-retrieval${{ runner.os == 'Windows' && '.exe' || '' }}
+        run: python -m unittest discover -s tests -p test_analyser_schema.py
+      - name: Test composite retrieval against independent reference
+        env:
+          ESSENTIA_ANALYSER_SOURCE: pinned-analyser
+          ESSENTIA_COMPOSITE_BIN: target/debug/essentia-composite-retrieval${{ runner.os == 'Windows' && '.exe' || '' }}
+        run: |
+          cargo build -p essentia-similarity-shadow --bin essentia-composite-retrieval
+          python -m unittest discover -s tests -p test_composite_retrieval.py
+      - name: Test pair and triplet component extraction
+        env:
+          ESSENTIA_ANALYSER_SOURCE: pinned-analyser
+          ESSENTIA_COMPONENT_BIN: target/debug/essentia-component-evaluation${{ runner.os == 'Windows' && '.exe' || '' }}
+        run: |
+          cargo build -p essentia-similarity-shadow --bin essentia-component-evaluation
+          python -m unittest discover -s tests -p test_component_evaluation.py
+          python -m unittest discover -s tests -p test_learn_two_head_triplets.py
+      - name: Test full-library identity preflight
+        run: python -m unittest discover -s tests -p test_audit_full_library_identity.py
+      - name: Test full-library split and archived audit
+        run: python -m unittest discover -s tests -p test_prepare_full_library_split.py
+      - name: Install isolated research numerical dependency
+        run: python -m pip install numpy==2.3.5
+      - name: Test full-library validation baselines
+        run: python -m unittest discover -s tests -p test_evaluate_full_library_baselines.py
+      - name: Test full-library diagonal metric learning
+        run: python -m unittest discover -s tests -p test_learn_full_library_diagonal.py
+      - name: Test full-library local scatter metric learning
+        run: python -m unittest discover -s tests -p test_learn_full_library_scatter.py
+      - name: Test prospective full-library blend geometry
+        run: python -m unittest discover -s tests -p test_full_library_blend_geometry.py
+      - name: Test full-library calibrated blend evaluator
+        run: python -m unittest discover -s tests -p test_evaluate_full_library_blends.py
+      - name: Test frozen full-library test protocol
+        run: python -m unittest discover -s tests -p test_evaluate_full_library_frozen_test.py
+      - name: Test private LMS playback preflight
+        run: python -m unittest discover -s tests -p test_prepare_dstm_playback.py
+      - name: Test common exact hybrid trajectory selector
+        run: python -m unittest discover -s tests -p test_run_hybrid_dstm.py
+      - name: Test native playlist common-reference diagnostics
+        run: python -m unittest discover -s tests -p test_evaluate_native_playlists.py
+      - name: Test offline DSTM simulation kernel
+        run: python -m unittest discover -s tests -p test_dstm_simulation.py
+      - name: Test local blinded pilot feasibility
+        run: python -m unittest discover -s tests -p test_assess_local_pilot_feasibility.py
+      - name: Test external human-quality evaluation contract
+        run: python -m unittest discover -s tests -p test_evaluate_external_human_quality.py
+      - name: Test small-alpha direct hybrid retrieval
+        run: python -m unittest discover -s tests -p test_evaluate_small_alpha_hybrid.py
+      - name: Test configured static metric sensitivity
+        run: python -m unittest discover -s tests -p test_evaluate_configured_static_sensitivity.py
+      - name: Test descriptive Bliss and Essentia label association and CCA
+        run: |
+          python -m unittest discover -s tests -p test_bliss_essentia_label_association.py
+          python -m unittest discover -s tests -p test_bliss_essentia_covariance_cca.py
+      - name: Test existing human-pilot replay with synthetic inputs
+        run: python -m unittest discover -s tests -p test_replay_local_human_pilot.py
       - name: Verify formatting
         shell: bash
         run: |

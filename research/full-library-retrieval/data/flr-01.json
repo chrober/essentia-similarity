@@ -1,0 +1,44 @@
+{
+  "schema": "wp3-full-library-identity-audit-v1",
+  "status": "AUDIT_COMPLETE",
+  "matched_tracks": 65028,
+  "identity_counts": {
+    "recording_mbid_available": 64196,
+    "verified_artist_album": 65027,
+    "recording_mbid_unavailable": 831,
+    "missing_or_ambiguous_snapshot_key": 1
+  },
+  "unverified_artist_album_tracks": 1,
+  "conservative_shared_unknown_recording": {
+    "components": 1112,
+    "tracks": 65027,
+    "largest_component_tracks": 26438,
+    "largest_component_fraction": 0.4065695787903486,
+    "top_five_component_tracks": 28384,
+    "singleton_components": 3,
+    "components_at_least_50_tracks": 204,
+    "components_at_least_1000_tracks": 1
+  },
+  "observed_recordings_only_optimistic_diagnostic": {
+    "components": 1153,
+    "tracks": 65027,
+    "largest_component_tracks": 24802,
+    "largest_component_fraction": 0.38141079859135435,
+    "top_five_component_tracks": 26797,
+    "singleton_components": 13,
+    "components_at_least_50_tracks": 212,
+    "components_at_least_1000_tracks": 1
+  },
+  "source_bytes_unchanged": true,
+  "snapshot_digests": {
+    "bliss": "6f32cbbe70ad26b9b35be733e1f6848e692253d4a8c28eb715e1ee2a5c424796",
+    "essentia": "8ea929a2c243e8a2df2d720d73e2fa06aff9e68b24ee9348c6849a8652e877d2",
+    "identity": "4011e206a9ff69ffc700e81de6e8d22cac8670274c4d55ccba15e78d096cdf04",
+    "library": "2603e47dc3947b3551d963be24d04e51ddfe5cbd2847b2fda105a88a5f984b5a"
+  },
+  "live_catalog_freshness_verified": false,
+  "audio_identity_verified": false,
+  "group_split_qualified": false,
+  "model_fitted": false,
+  "private_track_keys_exported": false
+}

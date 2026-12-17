@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="416" viewBox="0 0 920 416" role="img" aria-labelledby="title description">
+<title id="title">DEAM — mood and valence/arousal agreement</title><desc id="description">240 screened queries; historical cutoff Jaccard has 216 valid queries — October documented benchmark results; original workflow JSON unavailable; distinct tasks</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-size:12px;fill:#253247;font-variant-numeric:tabular-nums}.title{font-size:23px;font-weight:700}.sub{fill:#526477;font-size:13px}.tick{font-size:11px}</style>
+<rect x="0" y="0" width="920" height="416" fill="#fff"/>
+<text x="24" y="33" class="title">DEAM — mood and valence/arousal agreement</text>
+<text x="24" y="54" class="sub">240 screened queries; historical cutoff Jaccard has 216 valid queries</text>
+<text x="348" y="86" text-anchor="middle" class="tick">VA Spearman</text>
+<text x="290" y="118" text-anchor="end">Weighted Jaccard (n=240)</text>
+<rect x="298" y="98" width="99" height="31" fill="#e7c8bc"/>
+<text x="348" y="118" text-anchor="middle" style="fill:#253247">0.288850</text>
+<text x="290" y="150" text-anchor="end">Cosine (n=240)</text>
+<rect x="298" y="130" width="99" height="31" fill="#e7c8bc"/>
+<text x="348" y="150" text-anchor="middle" style="fill:#253247">0.286785</text>
+<text x="290" y="182" text-anchor="end">Centered cosine (n=240)</text>
+<rect x="298" y="162" width="99" height="31" fill="#e8c9be"/>
+<text x="348" y="182" text-anchor="middle" style="fill:#253247">0.281344</text>
+<text x="290" y="214" text-anchor="end">Ranked Top-12 Jaccard (n=240)</text>
+<rect x="298" y="194" width="99" height="31" fill="#e8cbbf"/>
+<text x="348" y="214" text-anchor="middle" style="fill:#253247">0.274481</text>
+<text x="290" y="246" text-anchor="end">Ranked Top-6 Jaccard (n=240)</text>
+<rect x="298" y="226" width="99" height="31" fill="#e8cbbf"/>
+<text x="348" y="246" text-anchor="middle" style="fill:#253247">0.272141</text>
+<text x="290" y="278" text-anchor="end">RMS (n=240)</text>
+<rect x="298" y="258" width="99" height="31" fill="#e8cbc0"/>
+<text x="348" y="278" text-anchor="middle" style="fill:#253247">0.271113</text>
+<text x="290" y="310" text-anchor="end">Historical cutoff Top-k Jaccard (n=216)</text>
+<rect x="298" y="290" width="99" height="31" fill="#edd9d0"/>
+<text x="348" y="310" text-anchor="middle" style="fill:#253247">0.190336</text>
+<rect x="298" y="335" width="4" height="10" fill="#f9faf7"/>
+<rect x="302" y="335" width="4" height="10" fill="#f8f7f4"/>
+<rect x="306" y="335" width="4" height="10" fill="#f7f4f0"/>
+<rect x="310" y="335" width="4" height="10" fill="#f6f1ed"/>
+<rect x="314" y="335" width="4" height="10" fill="#f5eee9"/>
+<rect x="318" y="335" width="4" height="10" fill="#f4ebe6"/>
+<rect x="322" y="335" width="4" height="10" fill="#f3e8e2"/>
+<rect x="326" y="335" width="4" height="10" fill="#f2e5df"/>
+<rect x="330" y="335" width="4" height="10" fill="#f1e3db"/>
+<rect x="334" y="335" width="4" height="10" fill="#f0e0d8"/>
+<rect x="338" y="335" width="4" height="10" fill="#eeddd4"/>
+<rect x="342" y="335" width="4" height="10" fill="#eddad1"/>
+<rect x="346" y="335" width="4" height="10" fill="#ecd7ce"/>
+<rect x="350" y="335" width="4" height="10" fill="#ebd4ca"/>
+<rect x="354" y="335" width="4" height="10" fill="#ead1c7"/>
+<rect x="358" y="335" width="4" height="10" fill="#e9cec3"/>
+<rect x="362" y="335" width="4" height="10" fill="#e8cbc0"/>
+<rect x="366" y="335" width="4" height="10" fill="#e7c8bc"/>
+<rect x="370" y="335" width="4" height="10" fill="#e6c5b9"/>
+<rect x="374" y="335" width="4" height="10" fill="#e5c2b5"/>
+<rect x="378" y="335" width="4" height="10" fill="#e4bfb2"/>
+<rect x="382" y="335" width="4" height="10" fill="#e3bcae"/>
+<rect x="386" y="335" width="4" height="10" fill="#e2b9ab"/>
+<rect x="390" y="335" width="4" height="10" fill="#e1b7a7"/>
+<rect x="394" y="335" width="4" height="10" fill="#e0b4a4"/>
+<rect x="398" y="335" width="4" height="10" fill="#dfb1a1"/>
+<rect x="402" y="335" width="4" height="10" fill="#deae9d"/>
+<rect x="406" y="335" width="4" height="10" fill="#ddab9a"/>
+<rect x="410" y="335" width="4" height="10" fill="#dca896"/>
+<rect x="414" y="335" width="4" height="10" fill="#dba593"/>
+<rect x="418" y="335" width="4" height="10" fill="#d9a28f"/>
+<rect x="422" y="335" width="4" height="10" fill="#d89f8c"/>
+<rect x="426" y="335" width="4" height="10" fill="#d79c88"/>
+<rect x="430" y="335" width="4" height="10" fill="#d69985"/>
+<rect x="434" y="335" width="4" height="10" fill="#d59681"/>
+<rect x="438" y="335" width="4" height="10" fill="#d4937e"/>
+<rect x="442" y="335" width="4" height="10" fill="#d3907b"/>
+<rect x="446" y="335" width="4" height="10" fill="#d28e77"/>
+<rect x="450" y="335" width="4" height="10" fill="#d18b74"/>
+<rect x="454" y="335" width="4" height="10" fill="#d08870"/>
+<rect x="458" y="335" width="4" height="10" fill="#cf856d"/>
+<rect x="462" y="335" width="4" height="10" fill="#ce8269"/>
+<rect x="466" y="335" width="4" height="10" fill="#cd7f66"/>
+<rect x="470" y="335" width="4" height="10" fill="#cc7c62"/>
+<rect x="474" y="335" width="4" height="10" fill="#cb795f"/>
+<rect x="478" y="335" width="4" height="10" fill="#ca765b"/>
+<rect x="482" y="335" width="4" height="10" fill="#c97358"/>
+<rect x="486" y="335" width="4" height="10" fill="#c87054"/>
+<rect x="490" y="335" width="4" height="10" fill="#c76d51"/>
+<rect x="494" y="335" width="4" height="10" fill="#c66a4e"/>
+<rect x="498" y="335" width="4" height="10" fill="#c4674a"/>
+<rect x="502" y="335" width="4" height="10" fill="#c36447"/>
+<rect x="506" y="335" width="4" height="10" fill="#c26243"/>
+<rect x="510" y="335" width="4" height="10" fill="#c15f40"/>
+<rect x="514" y="335" width="4" height="10" fill="#c05c3c"/>
+<rect x="518" y="335" width="4" height="10" fill="#bf5939"/>
+<rect x="522" y="335" width="4" height="10" fill="#be5635"/>
+<rect x="526" y="335" width="4" height="10" fill="#bd5332"/>
+<rect x="530" y="335" width="4" height="10" fill="#bc502e"/>
+<rect x="534" y="335" width="4" height="10" fill="#bb4d2b"/>
+<text x="298" y="359" class="tick">0</text>
+<text x="538" y="359" text-anchor="end" class="tick">1</text>
+<text x="24" y="401" class="sub">October documented benchmark results; original workflow JSON unavailable; distinct tasks</text>
+</svg>

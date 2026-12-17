@@ -1,0 +1,47 @@
+name: DS isolated native trajectory qualification
+on:
+  pull_request:
+    paths:
+      - 'scripts/dstm_simulation.py'
+      - 'scripts/run_native_dstm.py'
+      - '.github/workflows/dstm-native.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  trajectory:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            asset: bliss-mixer-x86_64-linux
+          - os: windows-latest
+            asset: bliss-mixer-windows.exe
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download exact native release asset
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ASSET: ${{ matrix.asset }}
+        run: |
+          set -euo pipefail
+          mkdir native
+          gh release download v0.11.9 --repo chrober/bliss-mixer --dir native --pattern "$ASSET"
+          chmod +x "native/$ASSET"
+      - name: Run isolated real native mixer on synthetic catalogue
+        shell: bash
+        env:
+          ASSET: ${{ matrix.asset }}
+        run: |
+          set -euo pipefail
+          python scripts/run_native_dstm.py --binary "native/$ASSET" --synthetic --output ds02b-synthetic.json
+          cat ds02b-synthetic.json

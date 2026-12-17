@@ -1,0 +1,3 @@
+# Preserve original operator-report bytes on every platform.
+*.json -text
+SHA256SUMS text eol=lf

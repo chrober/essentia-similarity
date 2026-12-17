@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="400" viewBox="0 0 960 400" role="img" aria-labelledby="title">
+<title id="title">HQ-01C local pilot feasibility</title>
+<rect width="960" height="400" fill="white"/>
+<g font-family="Arial, sans-serif" fill="#17283c">
+<text x="30" y="35" font-size="24" font-weight="bold">HQ-01C: local blinded pilot feasibility</text>
+<text x="30" y="62" font-size="14">44 of 64 feasible trials; 132 distinct identity groups; no judgments.</text>
+<text x="30" y="106" font-size="14" font-weight="bold">Contrast</text><text x="190" y="106" font-size="14" font-weight="bold">Trial accounting</text><text x="720" y="106" font-size="14" font-weight="bold">Shared top-20</text>
+<text x="30" y="143" font-size="15">U/H25</text>
+<rect x="190" y="122" width="300" height="30" fill="#16877c"/><text x="340" y="142" text-anchor="middle" fill="white" font-size="13">10</text>
+<rect x="490" y="122" width="150" height="30" fill="#b07940"/><text x="565" y="142" text-anchor="middle" fill="white" font-size="13">5</text>
+<rect x="640" y="122" width="30" height="30" fill="#9ca8b6"/><text x="655" y="142" text-anchor="middle" fill="#17283c" font-size="13">1</text>
+<text x="720" y="143" font-size="15">83.75%</text>
+<text x="30" y="188" font-size="15">T/H50</text>
+<rect x="190" y="167" width="390" height="30" fill="#16877c"/><text x="385" y="187" text-anchor="middle" fill="white" font-size="13">13</text>
+<rect x="580" y="167" width="90" height="30" fill="#b07940"/><text x="625" y="187" text-anchor="middle" fill="white" font-size="13">3</text>
+<text x="720" y="188" font-size="15">61.88%</text>
+<text x="30" y="233" font-size="15">C/CH</text>
+<rect x="190" y="212" width="300" height="30" fill="#16877c"/><text x="340" y="232" text-anchor="middle" fill="white" font-size="13">10</text>
+<rect x="490" y="212" width="180" height="30" fill="#b07940"/><text x="580" y="232" text-anchor="middle" fill="white" font-size="13">6</text>
+<text x="720" y="233" font-size="15">83.13%</text>
+<text x="30" y="278" font-size="15">CT/CH</text>
+<rect x="190" y="257" width="330" height="30" fill="#16877c"/><text x="355" y="277" text-anchor="middle" fill="white" font-size="13">11</text>
+<rect x="520" y="257" width="150" height="30" fill="#b07940"/><text x="595" y="277" text-anchor="middle" fill="white" font-size="13">5</text>
+<text x="720" y="278" font-size="15">81.25%</text>
+<rect x="30" y="320" width="13" height="13" fill="#16877c"/><text x="49" y="331" font-size="13">Feasible</text>
+<rect x="225" y="320" width="13" height="13" fill="#b07940"/><text x="244" y="331" font-size="13">No disjoint pair found</text>
+<rect x="510" y="320" width="13" height="13" fill="#9ca8b6"/><text x="529" y="331" font-size="13">Identical top-K</text>
+<text x="30" y="367" font-size="13">Fixed seed and greedy assignment; not a maximum matching or a musical-quality result.</text>
+</g>
+</svg>
