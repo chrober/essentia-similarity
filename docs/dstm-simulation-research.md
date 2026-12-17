@@ -353,3 +353,36 @@ before expanding DS-05 scenarios. User-directed optional playlist
 listening, not isolated A/B trials. No live mutation until explicit
 target and action, identity and order checks. Continue to hold FLR-07
 sealed for metric selection.
+
+## DS-06A: exact local mapping and read-only LMS preflight
+
+Source audit pinned chrober/slimserver f33560dbe47c2d3968ea2f3a96a19c1bae92537f:
+Slim/Control/Queries.pm playersQuery, titlesQuery, statusQuery, syncQuery,
+prefQuery; Slim/Control/Commands.pm playlistcontrolCommand 1864–2168
+and playlistXtracksCommand 1666–1814. playlistcontrol cmd:load with
+comma-separated positive track_id explicitly restores input order
+and starts playback through loadtracks/jump; it stops and clears old
+queue BEFORE resolving tracks. Hence no blind call, no automatic retry,
+explicit future confirmation and full live ID/URL verification required.
+DSTM uses playerpref plugin.dontstopthemusic:provider; no provider
+change in research preflight. Unknown state is a blocker.
+
+scripts/prepare_dstm_playback.py binds both private playlist bytes to
+DS04/DS03 aggregate hashes, exact frozen FLR manifest, identity/library
+snapshot hashes; maps all twelve queues by exact database_file ->
+positive LMS ID -> exact urlmd5, optional recording MBID and local
+file URL. Refuse noninjective mapping, remote/non-audio and missing rows.
+No path conversion/guessing. Source files read-only, unchanged.
+Explicit RFC1918 IPv4/port direct HTTP JSON-RPC, no redirect/proxy,
+bounded response, no mutating operation in this script. List connected
+players locally (names/IDs not in report). Optional explicit player and
+arm: read status, sync, DSTM provider, max playlist length; verify all
+50 ordered track IDs and exact URLs via titles track_id tags:u, reject
+scan. Check player state twice and report blockers including unknown
+DSTM, sync, shuffle/repeat, restricted library and insufficient length.
+Live verification is catalogue identity, not proof audio still readable.
+No actual playback in DS-06A; later action must recheck and confirm,
+verify full queue order afterward, report partial failure without retry
+or automatic restoration. No remote commands sent by agent; user
+runs local preflight. CI synthetic SQLite, allowlist, live-response and
+player-state tests; deployed RPC contract remains to be tested.

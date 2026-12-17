@@ -99,6 +99,8 @@ jobs:
         run: python -m unittest discover -s tests -p test_evaluate_full_library_blends.py
       - name: Test frozen full-library test protocol
         run: python -m unittest discover -s tests -p test_evaluate_full_library_frozen_test.py
+      - name: Test private LMS playback preflight
+        run: python -m unittest discover -s tests -p test_prepare_dstm_playback.py
       - name: Test common exact hybrid trajectory selector
         run: python -m unittest discover -s tests -p test_run_hybrid_dstm.py
       - name: Test native playlist common-reference diagnostics
