@@ -1,0 +1,135 @@
+# DS — DSTM simulation and playlist-quality research
+
+## Scope and separation
+
+User-directed priority: simulated complete DSTM playlists with optional
+later laptop-to-LMS player playback and overall playlist evaluation.
+Defer HQ-01 individual A/B listening; the archive and external evaluator
+remain intact. Work on the similarity research branch, not main, analyser,
+integration repositories or the live server. No play, queue, preference,
+plugin or service mutation during DS-01/02. No new audio analysis.
+A simulation is not an independent musical-quality result. Keep General,
+Personal and contextual adaptation distinct. FLR-07 stays sealed against
+new metric selection.
+
+## DS-01: pinned source audit
+
+| Source | Revision | Relevant code |
+|---|---|---|
+| chrober/slimserver | f33560dbe47c2d3968ea2f3a96a19c1bae92537f | Slim/Plugin/DontStopTheMusic/Plugin.pm 242–359 |
+| chrober/lms-blissmixer-lab | fa650bd30fd53ab88913e8915ae9bed9136c3e0e | BlissMixerLab/Plugin.pm 347–479, 1041–1107, 1613–2099, 2683–2902, 3008–3217 |
+| chrober/bliss-mixer | bac57fb1bfb94bfb6a415e9938db22b00e74e7a3 | src/main.rs, src/api.rs, src/adaptive.rs, src/db.rs |
+
+Lab Bin/SOURCE.md advertises native v0.11.9 and that exact mixer
+commit. Source references are not verification of deployed versions.
+Prior NQ-01 tested v0.11.5, not this newer revision.
+
+Core DSTM uses streamingSongIndex, remaining = queue count - index - 1,
+and refills when remaining < newtracks (fallback MIN_TRACKS_LEFT).
+Avoid concurrent requests; reject radio tail/repeating stream. It
+deduplicates URLs against the entire existing queue and within batch,
+may delete old queue entries when maxPlaylistLength would be exceeded,
+and may use randomplay fallback when provider returns no candidates.
+Lab additionally guards stale callbacks, queue/library changes,
+transfers and candidate-library enforcement.
+
+Lab _getMixableProperties scans reverse entire queue, NOT played-only
+history. Strict adaptive mode collects up to N valid seeds; duration
+filtered seeds can fill shortfalls. Non-strict mode collects up to 2N
+then shuffles down to N. _getPreviousTracks similarly scans reverse
+queue. NQ-02C observed adaptive on, strict on, N=3, group weights
+20/24/3/49; other settings/matrix/deployed binary remain unverified.
+
+Lab _dstmMix computes candidate pool expansion, shuffle mode,
+repeat-window inflation and previous fetch count based on guidance.
+_getMixData sends count, tracks, previous, duration/BPM/genre/Christmas
+filters, repeat rules, artist identity and candidate snapshots,
+adaptiveweights, forest, learnedblend and genre groups. Native
+/api/mix accepts this payload and json=1 returns [{file,sim}].
+Lab performs URL/path conversion, candidate membership validation,
+and optional final reranking via CandidateSelection, Last.fm,
+ListenBrainz and local signals. Its debug _buildComparisonJson
+and _fireComparisonQueue compare one-step alternate native requests,
+not full branching trajectories; they do not carry all main-request
+snapshot/selection semantics. Do not treat them as equivalent.
+
+Native uses raw unweighted seed metrics for adaptive matrix selection;
+a learned matrix can override single seed; variance/learned fallback
+depends on availability. Static startup weights are not necessarily
+the effective adaptive weights. Native shuffle uses thread_rng and
+random artist track choice; no RNG seed in MixParams. No guarantee
+of byte-reproducible live selection, even with identical inputs.
+Native Christmas filter uses local month; freeze/disable calendar
+dependent rules for a controlled run. Native DB uses Connection::open,
+not read-only; a future subprocess must open a disposable private copy.
+Native starts with address 0.0.0.0 by default; future isolated launch
+must explicitly use 127.0.0.1, never --lms (callback writes into LMS),
+never --upload. Pin binary hash and source, isolate temp directory,
+check readiness, timeout and reap before deleting copies.
+
+## DS-02A: queue kernel and native protocol boundary
+
+scripts/dstm_simulation.py provides a pure state machine with pluggable
+candidate callable. It performs no IO, never calls a live player,
+does not start a mixer. All keys supplied by caller are prequalified.
+Fixed strict reverse-tail seeds and previous list, threshold refill,
+whole-queue deduplication including within returned batch, full request
+batch even at terminal horizon, clip only appended terminal tracks.
+Virtual index starts at zero; one refill per position; preserve all
+queue entries. Stop on no new candidates, no random fallback.
+Private in-memory trace and aggregate counters separated. Candidate
+backend contract validates keys, bounds, catalogue membership. Native
+JSON contract validates exact file/sim records and builds allowlisted
+request with shuffle=0, no genre/Christmas/duration/BPM filters,
+no forest, no optional snapshot paths, exact Bliss artist credit,
+explicit adaptive/learned and repeat-window settings. It does NOT
+implement those native rules itself. Values 3 seeds, history 100,
+threshold 2, batch 5, target 50 are experimental defaults, not observed
+live prefs. Actual threshold, history, filters, DSTM max length, matrix,
+guidance and identity modes must be obtained separately. This models
+one synchronous event per virtual track; not native/Lyrion parity,
+no radio/duration seed filtering, URL translation, asynchronous timing,
+queue pruning, random fallback, weighted selection or real playback.
+Unshuffled native mode is a controlled reference, not actual Lab
+when shuffle is enabled. No guarantee of tie ordering/reproducibility
+until native repeats are observed. Source may have filtered-candidate
+fallback; don't claim hard repeat guarantees beyond exact queue keys.
+
+Five synthetic tests verify threshold and queue-tail logic (future
+seeds included), full terminal batch, duplicates and no-new stop,
+candidate validation and native JSON contract, and independent
+trajectories from identical initial state. No real playlist generated.
+
+## Next gates
+
+DS-02B: isolated native process adapter on Windows/Linux with pinned
+v0.11.9 binary/source, closed copied Bliss DB, explicit exact mapping,
+native /api/ready and /api/mix requests, repeat-run qualification,
+synthetic end-to-end before any real snapshot. Never connect to the
+live mixer or write to LMS during generation. For installed reference
+observe allowlisted prefs and matrix state separately; don't guess.
+DS-03: same queue driver with frozen Bliss transfer, Essentia and direct
+hybrid backends; distinguish common policy versus actual adaptive
+native reference, match candidate coverage and filters, no fake
+adaptive equivalence. Start with fixed full-library research snapshots
+excluding sealed test feature rows, explicit candidate universe, no
+reanalysis. Define scenarios and random seeds before comparisons.
+DS-04: common reference metrics for adjacent distances (Bliss, genre,
+mood, tempo), seed drift, diversity/coverage, repeat counts, failure
+and timing. Report separate distributions, no arbitrary composite
+or teacher-derived human-quality claim. Tempo is normalized Bliss
+feature unless validated BPM metadata exists.
+DS-05: paired scenario batches and reproducible private playlists,
+aggregate-only reports. Allow repeat runs to measure nondeterminism.
+DS-06: explicit separate LMS remote playback action from laptop,
+resolve exact server/target player, verify URL mapping and entire
+queue membership before change; inspect sync/master, shuffle, repeat
+and DSTM status. No silent disruption of an existing queue, confirm
+replacement and playback separately from generation; no implicit
+restoration or preference changes. Capture errors, verify resulting
+queue order. No remote command issued by DS-02A.
+DS-07: local dashboard and optional blind playlist names, per-playlist
+ratings and paired comparisons. No automatic telemetry or learning.
+DS-08: permissioned playlist feedback, separate personal learner,
+independent evaluation, exact General fallback. Playlist ratings
+are not automatically pairwise training labels.

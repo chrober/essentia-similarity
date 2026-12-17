@@ -130,3 +130,10 @@ See [HQ-01 prospective quality protocol](hq-01-quality-gate.md). The
 fixed descriptive candidate panel separates direct hybrid and teacher
 transfer, with external asset recovery first and optional local
 blinded judgments only by agreement. No FLR-07 reuse or new fit.
+
+## Playlist-level research direction
+
+Per operator request, individual HQ-01 listening comparisons are deferred.
+See [DS simulation and playlist quality](dstm-simulation-research.md) for
+the pinned DSTM audit and controlled queue kernel. The General/Personal
+architecture and human-quality gate remain; no production metric selected.

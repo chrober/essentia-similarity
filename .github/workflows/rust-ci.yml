@@ -99,6 +99,8 @@ jobs:
         run: python -m unittest discover -s tests -p test_evaluate_full_library_blends.py
       - name: Test frozen full-library test protocol
         run: python -m unittest discover -s tests -p test_evaluate_full_library_frozen_test.py
+      - name: Test offline DSTM simulation kernel
+        run: python -m unittest discover -s tests -p test_dstm_simulation.py
       - name: Test local blinded pilot feasibility
         run: python -m unittest discover -s tests -p test_assess_local_pilot_feasibility.py
       - name: Test external human-quality evaluation contract
