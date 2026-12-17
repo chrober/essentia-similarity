@@ -189,3 +189,50 @@ are separate future DS-06 work. No human quality claim.
 CI .github/workflows/dstm-native.yml qualifies actual released binary
 on synthetic data on Linux/Windows before any user run. No runtime
 CI result at implementation time.
+
+## DS-02B measured real trajectories (2026-12-17)
+
+Original aggregate [ds-02b-native.json](../research/full-library-retrieval/data/ds-02b-native.json),
+11581 bytes, SHA256 bdf78fe5237d789b04d7a2eb1df97240e50d13b290461733fd1e7bd7a2dafec6, Git blob 6a5a75e9653236a9532c4e75b5ecb2048ff795c3.
+Producer 47fa61b0e6a5d5b71cb403179b3f9bcae0d995e5; all four workflows passed (native trajectory
+50003373437, archive 50003373344, profile 50003373339, core 50003373435).
+Native trajectory CI on Linux and Windows: 16/16 synthetic playlists,
+96 requests, exact repeat on each platform. Real Windows run:
+8/8 50-track trajectories, 80 native requests, zero discarded duplicates,
+all exact queue replays, 20 variance-based adaptive headers, zero null
+genre normalizations, all processes reaped, source bytes unchanged.
+Mean request duration across the two runs per arm: unit 20.168 ms,
+transfer 22.613 ms, configured 21.130 ms, adaptive 23.898 ms.
+Max per arm: 38.735,42.239,39.205,45.174 ms. One known validation
+scenario, not production benchmark or musical quality. No new audio,
+test features, live player commands. Private lists remain local.
+
+## DS-04A — first common-reference playlist diagnostics
+
+Move this initial part of DS-04 before DS-03 to characterize the
+existing native playlists. scripts/evaluate_native_playlists.py loads
+the exact report, reconstructs the original initial seed selection
+and frozen weights, checks private lists (schema, same seed prefix,
+two identical repeats, 50 unique validation keys per arm, source
+digests), and evaluates each unique trajectory once. The original
+producer did not bind the private list bytes into its aggregate;
+structural compatibility is NOT cryptographic proof of original
+generation. The new report binds the supplied private file digest.
+Read only selected union Essentia rows from the pinned closed
+snapshot and verify both source files unchanged. All metrics share
+the same geometry: unit Bliss squared distance, per-head centered
+cosine cost (squared distance/4), absolute normalized tempo coordinate.
+Adjacent distances include transition from last initial seed to first
+generated track. Initial-seed drift averages distances to each of
+the original three seeds. Report mean/median/p90/max and contiguous
+generated blocks of 10/10/10/10/7 tracks, no per-track rows.
+Count distinct normalized artist credits, album+album-artist
+(or artist fallback), conservative split groups, missing credits,
+max occurrences and repeat hits in previous 8 positions including
+initial seeds. These metadata diagnostics are not an exact native
+identity/fallback parity test. Report known generated duration and
+six between-arm set/position overlap comparisons excluding seeds.
+No aggregate quality score, ranking, or teacher-as-human claim.
+No new generation, listening, LMS or personal metric training.
+Next: DS-03 hybrid trajectories on identical scenario; DS-06 exact
+LMS URL mapping and guarded playback. Private file remains local.

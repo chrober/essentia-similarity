@@ -305,3 +305,13 @@ const hqTarget=path.join(root,'figures/hq-01c-feasibility.svg');
 const hqSvg=renderHQFeasibility(hqReport);
 if(process.argv.includes('--check')){if(!fs.readFileSync(hqTarget).equals(Buffer.from(hqSvg,'utf8')))throw Error('HQ-01C figure differs');}else fs.writeFileSync(hqTarget,hqSvg,'utf8');
 console.log('HQ-01C original checksum, accounting and figure regeneration: PASS');
+
+const dsRaw=fs.readFileSync(path.join(root,'data/ds-02b-native.json'));
+if(crypto.createHash('sha256').update(dsRaw).digest('hex')!=='bdf78fe5237d789b04d7a2eb1df97240e50d13b290461733fd1e7bd7a2dafec6')throw Error('DS-02B checksum mismatch');
+const dsReport=JSON.parse(dsRaw.toString('utf8'));
+if(dsReport.status!=='OBSERVED'||dsReport.catalogue_tracks!==9754||dsReport.test_feature_rows_read!==0||dsReport.all_targets_reached!==true||dsReport.all_exact_queue_replays!==true||dsReport.source_bytes_unchanged!==true||dsReport.temporary_processes_reaped!==true||Object.keys(dsReport.arms).length!==4)throw Error('DS-02B contract');
+for(const [name,arm] of Object.entries(dsReport.arms)){
+ if(!arm.exact_queue_replay||!arm.same_playlist_order||arm.runs.length!==2)throw Error('DS-02B replay');
+ for(const r of arm.runs)if(r.playlist_tracks!==50||r.refill_requests!==10||r.returned_candidates!==50||r.discarded_duplicates!==0||r.appended_tracks!==47||r.native_algorithm_counts[name==='configured_adaptive_no_matrix'?'variance-based':'no_adaptive_debug']!==10)throw Error('DS-02B accounting');
+}
+console.log('DS-02B original checksum and trajectory accounting: PASS');
