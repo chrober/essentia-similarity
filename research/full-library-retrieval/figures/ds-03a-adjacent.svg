@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="520" viewBox="0 0 1040 520" role="img" aria-labelledby="title">
+<title id="title">DS-03A common-selector playlist diagnostics</title>
+<rect width="1040" height="520" fill="white"/>
+<g font-family="Arial,sans-serif" fill="#17283c">
+<text x="30" y="34" font-size="24" font-weight="bold">DS-03A: common-selector playlist diagnostics</text>
+<text x="30" y="60" font-size="14">Adjacent mean costs; one scenario, 47 generated tracks per method. Lower is more similar, not better.</text>
+<text x="120" y="95" font-size="15" font-weight="bold">Bliss</text>
+<text x="30" y="130" font-size="15">U</text>
+<rect x="120" y="110" width="12.636" height="26" fill="#496c9b"/><text x="263" y="128" font-size="12">0.0669</text>
+<text x="30" y="173" font-size="15">T</text>
+<rect x="120" y="153" width="13.839" height="26" fill="#496c9b"/><text x="263" y="171" font-size="12">0.0733</text>
+<text x="30" y="216" font-size="15">C</text>
+<rect x="120" y="196" width="19.022" height="26" fill="#496c9b"/><text x="263" y="214" font-size="12">0.1007</text>
+<text x="30" y="259" font-size="15">CT</text>
+<rect x="120" y="239" width="25.349" height="26" fill="#496c9b"/><text x="263" y="257" font-size="12">0.1342</text>
+<text x="30" y="302" font-size="15">H25</text>
+<rect x="120" y="282" width="18.062" height="26" fill="#16877c"/><text x="263" y="300" font-size="12">0.0956</text>
+<text x="30" y="345" font-size="15">H50</text>
+<rect x="120" y="325" width="14.098" height="26" fill="#16877c"/><text x="263" y="343" font-size="12">0.0746</text>
+<text x="30" y="388" font-size="15">CH</text>
+<rect x="120" y="368" width="20.756" height="26" fill="#16877c"/><text x="263" y="386" font-size="12">0.1099</text>
+<text x="30" y="431" font-size="15">E</text>
+<rect x="120" y="411" width="135.000" height="26" fill="#b07940"/><text x="263" y="429" font-size="12">0.7146</text>
+<text x="345" y="95" font-size="15" font-weight="bold">Genre</text>
+<rect x="345" y="110" width="99.806" height="26" fill="#496c9b"/><text x="488" y="128" font-size="12">0.1740</text>
+<rect x="345" y="153" width="98.859" height="26" fill="#496c9b"/><text x="488" y="171" font-size="12">0.1724</text>
+<rect x="345" y="196" width="135.000" height="26" fill="#496c9b"/><text x="488" y="214" font-size="12">0.2354</text>
+<rect x="345" y="239" width="115.109" height="26" fill="#496c9b"/><text x="488" y="257" font-size="12">0.2007</text>
+<rect x="345" y="282" width="90.758" height="26" fill="#16877c"/><text x="488" y="300" font-size="12">0.1583</text>
+<rect x="345" y="325" width="84.416" height="26" fill="#16877c"/><text x="488" y="343" font-size="12">0.1472</text>
+<rect x="345" y="368" width="114.221" height="26" fill="#16877c"/><text x="488" y="386" font-size="12">0.1992</text>
+<rect x="345" y="411" width="19.132" height="26" fill="#b07940"/><text x="488" y="429" font-size="12">0.0334</text>
+<text x="570" y="95" font-size="15" font-weight="bold">Mood</text>
+<rect x="570" y="110" width="89.718" height="26" fill="#496c9b"/><text x="713" y="128" font-size="12">0.1473</text>
+<rect x="570" y="153" width="97.028" height="26" fill="#496c9b"/><text x="713" y="171" font-size="12">0.1593</text>
+<rect x="570" y="196" width="135.000" height="26" fill="#496c9b"/><text x="713" y="214" font-size="12">0.2216</text>
+<rect x="570" y="239" width="102.156" height="26" fill="#496c9b"/><text x="713" y="257" font-size="12">0.1677</text>
+<rect x="570" y="282" width="99.709" height="26" fill="#16877c"/><text x="713" y="300" font-size="12">0.1637</text>
+<rect x="570" y="325" width="84.034" height="26" fill="#16877c"/><text x="713" y="343" font-size="12">0.1379</text>
+<rect x="570" y="368" width="101.435" height="26" fill="#16877c"/><text x="713" y="386" font-size="12">0.1665</text>
+<rect x="570" y="411" width="28.387" height="26" fill="#b07940"/><text x="713" y="429" font-size="12">0.0466</text>
+<text x="795" y="95" font-size="15" font-weight="bold">Tempo</text>
+<rect x="795" y="110" width="69.234" height="26" fill="#496c9b"/><text x="938" y="128" font-size="12">0.0644</text>
+<rect x="795" y="153" width="94.693" height="26" fill="#496c9b"/><text x="938" y="171" font-size="12">0.0881</text>
+<rect x="795" y="196" width="18.708" height="26" fill="#496c9b"/><text x="938" y="214" font-size="12">0.0174</text>
+<rect x="795" y="239" width="25.640" height="26" fill="#496c9b"/><text x="938" y="257" font-size="12">0.0239</text>
+<rect x="795" y="282" width="61.252" height="26" fill="#16877c"/><text x="938" y="300" font-size="12">0.0570</text>
+<rect x="795" y="325" width="72.501" height="26" fill="#16877c"/><text x="938" y="343" font-size="12">0.0675</text>
+<rect x="795" y="368" width="24.390" height="26" fill="#16877c"/><text x="938" y="386" font-size="12">0.0227</text>
+<rect x="795" y="411" width="135.000" height="26" fill="#b07940"/><text x="938" y="429" font-size="12">0.1256</text>
+<text x="30" y="482" font-size="13">Separate scales per column. Exact replay of all eight trajectories; native selection is a separate control.</text>
+</g>
+</svg>

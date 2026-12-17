@@ -910,3 +910,7 @@ found by the fixed greedy procedure, one identical list. No audio
 or human judgments. See [HQ-01 protocol](../../docs/hq-01-quality-gate.md)
 for full accounting, prospective balanced 40-trial proposal, and
 explicit agreement requirement. Not a quality result.
+
+### DS-03A: controlled hybrid trajectories
+
+[Original aggregate](data/ds-03a-hybrid.json) and [adjacent-distance figure](figures/ds-03a-adjacent.svg). Eight complete reproducible common-selector trajectories, four native references, 66 comparisons. See [DS protocol](../../docs/dstm-simulation-research.md). One scenario, not human quality.

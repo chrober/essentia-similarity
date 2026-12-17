@@ -301,3 +301,55 @@ pairwise overlaps and same common diagnostics, separate native and
 common names. Private JSON bound into new report by digest; keep local.
 No general quality claim, no production defaults. CI synthetic geometry,
 filter, exact replay and archive tests. DS-06 playback remains separate.
+
+## DS-03A measured hybrid trajectories (2026-12-17)
+
+[Original aggregate](../research/full-library-retrieval/data/ds-03a-hybrid.json),
+81681 bytes, SHA256 e884680408ad391b80a450729c68d2f8f01da6a7c5485e5adf3f211f90402886, Git blob 10a1606103ef522fde8c8c3a020f04bd9e126a68.
+Producer fc33217e5b3977d0fcec16888f5ad5bae42a2235; all four workflows passed (core 50012277304,
+archive 50012277640, native profile 50012277477, native trajectory 50012277782).
+16/16 50-track trajectories, 160 refills, exact replay in each arm,
+66 pairwise comparisons including the four native references.
+Native DS04 diagnostics replay exactly (max error zero).
+All source bytes unchanged, no test features, audio or player commands.
+Common-selector playlist file SHA256 047b1dbc8bf7fd4818fc60d5d81655a779fe9a5bf48101581a8caf4ae5e55527;
+private file remains local. Aggregate and block/pair accounting verified.
+
+![Adjacent distances](../research/full-library-retrieval/figures/ds-03a-adjacent.svg)
+
+| Method | Adjacent Bliss | Genre | Mood | Tempo | Artists | Albums |
+|---|---:|---:|---:|---:|---:|---:|
+| U | 0.066891 | 0.174033 | 0.147273 | 0.064432 | 35 | 42 |
+| T | 0.073258 | 0.172381 | 0.159273 | 0.088126 | 37 | 43 |
+| C | 0.100698 | 0.235402 | 0.221604 | 0.017411 | 38 | 43 |
+| CT | 0.134188 | 0.200718 | 0.167690 | 0.023862 | 30 | 41 |
+| H25 | 0.095615 | 0.158256 | 0.163674 | 0.057004 | 34 | 42 |
+| H50 | 0.074628 | 0.147197 | 0.137942 | 0.067473 | 37 | 41 |
+| CH | 0.109874 | 0.199170 | 0.166506 | 0.022699 | 37 | 42 |
+| E | 0.714647 | 0.033360 | 0.046597 | 0.125638 | 28 | 34 |
+
+H50 vs U: adjacent Bliss +11.57%, genre -15.42%, mood -6.34%,
+tempo +4.72%; seed distance changes -9.02/-5.42/-6.57/-34.51%.
+H25 seed Bliss/genre/mood -17.53/-17.35/-14.92%, but adjacent Bliss
++42.94%, mood +11.14%. CH vs C: adjacent genre -15.39%, mood -24.86%,
+Bliss +9.11%, tempo +30.37% (absolute .022699). CT vs C adjacent
+genre -14.73%, mood -24.33%, Bliss +33.26%; distinct artists 30 vs 38.
+E vs U adjacent Bliss 10.684x, genre -80.83%, mood -68.36%, 28 vs 35
+artist credits. No quality winner. All exact normalized artist and
+album previous-8 repeat counts zero by common rule; conservative
+groups can repeat (H50 seven). 
+Selector confounding: same metric native/common overlap U 7/47,
+T 9/47, C 1/47; all diverge at position 4. Under common selection
+U/T 18/47, U/H25 16/47, U/H50 17/47, C/CH 22/47 (first divergence
+position 10). Native T improved Bliss/mood vs native U; under common
+selector T has higher Bliss/mood adjacent distances than U. Not a
+contradiction: selection and seed trajectories differ. Do not rank
+on one scenario or tune alpha. Average request time across repeat
+means 1.82–1.90ms for 23D, 10.82–11.33ms for 166D, 8.90ms for 143D
+on laptop, not comparable to native HTTP timing or Pi benchmark.
+
+Prioritize DS-06 playback preparation for existing twelve playlists
+before expanding DS-05 scenarios. User-directed optional playlist
+listening, not isolated A/B trials. No live mutation until explicit
+target and action, identity and order checks. Continue to hold FLR-07
+sealed for metric selection.

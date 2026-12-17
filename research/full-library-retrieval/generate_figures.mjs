@@ -347,3 +347,29 @@ const ds04=JSON.parse(ds04Raw.toString('utf8'));verifyDS04(ds04);
 const ds04target=path.join(root,'figures/ds-04a-seed-drift.svg');const ds04svg=renderDS04(ds04);
 if(process.argv.includes('--check')){if(!fs.readFileSync(ds04target).equals(Buffer.from(ds04svg,'utf8')))throw Error('DS04 figure differs');}else fs.writeFileSync(ds04target,ds04svg,'utf8');
 console.log('DS04 original checksum, accounting and figure: PASS');
+
+function verifyDS03(d){
+ const check=(v)=>{if(!v)throw Error("DS03 contract");};
+ check(d.schema==="ds03a-common-exact-trajectories-v1"&&d.status==="OBSERVED"&&d.catalogue_tracks===9754&&d.native_diagnostic_replay_max_abs_error===0&&d.complete_arms.join(",")==="U,T,C,CT,H25,H50,CH,E"&&d.test_feature_rows_read===0&&d.source_bytes_unchanged===true&&d.player_commands_sent===false&&d.human_quality_evaluated===false&&Object.keys(d.pairwise).length===66);
+ for(const a of Object.values(d.arms)){
+ check(a.exact_queue_replay===true&&a.runs.length===2);
+ for(const r of a.runs)check(r.status==="TARGET_REACHED"&&r.playlist_tracks===50&&r.refill_requests===10&&r.appended_tracks===47&&r.discarded_duplicates===0);
+ const q=a.diagnostics;check(q.generated_tracks===47&&q.blocks.map(b=>b.tracks).join(",")==="10,10,10,10,7");
+ for(const [k,f] of [["adjacent","adjacent_mean"],["initial_seed_distance","initial_seed_mean"]])
+ for(const [m,v] of Object.entries(q[k]))check(Number.isFinite(v.mean)&&Math.abs(q.blocks.reduce((s,b)=>s+b.tracks*b[f][m],0)/47-v.mean)<1e-12);
+ for(const k of ["artist_credit","album_credit"])check(q[k].known_generated+q[k].missing_generated===47&&q[k].repeat_within_previous_8===0);
+ }
+ for(const v of Object.values(d.pairwise))check(Math.abs(v.generated_overlap-v.shared_generated_tracks/47)<1e-12&&Math.abs(v.generated_jaccard-v.shared_generated_tracks/(94-v.shared_generated_tracks))<1e-12);
+}
+function renderDS03(d){
+ const methods=d.methods, metrics=["bliss_unit_squared","genre_centered_cost","mood_centered_cost","tempo_coordinate_absolute"],names=["Bliss","Genre","Mood","Tempo"];
+ let s='<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="520" viewBox="0 0 1040 520" role="img" aria-labelledby="title">\n<title id="title">DS-03A common-selector playlist diagnostics</title>\n<rect width="1040" height="520" fill="white"/>\n<g font-family="Arial,sans-serif" fill="#17283c">\n<text x="30" y="34" font-size="24" font-weight="bold">DS-03A: common-selector playlist diagnostics</text>\n<text x="30" y="60" font-size="14">Adjacent mean costs; one scenario, 47 generated tracks per method. Lower is more similar, not better.</text>\n';
+ metrics.forEach((m,j)=>{const x=120+j*225,max=Math.max(...methods.map(n=>d.arms[n].diagnostics.adjacent[m].mean));s+=`<text x="${x}" y="95" font-size="15" font-weight="bold">${names[j]}</text>\n`;methods.forEach((n,i)=>{const v=d.arms[n].diagnostics.adjacent[m].mean,y=110+i*43; if(j===0)s+=`<text x="30" y="${y+20}" font-size="15">${n}</text>\n`;s+=`<rect x="${x}" y="${y}" width="${(v/max*135).toFixed(3)}" height="26" fill="${n==="E"?"#b07940":n.startsWith("H")||n==="CH"?"#16877c":"#496c9b"}"/><text x="${x+143}" y="${y+18}" font-size="12">${v.toFixed(4)}</text>\n`;});});
+ return s+'<text x="30" y="482" font-size="13">Separate scales per column. Exact replay of all eight trajectories; native selection is a separate control.</text>\n</g>\n</svg>\n';
+}
+const ds03raw=fs.readFileSync(path.join(root,'data/ds-03a-hybrid.json'));
+if(crypto.createHash('sha256').update(ds03raw).digest('hex')!=='e884680408ad391b80a450729c68d2f8f01da6a7c5485e5adf3f211f90402886')throw Error('DS03 checksum');
+const ds03=JSON.parse(ds03raw.toString('utf8'));verifyDS03(ds03);
+const ds03target=path.join(root,'figures/ds-03a-adjacent.svg');const ds03svg=renderDS03(ds03);
+if(process.argv.includes('--check')){if(!fs.readFileSync(ds03target).equals(Buffer.from(ds03svg,'utf8')))throw Error('DS03 figure differs');}else fs.writeFileSync(ds03target,ds03svg,'utf8');
+console.log('DS03 original checksum, accounting and figure: PASS');

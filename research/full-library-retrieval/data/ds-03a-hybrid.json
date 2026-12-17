@@ -1,0 +1,2494 @@
+{
+  "schema": "ds03a-common-exact-trajectories-v1",
+  "status": "OBSERVED",
+  "scope": "one_known_validation_scenario",
+  "ds04a_sha256": "edeec28f97ced2a9aebe8f32b1e1eabc70ed0c4eb6add75956d53959750de89e",
+  "dh01_sha256": "176408cb5b3642e96ca39c6cee5840745163fd88d3a4af28e0564989437048f9",
+  "nq03a_sha256": "b855c832e4e587bfb4c4630481473468cb390a744341311f59f1453fa63b1586",
+  "native_report_sha256": "bdf78fe5237d789b04d7a2eb1df97240e50d13b290461733fd1e7bd7a2dafec6",
+  "native_private_playlist_sha256": "1bd96ad520518c9269cc55cfeb4adbcb7c8b5878e748c3ff5b9ad49e3142925e",
+  "native_diagnostic_replay_max_abs_error": 0,
+  "snapshot_digests": {
+    "bliss": "6f32cbbe70ad26b9b35be733e1f6848e692253d4a8c28eb715e1ee2a5c424796",
+    "essentia": "8ea929a2c243e8a2df2d720d73e2fa06aff9e68b24ee9348c6849a8652e877d2"
+  },
+  "private_manifest_sha256": "2084e40d468b90a1b9640eda148b3228d8d1a9c6dc6a823742db7cd631d70d89",
+  "model_pins": {
+    "genre": "ab1f5ebacae1ade6a5c89f38c766df05d97610ed54f36d2199b7b482c5601bf4",
+    "moodtheme": "aafa5af7fd4bb04375a9583c268c6fccc3c4c9722484b97b31bd2e422e11be16"
+  },
+  "catalogue_tracks": 9754,
+  "initial_tracks": 3,
+  "target_tracks": 50,
+  "methods": [
+    "U",
+    "T",
+    "C",
+    "CT",
+    "H25",
+    "H50",
+    "CH",
+    "E"
+  ],
+  "arms": {
+    "U": {
+      "runs": [
+        {
+          "status": "TARGET_REACHED",
+          "playlist_tracks": 50,
+          "refill_requests": 10,
+          "returned_candidates": 50,
+          "discarded_duplicates": 0,
+          "appended_tracks": 47,
+          "virtual_play_index": 46,
+          "seed_counts": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "remaining_before_refill": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "live_dstm_parity_verified": false,
+          "audio_opened": false,
+          "player_commands_sent": false,
+          "mean_request_ms": 1.9773300038650632,
+          "max_request_ms": 2.7775000198744237
+        },
+        {
+          "status": "TARGET_REACHED",
+          "playlist_tracks": 50,
+          "refill_requests": 10,
+          "returned_candidates": 50,
+          "discarded_duplicates": 0,
+          "appended_tracks": 47,
+          "virtual_play_index": 46,
+          "seed_counts": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "remaining_before_refill": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "live_dstm_parity_verified": false,
+          "audio_opened": false,
+          "player_commands_sent": false,
+          "mean_request_ms": 1.820729987230152,
+          "max_request_ms": 2.2641000105068088
+        }
+      ],
+      "exact_queue_replay": true,
+      "diagnostics": {
+        "generated_tracks": 47,
+        "adjacent": {
+          "bliss_unit_squared": {
+            "mean": 0.0668907540464174,
+            "median": 0.05925180419582787,
+            "p90": 0.10375697122059149,
+            "max": 0.17028023229715572
+          },
+          "genre_centered_cost": {
+            "mean": 0.1740331742272516,
+            "median": 0.12294993999191735,
+            "p90": 0.35712660191908996,
+            "max": 0.4852155797156793
+          },
+          "mood_centered_cost": {
+            "mean": 0.1472725192553199,
+            "median": 0.09980289422944331,
+            "p90": 0.3278506146053532,
+            "max": 0.48639087488170785
+          },
+          "tempo_coordinate_absolute": {
+            "mean": 0.064432440920079,
+            "median": 0.05511486530303955,
+            "p90": 0.12204313278198238,
+            "max": 0.189111590385437
+          }
+        },
+        "initial_seed_distance": {
+          "bliss_unit_squared": {
+            "mean": 0.3136059771402368,
+            "median": 0.3060878247948177,
+            "p90": 0.4575992719577153,
+            "max": 0.6102352328352781
+          },
+          "genre_centered_cost": {
+            "mean": 0.29899669299335735,
+            "median": 0.3070574702757474,
+            "p90": 0.38615261059924766,
+            "max": 0.4464330587500258
+          },
+          "mood_centered_cost": {
+            "mean": 0.22559595306122096,
+            "median": 0.23743618977749992,
+            "p90": 0.3080178291713006,
+            "max": 0.3576213957303085
+          },
+          "tempo_coordinate_absolute": {
+            "mean": 0.1265676461213024,
+            "median": 0.12013717492421468,
+            "p90": 0.19548903306325277,
+            "max": 0.3181310494740804
+          }
+        },
+        "blocks": [
+          {
+            "generated_first": 1,
+            "generated_last": 10,
+            "tracks": 10,
+            "adjacent_mean": {
+              "bliss_unit_squared": 0.09813082059494285,
+              "genre_centered_cost": 0.21955763950755275,
+              "mood_centered_cost": 0.19554491234062246,
+              "tempo_coordinate_absolute": 0.05436949729919434
+            },
+            "initial_seed_mean": {
+              "bliss_unit_squared": 0.17943977195355315,
+              "genre_centered_cost": 0.22854974920808754,
+              "mood_centered_cost": 0.18310470885526545,
+              "tempo_coordinate_absolute": 0.09225667317708335
+            }
+          },
+          {
+            "generated_first": 11,
+            "generated_last": 20,
+            "tracks": 10,
+            "adjacent_mean": {
+              "bliss_unit_squared": 0.0766281565080817,
+              "genre_centered_cost": 0.1793193529567863,
+              "mood_centered_cost": 0.19448989375207332,
+              "tempo_coordinate_absolute": 0.0843392014503479
+            },
+            "initial_seed_mean": {
+              "bliss_unit_squared": 0.25404178600366073,
+              "genre_centered_cost": 0.2547859053725527,
+              "mood_centered_cost": 0.1922304172454744,
+              "tempo_coordinate_absolute": 0.1654165705045064
+            }
+          },
+          {
+            "generated_first": 21,
+            "generated_last": 30,
+            "tracks": 10,
+            "adjacent_mean": {
+              "bliss_unit_squared": 0.052224776014009676,
+              "genre_centered_cost": 0.1241562387734099,
+              "mood_centered_cost": 0.14009968346360818,
+              "tempo_coordinate_absolute": 0.05174446105957031
+            },
+            "initial_seed_mean": {
+              "bliss_unit_squared": 0.32447660671240386,
+              "genre_centered_cost": 0.3064891085167055,
+              "mood_centered_cost": 0.22285205369371003,
+              "tempo_coordinate_absolute": 0.14529841740926105
+            }
+          },
+          {
+            "generated_first": 31,
+            "generated_last": 40,
+            "tracks": 10,
+            "adjacent_mean": {
+              "bliss_unit_squared": 0.043697000100007696,
+              "genre_centered_cost": 0.1354593195842153,
+              "mood_centered_cost": 0.08913462539569161,
+              "tempo_coordinate_absolute": 0.055560946464538574
+            },
+            "initial_seed_mean": {
+              "bliss_unit_squared": 0.4302677695461078,
+              "genre_centered_cost": 0.37437086692268046,
+              "mood_centered_cost": 0.2917510967353102,
+              "tempo_coordinate_absolute": 0.12481536467870076
+            }
+          },
+          {
+            "generated_first": 41,
+            "generated_last": 47,
+            "tracks": 7,
+            "adjacent_mean": {
+              "bliss_unit_squared": 0.06243684400159972,
+              "genre_centered_cost": 0.22780481149445478,
+              "mood_centered_cost": 0.10415960792572575,
+              "tempo_coordinate_absolute": 0.08116909435817174
+            },
+            "initial_seed_mean": {
+              "bliss_unit_squared": 0.4081745119191248,
+              "genre_centered_cost": 0.34441261006964785,
+              "mood_centered_cost": 0.24337528979711198,
+              "tempo_coordinate_absolute": 0.09582987285795666
+            }
+          }
+        ],
+        "artist_credit": {
+          "known_generated": 47,
+          "missing_generated": 0,
+          "unique_generated": 35,
+          "max_generated_per_identity": 4,
+          "repeat_within_previous_8": 0
+        },
+        "album_credit": {
+          "known_generated": 47,
+          "missing_generated": 0,
+          "unique_generated": 42,
+          "max_generated_per_identity": 3,
+          "repeat_within_previous_8": 0
+        },
+        "conservative_identity_group": {
+          "known_generated": 47,
+          "missing_generated": 0,
+          "unique_generated": 31,
+          "max_generated_per_identity": 6,
+          "repeat_within_previous_8": 4
+        },
+        "duration_known_generated": 47,
+        "duration_seconds_known_generated": 14856
+      }
+    },
+    "T": {
+      "runs": [
+        {
+          "status": "TARGET_REACHED",
+          "playlist_tracks": 50,
+          "refill_requests": 10,
+          "returned_candidates": 50,
+          "discarded_duplicates": 0,
+          "appended_tracks": 47,
+          "virtual_play_index": 46,
+          "seed_counts": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "remaining_before_refill": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "live_dstm_parity_verified": false,
+          "audio_opened": false,
+          "player_commands_sent": false,
+          "mean_request_ms": 1.814069994725287,
+          "max_request_ms": 2.2004999918863177
+        },
+        {
+          "status": "TARGET_REACHED",
+          "playlist_tracks": 50,
+          "refill_requests": 10,
+          "returned_candidates": 50,
+          "discarded_duplicates": 0,
+          "appended_tracks": 47,
+          "virtual_play_index": 46,
+          "seed_counts": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "remaining_before_refill": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "live_dstm_parity_verified": false,
+          "audio_opened": false,
+          "player_commands_sent": false,
+          "mean_request_ms": 1.933510013623163,
+          "max_request_ms": 3.219400008674711
+        }
+      ],
+      "exact_queue_replay": true,
+      "diagnostics": {
+        "generated_tracks": 47,
+        "adjacent": {
+          "bliss_unit_squared": {
+            "mean": 0.07325750265974745,
+            "median": 0.061748841449411174,
+            "p90": 0.12316914920730038,
+            "max": 0.2465390309325528
+          },
+          "genre_centered_cost": {
+            "mean": 0.17238146661286438,
+            "median": 0.15944987773326358,
+            "p90": 0.3190831441003554,
+            "max": 0.4018764795052631
+          },
+          "mood_centered_cost": {
+            "mean": 0.1592730933326556,
+            "median": 0.1575260197710286,
+            "p90": 0.26734918558758347,
+            "max": 0.4107227763968784
+          },
+          "tempo_coordinate_absolute": {
+            "mean": 0.08812600247403408,
+            "median": 0.07921063899993896,
+            "p90": 0.1722546577453613,
+            "max": 0.30147552490234375
+          }
+        },
+        "initial_seed_distance": {
+          "bliss_unit_squared": {
+            "mean": 0.32430233493446103,
+            "median": 0.3444661528607824,
+            "p90": 0.44249906844963266,
+            "max": 0.5075097352636971
+          },
+          "genre_centered_cost": {
+            "mean": 0.3152382972247013,
+            "median": 0.3417764483515915,
+            "p90": 0.38924367171923735,
+            "max": 0.4464330587500258
+          },
+          "mood_centered_cost": {
+            "mean": 0.2326485983453694,
+            "median": 0.23379377449914496,
+            "p90": 0.32393131192826646,
+            "max": 0.36645446611758786
+          },
+          "tempo_coordinate_absolute": {
+            "mean": 0.12808015245072382,
+            "median": 0.12013717492421468,
+            "p90": 0.20938490231831866,
+            "max": 0.3181310494740804
+          }
+        },
+        "blocks": [
+          {
+            "generated_first": 1,
+            "generated_last": 10,
+            "tracks": 10,
+            "adjacent_mean": {
+              "bliss_unit_squared": 0.14385784682421524,
+              "genre_centered_cost": 0.21058165208280175,
+              "mood_centered_cost": 0.19568651964527053,
+              "tempo_coordinate_absolute": 0.13092349767684935
+            },
+            "initial_seed_mean": {
+              "bliss_unit_squared": 0.18207707411130786,
+              "genre_centered_cost": 0.2784645172676979,
+              "mood_centered_cost": 0.1905625305069933,
+              "tempo_coordinate_absolute": 0.14545722007751463
+            }
+          },
+          {
+            "generated_first": 11,
+            "generated_last": 20,
+            "tracks": 10,
+            "adjacent_mean": {
+              "bliss_unit_squared": 0.06308458067589129,
+              "genre_centered_cost": 0.18196675573489382,
+              "mood_centered_cost": 0.18230746246086443,
+              "tempo_coordinate_absolute": 0.0911708950996399
+            },
+            "initial_seed_mean": {
+              "bliss_unit_squared": 0.2820160134289125,
+              "genre_centered_cost": 0.2669601172868011,
+              "mood_centered_cost": 0.18707172339119535,
+              "tempo_coordinate_absolute": 0.17963891824086503
+            }
+          },
+          {
+            "generated_first": 21,
+            "generated_last": 30,
+            "tracks": 10,
+            "adjacent_mean": {
+              "bliss_unit_squared": 0.05235489435693701,
+              "genre_centered_cost": 0.1093244599077777,
+              "mood_centered_cost": 0.15879698755274183,
+              "tempo_coordinate_absolute": 0.04355418682098389
+            },
+            "initial_seed_mean": {
+              "bliss_unit_squared": 0.3536967898174526,
+              "genre_centered_cost": 0.3256521462028975,
+              "mood_centered_cost": 0.2325310312966951,
+              "tempo_coordinate_absolute": 0.11060061057408652
+            }
+          },
+          {
+            "generated_first": 31,
+            "generated_last": 40,
+            "tracks": 10,
+            "adjacent_mean": {
+              "bliss_unit_squared": 0.04746870213493679,
+              "genre_centered_cost": 0.15990823014004615,
+              "mood_centered_cost": 0.10610224569993092,
+              "tempo_coordinate_absolute": 0.06399483680725097
+            },
+            "initial_seed_mean": {
+              "bliss_unit_squared": 0.391963788190179,
+              "genre_centered_cost": 0.3527440211667792,
+              "mood_centered_cost": 0.28415654324710454,
+              "tempo_coordinate_absolute": 0.10693166255950928
+            }
+          },
+          {
+            "generated_first": 41,
+            "generated_last": 47,
+            "tracks": 7,
+            "adjacent_mean": {
+              "bliss_unit_squared": 0.05363462644118958,
+              "genre_centered_cost": 0.21201685030706163,
+              "mood_centered_cost": 0.1509861761495339,
+              "tempo_coordinate_absolute": 0.12078399317605155
+            },
+            "initial_seed_mean": {
+              "bliss_unit_squared": 0.4492390123487356,
+              "genre_centered_cost": 0.36828456433131523,
+              "mood_centered_cost": 0.28446654825892587,
+              "tempo_coordinate_absolute": 0.084783292952038
+            }
+          }
+        ],
+        "artist_credit": {
+          "known_generated": 47,
+          "missing_generated": 0,
+          "unique_generated": 37,
+          "max_generated_per_identity": 3,
+          "repeat_within_previous_8": 0
+        },
+        "album_credit": {
+          "known_generated": 47,
+          "missing_generated": 0,
+          "unique_generated": 43,
+          "max_generated_per_identity": 3,
+          "repeat_within_previous_8": 0
+        },
+        "conservative_identity_group": {
+          "known_generated": 47,
+          "missing_generated": 0,
+          "unique_generated": 34,
+          "max_generated_per_identity": 5,
+          "repeat_within_previous_8": 1
+        },
+        "duration_known_generated": 47,
+        "duration_seconds_known_generated": 13670
+      }
+    },
+    "C": {
+      "runs": [
+        {
+          "status": "TARGET_REACHED",
+          "playlist_tracks": 50,
+          "refill_requests": 10,
+          "returned_candidates": 50,
+          "discarded_duplicates": 0,
+          "appended_tracks": 47,
+          "virtual_play_index": 46,
+          "seed_counts": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "remaining_before_refill": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "live_dstm_parity_verified": false,
+          "audio_opened": false,
+          "player_commands_sent": false,
+          "mean_request_ms": 1.7777199915144593,
+          "max_request_ms": 2.0311999833211303
+        },
+        {
+          "status": "TARGET_REACHED",
+          "playlist_tracks": 50,
+          "refill_requests": 10,
+          "returned_candidates": 50,
+          "discarded_duplicates": 0,
+          "appended_tracks": 47,
+          "virtual_play_index": 46,
+          "seed_counts": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "remaining_before_refill": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "live_dstm_parity_verified": false,
+          "audio_opened": false,
+          "player_commands_sent": false,
+          "mean_request_ms": 2.0120899949688464,
+          "max_request_ms": 2.551300043705851
+        }
+      ],
+      "exact_queue_replay": true,
+      "diagnostics": {
+        "generated_tracks": 47,
+        "adjacent": {
+          "bliss_unit_squared": {
+            "mean": 0.1006977525887299,
+            "median": 0.08908814897252881,
+            "p90": 0.17718676833207633,
+            "max": 0.22029439429450548
+          },
+          "genre_centered_cost": {
+            "mean": 0.2354018037740029,
+            "median": 0.20133510208557262,
+            "p90": 0.42616007479874535,
+            "max": 0.519596050648321
+          },
+          "mood_centered_cost": {
+            "mean": 0.2216036822172513,
+            "median": 0.20786956355089858,
+            "p90": 0.3618041366369542,
+            "max": 0.41207029590116584
+          },
+          "tempo_coordinate_absolute": {
+            "mean": 0.01741078052114933,
+            "median": 0.014234542846679688,
+            "p90": 0.03919792175292969,
+            "max": 0.05467629432678223
+          }
+        },
+        "initial_seed_distance": {
+          "bliss_unit_squared": {
+            "mean": 0.3573620347889266,
+            "median": 0.35560454429675187,
+            "p90": 0.4972279090282174,
+            "max": 0.7091093018881445
+          },
+          "genre_centered_cost": {
+            "mean": 0.30672828533740193,
+            "median": 0.3133869644182962,
+            "p90": 0.40884806981660105,
+            "max": 0.45206009481109266
+          },
+          "mood_centered_cost": {
+            "mean": 0.24206476796105755,
+            "median": 0.23759579885792312,
+            "p90": 0.33721172333890126,
+            "max": 0.40787731314610043
+          },
+          "tempo_coordinate_absolute": {
+            "mean": 0.03893642560810063,
+            "median": 0.03888324896494547,
+            "p90": 0.04835328261057536,
+            "max": 0.05930236975351969
+          }
+        },
+        "blocks": [
+          {
+            "generated_first": 1,
+            "generated_last": 10,
+            "tracks": 10,
+            "adjacent_mean": {
+              "bliss_unit_squared": 0.14724530500354405,
+              "genre_centered_cost": 0.24209062308467272,
+              "mood_centered_cost": 0.24369249847170762,
+              "tempo_coordinate_absolute": 0.024372589588165284
+            },
+            "initial_seed_mean": {
+              "bliss_unit_squared": 0.20214621790107273,
+              "genre_centered_cost": 0.2467894105506368,
+              "mood_centered_cost": 0.20630336192411844,
+              "tempo_coordinate_absolute": 0.03492466608683268
+            }
+          },
+          {
+            "generated_first": 11,
+            "generated_last": 20,
+            "tracks": 10,
+            "adjacent_mean": {
+              "bliss_unit_squared": 0.0910327753784049,
+              "genre_centered_cost": 0.18622513040165806,
+              "mood_centered_cost": 0.21493682137198045,
+              "tempo_coordinate_absolute": 0.015966510772705077
+            },
+            "initial_seed_mean": {
+              "bliss_unit_squared": 0.32832554748473297,
+              "genre_centered_cost": 0.3119040502247671,
+              "mood_centered_cost": 0.25470188162447294,
+              "tempo_coordinate_absolute": 0.03620666662851969
+            }
+          },
+          {
+            "generated_first": 21,
+            "generated_last": 30,
+            "tracks": 10,
+            "adjacent_mean": {
+              "bliss_unit_squared": 0.09829303713663258,
+              "genre_centered_cost": 0.21457973356328325,
+              "mood_centered_cost": 0.20518145249675732,
+              "tempo_coordinate_absolute": 0.017893385887145997
+            },
+            "initial_seed_mean": {
+              "bliss_unit_squared": 0.4521910280466549,
+              "genre_centered_cost": 0.28718211639663643,
+              "mood_centered_cost": 0.22618477637802764,
+              "tempo_coordinate_absolute": 0.03528280655543009
+            }
+          },
+          {
+            "generated_first": 31,
+            "generated_last": 40,
+            "tracks": 10,
+            "adjacent_mean": {
+              "bliss_unit_squared": 0.0773177298103473,
+              "genre_centered_cost": 0.32574391731924607,
+              "mood_centered_cost": 0.20951357012270483,
+              "tempo_coordinate_absolute": 0.013465368747711181
+            },
+            "initial_seed_mean": {
+              "bliss_unit_squared": 0.46577779681238585,
+              "genre_centered_cost": 0.36583314997310123,
+              "mood_centered_cost": 0.2735807833119514,
+              "tempo_coordinate_absolute": 0.04412721395492554
+            }
+          },
+          {
+            "generated_first": 41,
+            "generated_last": 47,
+            "tracks": 7,
+            "adjacent_mean": {
+              "bliss_unit_squared": 0.08484369976871672,
+              "genre_centered_cost": 0.19678439052707658,
+              "mood_centered_cost": 0.24030423422561542,
+              "tempo_coordinate_absolute": 0.01447544779096331
+            },
+            "initial_seed_mean": {
+              "bliss_unit_squared": 0.3302299618044403,
+              "genre_centered_cost": 0.3284488770580683,
+              "mood_centered_cost": 0.2527622945405713,
+              "tempo_coordinate_absolute": 0.046371210189092724
+            }
+          }
+        ],
+        "artist_credit": {
+          "known_generated": 47,
+          "missing_generated": 0,
+          "unique_generated": 38,
+          "max_generated_per_identity": 3,
+          "repeat_within_previous_8": 0
+        },
+        "album_credit": {
+          "known_generated": 47,
+          "missing_generated": 0,
+          "unique_generated": 43,
+          "max_generated_per_identity": 2,
+          "repeat_within_previous_8": 0
+        },
+        "conservative_identity_group": {
+          "known_generated": 47,
+          "missing_generated": 0,
+          "unique_generated": 37,
+          "max_generated_per_identity": 6,
+          "repeat_within_previous_8": 3
+        },
+        "duration_known_generated": 47,
+        "duration_seconds_known_generated": 13632
+      }
+    },
+    "CT": {
+      "runs": [
+        {
+          "status": "TARGET_REACHED",
+          "playlist_tracks": 50,
+          "refill_requests": 10,
+          "returned_candidates": 50,
+          "discarded_duplicates": 0,
+          "appended_tracks": 47,
+          "virtual_play_index": 46,
+          "seed_counts": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "remaining_before_refill": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "live_dstm_parity_verified": false,
+          "audio_opened": false,
+          "player_commands_sent": false,
+          "mean_request_ms": 1.8258799973409623,
+          "max_request_ms": 2.20470002386719
+        },
+        {
+          "status": "TARGET_REACHED",
+          "playlist_tracks": 50,
+          "refill_requests": 10,
+          "returned_candidates": 50,
+          "discarded_duplicates": 0,
+          "appended_tracks": 47,
+          "virtual_play_index": 46,
+          "seed_counts": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "remaining_before_refill": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "live_dstm_parity_verified": false,
+          "audio_opened": false,
+          "player_commands_sent": false,
+          "mean_request_ms": 1.8086399999447167,
+          "max_request_ms": 2.1345000131987035
+        }
+      ],
+      "exact_queue_replay": true,
+      "diagnostics": {
+        "generated_tracks": 47,
+        "adjacent": {
+          "bliss_unit_squared": {
+            "mean": 0.13418780432175526,
+            "median": 0.1205289938159062,
+            "p90": 0.2039904427727279,
+            "max": 0.2688267085350624
+          },
+          "genre_centered_cost": {
+            "mean": 0.20071758659857927,
+            "median": 0.18875656177737216,
+            "p90": 0.37925730529405577,
+            "max": 0.4469354806677513
+          },
+          "mood_centered_cost": {
+            "mean": 0.1676897652295694,
+            "median": 0.12709082791651846,
+            "p90": 0.3278596592786629,
+            "max": 0.43248216214616697
+          },
+          "tempo_coordinate_absolute": {
+            "mean": 0.02386221479862294,
+            "median": 0.023966550827026367,
+            "p90": 0.04197628498077392,
+            "max": 0.05589902400970459
+          }
+        },
+        "initial_seed_distance": {
+          "bliss_unit_squared": {
+            "mean": 0.35679095964461804,
+            "median": 0.35250703485839807,
+            "p90": 0.5187875360517578,
+            "max": 0.6206395220209396
+          },
+          "genre_centered_cost": {
+            "mean": 0.23733582689437846,
+            "median": 0.2260460257846272,
+            "p90": 0.3523003440226952,
+            "max": 0.42738761571184175
+          },
+          "mood_centered_cost": {
+            "mean": 0.19705539453209986,
+            "median": 0.1917269402000342,
+            "p90": 0.2845099887935282,
+            "max": 0.3345286624148342
+          },
+          "tempo_coordinate_absolute": {
+            "mean": 0.041691057225491136,
+            "median": 0.03719353675842285,
+            "p90": 0.05491236050923665,
+            "max": 0.08114786942799886
+          }
+        },
+        "blocks": [
+          {
+            "generated_first": 1,
+            "generated_last": 10,
+            "tracks": 10,
+            "adjacent_mean": {
+              "bliss_unit_squared": 0.15732815614386092,
+              "genre_centered_cost": 0.2457597295971056,
+              "mood_centered_cost": 0.18930296446781628,
+              "tempo_coordinate_absolute": 0.023797285556793214
+            },
+            "initial_seed_mean": {
+              "bliss_unit_squared": 0.2043976755494202,
+              "genre_centered_cost": 0.21810374989364584,
+              "mood_centered_cost": 0.16923463466966715,
+              "tempo_coordinate_absolute": 0.03758703470230102
+            }
+          },
+          {
+            "generated_first": 11,
+            "generated_last": 20,
+            "tracks": 10,
+            "adjacent_mean": {
+              "bliss_unit_squared": 0.12625418911334627,
+              "genre_centered_cost": 0.19227608699597903,
+              "mood_centered_cost": 0.23076261891044775,
+              "tempo_coordinate_absolute": 0.01970562934875488
+            },
+            "initial_seed_mean": {
+              "bliss_unit_squared": 0.2608639656531289,
+              "genre_centered_cost": 0.19576036394645493,
+              "mood_centered_cost": 0.19085096253687192,
+              "tempo_coordinate_absolute": 0.046604176362355546
+            }
+          },
+          {
+            "generated_first": 21,
+            "generated_last": 30,
+            "tracks": 10,
+            "adjacent_mean": {
+              "bliss_unit_squared": 0.11938650264809887,
+              "genre_centered_cost": 0.18745876084794516,
+              "mood_centered_cost": 0.1426258929890835,
+              "tempo_coordinate_absolute": 0.024771106243133546
+            },
+            "initial_seed_mean": {
+              "bliss_unit_squared": 0.42077015717487853,
+              "genre_centered_cost": 0.2554303454128005,
+              "mood_centered_cost": 0.2055245181419374,
+              "tempo_coordinate_absolute": 0.03801579475402832
+            }
+          },
+          {
+            "generated_first": 31,
+            "generated_last": 40,
+            "tracks": 10,
+            "adjacent_mean": {
+              "bliss_unit_squared": 0.13733806796835388,
+              "genre_centered_cost": 0.19172444278184342,
+              "mood_centered_cost": 0.14834969205148324,
+              "tempo_coordinate_absolute": 0.02250899076461792
+            },
+            "initial_seed_mean": {
+              "bliss_unit_squared": 0.4487005650536675,
+              "genre_centered_cost": 0.26930803182588703,
+              "mood_centered_cost": 0.22465410447400957,
+              "tempo_coordinate_absolute": 0.038631502787272134
+            }
+          },
+          {
+            "generated_first": 41,
+            "generated_last": 47,
+            "tracks": 7,
+            "adjacent_mean": {
+              "bliss_unit_squared": 0.12910823491227116,
+              "genre_centered_cost": 0.18021948112921354,
+              "mood_centered_cost": 0.11014389737163632,
+              "tempo_coordinate_absolute": 0.030527710914611816
+            },
+            "initial_seed_mean": {
+              "bliss_unit_squared": 0.4888359241408712,
+              "genre_centered_cost": 0.25267985046398617,
+              "mood_centered_cost": 0.19413733496911928,
+              "tempo_coordinate_absolute": 0.05015637193407331
+            }
+          }
+        ],
+        "artist_credit": {
+          "known_generated": 47,
+          "missing_generated": 0,
+          "unique_generated": 30,
+          "max_generated_per_identity": 5,
+          "repeat_within_previous_8": 0
+        },
+        "album_credit": {
+          "known_generated": 47,
+          "missing_generated": 0,
+          "unique_generated": 41,
+          "max_generated_per_identity": 3,
+          "repeat_within_previous_8": 0
+        },
+        "conservative_identity_group": {
+          "known_generated": 47,
+          "missing_generated": 0,
+          "unique_generated": 28,
+          "max_generated_per_identity": 8,
+          "repeat_within_previous_8": 5
+        },
+        "duration_known_generated": 47,
+        "duration_seconds_known_generated": 12441
+      }
+    },
+    "H25": {
+      "runs": [
+        {
+          "status": "TARGET_REACHED",
+          "playlist_tracks": 50,
+          "refill_requests": 10,
+          "returned_candidates": 50,
+          "discarded_duplicates": 0,
+          "appended_tracks": 47,
+          "virtual_play_index": 46,
+          "seed_counts": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "remaining_before_refill": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "live_dstm_parity_verified": false,
+          "audio_opened": false,
+          "player_commands_sent": false,
+          "mean_request_ms": 11.060979991452768,
+          "max_request_ms": 12.464899977203459
+        },
+        {
+          "status": "TARGET_REACHED",
+          "playlist_tracks": 50,
+          "refill_requests": 10,
+          "returned_candidates": 50,
+          "discarded_duplicates": 0,
+          "appended_tracks": 47,
+          "virtual_play_index": 46,
+          "seed_counts": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "remaining_before_refill": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "live_dstm_parity_verified": false,
+          "audio_opened": false,
+          "player_commands_sent": false,
+          "mean_request_ms": 11.608890013303608,
+          "max_request_ms": 20.974499988369644
+        }
+      ],
+      "exact_queue_replay": true,
+      "diagnostics": {
+        "generated_tracks": 47,
+        "adjacent": {
+          "bliss_unit_squared": {
+            "mean": 0.09561494098687248,
+            "median": 0.09430868855255525,
+            "p90": 0.14600626942299114,
+            "max": 0.19715014394855146
+          },
+          "genre_centered_cost": {
+            "mean": 0.15825574660091543,
+            "median": 0.12182742802013126,
+            "p90": 0.3519330769994963,
+            "max": 0.437714112364775
+          },
+          "mood_centered_cost": {
+            "mean": 0.1636739801138699,
+            "median": 0.1641493557316498,
+            "p90": 0.27310770456204847,
+            "max": 0.5242871157206592
+          },
+          "tempo_coordinate_absolute": {
+            "mean": 0.05700391657808994,
+            "median": 0.04031956195831299,
+            "p90": 0.11425020694732663,
+            "max": 0.20134484767913818
+          }
+        },
+        "initial_seed_distance": {
+          "bliss_unit_squared": {
+            "mean": 0.2586403293025212,
+            "median": 0.2676005678156829,
+            "p90": 0.35133084636181283,
+            "max": 0.4066877362230592
+          },
+          "genre_centered_cost": {
+            "mean": 0.24712233362956412,
+            "median": 0.2472222234878215,
+            "p90": 0.36147436461439814,
+            "max": 0.4001961391602422
+          },
+          "mood_centered_cost": {
+            "mean": 0.19194801671407735,
+            "median": 0.18486164196476673,
+            "p90": 0.2983002826767144,
+            "max": 0.3342419841431805
+          },
+          "tempo_coordinate_absolute": {
+            "mean": 0.14495233441075533,
+            "median": 0.14174516995747885,
+            "p90": 0.24103480180104572,
+            "max": 0.29824574788411456
+          }
+        },
+        "blocks": [
+          {
+            "generated_first": 1,
+            "generated_last": 10,
+            "tracks": 10,
+            "adjacent_mean": {
+              "bliss_unit_squared": 0.11921123835917662,
+              "genre_centered_cost": 0.18919829109198893,
+              "mood_centered_cost": 0.19262078985914502,
+              "tempo_coordinate_absolute": 0.04856278896331787
+            },
+            "initial_seed_mean": {
+              "bliss_unit_squared": 0.1670604997611279,
+              "genre_centered_cost": 0.21917545058549542,
+              "mood_centered_cost": 0.19366084478956944,
+              "tempo_coordinate_absolute": 0.10063844521840415
+            }
+          },
+          {
+            "generated_first": 11,
+            "generated_last": 20,
+            "tracks": 10,
+            "adjacent_mean": {
+              "bliss_unit_squared": 0.09198489078772276,
+              "genre_centered_cost": 0.20105992754982838,
+              "mood_centered_cost": 0.20070547339383,
+              "tempo_coordinate_absolute": 0.053191518783569335
+            },
+            "initial_seed_mean": {
+              "bliss_unit_squared": 0.20950498012247537,
+              "genre_centered_cost": 0.20140512451306442,
+              "mood_centered_cost": 0.18326969628230266,
+              "tempo_coordinate_absolute": 0.13556019862492877
+            }
+          },
+          {
+            "generated_first": 21,
+            "generated_last": 30,
+            "tracks": 10,
+            "adjacent_mean": {
+              "bliss_unit_squared": 0.0931613303942573,
+              "genre_centered_cost": 0.10850217063768948,
+              "mood_centered_cost": 0.11810633341778398,
+              "tempo_coordinate_absolute": 0.06870061159133911
+            },
+            "initial_seed_mean": {
+              "bliss_unit_squared": 0.28626357376083844,
+              "genre_centered_cost": 0.22655842375470966,
+              "mood_centered_cost": 0.1580223656246121,
+              "tempo_coordinate_absolute": 0.20178702672322588
+            }
+          },
+          {
+            "generated_first": 31,
+            "generated_last": 40,
+            "tracks": 10,
+            "adjacent_mean": {
+              "bliss_unit_squared": 0.09532243985304198,
+              "genre_centered_cost": 0.11896998381150774,
+              "mood_centered_cost": 0.14694639315836205,
+              "tempo_coordinate_absolute": 0.05085777044296265
+            },
+            "initial_seed_mean": {
+              "bliss_unit_squared": 0.31494823628327473,
+              "genre_centered_cost": 0.2952895120918481,
+              "mood_centered_cost": 0.19954874374930337,
+              "tempo_coordinate_absolute": 0.16612484057744342
+            }
+          },
+          {
+            "generated_first": 41,
+            "generated_last": 47,
+            "tracks": 7,
+            "adjacent_mean": {
+              "bliss_unit_squared": 0.07101474749157433,
+              "genre_centered_cost": 0.1801023370475545,
+              "mood_centered_cost": 0.158412452437239,
+              "tempo_coordinate_absolute": 0.06657959733690534
+            },
+            "initial_seed_mean": {
+              "bliss_unit_squared": 0.33976036827733325,
+              "genre_centered_cost": 0.3129235101626197,
+              "mood_centered_cost": 0.2395057544433946,
+              "tempo_coordinate_absolute": 0.11023637226649695
+            }
+          }
+        ],
+        "artist_credit": {
+          "known_generated": 47,
+          "missing_generated": 0,
+          "unique_generated": 34,
+          "max_generated_per_identity": 4,
+          "repeat_within_previous_8": 0
+        },
+        "album_credit": {
+          "known_generated": 47,
+          "missing_generated": 0,
+          "unique_generated": 42,
+          "max_generated_per_identity": 2,
+          "repeat_within_previous_8": 0
+        },
+        "conservative_identity_group": {
+          "known_generated": 47,
+          "missing_generated": 0,
+          "unique_generated": 33,
+          "max_generated_per_identity": 4,
+          "repeat_within_previous_8": 1
+        },
+        "duration_known_generated": 47,
+        "duration_seconds_known_generated": 15171
+      }
+    },
+    "H50": {
+      "runs": [
+        {
+          "status": "TARGET_REACHED",
+          "playlist_tracks": 50,
+          "refill_requests": 10,
+          "returned_candidates": 50,
+          "discarded_duplicates": 0,
+          "appended_tracks": 47,
+          "virtual_play_index": 46,
+          "seed_counts": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "remaining_before_refill": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "live_dstm_parity_verified": false,
+          "audio_opened": false,
+          "player_commands_sent": false,
+          "mean_request_ms": 10.837320011341944,
+          "max_request_ms": 13.600100006442517
+        },
+        {
+          "status": "TARGET_REACHED",
+          "playlist_tracks": 50,
+          "refill_requests": 10,
+          "returned_candidates": 50,
+          "discarded_duplicates": 0,
+          "appended_tracks": 47,
+          "virtual_play_index": 46,
+          "seed_counts": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "remaining_before_refill": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "live_dstm_parity_verified": false,
+          "audio_opened": false,
+          "player_commands_sent": false,
+          "mean_request_ms": 10.810639994451776,
+          "max_request_ms": 11.482900008559227
+        }
+      ],
+      "exact_queue_replay": true,
+      "diagnostics": {
+        "generated_tracks": 47,
+        "adjacent": {
+          "bliss_unit_squared": {
+            "mean": 0.07462811983029254,
+            "median": 0.07248512827613851,
+            "p90": 0.12631418418482523,
+            "max": 0.169747607651626
+          },
+          "genre_centered_cost": {
+            "mean": 0.14719728041317662,
+            "median": 0.12055476949625084,
+            "p90": 0.2760988431753478,
+            "max": 0.312805063450509
+          },
+          "mood_centered_cost": {
+            "mean": 0.13794223948004955,
+            "median": 0.11613345625559714,
+            "p90": 0.24286446314360619,
+            "max": 0.3522658837891672
+          },
+          "tempo_coordinate_absolute": {
+            "mean": 0.06747293979563612,
+            "median": 0.052333831787109375,
+            "p90": 0.12631475925445557,
+            "max": 0.23450064659118652
+          }
+        },
+        "initial_seed_distance": {
+          "bliss_unit_squared": {
+            "mean": 0.28533424698956994,
+            "median": 0.2774774234559641,
+            "p90": 0.39903770449471115,
+            "max": 0.4484688790582633
+          },
+          "genre_centered_cost": {
+            "mean": 0.2827888538514791,
+            "median": 0.30082877748599796,
+            "p90": 0.38052662641969076,
+            "max": 0.40784201101624723
+          },
+          "mood_centered_cost": {
+            "mean": 0.21077333219265376,
+            "median": 0.20410287502877864,
+            "p90": 0.30646381040681697,
+            "max": 0.3374999599297415
+          },
+          "tempo_coordinate_absolute": {
+            "mean": 0.08288633485212395,
+            "median": 0.07210477193196614,
+            "p90": 0.14542835553487143,
+            "max": 0.21315236886342367
+          }
+        },
+        "blocks": [
+          {
+            "generated_first": 1,
+            "generated_last": 10,
+            "tracks": 10,
+            "adjacent_mean": {
+              "bliss_unit_squared": 0.10841243211762155,
+              "genre_centered_cost": 0.22497784611449792,
+              "mood_centered_cost": 0.2005581441926819,
+              "tempo_coordinate_absolute": 0.07524009943008422
+            },
+            "initial_seed_mean": {
+              "bliss_unit_squared": 0.17372864212649486,
+              "genre_centered_cost": 0.22670589156591908,
+              "mood_centered_cost": 0.18919485188857296,
+              "tempo_coordinate_absolute": 0.09602922598520916
+            }
+          },
+          {
+            "generated_first": 11,
+            "generated_last": 20,
+            "tracks": 10,
+            "adjacent_mean": {
+              "bliss_unit_squared": 0.09772124507852417,
+              "genre_centered_cost": 0.11244774692678047,
+              "mood_centered_cost": 0.11186133131090244,
+              "tempo_coordinate_absolute": 0.08027403354644776
+            },
+            "initial_seed_mean": {
+              "bliss_unit_squared": 0.24144168822448647,
+              "genre_centered_cost": 0.2277544819890735,
+              "mood_centered_cost": 0.1650110418907514,
+              "tempo_coordinate_absolute": 0.07995336850484211
+            }
+          },
+          {
+            "generated_first": 21,
+            "generated_last": 30,
+            "tracks": 10,
+            "adjacent_mean": {
+              "bliss_unit_squared": 0.053876275388523,
+              "genre_centered_cost": 0.15023683442424232,
+              "mood_centered_cost": 0.14819151877942008,
+              "tempo_coordinate_absolute": 0.04649268388748169
+            },
+            "initial_seed_mean": {
+              "bliss_unit_squared": 0.29720433543648206,
+              "genre_centered_cost": 0.29572008827782487,
+              "mood_centered_cost": 0.19415450294152553,
+              "tempo_coordinate_absolute": 0.0692341685295105
+            }
+          },
+          {
+            "generated_first": 31,
+            "generated_last": 40,
+            "tracks": 10,
+            "adjacent_mean": {
+              "bliss_unit_squared": 0.0521730837588759,
+              "genre_centered_cost": 0.10893999477074565,
+              "mood_centered_cost": 0.09836699344270729,
+              "tempo_coordinate_absolute": 0.060437798500061035
+            },
+            "initial_seed_mean": {
+              "bliss_unit_squared": 0.3871256297259564,
+              "genre_centered_cost": 0.3599197951355171,
+              "mood_centered_cost": 0.2822612646994139,
+              "tempo_coordinate_absolute": 0.10339908997217814
+            }
+          },
+          {
+            "generated_first": 41,
+            "generated_last": 47,
+            "tracks": 7,
+            "adjacent_mean": {
+              "bliss_unit_squared": 0.05509875265547188,
+              "genre_centered_cost": 0.1360354224366624,
+              "mood_centered_cost": 0.1276436254721731,
+              "tempo_coordinate_absolute": 0.07811171667916435
+            },
+            "initial_seed_mean": {
+              "bliss_unit_squared": 0.3451009504822271,
+              "genre_centered_cost": 0.3128676516194529,
+              "mood_centered_cost": 0.22858999983601272,
+              "tempo_coordinate_absolute": 0.05849988687606084
+            }
+          }
+        ],
+        "artist_credit": {
+          "known_generated": 47,
+          "missing_generated": 0,
+          "unique_generated": 37,
+          "max_generated_per_identity": 4,
+          "repeat_within_previous_8": 0
+        },
+        "album_credit": {
+          "known_generated": 47,
+          "missing_generated": 0,
+          "unique_generated": 41,
+          "max_generated_per_identity": 3,
+          "repeat_within_previous_8": 0
+        },
+        "conservative_identity_group": {
+          "known_generated": 47,
+          "missing_generated": 0,
+          "unique_generated": 33,
+          "max_generated_per_identity": 6,
+          "repeat_within_previous_8": 7
+        },
+        "duration_known_generated": 47,
+        "duration_seconds_known_generated": 16732
+      }
+    },
+    "CH": {
+      "runs": [
+        {
+          "status": "TARGET_REACHED",
+          "playlist_tracks": 50,
+          "refill_requests": 10,
+          "returned_candidates": 50,
+          "discarded_duplicates": 0,
+          "appended_tracks": 47,
+          "virtual_play_index": 46,
+          "seed_counts": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "remaining_before_refill": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "live_dstm_parity_verified": false,
+          "audio_opened": false,
+          "player_commands_sent": false,
+          "mean_request_ms": 11.683110002195463,
+          "max_request_ms": 14.278599992394447
+        },
+        {
+          "status": "TARGET_REACHED",
+          "playlist_tracks": 50,
+          "refill_requests": 10,
+          "returned_candidates": 50,
+          "discarded_duplicates": 0,
+          "appended_tracks": 47,
+          "virtual_play_index": 46,
+          "seed_counts": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "remaining_before_refill": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "live_dstm_parity_verified": false,
+          "audio_opened": false,
+          "player_commands_sent": false,
+          "mean_request_ms": 10.715849994448945,
+          "max_request_ms": 11.432299972511828
+        }
+      ],
+      "exact_queue_replay": true,
+      "diagnostics": {
+        "generated_tracks": 47,
+        "adjacent": {
+          "bliss_unit_squared": {
+            "mean": 0.10987383932807562,
+            "median": 0.1079480666327548,
+            "p90": 0.16445023760106064,
+            "max": 0.22204458688340978
+          },
+          "genre_centered_cost": {
+            "mean": 0.1991699364569341,
+            "median": 0.1979819941554825,
+            "p90": 0.3498848306899268,
+            "max": 0.43172201933243154
+          },
+          "mood_centered_cost": {
+            "mean": 0.166506060658626,
+            "median": 0.14203795306894143,
+            "p90": 0.3219324543799081,
+            "max": 0.4188109837271665
+          },
+          "tempo_coordinate_absolute": {
+            "mean": 0.022698965478450694,
+            "median": 0.021541357040405273,
+            "p90": 0.04196598529815674,
+            "max": 0.05467629432678223
+          }
+        },
+        "initial_seed_distance": {
+          "bliss_unit_squared": {
+            "mean": 0.3516710854019933,
+            "median": 0.35790384642992495,
+            "p90": 0.4661117663957102,
+            "max": 0.61816272809619
+          },
+          "genre_centered_cost": {
+            "mean": 0.2943869111218339,
+            "median": 0.30082877748599796,
+            "p90": 0.3744324296054965,
+            "max": 0.40784201101624723
+          },
+          "mood_centered_cost": {
+            "mean": 0.22212370833988063,
+            "median": 0.20917457515939955,
+            "p90": 0.3158993570407554,
+            "max": 0.37868079731767357
+          },
+          "tempo_coordinate_absolute": {
+            "mean": 0.03626785041592645,
+            "median": 0.03377755482991537,
+            "p90": 0.043284090360005696,
+            "max": 0.06018455823262533
+          }
+        },
+        "blocks": [
+          {
+            "generated_first": 1,
+            "generated_last": 10,
+            "tracks": 10,
+            "adjacent_mean": {
+              "bliss_unit_squared": 0.13875456312739481,
+              "genre_centered_cost": 0.23355209172527092,
+              "mood_centered_cost": 0.22594729449913128,
+              "tempo_coordinate_absolute": 0.030707967281341553
+            },
+            "initial_seed_mean": {
+              "bliss_unit_squared": 0.20214621790107273,
+              "genre_centered_cost": 0.2467894105506368,
+              "mood_centered_cost": 0.2063033619241185,
+              "tempo_coordinate_absolute": 0.03492466608683268
+            }
+          },
+          {
+            "generated_first": 11,
+            "generated_last": 20,
+            "tracks": 10,
+            "adjacent_mean": {
+              "bliss_unit_squared": 0.10329702809087386,
+              "genre_centered_cost": 0.09321070161872869,
+              "mood_centered_cost": 0.09073209870567053,
+              "tempo_coordinate_absolute": 0.019457626342773437
+            },
+            "initial_seed_mean": {
+              "bliss_unit_squared": 0.3272083084684207,
+              "genre_centered_cost": 0.31088866468012477,
+              "mood_centered_cost": 0.22253229061207627,
+              "tempo_coordinate_absolute": 0.03535370031992594
+            }
+          },
+          {
+            "generated_first": 21,
+            "generated_last": 30,
+            "tracks": 10,
+            "adjacent_mean": {
+              "bliss_unit_squared": 0.10521991160768814,
+              "genre_centered_cost": 0.20411401679184854,
+              "mood_centered_cost": 0.15844113132397353,
+              "tempo_coordinate_absolute": 0.022813189029693603
+            },
+            "initial_seed_mean": {
+              "bliss_unit_squared": 0.3887751548802219,
+              "genre_centered_cost": 0.29551108383453684,
+              "mood_centered_cost": 0.22496298139747567,
+              "tempo_coordinate_absolute": 0.03527737061182658
+            }
+          },
+          {
+            "generated_first": 31,
+            "generated_last": 40,
+            "tracks": 10,
+            "adjacent_mean": {
+              "bliss_unit_squared": 0.11116295887087553,
+              "genre_centered_cost": 0.23250808172169585,
+              "mood_centered_cost": 0.18290040893882015,
+              "tempo_coordinate_absolute": 0.019422745704650878
+            },
+            "initial_seed_mean": {
+              "bliss_unit_squared": 0.4045954099126351,
+              "genre_centered_cost": 0.3060697500058174,
+              "mood_centered_cost": 0.222181320740151,
+              "tempo_coordinate_absolute": 0.03399352232615153
+            }
+          },
+          {
+            "generated_first": 41,
+            "generated_last": 47,
+            "tracks": 7,
+            "adjacent_mean": {
+              "bliss_unit_squared": 0.08281797592160446,
+              "genre_centered_cost": 0.24673401355720928,
+              "mood_centered_cost": 0.17793935946849546,
+              "tempo_coordinate_absolute": 0.02040515627179827
+            },
+            "initial_seed_mean": {
+              "bliss_unit_squared": 0.47161287175288363,
+              "genre_centered_cost": 0.32051367600214814,
+              "mood_centered_cost": 0.24000210646231057,
+              "tempo_coordinate_absolute": 0.04415662515731084
+            }
+          }
+        ],
+        "artist_credit": {
+          "known_generated": 47,
+          "missing_generated": 0,
+          "unique_generated": 37,
+          "max_generated_per_identity": 3,
+          "repeat_within_previous_8": 0
+        },
+        "album_credit": {
+          "known_generated": 47,
+          "missing_generated": 0,
+          "unique_generated": 42,
+          "max_generated_per_identity": 3,
+          "repeat_within_previous_8": 0
+        },
+        "conservative_identity_group": {
+          "known_generated": 47,
+          "missing_generated": 0,
+          "unique_generated": 35,
+          "max_generated_per_identity": 6,
+          "repeat_within_previous_8": 4
+        },
+        "duration_known_generated": 47,
+        "duration_seconds_known_generated": 14904
+      }
+    },
+    "E": {
+      "runs": [
+        {
+          "status": "TARGET_REACHED",
+          "playlist_tracks": 50,
+          "refill_requests": 10,
+          "returned_candidates": 50,
+          "discarded_duplicates": 0,
+          "appended_tracks": 47,
+          "virtual_play_index": 46,
+          "seed_counts": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "remaining_before_refill": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "live_dstm_parity_verified": false,
+          "audio_opened": false,
+          "player_commands_sent": false,
+          "mean_request_ms": 8.920490002492443,
+          "max_request_ms": 9.653199987951666
+        },
+        {
+          "status": "TARGET_REACHED",
+          "playlist_tracks": 50,
+          "refill_requests": 10,
+          "returned_candidates": 50,
+          "discarded_duplicates": 0,
+          "appended_tracks": 47,
+          "virtual_play_index": 46,
+          "seed_counts": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "remaining_before_refill": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "live_dstm_parity_verified": false,
+          "audio_opened": false,
+          "player_commands_sent": false,
+          "mean_request_ms": 8.881219994509593,
+          "max_request_ms": 10.086299967952073
+        }
+      ],
+      "exact_queue_replay": true,
+      "diagnostics": {
+        "generated_tracks": 47,
+        "adjacent": {
+          "bliss_unit_squared": {
+            "mean": 0.7146466513261203,
+            "median": 0.6096861624346666,
+            "p90": 1.2052762431441202,
+            "max": 3.0713605418226493
+          },
+          "genre_centered_cost": {
+            "mean": 0.03335997776760772,
+            "median": 0.027771862539803606,
+            "p90": 0.05397704043286077,
+            "max": 0.07569300046674712
+          },
+          "mood_centered_cost": {
+            "mean": 0.04659738875592023,
+            "median": 0.04585778161291769,
+            "p90": 0.07313195977347275,
+            "max": 0.08824585325013865
+          },
+          "tempo_coordinate_absolute": {
+            "mean": 0.12563753381688544,
+            "median": 0.10935211181640625,
+            "p90": 0.29171521663665767,
+            "max": 0.5121188163757324
+          }
+        },
+        "initial_seed_distance": {
+          "bliss_unit_squared": {
+            "mean": 0.5601623148015928,
+            "median": 0.4999094368759292,
+            "p90": 0.9417499888167926,
+            "max": 2.1352143765594866
+          },
+          "genre_centered_cost": {
+            "mean": 0.11946349118012432,
+            "median": 0.11827895528727926,
+            "p90": 0.13703530995478916,
+            "max": 0.1538332921238039
+          },
+          "mood_centered_cost": {
+            "mean": 0.13620291512672617,
+            "median": 0.13301357140138415,
+            "p90": 0.1722985128051922,
+            "max": 0.24020289249996352
+          },
+          "tempo_coordinate_absolute": {
+            "mean": 0.13472072452518108,
+            "median": 0.11168869336446126,
+            "p90": 0.2778790314992268,
+            "max": 0.4088406165440877
+          }
+        },
+        "blocks": [
+          {
+            "generated_first": 1,
+            "generated_last": 10,
+            "tracks": 10,
+            "adjacent_mean": {
+              "bliss_unit_squared": 0.6960913145934591,
+              "genre_centered_cost": 0.04650053498589637,
+              "mood_centered_cost": 0.04262729349856521,
+              "tempo_coordinate_absolute": 0.1339609980583191
+            },
+            "initial_seed_mean": {
+              "bliss_unit_squared": 0.5829578297366115,
+              "genre_centered_cost": 0.10437912928556721,
+              "mood_centered_cost": 0.10054371358056793,
+              "tempo_coordinate_absolute": 0.15506081978480019
+            }
+          },
+          {
+            "generated_first": 11,
+            "generated_last": 20,
+            "tracks": 10,
+            "adjacent_mean": {
+              "bliss_unit_squared": 0.8150597786680631,
+              "genre_centered_cost": 0.02931932094378386,
+              "mood_centered_cost": 0.04792061488534714,
+              "tempo_coordinate_absolute": 0.179334819316864
+            },
+            "initial_seed_mean": {
+              "bliss_unit_squared": 0.5744794966317198,
+              "genre_centered_cost": 0.11304569360947976,
+              "mood_centered_cost": 0.12395866919253536,
+              "tempo_coordinate_absolute": 0.18315623601277667
+            }
+          },
+          {
+            "generated_first": 21,
+            "generated_last": 30,
+            "tracks": 10,
+            "adjacent_mean": {
+              "bliss_unit_squared": 0.605653909920392,
+              "genre_centered_cost": 0.03907876656697942,
+              "mood_centered_cost": 0.059249497210270986,
+              "tempo_coordinate_absolute": 0.10505945682525634
+            },
+            "initial_seed_mean": {
+              "bliss_unit_squared": 0.5319946843339778,
+              "genre_centered_cost": 0.11790395602332629,
+              "mood_centered_cost": 0.13890441771472573,
+              "tempo_coordinate_absolute": 0.11491937637329101
+            }
+          },
+          {
+            "generated_first": 31,
+            "generated_last": 40,
+            "tracks": 10,
+            "adjacent_mean": {
+              "bliss_unit_squared": 0.5549628772091811,
+              "genre_centered_cost": 0.027535164988673744,
+              "mood_centered_cost": 0.051961741177925735,
+              "tempo_coordinate_absolute": 0.07665541172027587
+            },
+            "initial_seed_mean": {
+              "bliss_unit_squared": 0.4085929729071798,
+              "genre_centered_cost": 0.1332022722341792,
+              "mood_centered_cost": 0.1718421637751089,
+              "tempo_coordinate_absolute": 0.10008734464645386
+            }
+          },
+          {
+            "generated_first": 41,
+            "generated_last": 47,
+            "tracks": 7,
+            "adjacent_mean": {
+              "bliss_unit_squared": 0.981530544059529,
+              "genre_centered_cost": 0.020511582889175567,
+              "mood_centered_cost": 0.02464082911530861,
+              "tempo_coordinate_absolute": 0.1364081757409232
+            },
+            "initial_seed_mean": {
+              "bliss_unit_squared": 0.7639112799399967,
+              "genre_centered_cost": 0.1327819391343313,
+              "mood_centered_cost": 0.14986390976096417,
+              "tempo_coordinate_absolute": 0.11423375493004209
+            }
+          }
+        ],
+        "artist_credit": {
+          "known_generated": 47,
+          "missing_generated": 0,
+          "unique_generated": 28,
+          "max_generated_per_identity": 4,
+          "repeat_within_previous_8": 0
+        },
+        "album_credit": {
+          "known_generated": 47,
+          "missing_generated": 0,
+          "unique_generated": 34,
+          "max_generated_per_identity": 4,
+          "repeat_within_previous_8": 0
+        },
+        "conservative_identity_group": {
+          "known_generated": 47,
+          "missing_generated": 0,
+          "unique_generated": 25,
+          "max_generated_per_identity": 8,
+          "repeat_within_previous_8": 6
+        },
+        "duration_known_generated": 47,
+        "duration_seconds_known_generated": 12904
+      }
+    }
+  },
+  "complete_arms": [
+    "U",
+    "T",
+    "C",
+    "CT",
+    "H25",
+    "H50",
+    "CH",
+    "E"
+  ],
+  "pairwise": {
+    "native_unit_static__native_frozen_transfer_static": {
+      "shared_generated_tracks": 13,
+      "generated_overlap": 0.2765957446808511,
+      "generated_jaccard": 0.16049382716049382,
+      "same_generated_position_count": 2,
+      "first_divergent_playlist_position": 5
+    },
+    "native_unit_static__native_configured_static": {
+      "shared_generated_tracks": 2,
+      "generated_overlap": 0.0425531914893617,
+      "generated_jaccard": 0.021739130434782608,
+      "same_generated_position_count": 1,
+      "first_divergent_playlist_position": 4
+    },
+    "native_unit_static__native_configured_adaptive_no_matrix": {
+      "shared_generated_tracks": 6,
+      "generated_overlap": 0.1276595744680851,
+      "generated_jaccard": 0.06818181818181818,
+      "same_generated_position_count": 0,
+      "first_divergent_playlist_position": 4
+    },
+    "native_unit_static__U": {
+      "shared_generated_tracks": 7,
+      "generated_overlap": 0.14893617021276595,
+      "generated_jaccard": 0.08045977011494253,
+      "same_generated_position_count": 1,
+      "first_divergent_playlist_position": 4
+    },
+    "native_unit_static__T": {
+      "shared_generated_tracks": 8,
+      "generated_overlap": 0.1702127659574468,
+      "generated_jaccard": 0.09302325581395349,
+      "same_generated_position_count": 0,
+      "first_divergent_playlist_position": 4
+    },
+    "native_unit_static__C": {
+      "shared_generated_tracks": 6,
+      "generated_overlap": 0.1276595744680851,
+      "generated_jaccard": 0.06818181818181818,
+      "same_generated_position_count": 0,
+      "first_divergent_playlist_position": 4
+    },
+    "native_unit_static__CT": {
+      "shared_generated_tracks": 2,
+      "generated_overlap": 0.0425531914893617,
+      "generated_jaccard": 0.021739130434782608,
+      "same_generated_position_count": 0,
+      "first_divergent_playlist_position": 4
+    },
+    "native_unit_static__H25": {
+      "shared_generated_tracks": 1,
+      "generated_overlap": 0.02127659574468085,
+      "generated_jaccard": 0.010752688172043012,
+      "same_generated_position_count": 0,
+      "first_divergent_playlist_position": 4
+    },
+    "native_unit_static__H50": {
+      "shared_generated_tracks": 5,
+      "generated_overlap": 0.10638297872340426,
+      "generated_jaccard": 0.056179775280898875,
+      "same_generated_position_count": 0,
+      "first_divergent_playlist_position": 4
+    },
+    "native_unit_static__CH": {
+      "shared_generated_tracks": 6,
+      "generated_overlap": 0.1276595744680851,
+      "generated_jaccard": 0.06818181818181818,
+      "same_generated_position_count": 0,
+      "first_divergent_playlist_position": 4
+    },
+    "native_unit_static__E": {
+      "shared_generated_tracks": 1,
+      "generated_overlap": 0.02127659574468085,
+      "generated_jaccard": 0.010752688172043012,
+      "same_generated_position_count": 0,
+      "first_divergent_playlist_position": 4
+    },
+    "native_frozen_transfer_static__native_configured_static": {
+      "shared_generated_tracks": 1,
+      "generated_overlap": 0.02127659574468085,
+      "generated_jaccard": 0.010752688172043012,
+      "same_generated_position_count": 0,
+      "first_divergent_playlist_position": 4
+    },
+    "native_frozen_transfer_static__native_configured_adaptive_no_matrix": {
+      "shared_generated_tracks": 9,
+      "generated_overlap": 0.19148936170212766,
+      "generated_jaccard": 0.10588235294117647,
+      "same_generated_position_count": 2,
+      "first_divergent_playlist_position": 4
+    },
+    "native_frozen_transfer_static__U": {
+      "shared_generated_tracks": 15,
+      "generated_overlap": 0.3191489361702128,
+      "generated_jaccard": 0.189873417721519,
+      "same_generated_position_count": 0,
+      "first_divergent_playlist_position": 4
+    },
+    "native_frozen_transfer_static__T": {
+      "shared_generated_tracks": 9,
+      "generated_overlap": 0.19148936170212766,
+      "generated_jaccard": 0.10588235294117647,
+      "same_generated_position_count": 0,
+      "first_divergent_playlist_position": 4
+    },
+    "native_frozen_transfer_static__C": {
+      "shared_generated_tracks": 3,
+      "generated_overlap": 0.06382978723404255,
+      "generated_jaccard": 0.03296703296703297,
+      "same_generated_position_count": 0,
+      "first_divergent_playlist_position": 4
+    },
+    "native_frozen_transfer_static__CT": {
+      "shared_generated_tracks": 1,
+      "generated_overlap": 0.02127659574468085,
+      "generated_jaccard": 0.010752688172043012,
+      "same_generated_position_count": 0,
+      "first_divergent_playlist_position": 4
+    },
+    "native_frozen_transfer_static__H25": {
+      "shared_generated_tracks": 5,
+      "generated_overlap": 0.10638297872340426,
+      "generated_jaccard": 0.056179775280898875,
+      "same_generated_position_count": 0,
+      "first_divergent_playlist_position": 4
+    },
+    "native_frozen_transfer_static__H50": {
+      "shared_generated_tracks": 12,
+      "generated_overlap": 0.2553191489361702,
+      "generated_jaccard": 0.14634146341463414,
+      "same_generated_position_count": 0,
+      "first_divergent_playlist_position": 4
+    },
+    "native_frozen_transfer_static__CH": {
+      "shared_generated_tracks": 4,
+      "generated_overlap": 0.0851063829787234,
+      "generated_jaccard": 0.044444444444444446,
+      "same_generated_position_count": 0,
+      "first_divergent_playlist_position": 4
+    },
+    "native_frozen_transfer_static__E": {
+      "shared_generated_tracks": 0,
+      "generated_overlap": 0.0,
+      "generated_jaccard": 0.0,
+      "same_generated_position_count": 0,
+      "first_divergent_playlist_position": 4
+    },
+    "native_configured_static__native_configured_adaptive_no_matrix": {
+      "shared_generated_tracks": 4,
+      "generated_overlap": 0.0851063829787234,
+      "generated_jaccard": 0.044444444444444446,
+      "same_generated_position_count": 0,
+      "first_divergent_playlist_position": 4
+    },
+    "native_configured_static__U": {
+      "shared_generated_tracks": 1,
+      "generated_overlap": 0.02127659574468085,
+      "generated_jaccard": 0.010752688172043012,
+      "same_generated_position_count": 0,
+      "first_divergent_playlist_position": 4
+    },
+    "native_configured_static__T": {
+      "shared_generated_tracks": 1,
+      "generated_overlap": 0.02127659574468085,
+      "generated_jaccard": 0.010752688172043012,
+      "same_generated_position_count": 0,
+      "first_divergent_playlist_position": 4
+    },
+    "native_configured_static__C": {
+      "shared_generated_tracks": 1,
+      "generated_overlap": 0.02127659574468085,
+      "generated_jaccard": 0.010752688172043012,
+      "same_generated_position_count": 0,
+      "first_divergent_playlist_position": 4
+    },
+    "native_configured_static__CT": {
+      "shared_generated_tracks": 1,
+      "generated_overlap": 0.02127659574468085,
+      "generated_jaccard": 0.010752688172043012,
+      "same_generated_position_count": 0,
+      "first_divergent_playlist_position": 4
+    },
+    "native_configured_static__H25": {
+      "shared_generated_tracks": 1,
+      "generated_overlap": 0.02127659574468085,
+      "generated_jaccard": 0.010752688172043012,
+      "same_generated_position_count": 0,
+      "first_divergent_playlist_position": 4
+    },
+    "native_configured_static__H50": {
+      "shared_generated_tracks": 2,
+      "generated_overlap": 0.0425531914893617,
+      "generated_jaccard": 0.021739130434782608,
+      "same_generated_position_count": 0,
+      "first_divergent_playlist_position": 4
+    },
+    "native_configured_static__CH": {
+      "shared_generated_tracks": 1,
+      "generated_overlap": 0.02127659574468085,
+      "generated_jaccard": 0.010752688172043012,
+      "same_generated_position_count": 0,
+      "first_divergent_playlist_position": 4
+    },
+    "native_configured_static__E": {
+      "shared_generated_tracks": 0,
+      "generated_overlap": 0.0,
+      "generated_jaccard": 0.0,
+      "same_generated_position_count": 0,
+      "first_divergent_playlist_position": 4
+    },
+    "native_configured_adaptive_no_matrix__U": {
+      "shared_generated_tracks": 6,
+      "generated_overlap": 0.1276595744680851,
+      "generated_jaccard": 0.06818181818181818,
+      "same_generated_position_count": 0,
+      "first_divergent_playlist_position": 4
+    },
+    "native_configured_adaptive_no_matrix__T": {
+      "shared_generated_tracks": 10,
+      "generated_overlap": 0.2127659574468085,
+      "generated_jaccard": 0.11904761904761904,
+      "same_generated_position_count": 0,
+      "first_divergent_playlist_position": 4
+    },
+    "native_configured_adaptive_no_matrix__C": {
+      "shared_generated_tracks": 4,
+      "generated_overlap": 0.0851063829787234,
+      "generated_jaccard": 0.044444444444444446,
+      "same_generated_position_count": 0,
+      "first_divergent_playlist_position": 4
+    },
+    "native_configured_adaptive_no_matrix__CT": {
+      "shared_generated_tracks": 1,
+      "generated_overlap": 0.02127659574468085,
+      "generated_jaccard": 0.010752688172043012,
+      "same_generated_position_count": 1,
+      "first_divergent_playlist_position": 4
+    },
+    "native_configured_adaptive_no_matrix__H25": {
+      "shared_generated_tracks": 2,
+      "generated_overlap": 0.0425531914893617,
+      "generated_jaccard": 0.021739130434782608,
+      "same_generated_position_count": 0,
+      "first_divergent_playlist_position": 4
+    },
+    "native_configured_adaptive_no_matrix__H50": {
+      "shared_generated_tracks": 6,
+      "generated_overlap": 0.1276595744680851,
+      "generated_jaccard": 0.06818181818181818,
+      "same_generated_position_count": 0,
+      "first_divergent_playlist_position": 4
+    },
+    "native_configured_adaptive_no_matrix__CH": {
+      "shared_generated_tracks": 3,
+      "generated_overlap": 0.06382978723404255,
+      "generated_jaccard": 0.03296703296703297,
+      "same_generated_position_count": 0,
+      "first_divergent_playlist_position": 4
+    },
+    "native_configured_adaptive_no_matrix__E": {
+      "shared_generated_tracks": 1,
+      "generated_overlap": 0.02127659574468085,
+      "generated_jaccard": 0.010752688172043012,
+      "same_generated_position_count": 0,
+      "first_divergent_playlist_position": 4
+    },
+    "U__T": {
+      "shared_generated_tracks": 18,
+      "generated_overlap": 0.3829787234042553,
+      "generated_jaccard": 0.23684210526315788,
+      "same_generated_position_count": 1,
+      "first_divergent_playlist_position": 5
+    },
+    "U__C": {
+      "shared_generated_tracks": 3,
+      "generated_overlap": 0.06382978723404255,
+      "generated_jaccard": 0.03296703296703297,
+      "same_generated_position_count": 1,
+      "first_divergent_playlist_position": 5
+    },
+    "U__CT": {
+      "shared_generated_tracks": 3,
+      "generated_overlap": 0.06382978723404255,
+      "generated_jaccard": 0.03296703296703297,
+      "same_generated_position_count": 2,
+      "first_divergent_playlist_position": 6
+    },
+    "U__H25": {
+      "shared_generated_tracks": 16,
+      "generated_overlap": 0.3404255319148936,
+      "generated_jaccard": 0.20512820512820512,
+      "same_generated_position_count": 5,
+      "first_divergent_playlist_position": 4
+    },
+    "U__H50": {
+      "shared_generated_tracks": 17,
+      "generated_overlap": 0.3617021276595745,
+      "generated_jaccard": 0.22077922077922077,
+      "same_generated_position_count": 1,
+      "first_divergent_playlist_position": 4
+    },
+    "U__CH": {
+      "shared_generated_tracks": 4,
+      "generated_overlap": 0.0851063829787234,
+      "generated_jaccard": 0.044444444444444446,
+      "same_generated_position_count": 1,
+      "first_divergent_playlist_position": 5
+    },
+    "U__E": {
+      "shared_generated_tracks": 0,
+      "generated_overlap": 0.0,
+      "generated_jaccard": 0.0,
+      "same_generated_position_count": 0,
+      "first_divergent_playlist_position": 4
+    },
+    "T__C": {
+      "shared_generated_tracks": 1,
+      "generated_overlap": 0.02127659574468085,
+      "generated_jaccard": 0.010752688172043012,
+      "same_generated_position_count": 1,
+      "first_divergent_playlist_position": 5
+    },
+    "T__CT": {
+      "shared_generated_tracks": 2,
+      "generated_overlap": 0.0425531914893617,
+      "generated_jaccard": 0.021739130434782608,
+      "same_generated_position_count": 1,
+      "first_divergent_playlist_position": 5
+    },
+    "T__H25": {
+      "shared_generated_tracks": 9,
+      "generated_overlap": 0.19148936170212766,
+      "generated_jaccard": 0.10588235294117647,
+      "same_generated_position_count": 0,
+      "first_divergent_playlist_position": 4
+    },
+    "T__H50": {
+      "shared_generated_tracks": 8,
+      "generated_overlap": 0.1702127659574468,
+      "generated_jaccard": 0.09302325581395349,
+      "same_generated_position_count": 1,
+      "first_divergent_playlist_position": 4
+    },
+    "T__CH": {
+      "shared_generated_tracks": 2,
+      "generated_overlap": 0.0425531914893617,
+      "generated_jaccard": 0.021739130434782608,
+      "same_generated_position_count": 1,
+      "first_divergent_playlist_position": 5
+    },
+    "T__E": {
+      "shared_generated_tracks": 0,
+      "generated_overlap": 0.0,
+      "generated_jaccard": 0.0,
+      "same_generated_position_count": 0,
+      "first_divergent_playlist_position": 4
+    },
+    "C__CT": {
+      "shared_generated_tracks": 9,
+      "generated_overlap": 0.19148936170212766,
+      "generated_jaccard": 0.10588235294117647,
+      "same_generated_position_count": 2,
+      "first_divergent_playlist_position": 5
+    },
+    "C__H25": {
+      "shared_generated_tracks": 3,
+      "generated_overlap": 0.06382978723404255,
+      "generated_jaccard": 0.03296703296703297,
+      "same_generated_position_count": 0,
+      "first_divergent_playlist_position": 4
+    },
+    "C__H50": {
+      "shared_generated_tracks": 11,
+      "generated_overlap": 0.23404255319148937,
+      "generated_jaccard": 0.13253012048192772,
+      "same_generated_position_count": 0,
+      "first_divergent_playlist_position": 4
+    },
+    "C__CH": {
+      "shared_generated_tracks": 22,
+      "generated_overlap": 0.46808510638297873,
+      "generated_jaccard": 0.3055555555555556,
+      "same_generated_position_count": 7,
+      "first_divergent_playlist_position": 10
+    },
+    "C__E": {
+      "shared_generated_tracks": 0,
+      "generated_overlap": 0.0,
+      "generated_jaccard": 0.0,
+      "same_generated_position_count": 0,
+      "first_divergent_playlist_position": 4
+    },
+    "CT__H25": {
+      "shared_generated_tracks": 3,
+      "generated_overlap": 0.06382978723404255,
+      "generated_jaccard": 0.03296703296703297,
+      "same_generated_position_count": 0,
+      "first_divergent_playlist_position": 4
+    },
+    "CT__H50": {
+      "shared_generated_tracks": 5,
+      "generated_overlap": 0.10638297872340426,
+      "generated_jaccard": 0.056179775280898875,
+      "same_generated_position_count": 0,
+      "first_divergent_playlist_position": 4
+    },
+    "CT__CH": {
+      "shared_generated_tracks": 7,
+      "generated_overlap": 0.14893617021276595,
+      "generated_jaccard": 0.08045977011494253,
+      "same_generated_position_count": 3,
+      "first_divergent_playlist_position": 5
+    },
+    "CT__E": {
+      "shared_generated_tracks": 0,
+      "generated_overlap": 0.0,
+      "generated_jaccard": 0.0,
+      "same_generated_position_count": 0,
+      "first_divergent_playlist_position": 4
+    },
+    "H25__H50": {
+      "shared_generated_tracks": 9,
+      "generated_overlap": 0.19148936170212766,
+      "generated_jaccard": 0.10588235294117647,
+      "same_generated_position_count": 1,
+      "first_divergent_playlist_position": 5
+    },
+    "H25__CH": {
+      "shared_generated_tracks": 3,
+      "generated_overlap": 0.06382978723404255,
+      "generated_jaccard": 0.03296703296703297,
+      "same_generated_position_count": 0,
+      "first_divergent_playlist_position": 4
+    },
+    "H25__E": {
+      "shared_generated_tracks": 0,
+      "generated_overlap": 0.0,
+      "generated_jaccard": 0.0,
+      "same_generated_position_count": 0,
+      "first_divergent_playlist_position": 4
+    },
+    "H50__CH": {
+      "shared_generated_tracks": 14,
+      "generated_overlap": 0.2978723404255319,
+      "generated_jaccard": 0.175,
+      "same_generated_position_count": 0,
+      "first_divergent_playlist_position": 4
+    },
+    "H50__E": {
+      "shared_generated_tracks": 2,
+      "generated_overlap": 0.0425531914893617,
+      "generated_jaccard": 0.021739130434782608,
+      "same_generated_position_count": 0,
+      "first_divergent_playlist_position": 4
+    },
+    "CH__E": {
+      "shared_generated_tracks": 0,
+      "generated_overlap": 0.0,
+      "generated_jaccard": 0.0,
+      "same_generated_position_count": 0,
+      "first_divergent_playlist_position": 4
+    }
+  },
+  "common_selector": "mean_seed_squared_centroid_strict_sequential_credit_windows_v1",
+  "native_selection_parity_claimed": false,
+  "adaptive_simulated": false,
+  "no_repeat_artist": 8,
+  "no_repeat_album": 8,
+  "seed_count": 3,
+  "previous_count": 100,
+  "refill_threshold": 2,
+  "batch_size": 5,
+  "shuffle": false,
+  "human_quality_evaluated": false,
+  "production_metric_selected": false,
+  "test_feature_rows_read": 0,
+  "audio_opened": false,
+  "player_commands_sent": false,
+  "source_bytes_unchanged": true,
+  "private_playlist_sha256": "047b1dbc8bf7fd4818fc60d5d81655a779fe9a5bf48101581a8caf4ae5e55527"
+}
